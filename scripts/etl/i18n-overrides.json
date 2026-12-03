@@ -1,7 +1,13 @@
 {
   "_comment": "Manual Russian translations for tokens where poe2db.tw has no Russian text. Applied after ETL.",
-  "_updated": "2026-06-27",
+  "_updated": "2026-12-03",
   "overrides": {
+    "tablet.mod_phqqax": {
+      "rawText": "Карта обладает 1 дополнительным случайным свойством",
+      "rawTextTemplate": "Карта обладает ## дополнительным случайным свойством",
+      "regex": "случайн",
+      "source": "iter 184 (Issue A brief): in-game RU client screenshot (user, 2026-12-03) — roll=1 shows SINGULAR «свойством»; poe2db.tw still lists plural «свойствами» (plural = roll=2 form). Game inflects by roll, so explicit regex «случайн» matches BOTH forms (случайным/случайными); recomputed-from-singular «свойством» would miss roll=2 items. Stem «случайн» is unique within tablet category (no other token contains it)."
+    },
     "amulet.genesistreeadditionalmaximumseals_breachborn": {
       "rawText": "Запечатанные умения имеют +1 к максимуму зарядов печати",
       "rawTextTemplate": "Запечатанные умения имеют +1 к максимуму зарядов печати",

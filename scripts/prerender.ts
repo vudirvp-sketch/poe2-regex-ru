@@ -93,6 +93,13 @@ const routes: RouteMeta[] = [
     description: 'Генератор поисковых строк для фильтрации амулетов Path of Exile 2 на русском языке. Полное покрытие префиксов и суффиксов амулетов.',
     noscriptIntro: 'Фильтрация амулетов Path of Exile 2. Префиксы и суффиксы — выберите нужные аффиксы и скопируйте поисковую строку.',
   },
+  {
+    // iter 184 (brief §6): public changelog page.
+    path: '/updates',
+    title: 'Обновления — PoE2 Regex',
+    description: 'Обновления генератора регексов PoE2: новые фильтры путевых камней (уровень, редкость), исправления регексов и данные.',
+    noscriptIntro: 'Обновления генератора регексов для Path of Exile 2. Новые фильтры уровня и редкости путевых камней, исправление регекса плиток, восстановлено автообновление данных.',
+  },
 ];
 
 const navLinks = [
@@ -106,6 +113,7 @@ const navLinks = [
   { path: '/belt', label: 'Пояса' },
   { path: '/ring', label: 'Кольца' },
   { path: '/amulet', label: 'Амулеты' },
+  { path: '/updates', label: 'Обновления' },
 ];
 
 function buildNoscriptContent(route: RouteMeta): string {

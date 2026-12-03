@@ -14,6 +14,10 @@
  * - Corrupted → literal("оскверн")
  * - Uncorrupted → exclude(literal("оскверн"))
  * - Delirious → literal("делир")
+ * - Tier (iter 184, Issue B): min/max Ур. selects → conditions on the item
+ *   TYPE block «Путевой камень (Ур. N)» — see waystone-item-conditions.ts.
+ * - Item rarity (iter 184, Issue C): Обычный/Волшебный/Редкий chip toggles →
+ *   «Редкость: X» line fragments (NOT affix rarity, NOT monster rarity).
  */
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useCategoryPage, useFilterStore } from '@ui/hooks/useCategoryPage';
@@ -37,6 +41,16 @@ import { MobileRegexBar } from '@ui/components/MobileRegexBar';
 import { t } from '@shared/i18n';
 import { literal, exclude } from '@core/ast';
 import type { ASTNode } from '@shared/types';
+// iter 184: direct URL re-sync when ONLY an item-level condition changes.
+import { syncToUrl } from '@store/url-sync';
+// iter 184 (Issues B+C): item-level tier/rarity conditions.
+import {
+  buildWaystoneTierNodes,
+  buildWaystoneRarityNode,
+  WAYSTONE_MAX_TIER,
+  WAYSTONE_RARITY_IDS,
+  type WaystoneRarityId,
+} from './waystone-item-conditions';
 
 // iter 152 (KI#42): module-level constant for mergeCategories.
 // Previously this was an inline array literal inside WaystonePage's render
@@ -71,13 +85,40 @@ export function WaystonePage() {
     return typeof v === 'boolean' ? v : false;
   });
 
+  // iter 184 (Issue B): Waystone item tier — min/max selects over T1..T16.
+  // Tier is encoded in the item TYPE block («Путевой камень (Ур. 15)»), NOT
+  // in a modifier — see waystone-item-conditions.ts for the regex shapes.
+  const [tierMin, setTierMin] = useState<number | null>(() => {
+    const v = useStore.getState().getExtraState('tierMin');
+    return typeof v === 'number' && v >= 1 && v <= WAYSTONE_MAX_TIER ? v : null;
+  });
+  const [tierMax, setTierMax] = useState<number | null>(() => {
+    const v = useStore.getState().getExtraState('tierMax');
+    return typeof v === 'number' && v >= 1 && v <= WAYSTONE_MAX_TIER ? v : null;
+  });
+
+  // iter 184 (Issue C): item-grade filter — Обычный/Волшебный/Редкий.
+  // Deliberately NOT the tablet-page rarity stems («редк» etc.): waystone
+  // mods mention monster rarities («…у редких монстров…») which those stems
+  // would false-positive on. The «Редкость: X» fragments avoid that.
+  const [selectedRarities, setSelectedRarities] = useState<Set<WaystoneRarityId>>(() => {
+    const v = useStore.getState().getExtraState('selectedRarities');
+    if (!Array.isArray(v)) return new Set();
+    return new Set(v.filter((id): id is WaystoneRarityId =>
+      (WAYSTONE_RARITY_IDS as readonly string[]).includes(id)));
+  });
+
   const extraAstNodes = useMemo<ASTNode[]>(() => {
     const nodes: ASTNode[] = [];
     if (corrupted) nodes.push(literal('оскверн'));
     if (uncorrupted) nodes.push(exclude(literal('оскверн')));
     if (delirious) nodes.push(literal('делир'));
+    // iter 184: tier nodes (positive + optional FP-exclude), then rarity.
+    nodes.push(...buildWaystoneTierNodes(tierMin, tierMax));
+    const rarityNode = buildWaystoneRarityNode(selectedRarities);
+    if (rarityNode) nodes.push(rarityNode);
     return nodes;
-  }, [corrupted, uncorrupted, delirious]);
+  }, [corrupted, uncorrupted, delirious, tierMin, tierMax, selectedRarities]);
 
   const {
     data, loading, error,
@@ -127,7 +168,45 @@ export function WaystonePage() {
     useStore.getState().setExtraState('corrupted', corrupted);
     useStore.getState().setExtraState('uncorrupted', uncorrupted);
     useStore.getState().setExtraState('delirious', delirious);
-  }, [corrupted, uncorrupted, delirious, useStore]);
+    useStore.getState().setExtraState('tierMin', tierMin);
+    useStore.getState().setExtraState('tierMax', tierMax);
+    useStore.getState().setExtraState('selectedRarities', [...selectedRarities]);
+    // iter 184: re-sync the URL hash HERE. useCategoryPage's URL-sync effect
+    // only re-runs when ITS dep-list changes (affix selections, search, …) —
+    // toggling ONLY an item-level condition (tier/rarity/скверн/делириум)
+    // changed no dep, so syncToUrl never fired and the state was lost on
+    // reload. Calling it directly after the extraState write fixes persistence
+    // for ALL item-level conditions on this page (same replaceState, no
+    // history spam — see url-sync.ts).
+    syncToUrl(useStore.getState());
+  }, [corrupted, uncorrupted, delirious, tierMin, tierMax, selectedRarities, useStore]);
+
+  // iter 184 (Issue B): tier select handlers with min ≤ max clamping.
+  // Setting min above max (or max below min) bumps the other bound so the
+  // interval is never empty — mirrors poe2way's UX reference.
+  const handleTierMinChange = useCallback((value: number | null) => {
+    setTierMin(value);
+    if (value !== null) {
+      setTierMax(prev => (prev !== null && prev < value ? value : prev));
+    }
+  }, []);
+  const handleTierMaxChange = useCallback((value: number | null) => {
+    setTierMax(value);
+    if (value !== null) {
+      setTierMin(prev => (prev !== null && prev > value ? value : prev));
+    }
+  }, []);
+
+  // iter 184 (Issue C): rarity chip toggle (multi-select; Magic+Rare
+  // compiles into the combined «ть: [вр]» grade condition).
+  const toggleRarity = useCallback((rarityId: WaystoneRarityId) => {
+    setSelectedRarities(prev => {
+      const next = new Set(prev);
+      if (next.has(rarityId)) next.delete(rarityId);
+      else next.add(rarityId);
+      return next;
+    });
+  }, []);
 
   // Phase 5 (iter 136): Family-level pinned toggle.
   // FilterChip's onTogglePinned expects (ids: string[]) => void,
@@ -240,7 +319,12 @@ export function WaystonePage() {
                   //  - Делириум   → blue
                   // Осквернён + Неосквернён remain mutually exclusive (toggling
                   // one off inverts the other) — same logic as before iter 148.
-                  <div className="flex items-center gap-1.5 ml-2 pl-2 border-l border-edge-panel">
+                  //
+                  // iter 184 (Issues B+C): the row now also carries the tier
+                  // selects (Ур. от … до …) and the item-grade chip toggles
+                  // (Обычный/Волшебный/Редкий). flex-wrap so narrow screens
+                  // wrap instead of overflowing the toolbar.
+                  <div className="flex flex-wrap items-center gap-1.5 ml-2 pl-2 border-l border-edge-panel">
                     <label
                       className={`flex items-center gap-1 px-2 py-1 rounded-full text-[12px] font-medium cursor-pointer transition-colors border ${
                         corrupted
@@ -277,6 +361,65 @@ export function WaystonePage() {
                         className="sr-only" />
                       {t('waystone.delirious_label')}
                     </label>
+
+                    {/* iter 184 (Issue B): tier min/max selects. The tier is
+                        matched in the item TYPE block «Путевой камень (Ур. N)»
+                        — NOT an affix, so it lives here with the other
+                        item-level conditions, not in ModList. */}
+                    <span className="text-[12px] text-dim ml-1" aria-hidden="true">{t('waystone.tier_label')}</span>
+                    <label className="sr-only" htmlFor="waystone-tier-min">{t('waystone.tier_min_aria')}</label>
+                    <select
+                      id="waystone-tier-min"
+                      value={tierMin ?? ''}
+                      onChange={(e) => handleTierMinChange(e.target.value === '' ? null : Number(e.target.value))}
+                      className="w-[4.5rem] px-1.5 py-0.5 bg-surface border border-edge rounded text-xs text-bright focus:outline-none focus:border-accent-amber cursor-pointer"
+                    >
+                      <option value="">{t('waystone.tier_any')}</option>
+                      {Array.from({ length: WAYSTONE_MAX_TIER }, (_, i) => i + 1).map(tier => (
+                        <option key={tier} value={tier}>{tier}</option>
+                      ))}
+                    </select>
+                    <span className="text-[12px] text-dim" aria-hidden="true">—</span>
+                    <label className="sr-only" htmlFor="waystone-tier-max">{t('waystone.tier_max_aria')}</label>
+                    <select
+                      id="waystone-tier-max"
+                      value={tierMax ?? ''}
+                      onChange={(e) => handleTierMaxChange(e.target.value === '' ? null : Number(e.target.value))}
+                      className="w-[4.5rem] px-1.5 py-0.5 bg-surface border border-edge rounded text-xs text-bright focus:outline-none focus:border-accent-amber cursor-pointer"
+                    >
+                      <option value="">{t('waystone.tier_any')}</option>
+                      {Array.from({ length: WAYSTONE_MAX_TIER }, (_, i) => i + 1).map(tier => (
+                        <option key={tier} value={tier}>{tier}</option>
+                      ))}
+                    </select>
+
+                    {/* iter 184 (Issue C): item-grade chip toggles. Colors
+                        follow the project's rarity convention (normal = plain
+                        bright, magic = blue, rare = amber). */}
+                    <span className="text-[12px] text-dim ml-1">{t('waystone.rarity_label')}</span>
+                    {WAYSTONE_RARITY_IDS.map(rarityId => {
+                      const isSelected = selectedRarities.has(rarityId);
+                      const colorClass = rarityId === 'normal'
+                        ? 'text-bright'
+                        : rarityId === 'magic'
+                          ? 'text-accent-blue'
+                          : 'text-accent-amber';
+                      return (
+                        <button key={rarityId} type="button"
+                          onClick={() => toggleRarity(rarityId)}
+                          aria-pressed={isSelected}
+                          className={`px-2 py-1 rounded-full text-[12px] font-medium transition-colors border cursor-pointer ${
+                            isSelected
+                              ? 'bg-raised border-accent-amber'
+                              : 'bg-surface border-edge-panel text-dim hover:border-edge'
+                          }`}
+                        >
+                          <span className={isSelected ? colorClass : ''}>
+                            {t(`waystone.rarity_${rarityId}`)}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 }
               />
@@ -325,6 +468,17 @@ export function WaystonePage() {
                   ...(corrupted ? [t('waystone.summary_corrupted')] : []),
                   ...(uncorrupted ? [t('waystone.summary_uncorrupted')] : []),
                   ...(delirious ? [t('waystone.summary_delirious')] : []),
+                  // iter 184: tier + item-grade summary badges.
+                  ...(tierMin !== null || tierMax !== null
+                    ? [t('waystone.summary_tier')
+                        .replace('{min}', String(tierMin ?? 1))
+                        .replace('{max}', String(tierMax ?? WAYSTONE_MAX_TIER))]
+                    : []),
+                  ...(selectedRarities.size > 0
+                    ? [t('waystone.summary_rarity') + ' ' +
+                       WAYSTONE_RARITY_IDS.filter(id => selectedRarities.has(id))
+                         .map(id => t(`waystone.rarity_${id}`)).join('/')]
+                    : []),
                 ]}
               />
             }

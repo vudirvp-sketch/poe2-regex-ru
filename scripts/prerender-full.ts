@@ -43,6 +43,7 @@ const routes = [
   '/belt',
   '/ring',
   '/amulet',
+  '/updates', // iter 184 (brief §6) — public changelog page.
 ];
 
 const MIME_TYPES: Record<string, string> = {

@@ -20,6 +20,7 @@ poe2db.tw/ru/*
     → Step 8: Patch optimization entries (patchOptimizationEntries) — copy context/excludes to optimization entries
     → Step 9: Validation (--validate / --validate-item) — flat-text and block-based Oracle
     → Step 10: Iterative Optimizer (iterative-optimizer.ts) — dialect opt, suffix shorten, FN fix, short-regex context + Oracle validation
+    → Step 11: Source hash stamping (iter 184) — compute global hash AFTER all fetches, stamp into generated JSONs
     → public/generated/waystone.json, tablet.json, etc.
 ```
 
@@ -47,14 +48,18 @@ poe2db.tw/ru/*
 
 ### Source Hash (Change Detection)
 
-Each ETL run computes a `sourceHash` — a SHA-256 16-char prefix of all cached HTML files' content hashes. This hash is stored in the `sourceHash` field of each generated JSON file's `CategoryData`.
+Each ETL run computes a **global `sourceHash`** — a SHA-256 16-char prefix over the per-URL content hashes of all **SOURCE_URLS** (category pages + jewel ModCalc pages; see `SOURCE_URLS` in `scripts/run-etl.ts`). Each contribution is `"<url>:<contentHash>"`, URLs are processed in sorted order, so the hash is order-independent and changes when a page moves, is added/removed, or its content changes.
+
+**iter 184 note — when the hash is computed:** the hash is stamped in **Step 11, AFTER all fetching has completed** (category loop + jewel ModCalc pages), so it always reflects the exact HTML the run parsed. Before iter 184 the hash was derived from the cache state BEFORE fetching — with `--fresh` or on a clean CI runner that produced the meaningless `no-cache` sentinel (and, due to a parameter-position bug, the value never reached the JSON at all).
 
 When `--check-stale` runs:
-1. Computes current cache hash from all `.etl-cache/*.html` files
-2. Compares against `sourceHash` in each generated JSON
-3. Reports whether source data has changed since last ETL run
+1. Computes the current global hash via `computeSourceHashForUrls(SOURCE_URLS)` from the cache
+2. Compares it against `sourceHash` in each generated JSON via `classifySourceHash`
+3. Reports per file: `[current]` (hashes match), `[changed]` (source changed since generation), `[untracked]` (legacy file without a hash, or `no-cache` — rebuild required)
 
-When hashes differ → source data has changed → re-run `pnpm etl:fresh` to regenerate.
+When a file reports `[changed]` or `[untracked]` → re-run `pnpm etl` to regenerate. Exit code 1 signals stale/missing/changed/untracked.
+
+Files whose category FAILED during a run keep their previous hash — `--check-stale` will report them as `[changed]`, not silently pass them off as current.
 
 ### Cache API (`scripts/etl/fetch-poe2db.ts`)
 
@@ -64,6 +69,8 @@ When hashes differ → source data has changed → re-run `pnpm etl:fresh` to re
 | `clearCache()` | Delete all cached HTML files, returns count |
 | `getCacheInfo(url)` | Returns `CacheEntryInfo` (age, size, hash, stale) |
 | `hashContent(content)` | SHA-256 16-char prefix for change detection |
+| `computeSourceHashForUrls(urls, cacheDir?)` | Global source hash over the cached content of the given URLs (sorted, order-independent; `'no-cache'` when nothing is cached) — iter 184 |
+| `classifySourceHash(generatedHash, currentHash)` | `'current' \| 'changed' \| 'untracked'` classification used by `--check-stale` — iter 184 |
 
 ### CacheEntryInfo
 

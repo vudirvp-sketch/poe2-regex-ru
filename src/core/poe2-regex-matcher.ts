@@ -350,7 +350,13 @@ function matchAt(regex: PoE2Regex, text: string, startIndex: number): { matched:
 
     case 'charClass': {
       if (startIndex >= text.length) return { matched: false, endIndex: startIndex };
-      const charCode = text.charCodeAt(startIndex);
+      // iter 184: use the CASE-FOLDED text for char-class comparison — the
+      // in-game engine is case-insensitive (verified: "Case insensitive ✅
+      // Cyrillic verified" in docs/IN_GAME_TESTS.md), and literals already
+      // compare against `lower`. Comparing the raw char code made uppercase
+      // Cyrillic text (e.g. «Редкость: Редкий» vs «ть: [вр]») miss classes
+      // built from lowercase letters. Digits are unaffected by lowercasing.
+      const charCode = lower.charCodeAt(startIndex);
       const inRange = regex.ranges.some(r => charCode >= r.from && charCode <= r.to);
       // `negated` flips the match result for `[^...]` character classes.
       // Previously (pre-iter 81) this was encoded via a `{from: -1, to: -1}`

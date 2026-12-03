@@ -2,20 +2,28 @@
 
 > **Репозиторий:** https://github.com/vudirvp-sketch/poe2-regex-ru
 > **Онлайн:** https://vudirvp-sketch.github.io/poe2-regex-ru/
-> **Текущая итерация:** 183 (state-features для `/timeless-jewel`).
+> **Текущая итерация:** 184 (agent brief: исправление плиток + фильтры путевых камней + ETL + страница «Обновления»).
 
 ---
 
-## Текущее состояние (iter 183 — DONE)
+## Текущее состояние (iter 184 — DONE)
 
-**iter 183: state-features для `/timeless-jewel`.** Три точечных добавления без визуального рефакторинга — `/timeless-jewel` теперь соответствует тому, как работают 7 других категорийных страниц (URL-share + ProfilePanel + SelectedBasket):
-1. **URL-sync** — выбор (jewel + node ids) персистится в URL hash через `#tj=<lz-string>`. Префикс `#tj=` намеренно отличается от filter-store `#q=`, чтобы страницы не пытались парсить чужой хэш. На mount — restore из URL, на каждое изменение — `replaceState` (без spam в history).
-2. **ProfilePanel** — reused as-is (props `category`, `currentFilterData`, `onRestore`). Сериализованный atlas-state (`{j, s}`) передаётся как `currentFilterData`. Сохраняется/загружается через `profile-store.ts` (тот же Zustand persist в localStorage, что и для item-категорий).
-3. **AtlasSelectedBasket** — новый минимальный компонент (`src/ui/components/AtlasSelectedBasket.tsx`). Чипы с именами нод + ✗ для удаления. Cap = 20 с «+N ещё» expander (mirrors `SELECTED_BASKET_CAP`). Без family-grouping (atlas-ноды не имеют familyKey/affix).
+**iter 184: пять задач из agent-brief (2026-12-03).** Все правки точечные, движок регексов не переписывался.
 
-**iter 182 (предыдущая):** UX-fix KI#57 (MIXED-mode info-badge в RegexOutput) + visual density (right-aside 320→280px, chip gap-2→gap-1.5).
+1. **Issue A — склонение плиток.** Игра склоняет мод «Карта обладает N дополнительными … свойств(ом/ами)» по брошенному значению (скриншот из игры: единственное число при N=1; poe2db хранит только множественную форму). Override в `i18n-overrides.json` (rawText→единственное число по скриншоту, явный regex `случайн` — основа, общая для обеих форм, уникальная в категории) + патч `tablet.json` (manualOverride=true) + 14 регрессионных тестов.
+2. **Issue B — фильтр уровня путевых камней.** Селекты «Ур. от … до …» (T1–T16; max подтверждён по базовым предметам poe2db 2026-12-03). Уровень ищется в блоке ТИПА предмета «Путевой камень (Ур. 15)» (перехваченный текст из игры — `регис/…новый.md`). Паттерны — только проверенные в игре формы: `Ур\. 1[5-6]`, Path D `Ур\..*[8-9]|Ур\..*1[0-2]`, item-wide exclude `!Ур\..*1[3-9]` против FP по префиксу цифр. НЕ использует GameToken.level и sortMode (по запрету брифа). Новый модуль `src/ui/pages/waystone/waystone-item-conditions.ts` + 38 тестов (полная проверка всех интервалов 1–16 на блочном матчере).
+3. **Issue C — фильтр редкости путевых камней.** Чипы Обычный/Волшебный/Редкий. Фрагменты из отчёта пользователя (`ть: о` / `ть: в` / `ть: р` — строка «Редкость: X», PoE1-проверенные, ждут проверки в PoE2). Комбинация Волшебный+Редкий → `ть: [вр]` (кириллический char-class, та же форма что ёфикация `[её]`) — НЕ скобки `(в|р)`: `prefix (A|B)` — проверенно сломанная форма. Отличие от планшетных стемов («редк»): моды путевых камней упоминают «редких монстров» — стемы дали бы FP.
+4. **ETL source-hash (бриф §5).** Хеш считается ПОСЛЕ всех загрузок (Step 11) и штампуется в файлы: раньше считался ДО fetch (с `--fresh`/на чистом CI давал 'no-cache') и передавался не в тот параметр assembleCategoryData (в JSON вообще не попадал). checkStale теперь сравнивает: [current]/[changed]/[untracked]. 19 тестов + ETL_GUIDE актуализирован.
+5. **Страница «Обновления» (/updates).** Публичный changelog (`src/data/updates.ts`, только пользовательские формулировки): маршрут, общая навигация (иконка updates.png), prerender (11 маршрутов), sitemap, IndexNow. 10 тестов.
 
-Подробности — в `worklog.md` (Task ID: iter-183-state-features).
+**Бонус-фиксы, найденные при работе:**
+- **Краш ETL (Step 7/10)** — `applyI18nOverrides`/`repairCrossFamilyFP`/`iterative-optimizer` падали на `timeless-jewel.json` (нет `tokens`) с iter 176 → еженедельное CI-обновление данных вообще не работало. Добавлены guard'ы `Array.isArray(data.tokens)`. Проверено полным прогоном ETL в песочнице: «ETL Pipeline Complete», 10 файлов со штампом хеша, check-stale показывает [current].
+- **Симулятор: char-class не был case-insensitive** (`text.charCodeAt` вместо lowercase) — «Редкость: Редкий» не матчился с `[вр]`. Исправлено (`lower.charCodeAt`) — теперь соответствует проверенному в игре поведению.
+- **URL-персистентность item-level фильтров** — syncToUrl в useCategoryPage не срабатывал, если менялся ТОЛЬКО оскверн./делириум (нет в deps) — теперь WaystonePage сам вызывает syncToUrl после записи extraState (чек DOM: state выживает после reload).
+
+**iter 183 (предыдущая):** state-features для `/timeless-jewel` (URL-sync #tj=, ProfilePanel, AtlasSelectedBasket).
+
+Подробности — в `worklog.md` (Task ID: iter-184-agent-brief).
 
 ---
 
@@ -23,10 +31,10 @@
 
 | iter | Задача | Статус |
 |------|--------|--------|
-| 178–182 | Timeless-jewel + UI fixes (KI#54/KI#55/KI#56/KI#57) + visual density | ✅ DONE |
-| 183 | state-features для `/timeless-jewel` (URL-sync + ProfilePanel + SelectedBasket) | ✅ DONE |
-| 184+ | Cross-tab persistence для `/timeless-jewel` (localStorage, `storage` event sync — analog KI#30 favorites) | ⏳ NEXT |
-| 185+ | ETL-интеграция `parse-timeless-jewel.ts` в `run-etl.ts` (опционально) | ⏳ |
+| 180–183 | SEO + UI fixes + timeless-jewel state-features | ✅ DONE |
+| 184 | Agent brief: плитки + фильтры ПК (уровень/редкость) + ETL hash + /updates | ✅ DONE |
+| 185 | Полное обновление данных (`pnpm etl` — ETL починен, можно гнать полный рефреш с валидацией) | ⏳ NEXT |
+| 185+ | Cross-tab persistence для `/timeless-jewel` (KI#184-1, бывш. iter 184 план) | ⏳ |
 
 ---
 
@@ -44,8 +52,15 @@ Mitigation: `truncateMixedOrLiterals(ast, maxLen=12)` автоматически
 
 **KI#43 — Transient `actions/deploy-pages` failures.** Mitigation: `Wandalen/wretry.action@v3`.
 
+**KI#184-1 — Фрагменты редкости ждут проверки в игре.** `ть: о/в/р` — PoE1-проверенные, для PoE2 подтверждено только то, что строка «Редкость:» индексируется (docs/IN_GAME_TESTS.md, правило 7). Тесты для проверки — docs/IN_GAME_TESTS.md §iter 184 (T-RC1..T-RC4). Если в целевом клиенте лейбл отличается — менять только WAYSTONE_RARITY_FRAGMENTS (одно место).
+
+**KI#184-2 — Максимальный Ур. = 16 захардкожен** (WAYSTONE_MAX_TIER в waystone-item-conditions.ts, подтверждён poe2db на 2026-12-03). При патче с T17+ поднять константу; паттерны покрывают тиры до 19.
+
 ### Закрытые
 
+- **iter 184**: ETL-краш на timeless-jewel.json (закрыт guard'ами — еженедельный рефреш данных снова работает).
+- **iter 184**: charClass в симуляторе не учитывал регистр (закрыт — соответствует игровому behavior).
+- **iter 184**: URL-хэш не обновлялся при изменении только item-level фильтров ПК (закрыт syncToUrl в WaystonePage).
 - **KI#57** — закрыт iter 182 (single-OPT regex выглядит как AND — добавлен info-бейдж).
 - **KI#55, KI#56** — закрыты iter 181 (toggle + MIXED hotkeys).
 - **KI#54** — `/timeless-jewel` отсутствовал в `prerender-full.ts` и IndexNow urlList. ✅ FIXED (iter 180).
@@ -77,6 +92,12 @@ A: Нет, это кэш браузера. Hard refresh (`Ctrl+Shift+R`) или 
 **Q: Можно ли поделиться выбором нод на `/timeless-jewel` через ссылку?**
 A: Да, с iter 183. Выбор сохраняется в URL hash (`#tj=...`). Скопируйте URL из адресной строки — opening it у другого пользователя восстановит тот же jewel + набор нод. Также работают профили (ProfilePanel в правом aside).
 
+**Q: Фильтр «Ур.» на путевых камнях ищет модификатор?**
+A: Нет — уровень предмета зашит в НАЗВАНИЕ типа («Путевой камень (Ур. 15)»). Фильтр матчит именно строку типа, поэтому не конфликтует с модами и уровнем предмета (Уровень предмета: 81 не матчится — в паттерне экранированная точка `Ур\.`).
+
+**Q: Чем фильтр редкости на путевых камнях отличается от планшетного?**
+A: Планшетный ищет стемы («редк» — матчит и «редких монстров» в модах). Путевые камни ищут фрагмент строки «Редкость: X» (`ть: в` и т.п.) — не реагирует на моды про редкость монстров.
+
 ---
 
 ## Подтверждённые ограничения PoE2 (кратко)
@@ -91,6 +112,7 @@ A: Да, с iter 183. Выбор сохраняется в URL hash (`#tj=...`).
 | Пробел = AND | ✅ | cross-block + same-block |
 | `!` item-wide | ✅ | iter 157 T7 in-game verified |
 | `^` start-of-block anchor | ⚠️ | **только на первой ALT в OR** (KI#45) |
+| Char class `[5-9]`, кириллический `[вр]` | ✅ | `[её]`-ёфикация в проде; `[вр]` — iter 184 (ждёт in-game) |
 | Regex char limit ≈ 250 chars | ✅ | жёсткий в combined-режиме (KI#46) |
 
 ### Atlas-семантика (поиск по древу атласа) — iter 175 VERIFIED IN-GAME
@@ -110,13 +132,15 @@ A: Да, с iter 183. Выбор сохраняется в URL hash (`#tj=...`).
 
 ---
 
-## Next iteration (iter 183 → iter 184)
+## Next iteration (iter 184 → iter 185)
 
-**iter 183 завершён.** state-features для `/timeless-jewel`: URL-sync (`#tj=` prefix), ProfilePanel integration, AtlasSelectedBasket. CI зелёный: tsc 0 errors, eslint 0 errors, vitest 2455 passed | 5 skipped (+30 новых тестов), vite build OK (10 prerendered routes).
+**iter 184 завершён.** Agent brief выполнен полностью: планшетное склонение (override + патч данных + тесты), фильтры уровня/редкости путевых камней (модуль + UI + персистентность + 38 тестов), ETL source-hash (Step 11 + checkStale-сравнение + 19 тестов + доки), страница /updates (маршрут + SEO-реестры + 10 тестов), плюс три бонус-фикса (ETL-краш, char-class регистр, URL-персистентность). CI зелёный: tsc 0, eslint 0, vitest 2536 passed | 5 skipped (+81), build OK (11 prerendered маршрутов), prerender-full OK (11/11). DOM-проверка собранного билда — 12/12 PASS.
 
-**iter 184 — cross-tab persistence для `/timeless-jewel`:** сейчас при навигации между табами выбор `/timeless-jewel` теряется (URL hash перезаписывается новой страницей). Аналог `poe2:favorites:<cat>` / `poe2:uistate:<cat>` (KI#30, KI#50) — per-category localStorage + `storage` event для realtime multi-tab sync. iter 183 уже заложил foundation (`atlas-state-sync.ts`), осталось добавить `read/write/clear` в `local-settings.ts` + `storage` listener в `TimelessJewelPage.tsx`.
+**iter 185 — полное обновление данных:** ETL починен (краш устранён, хеш отслеживается) — можно запускать полный рефреш `pnpm etl` + `--validate-item` и проверять дифф токенов перед пушем. Сверить изменения с текущими данными (свежий poe2db даёт tablet 95 токенов против 89 — новые моды), обновить фиксстуры тестов при необходимости.
 
-**Активные KI:** KI#45, KI#46, KI#47, KI#43.
+**Ожидают in-game проверки пользователя** (docs/IN_GAME_TESTS.md §iter 184): T-RC1..T-RC4 (фрагменты редкости), T-TR1..T-TR6 (паттерны уровня), T-TB1..T-TB3 (плитки — обе формы склонения).
+
+**Активные KI:** KI#45, KI#46, KI#47, KI#43, KI#184-1, KI#184-2.
 
 **Правило:** если найден новый баг — сначала документируй в STATUS.md как Known Issue, потом фиксись.
 

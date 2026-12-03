@@ -27,4 +27,7 @@ export const navItems: readonly NavItem[] = [
   { path: '/belt', label: 'belt.title', icon: 'belt' },
   { path: '/ring', label: 'ring.title', icon: 'ring' },
   { path: '/amulet', label: 'amulet.title', icon: 'amulet' },
+  // iter 184 (brief §6): public changelog — service page, last in the nav.
+  // Icon: public/icons/updates.png (128x128 RGBA, gold clock glyph).
+  { path: '/updates', label: 'updates.title', icon: 'updates' },
 ] as const

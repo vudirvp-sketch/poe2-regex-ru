@@ -1,65 +1,79 @@
-# iter 179 — Patch Archive
+# iter 184 — Full Project Archive
 
-**Дата:** 2026-07-06
-**Итерация:** iter 179 (README rewrite как SEO-витрина + docs/ cleanup)
-**Базовый коммит:** `6ae1dea` (iter 178-fix: cleanup stale 'purple gem' comments + docs sync)
+**Дата:** 2026-12-03
+**Итерация:** iter 184 (agent brief: исправление плиток + фильтры путевых камней + ETL + страница «Обновления»)
+**Базовый коммит:** `72afd51` («загрузил картинки», поверх iter 183)
 
 ---
 
 ## Что в архиве
 
-Только изменённые файлы (preserve relative paths). Извлеки поверх локальной копии репозитория — `tar xzf iter179-patch.tar.gz -C /path/to/local/repo`.
+ПОЛНЫЙ проект (все файлы репозитория, кроме `node_modules/`, `dist/`, `.git/`, `.etl-cache/`).
+Распаковать в корень локальной копии (или просто заменить папку) → `npm install` → работать как обычно.
 
-## Изменённые файлы (11)
+**Валидация (прогнано перед упаковкой):**
+- `npx tsc -b` — 0 errors
+- `npx eslint .` — 0 errors
+- `npx vitest run` — 2536 passed | 5 skipped (+81 к baseline iter 183: 2455)
+- `npm run build` — OK, 11 prerendered маршрутов (было 10, + `/updates`)
+- `tsx scripts/prerender-full.ts` — 11/11 rendered (playwright)
+- Полный прогон ETL в песочнице — «ETL Pipeline Complete», sourceHash `ed1e6470ac267b7e` в 10 файлах (в поставку НЕ входит — см. ниже)
+- DOM-чек собранного билда (playwright) — 12/12 PASS
 
-```
-README.md                                  — полный rewrite как SEO-витрина (landing page)
-STATUS.md                                  — header iter 179 + текущее состояние + roadmap + Next iter
-AGENT_NAVIGATION.md                        — header iter 179 + §13 Documentation Map
-worklog.md                                 — iter 176/177 → one-liners + iter-179 entry
-docs/REDESIGN_CONCEPT_v4.md                — отметка что v3 удалён (2 ref cleanup)
-docs/UI_AUDIT.md                           — убрана ссылка на AFFIX_ORDERING_PLAN.md (1 ref)
-docs/UI_REFACTOR_PLAN.md                   — 4 references на ITER142_PROPOSALS помечены как «удалено в iter 179 cleanup»
-src/index.css                              — 3 исторических маркера: REDESIGN_CONCEPT_v3 §X → redesign v3, §X
-src/shared/block-sort-rules.ts             — comment: AFFIX_ORDERING_PLAN.md → «iter 112 block-sort-rules design (historical)»
-src/ui/components/CategoryControlPanel.tsx — comment: убрано «See docs/ITER148_TOOLBAR_REFACTOR.md for full rationale.»
-src/ui/components/RegexOutput.tsx          — comment: REDESIGN_CONCEPT_v3 §3 P3 → redesign v3, §3 P3
-```
+---
 
-## Удалённые файлы (4) — удали локально
+## Изменения iter 184 (28 файлов: 20 изменённых + 8 новых)
+
+### Issue A — склонение мода плиток
+- `scripts/etl/i18n-overrides.json` — override `tablet.mod_phqqax`: rawText/template в единственном числе (по скриншоту из игры, ролл=1), ЯВНЫЙ regex `случайн` (основа обеих форм склонения), manualOverride.
+- `public/generated/tablet.json` — патч токена (то, что выдал бы applyI18nOverrides): regex `случайн`, familyKey, manualOverride=true.
+- `tests/core/iter184-tablet-singular-regex.test.ts` — NEW, 14 тестов.
+
+### Issue B — фильтр уровня путевых камней (T1–T16)
+- `src/ui/pages/waystone/waystone-item-conditions.ts` — NEW: `buildWaystoneTierNodes` (паттерны `Ур\. 1[5-6]`, Path D, FP-exclude `!Ур\..*1[3-9]`), `WAYSTONE_MAX_TIER=16`.
+- `src/ui/pages/waystone/WaystonePage.tsx` — селекты «Ур. от/до» + syncToUrl-фикс персистентности.
+- `tests/ui/waystone-item-conditions.test.ts` — NEW, 38 тестов (полная матрица интервалов 1–16).
+
+### Issue C — фильтр редкости путевых камней
+- `src/ui/pages/waystone/waystone-item-conditions.ts` — `buildWaystoneRarityNode` (`ть: о/в/р`, комбо `ть: [вр]`).
+- `src/ui/pages/waystone/WaystonePage.tsx` + `src/shared/i18n.ts` — чипы Обычный/Волшебный/Редкий + ключи.
+
+### ETL source-hash (бриф §5) + краш ETL
+- `scripts/etl/fetch-poe2db.ts` — `computeSourceHashForUrls` / `classifySourceHash` (тестабельно).
+- `scripts/run-etl.ts` — SOURCE_URLS; хеш считается ПОСЛЕ всех загрузок (Step 11) и штампуется в файлы; checkStale сравнивает [current]/[changed]/[untracked]; guard'ы `Array.isArray(data.tokens)` (краш на timeless-jewel.json с iter 176 — еженедельный CI-рефреш не работал!).
+- `scripts/etl/iterative-optimizer.ts` — тот же guard.
+- `tests/etl/source-hash.test.ts` — NEW, 19 тестов.
+- `docs/ETL_GUIDE.md` — актуализирован.
+
+### Страница «Обновления» (бриф §6)
+- `src/data/updates.ts` — NEW: публичный changelog (5 записей).
+- `src/ui/pages/updates/UpdatesPage.tsx` — NEW.
+- `public/icons/updates.png` — NEW (128×128 RGBA).
+- `src/App.tsx`, `src/ui/layout/nav-items.ts`, `scripts/prerender.ts`, `scripts/prerender-full.ts`, `public/sitemap.xml`, `.github/workflows/deploy.yml` — регистрация маршрута + SEO-реестры.
+- `tests/ui/UpdatesPage.test.tsx` — NEW, 10 тестов.
+
+### Бонус-фиксы
+- `src/core/poe2-regex-matcher.ts` — charClass теперь case-insensitive (`lower.charCodeAt`) — соответствие проверенному игровому behavior.
+- `src/ui/pages/waystone/WaystonePage.tsx` — syncToUrl после setExtraState (URL-хэш обновлялся только при смене аффиксов — item-level фильтры терялись при reload).
+
+### Доки
+- `STATUS.md` (рерайт iter 184, KI#184-1/2), `worklog.md` (iter-184-agent-brief), `AGENT_NAVIGATION.md`, `README.md`, `docs/IN_GAME_TESTS.md` (§iter 184 — регексы для проверки в игре).
+
+---
+
+## Чего в архиве НЕТ (намеренно)
+
+- **Свежих данных poe2db.** ETL починен и проверен полным прогоном, но данные в `public/generated/` оставлены прежние + точечный фикс плиток: полный рефреш (свежий poe2db даёт, например, tablet 95 токенов против 89) — отдельная итерация с дифф-ревью. Запускать: `pnpm etl` + `pnpm etl -- --validate-item`.
+- **Проверки регексов в живой игре** — недоступно агенту. Все строки для проверки пользователем — `docs/IN_GAME_TESTS.md` §iter 184 (T-TB1..3, T-TR1..6, T-RC1..4).
+
+---
+
+## Быстрая проверка после распаковки
 
 ```bash
-rm docs/AFFIX_ORDERING_PLAN.md
-rm docs/ITER142_PROPOSALS.md
-rm docs/ITER148_TOOLBAR_REFACTOR.md
-rm docs/REDESIGN_CONCEPT_v3.md
+npm install
+npx tsc -b && npx eslint . && npx vitest run   # 2536 passed | 5 skipped
+npm run build                                   # 11 prerendered routes
 ```
 
-## Верификация (на стороне агента)
-
-- `npx tsc -b` ✅ 0 errors
-- `npx eslint .` ✅ 0 errors
-- `npx vitest run` ✅ 2405 passed | 5 skipped (без регрессий)
-- `npm run build` ✅ OK (10 prerendered routes — без изменений)
-
-## Git-команды для коммита
-
-```bash
-cd /path/to/local/repo
-# Извлечь патч
-tar xzf iter179-patch.tar.gz
-# Удалить устаревшие файлы
-rm docs/AFFIX_ORDERING_PLAN.md docs/ITER142_PROPOSALS.md docs/ITER148_TOOLBAR_REFACTOR.md docs/REDESIGN_CONCEPT_v3.md
-# Stage + commit
-git add -A
-git commit -m "iter 179: README rewrite (SEO-витрина) + docs/ cleanup (4 stale iter-plans removed)"
-git push origin main
-```
-
-## Точка остановки
-
-**iter 179 завершён.** Documentation-only iter — код-функциональность не изменена, только comments + docs. CI зелёный: 2405 passed | 5 skipped, build OK.
-
-**Next iteration (iter 180):** state-features для `/timeless-jewel` — URL-sync (selection в hash через `url-sync.ts`, отдельная логика для atlas-узлов), ProfilePanel integration, SelectedBasket (упрощённая версия без family-group).
-
-**Техдолг для iter 180+:** `docs/UI_REFACTOR_PLAN.md` НЕ удалён — слишком много активных code-references (~15 source files ссылаются на «§4 Phase X»). Удаление требует mass-comment-cleanup.
+Push — через `git-commands.sh` (итерация 184).

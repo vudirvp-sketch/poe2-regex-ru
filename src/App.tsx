@@ -42,6 +42,10 @@ const JewelPage = lazy(() =>
 const TimelessJewelPage = lazy(() =>
   import('./ui/pages/timeless-jewel/TimelessJewelPage').then((m) => ({ default: m.TimelessJewelPage })),
 )
+// iter 184: public changelog page (brief §6).
+const UpdatesPage = lazy(() =>
+  import('./ui/pages/updates/UpdatesPage').then((m) => ({ default: m.UpdatesPage })),
+)
 
 function NotFoundPage() {
   return (
@@ -142,6 +146,16 @@ export default function App() {
           element={
             <Suspense fallback={<PageFallback />}>
               <AmuletPage />
+            </Suspense>
+          }
+        />
+        {/* iter 184 (brief §6): public changelog. Static content page — */}
+        {/* direct navigation + prerendered HTML for GitHub Pages. */}
+        <Route
+          path="/updates"
+          element={
+            <Suspense fallback={<PageFallback />}>
+              <UpdatesPage />
             </Suspense>
           }
         />

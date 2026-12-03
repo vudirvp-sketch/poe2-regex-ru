@@ -176,6 +176,22 @@ const translations: Record<Locale, Record<string, string>> = {
     'waystone.summary_uncorrupted': '+ неоскверн.',
     'waystone.summary_delirious': '+ делириум',
 
+    // iter 184 (Issue B): Waystone item-tier selects (Ур. от N до M).
+    // The tier is matched in the item TYPE block «Путевой камень (Ур. N)».
+    'waystone.tier_label': 'Ур.',
+    'waystone.tier_any': 'любой',
+    'waystone.tier_min_aria': 'Минимальный уровень путевого камня',
+    'waystone.tier_max_aria': 'Максимальный уровень путевого камня',
+    'waystone.summary_tier': '+ Ур. {min}–{max}',
+
+    // iter 184 (Issue C): Waystone item-grade (rarity) chip toggles.
+    // These match the «Редкость: X» item line — NOT affix/monster rarity.
+    'waystone.rarity_label': 'Редкость:',
+    'waystone.rarity_normal': 'Обычный',
+    'waystone.rarity_magic': 'Волшебный',
+    'waystone.rarity_rare': 'Редкий',
+    'waystone.summary_rarity': '+ редкость:',
+
     // JewelPage type filter
     'jewel.type_all': 'Все',
     'jewel.type_ruby': 'Рубин',
@@ -412,6 +428,15 @@ const translations: Record<Locale, Record<string, string>> = {
     'timeless_jewel.basket_clear': 'Очистить все',
     'timeless_jewel.basket_clear_aria': 'Очистить все выбранные ноды',
     'timeless_jewel.basket_unselect_aria': 'Убрать ноду из выбора',
+
+    // ─── Updates page (iter 184) ──────────────────────────────────────
+    // Public changelog — user-facing summaries only (src/data/updates.ts).
+    'updates.title': 'Обновления',
+    'updates.subtitle': 'Что нового в генераторе',
+    'updates.list_aria': 'Список обновлений, новые сверху',
+    'updates.type_fix': 'Исправление',
+    'updates.type_feature': 'Новое',
+    'updates.type_data': 'Данные',
   },
 };
 

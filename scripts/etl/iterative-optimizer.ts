@@ -817,6 +817,14 @@ export function runIterativeOptimization(
     const filePath = path.join(generatedDir, file);
     const raw = fs.readFileSync(filePath, 'utf-8');
     const data: JsonData = JSON.parse(raw);
+    // iter 184 fix: public/generated/ contains non-CategoryData files (e.g.
+    // timeless-jewel.json — `jewels` schema, no `tokens` array). Without this
+    // guard the optimizer crashed on data.tokens.length and the whole ETL
+    // (Step 10) failed on every run since iter 176.
+    if (!Array.isArray(data.tokens)) {
+      console.log(`  Skipped: ${file} (no tokens array — not a category data file)`);
+      continue;
+    }
     jsonData.set(data.category, data);
     console.log(`  Loaded: ${data.category} (${data.tokens.length} tokens)`);
   }

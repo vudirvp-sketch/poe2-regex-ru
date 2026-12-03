@@ -12,7 +12,7 @@
  *   Mod data is client-rendered via Mustache templates, but available as JSON
  * - Type A (RelicMods): Relics also have a #RelicMods tab with a static HTML table
  */
-import { fetchPage, clearCache, getCacheInfo, hashContent } from './etl/fetch-poe2db.js';
+import { fetchPage, clearCache, getCacheInfo, computeSourceHashForUrls, classifySourceHash } from './etl/fetch-poe2db.js';
 import { parseTypeAPage } from './etl/parse-tables.js';
 import { parseTypeBPage, getModCategoryStats } from './etl/parse-modifiers-calc.js';
 import { normalizeTypeA, normalizeTypeB, extractTextAndRanges, filterImplicitSetBonuses, getImplicitTokensForCategory } from './etl/normalize.js';
@@ -109,6 +109,30 @@ const categories: CategoryConfig[] = [
     type: 'B',
   },
 ];
+
+/**
+ * Canonical list of ALL ETL source pages (iter 184).
+ *
+ * This single list defines the GLOBAL sourceHash contract (see
+ * fetch-poe2db.ts → computeSourceHashForUrls): category pages + the jewel
+ * ModCalc pages fetched by buildJewelTypeMap(). Kept in one place so the
+ * hash computation (end of runEtl) and the staleness check (checkStale)
+ * always agree on what "the source" is.
+ */
+const JEWEL_MODCALC_URLS = [
+  'https://poe2db.tw/ru/Ruby#ModifiersCalc',
+  'https://poe2db.tw/ru/Emerald#ModifiersCalc',
+  'https://poe2db.tw/ru/Sapphire#ModifiersCalc',
+];
+
+const SOURCE_URLS: string[] = (() => {
+  const urls = new Set<string>();
+  for (const cat of categories) {
+    for (const url of cat.urls) urls.add(url);
+  }
+  for (const url of JEWEL_MODCALC_URLS) urls.add(url);
+  return [...urls];
+})();
 
 /**
  * Deduplicate mods by their raw text (both pages may have identical mods).
@@ -220,6 +244,13 @@ function applyI18nOverrides() {
   for (const jsonFile of jsonFiles) {
     const filePath = path.join(OUTPUT_DIR, jsonFile);
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as CategoryData;
+
+    // iter 184 fix: public/generated/ contains non-CategoryData files (e.g.
+    // timeless-jewel.json uses a `jewels` schema, no `tokens` array). Without
+    // this guard applyI18nOverrides crashed with "data.tokens is not
+    // iterable" on every ETL run since iter 176 — the weekly CI ETL never
+    // completed and generated data stayed stale.
+    if (!Array.isArray(data.tokens)) continue;
 
     // First pass: apply rawText/rawTextTemplate overrides to all tokens
     let patched = 0;
@@ -535,8 +566,17 @@ async function buildJewelTypeMap(
 
 /**
  * Check staleness of all cached source pages vs generated JSON files.
- * Reports which pages are stale and which generated JSON files may need re-generation.
- * Returns true if any source page is stale or missing from cache.
+ *
+ * iter 184: for every generated JSON, the `sourceHash` field is now COMPARED
+ * against the current global source hash (computeSourceHashForUrls over
+ * SOURCE_URLS):
+ *   [current]   — file generated from exactly the still-cached content
+ *   [changed]   — source pages changed since the file was generated
+ *   [untracked] — legacy file without sourceHash (or 'no-cache' sentinel) —
+ *                 rebuild required before it can be trusted
+ * Cache age is still reported per URL separately (TTL is 24h).
+ * Returns true if any source page is stale/missing OR any generated file is
+ * changed/untracked.
  */
 function checkStale(): boolean {
   console.log('=== Checking ETL data staleness ===\n');
@@ -572,7 +612,15 @@ function checkStale(): boolean {
     }
   }
 
-  // Check generated JSON files
+  // Compare generated JSON source hashes against the current source content
+  // (iter 184 — previously only printed the field without comparing it).
+  const currentHash = computeSourceHashForUrls(SOURCE_URLS);
+  console.log(`\n  Current global source hash: ${currentHash}`);
+
+  let changedCount = 0;
+  let untrackedCount = 0;
+  let currentCount = 0;
+
   console.log('\n  Generated JSON files:');
   if (!fs.existsSync(OUTPUT_DIR)) {
     console.log('    No generated/ directory found');
@@ -583,15 +631,17 @@ function checkStale(): boolean {
       const stat = fs.statSync(filePath);
       const ageMs = Date.now() - stat.mtimeMs;
       const ageHours = (ageMs / (60 * 60 * 1000)).toFixed(1);
-      const content = fs.readFileSync(filePath, 'utf-8');
-      const data = JSON.parse(content);
-      const sourceHash = data.sourceHash || 'N/A';
-      console.log(`    ${jsonFile}: age=${ageHours}h, sourceHash=${sourceHash}, tokens=${data.tokens?.length || 0}`);
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      const status = classifySourceHash(data.sourceHash, currentHash);
+      if (status === 'changed') changedCount++;
+      else if (status === 'untracked') untrackedCount++;
+      else currentCount++;
+      console.log(`    [${status}] ${jsonFile}: age=${ageHours}h, sourceHash=${data.sourceHash || 'N/A'}, tokens=${data.tokens?.length || 0}`);
     }
   }
 
-  console.log(`\n  Summary: ${freshCount} fresh, ${staleCount} stale, ${missingCount} missing`);
-  return staleCount > 0 || missingCount > 0;
+  console.log(`\n  Summary: ${freshCount} fresh, ${staleCount} stale, ${missingCount} missing; generated: ${currentCount} current, ${changedCount} changed, ${untrackedCount} untracked`);
+  return staleCount > 0 || missingCount > 0 || changedCount > 0 || untrackedCount > 0;
 }
 
 async function runEtl() {
@@ -616,19 +666,14 @@ async function runEtl() {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   }
 
-  // Compute source hash from all cached HTML files for change detection
-  const sourceHashes: string[] = [];
-  const cacheDir = path.resolve(process.cwd(), '.etl-cache');
-  if (fs.existsSync(cacheDir)) {
-    const cacheFiles = fs.readdirSync(cacheDir).filter(f => f.endsWith('.html')).sort();
-    for (const cf of cacheFiles) {
-      const content = fs.readFileSync(path.join(cacheDir, cf), 'utf-8');
-      sourceHashes.push(hashContent(content));
-    }
-  }
-  const sourceHash = sourceHashes.length > 0
-    ? hashContent(sourceHashes.join(','))
-    : 'no-cache';
+  // iter 184 (brief §5): the source hash is NO LONGER computed here.
+  // Previously it was derived from the pre-fetch cache state — with --fresh
+  // (or on a clean CI runner) the cache was still empty at this point, so
+  // every run stamped the meaningless 'no-cache' sentinel into the generated
+  // JSONs. The REAL hash is computed AFTER all fetching has completed (see
+  // Step 11 at the end of runEtl) from the exact HTML this run parsed.
+  // Category JSONs are written without sourceHash and stamped in Step 11.
+  const writtenCategoryFiles: string[] = [];
 
   // Collect all jewel mods across all jewel categories for building jewelTypeMap
   const allJewelMods: NormalizedMod[] = [];
@@ -771,6 +816,10 @@ async function runEtl() {
       const optimizations = computeOptimizations(normalized, regexResults, 'ru');
 
       // Step 5: Generate JSON
+      // iter 184: no sourceHash passed here — it is stamped in Step 11
+      // after all fetching completes. (The old call also passed the hash in
+      // the WRONG parameter position — 7th arg = functionalCategoryMap —
+      // so it never reached the JSON at all; see brief §5.)
       console.log('  Step 5: Generating JSON...');
       const categoryData = assembleCategoryData(
         cat.name,
@@ -779,9 +828,10 @@ async function runEtl() {
         optimizations,
         'ru',
         undefined,
-        sourceHash
+        undefined
       );
       writeCategoryJson(categoryData, OUTPUT_DIR);
+      writtenCategoryFiles.push(`${cat.name}.json`);
 
       console.log(`  Done: ${categoryData.tokens.length} tokens, ${Object.keys(optimizations).length} optimizations`);
     } catch (err) {
@@ -880,6 +930,31 @@ async function runEtl() {
       verbose: process.argv.includes('--verbose'),
       dryRun: false,
     });
+  }
+
+  // Step 11 (iter 184, brief §5): stamp the REAL global source hash into every
+  // category file written by THIS run. Computed AFTER all fetching completed —
+  // the category loop (Step 1) plus the jewel ModCalc pages (Step 6) — so the
+  // hash covers the exact HTML content this run parsed. Fixes the old
+  // pre-fetch computation that produced 'no-cache' with --fresh / on a clean
+  // CI runner. Files NOT written this run (category failed) keep their old
+  // hash → checkStale reports them as [changed] instead of lying.
+  if (writtenCategoryFiles.length > 0) {
+    const finalSourceHash = computeSourceHashForUrls(SOURCE_URLS);
+    console.log(`\n=== Step 11: Source hash stamping ===`);
+    console.log(`  Global source hash: ${finalSourceHash}`);
+    if (finalSourceHash === 'no-cache') {
+      console.log('  WARNING: no cached source pages — sourceHash NOT stamped.');
+    } else {
+      for (const jsonFile of writtenCategoryFiles) {
+        const filePath = path.join(OUTPUT_DIR, jsonFile);
+        if (!fs.existsSync(filePath)) continue;
+        const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        data.sourceHash = finalSourceHash;
+        fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf-8');
+      }
+      console.log(`  Stamped sourceHash into ${writtenCategoryFiles.length} category files.`);
+    }
   }
 
   console.log('\n=== ETL Pipeline Complete ===');
@@ -1031,6 +1106,8 @@ function repairCrossFamilyFP(): void {
     const filePath = path.join(OUTPUT_DIR, jsonFile);
     const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
     const tokens = data.tokens;
+    // iter 184 fix: skip non-CategoryData files (timeless-jewel.json).
+    if (!Array.isArray(tokens)) continue;
     let fileRepaired = 0;
 
     // Build family-key map
