@@ -56,6 +56,8 @@ Mitigation: `truncateMixedOrLiterals(ast, maxLen=12)` автоматически
 
 **KI#184-2 — Максимальный Ур. = 16 захардкожен** (WAYSTONE_MAX_TIER в waystone-item-conditions.ts, подтверждён poe2db на 2026-12-03). При патче с T17+ поднять константу; паттерны покрывают тиры до 19.
 
+**KI#185 — Деплой падает: ubuntu-latest мигрировал на Ubuntu 26.04, а playwright 1.60.0 её не знает.** Run 47120671890 (job 144303513156), шаг «Install Playwright Chromium» — exit 1 за ~1с, ДО скачивания браузера: `Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.60.0!` / `ERROR: Playwright does not support chromium on ubuntu26.04-x64` (таблица deps в playwright 1.60 кончается на ubuntu24.04; поддержка 26.04 — с playwright 1.61). Воспроизведено в песочнице через `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu26.04-x64` — построчное совпадение. ✅ FIXED (iter 184-fix): все джобы запинены на `ubuntu-24.04` + fallback-ретрай шага установки с `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64`. Снять пин — при апгрейде playwright до ≥1.61 (отдельная итерация, трогает lockfile). Важно: живой сайт на GitHub Pages — iter 180 (последний зелёный деплой 2026-07-12); iter 181–184 не публиковались, после фикса уедут одним пушем.
+
 ### Закрытые
 
 - **iter 184**: ETL-краш на timeless-jewel.json (закрыт guard'ами — еженедельный рефреш данных снова работает).

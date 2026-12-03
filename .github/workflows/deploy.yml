@@ -27,10 +27,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # KI#185 (iter 184): ubuntu-latest migrated to Ubuntu 26.04 (2026-11-19).
+  # Lockfile playwright 1.60.0 doesn't know ubuntu26.04 — its deps table ends
+  # at ubuntu24.04 — so `playwright install --with-deps` fails instantly:
+  #   "Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.60.0!"
+  #   "Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64"
+  # (exit 1 in ~1s, before any network download — matches the failed run
+  # 47120671890 / job 144303513156). Fix: pin ubuntu-24.04 (known-good for
+  # playwright 1.60.0) until the lockfile is upgraded to playwright ≥1.61
+  # (which added ubuntu26.04 support). Remove the pin together with the upgrade.
+  # NOTE: the warning "actions target Node.js 20 but forced to Node.js 24"
+  # is benign for checkout@v4/setup-node@v4 — no action needed there.
   etl:
     name: ETL Pipeline
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.run_etl == 'true')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,7 +65,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [etl]
     if: always() && (needs.etl.result == 'success' || needs.etl.result == 'skipped')
     steps:
@@ -71,7 +82,19 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - name: Install Playwright Chromium
-        run: npx playwright install chromium --with-deps
+        # KI#185: pinned runner is ubuntu-24.04, known to playwright 1.60.0.
+        # Fallback below exists in case the image drifts again: retry once
+        # with HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 (playwright then uses
+        # the 24.04 deps table and the install succeeds).
+        run: |
+          set +e
+          npx playwright install chromium --with-deps
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "::warning::playwright install --with-deps failed (exit $code). Retrying with PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64"
+            PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npx playwright install chromium --with-deps
+          fi
       - name: Run tests
         run: pnpm test
       - name: Build with full pre-rendering
@@ -86,7 +109,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     if: always() && needs.build.result == 'success'
     permissions:
@@ -108,7 +131,7 @@ jobs:
 
   indexnow:
     name: Notify IndexNow
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: deploy
     if: always() && needs.deploy.result == 'success'
     steps:
