@@ -48,7 +48,11 @@ function vendorPropertyToToken(prop: VendorProperty): GameToken {
     familyKey: { ru: familyKeyValue },
     regexPrefix: { ru: '' },
     hasMultiPlaceholder: false,
-    regexExclude: undefined,
+    // iter 185: pass through VendorProperty.regexExclude (cross-family FP
+    // prevention, e.g. «+Ур. всех камней умений» excludes subtype mods).
+    // buildLiteralNode compiles it to EXCLUDE(OR(...)) in AND mode or to the
+    // iter 49 "^(?!.*A)(?!.*B).*regex" transform in OR mode.
+    regexExclude: prop.regexExclude ? { ru: prop.regexExclude } : undefined,
     regexPrefixContext: undefined,
     genderForms: { ru: {} },
     affix: 'implicit',  // Vendor props aren't prefix/suffix — use 'implicit'

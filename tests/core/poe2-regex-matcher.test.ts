@@ -142,10 +142,14 @@ describe('PoE2 Regex Dialect: Wildcard . and .*', () => {
     expect(matchPoE2Regex('"Бездн.*монстр"', 'Бездна содержит монстров')).toBe(true);
   });
 
-  it('movement speed pattern: 30)%.*передвижени', () => {
-    const regex = '"30)%.*передвижени"';
-    expect(matchPoE2Regex(regex, '+(30)% к скорости передвижения')).toBe(true);
-    expect(matchPoE2Regex(regex, '+(25)% к скорости передвижения')).toBe(false);
+  it('movement speed pattern: ^30%.*передвижени (iter 185 boot implicit form)', () => {
+    // Real boot implicit: «30% повышение скорости передвижения» (block starts
+    // with the number). The ^-anchor keeps minion mods and range notation out.
+    const regex = '"^30%.*передвижени"';
+    expect(matchPoE2Regex(regex, '30% повышение скорости передвижения')).toBe(true);
+    expect(matchPoE2Regex(regex, '25% повышение скорости передвижения')).toBe(false);
+    expect(matchPoE2Regex(regex, 'Приспешники имеют 30% повышение скорости передвижения')).toBe(false);
+    expect(matchPoE2Regex(regex, '(20—30)% повышение скорости передвижения')).toBe(false);
   });
 });
 
@@ -368,7 +372,7 @@ describe('Vendor regex: Property strings', () => {
     mana: { mods: ['+30 к максимуму маны'] },
     atkSpeed: { mods: ['Скорость атаки увеличена на 15%'] },
     castSpeed: { mods: ['Скорость сотворения чар увеличена на 10%'] },
-    moveSpeed: { mods: ['+(30)% к скорости передвижения'] },
+    moveSpeed: { mods: ['30% повышение скорости передвижения'] },
   };
 
   it('"качеств" matches items with Качество', () => {
@@ -426,8 +430,8 @@ describe('Vendor regex: Property strings', () => {
     expect(matchPoE2RegexItem('"ман"', vendorItems.health)).toBe(false);
   });
 
-  it('movement speed pattern: "30)%.*передвижени"', () => {
-    expect(matchPoE2RegexItem('"30)%.*передвижени"', vendorItems.moveSpeed)).toBe(true);
+  it('movement speed pattern: "^30%.*передвижени" (iter 185)', () => {
+    expect(matchPoE2RegexItem('"^30%.*передвижени"', vendorItems.moveSpeed)).toBe(true);
   });
 });
 

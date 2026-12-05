@@ -54,9 +54,10 @@ describe('Vendor regex compilation patterns', () => {
     expect(compile(ast, { round10: true })).toBe('"([5-9][0-9]|\\d{3,}).*уровень предмета" "качеств"');
   });
 
-  it('movement speed 30%: literal with .* pattern', () => {
-    // This is a special vendor pattern: "30)%.*передвижени"
-    expect(compile(literal('30)%.*передвижени'))).toBe('"30)%.*передвижени"');
+  it('movement speed 30%: ^-anchored literal with .* pattern', () => {
+    // iter 185: real boot implicit «30% повышение скорости передвижения» —
+    // the compiler passes the ^-anchored literal through verbatim.
+    expect(compile(literal('^30%.*передвижени'))).toBe('"^30%.*передвижени"');
   });
 
   it('all 4 resistances OR together: compact output', () => {

@@ -58,9 +58,11 @@ describe('Vendor regex: buildAstFromSelections output verification', () => {
       expect(result).toBe('"огню"');
     });
 
-    it('movement speed 30% (special .* pattern)', () => {
+    it('movement speed 30% (boot implicit, ^-anchored pattern)', () => {
+      // iter 185: real boot implicit is «30% повышение скорости передвижения»
+      // (no parens — the old PoE1-style «30)%» matched nothing in-game).
       const result = compileViaAstPipeline(new Set(['30ms']), new Set(), {}, 'and', true);
-      expect(result).toBe('"30)%.*передвижени"');
+      expect(result).toBe('"^30%.*передвижени"');
     });
   });
 
