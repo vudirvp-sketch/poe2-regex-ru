@@ -1,5 +1,5 @@
 {
-  "version": "2026-07-06T10:08:14.278Z",
+  "version": "2026-12-07T18:38:56.854Z",
   "category": "waystone-desecrated",
   "source": "poe2db.tw",
   "tokens": [
@@ -150,7 +150,48 @@
       "level": 0
     },
     {
-      "id": "waystone-desecrated.mod_sbcpi5.mp9l1p",
+      "id": "waystone-desecrated.mod_za8tg7.f0kp3t",
+      "category": "waystone-desecrated",
+      "origin": "desecrated",
+      "rawText": {
+        "ru": "Область захвачена монстрами Бездны"
+      },
+      "rawTextTemplate": {
+        "ru": "Область захвачена монстрами Бездны"
+      },
+      "regex": {
+        "ru": "хвачена"
+      },
+      "familyKey": {
+        "ru": "Область захвачена монстрами Бездны"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {
+          "ms": "Глубинный",
+          "fs": "Глубинная",
+          "ns": "Глубинное",
+          "mp": "Глубинные",
+          "fp": "Глубинные",
+          "np": "Глубинные"
+        }
+      },
+      "affix": "prefix",
+      "tags": [],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        29
+      ],
+      "level": 0
+    },
+    {
+      "id": "waystone-desecrated.mod_za8tg7.mp9l1p",
       "category": "waystone-desecrated",
       "origin": "desecrated",
       "rawText": {
@@ -194,48 +235,7 @@
       "level": 0
     },
     {
-      "id": "waystone-desecrated.mod_sbcpi5.f0kp3t",
-      "category": "waystone-desecrated",
-      "origin": "desecrated",
-      "rawText": {
-        "ru": "Область захвачена монстрами Бездны"
-      },
-      "rawTextTemplate": {
-        "ru": "Область захвачена монстрами Бездны"
-      },
-      "regex": {
-        "ru": "хвачена"
-      },
-      "familyKey": {
-        "ru": "Область захвачена монстрами Бездны"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {
-          "ms": "Глубинный",
-          "fs": "Глубинная",
-          "ns": "Глубинное",
-          "mp": "Глубинные",
-          "fp": "Глубинные",
-          "np": "Глубинные"
-        }
-      },
-      "affix": "prefix",
-      "tags": [],
-      "ranges": [],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        29
-      ],
-      "level": 0
-    },
-    {
-      "id": "waystone-desecrated.mod_sbcpi5.tm2zcf",
+      "id": "waystone-desecrated.mod_za8tg7.tm2zcf",
       "category": "waystone-desecrated",
       "origin": "desecrated",
       "rawText": {
@@ -1161,10 +1161,10 @@
     }
   ],
   "optimizationTable": {
-    "waystone-desecrated.mod_5lu2g6:waystone-desecrated.mod_sbcpi5.tm2zcf": {
+    "waystone-desecrated.mod_5lu2g6:waystone-desecrated.mod_za8tg7.tm2zcf": {
       "ids": [
         "waystone-desecrated.mod_5lu2g6",
-        "waystone-desecrated.mod_sbcpi5.tm2zcf"
+        "waystone-desecrated.mod_za8tg7.tm2zcf"
       ],
       "regex": {
         "ru": " можно встретить дополнительных"
@@ -1222,10 +1222,10 @@
       "weight": 19,
       "count": 2
     },
-    "waystone-desecrated.mod_sbcpi5.mp9l1p:waystone-desecrated.mod_z1e94l.z94mfv": {
+    "waystone-desecrated.mod_z1e94l.z94mfv:waystone-desecrated.mod_za8tg7.mp9l1p": {
       "ids": [
-        "waystone-desecrated.mod_sbcpi5.mp9l1p",
-        "waystone-desecrated.mod_z1e94l.z94mfv"
+        "waystone-desecrated.mod_z1e94l.z94mfv",
+        "waystone-desecrated.mod_za8tg7.mp9l1p"
       ],
       "regex": {
         "ru": "вляе.*тся|екаю.*тся"
@@ -1268,5 +1268,6 @@
       "weight": 40,
       "count": 2
     }
-  }
+  },
+  "sourceHash": "b007c0388e85b8b8"
 }

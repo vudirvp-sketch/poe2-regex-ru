@@ -1,5 +1,5 @@
 {
-  "version": "2026-07-06T10:08:17.098Z",
+  "version": "2026-12-07T18:39:00.133Z",
   "category": "jewel-corrupted",
   "source": "poe2db.tw",
   "tokens": [
@@ -429,5 +429,6 @@
       "weight": 84,
       "count": 4
     }
-  }
+  },
+  "sourceHash": "b007c0388e85b8b8"
 }

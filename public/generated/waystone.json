@@ -1,5 +1,5 @@
 {
-  "version": "2026-07-06T10:08:14.061Z",
+  "version": "2026-12-07T18:38:56.673Z",
   "category": "waystone",
   "source": "poe2db.tw",
   "tokens": [
@@ -40,20 +40,20 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_69f90c.vdpyhr",
+      "id": "waystone.mod_gg2k1u.yu7pyz",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (5—9)% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят (5—9)% от их урона в виде дополнительного урона от огня"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от огня"
       },
       "regex": {
         "ru": "от огня"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от огня"
       },
       "regexPrefix": {
         "ru": ""
@@ -73,27 +73,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        44,
-        54
+        40,
+        50
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_o2qq9u.1cpcjl",
+      "id": "waystone.mod_w4zi5g.77kg13",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (10—14)% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят (10—14)% от их урона в виде дополнительного урона от огня"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от огня"
       },
       "regex": {
         "ru": "от огня"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от огня"
       },
       "regexPrefix": {
         "ru": ""
@@ -113,27 +112,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_v7b3by.jrnsbj",
+      "id": "waystone.mod_gdx9s4.dwsou1",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (15—19)% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят (15—19)% от их урона в виде дополнительного урона от огня"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от огня"
       },
       "regex": {
         "ru": "от огня"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от огня"
       },
       "regexPrefix": {
         "ru": ""
@@ -153,27 +151,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_makhsy.u5lm1r",
+      "id": "waystone.mod_xx5qmc.oaqik9",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (20—24)% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят (20—24)% от их урона в виде дополнительного урона от огня"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от огня"
       },
       "regex": {
         "ru": "от огня"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от огня"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от огня"
       },
       "regexPrefix": {
         "ru": ""
@@ -193,27 +190,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_9v0l0z.rdlceo",
+      "id": "waystone.mod_ooeekt.liq8x6",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (5—9)% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят (5—9)% от их урона в виде дополнительного урона от холода"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от холода"
       },
       "regex": {
         "ru": "от холода"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от холода"
       },
       "regexPrefix": {
         "ru": ""
@@ -233,27 +229,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        44,
-        54
+        40,
+        50
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_t2n4fj.p1z2he",
+      "id": "waystone.mod_34rqy3.six9e0",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (10—14)% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят (10—14)% от их урона в виде дополнительного урона от холода"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от холода"
       },
       "regex": {
         "ru": "от холода"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от холода"
       },
       "regexPrefix": {
         "ru": ""
@@ -273,27 +268,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_l91d8v.snk51q",
+      "id": "waystone.mod_aydi4r.b7cey0",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (15—19)% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят (15—19)% от их урона в виде дополнительного урона от холода"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от холода"
       },
       "regex": {
         "ru": "от холода"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от холода"
       },
       "regexPrefix": {
         "ru": ""
@@ -313,27 +307,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_xmq641.4ld0he",
+      "id": "waystone.mod_56z0hh.m1kql4",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (20—24)% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят (20—24)% от их урона в виде дополнительного урона от холода"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от холода"
       },
       "regex": {
         "ru": "от холода"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от холода"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от холода"
       },
       "regexPrefix": {
         "ru": ""
@@ -353,27 +346,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_pqhy2v.vmzylg",
+      "id": "waystone.mod_uh8acf.ps4v3y",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (5—9)% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят (5—9)% от их урона в виде дополнительного урона от молнии"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от молнии"
       },
       "regex": {
         "ru": "от молнии"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от молнии"
       },
       "regexPrefix": {
         "ru": ""
@@ -393,27 +385,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        44,
-        54
+        40,
+        50
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_d75rdn.kskgam",
+      "id": "waystone.mod_j093zz.wsbvks",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (10—14)% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят (10—14)% от их урона в виде дополнительного урона от молнии"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от молнии"
       },
       "regex": {
         "ru": "от молнии"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от молнии"
       },
       "regexPrefix": {
         "ru": ""
@@ -433,27 +424,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_5dk06z.wwyr8i",
+      "id": "waystone.mod_qtuv6n.fgr14s",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (15—19)% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят (15—19)% от их урона в виде дополнительного урона от молнии"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от молнии"
       },
       "regex": {
         "ru": "от молнии"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от молнии"
       },
       "regexPrefix": {
         "ru": ""
@@ -473,27 +463,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_liwit7.byeam",
+      "id": "waystone.mod_aoickf.hs64ec",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (20—24)% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят (20—24)% от их урона в виде дополнительного урона от молнии"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона от молнии"
       },
       "regex": {
         "ru": "от молнии"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона от молнии"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона от молнии"
       },
       "regexPrefix": {
         "ru": ""
@@ -513,9 +502,8 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
@@ -2358,20 +2346,20 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_o10rnx.g0ztdc",
+      "id": "waystone.mod_hhdwh3.i6qbsm",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (5—9)% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят (5—9)% от их урона в виде дополнительного урона хаосом"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона хаосом"
       },
       "regex": {
         "ru": "урона хаосом"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона хаосом"
       },
       "regexPrefix": {
         "ru": ""
@@ -2391,27 +2379,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        44,
-        54
+        40,
+        50
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_6qjped.39ryk2",
+      "id": "waystone.mod_ov2kzp.3shkbs",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (10—14)% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят (10—14)% от их урона в виде дополнительного урона хаосом"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона хаосом"
       },
       "regex": {
         "ru": "урона хаосом"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона хаосом"
       },
       "regexPrefix": {
         "ru": ""
@@ -2431,27 +2418,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_yqotx1.feqpqq",
+      "id": "waystone.mod_352jiz.8ch6uw",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (15—19)% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят (15—19)% от их урона в виде дополнительного урона хаосом"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона хаосом"
       },
       "regex": {
         "ru": "урона хаосом"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона хаосом"
       },
       "regexPrefix": {
         "ru": ""
@@ -2471,27 +2457,26 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
     {
-      "id": "waystone.mod_iivvbf.kwzu26",
+      "id": "waystone.mod_kwlw9n.rz9cy0",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "приспешники наносят (20—24)% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят (20—24)% от их урона в виде дополнительного урона хаосом"
       },
       "rawTextTemplate": {
-        "ru": "приспешники наносят ##% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят ##% от их урона в виде дополнительного урона хаосом"
       },
       "regex": {
         "ru": "урона хаосом"
       },
       "familyKey": {
-        "ru": "приспешники наносят #% от их урона в виде дополнительного урона хаосом"
+        "ru": "Монстры наносят #% от их урона в виде дополнительного урона хаосом"
       },
       "regexPrefix": {
         "ru": ""
@@ -2511,9 +2496,8 @@
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        5,
-        46,
-        56
+        42,
+        52
       ],
       "level": 1
     },
@@ -4286,12 +4270,12 @@
     }
   ],
   "optimizationTable": {
-    "waystone.mod_69f90c.vdpyhr:waystone.mod_makhsy.u5lm1r:waystone.mod_o2qq9u.1cpcjl:waystone.mod_v7b3by.jrnsbj": {
+    "waystone.mod_gdx9s4.dwsou1:waystone.mod_gg2k1u.yu7pyz:waystone.mod_w4zi5g.77kg13:waystone.mod_xx5qmc.oaqik9": {
       "ids": [
-        "waystone.mod_69f90c.vdpyhr",
-        "waystone.mod_makhsy.u5lm1r",
-        "waystone.mod_o2qq9u.1cpcjl",
-        "waystone.mod_v7b3by.jrnsbj"
+        "waystone.mod_gdx9s4.dwsou1",
+        "waystone.mod_gg2k1u.yu7pyz",
+        "waystone.mod_w4zi5g.77kg13",
+        "waystone.mod_xx5qmc.oaqik9"
       ],
       "regex": {
         "ru": "огн"
@@ -4299,12 +4283,12 @@
       "weight": 3,
       "count": 4
     },
-    "waystone.mod_9v0l0z.rdlceo:waystone.mod_l91d8v.snk51q:waystone.mod_t2n4fj.p1z2he:waystone.mod_xmq641.4ld0he": {
+    "waystone.mod_34rqy3.six9e0:waystone.mod_56z0hh.m1kql4:waystone.mod_aydi4r.b7cey0:waystone.mod_ooeekt.liq8x6": {
       "ids": [
-        "waystone.mod_9v0l0z.rdlceo",
-        "waystone.mod_l91d8v.snk51q",
-        "waystone.mod_t2n4fj.p1z2he",
-        "waystone.mod_xmq641.4ld0he"
+        "waystone.mod_34rqy3.six9e0",
+        "waystone.mod_56z0hh.m1kql4",
+        "waystone.mod_aydi4r.b7cey0",
+        "waystone.mod_ooeekt.liq8x6"
       ],
       "regex": {
         "ru": "хол"
@@ -4312,12 +4296,12 @@
       "weight": 3,
       "count": 4
     },
-    "waystone.mod_5dk06z.wwyr8i:waystone.mod_d75rdn.kskgam:waystone.mod_liwit7.byeam:waystone.mod_pqhy2v.vmzylg": {
+    "waystone.mod_aoickf.hs64ec:waystone.mod_j093zz.wsbvks:waystone.mod_qtuv6n.fgr14s:waystone.mod_uh8acf.ps4v3y": {
       "ids": [
-        "waystone.mod_5dk06z.wwyr8i",
-        "waystone.mod_d75rdn.kskgam",
-        "waystone.mod_liwit7.byeam",
-        "waystone.mod_pqhy2v.vmzylg"
+        "waystone.mod_aoickf.hs64ec",
+        "waystone.mod_j093zz.wsbvks",
+        "waystone.mod_qtuv6n.fgr14s",
+        "waystone.mod_uh8acf.ps4v3y"
       ],
       "regex": {
         "ru": "мол"
@@ -4467,12 +4451,12 @@
       "weight": 29,
       "count": 4
     },
-    "waystone.mod_6qjped.39ryk2:waystone.mod_iivvbf.kwzu26:waystone.mod_o10rnx.g0ztdc:waystone.mod_yqotx1.feqpqq": {
+    "waystone.mod_352jiz.8ch6uw:waystone.mod_hhdwh3.i6qbsm:waystone.mod_kwlw9n.rz9cy0:waystone.mod_ov2kzp.3shkbs": {
       "ids": [
-        "waystone.mod_6qjped.39ryk2",
-        "waystone.mod_iivvbf.kwzu26",
-        "waystone.mod_o10rnx.g0ztdc",
-        "waystone.mod_yqotx1.feqpqq"
+        "waystone.mod_352jiz.8ch6uw",
+        "waystone.mod_hhdwh3.i6qbsm",
+        "waystone.mod_kwlw9n.rz9cy0",
+        "waystone.mod_ov2kzp.3shkbs"
       ],
       "regex": {
         "ru": "хао"
@@ -4800,20 +4784,20 @@
       "weight": 35,
       "count": 7
     },
-    "waystone.mod_5dk06z.wwyr8i:waystone.mod_69f90c.vdpyhr:waystone.mod_9v0l0z.rdlceo:waystone.mod_d75rdn.kskgam:waystone.mod_l91d8v.snk51q:waystone.mod_liwit7.byeam:waystone.mod_makhsy.u5lm1r:waystone.mod_o2qq9u.1cpcjl:waystone.mod_pqhy2v.vmzylg:waystone.mod_t2n4fj.p1z2he:waystone.mod_v7b3by.jrnsbj:waystone.mod_xmq641.4ld0he": {
+    "waystone.mod_34rqy3.six9e0:waystone.mod_56z0hh.m1kql4:waystone.mod_aoickf.hs64ec:waystone.mod_aydi4r.b7cey0:waystone.mod_gdx9s4.dwsou1:waystone.mod_gg2k1u.yu7pyz:waystone.mod_j093zz.wsbvks:waystone.mod_ooeekt.liq8x6:waystone.mod_qtuv6n.fgr14s:waystone.mod_uh8acf.ps4v3y:waystone.mod_w4zi5g.77kg13:waystone.mod_xx5qmc.oaqik9": {
       "ids": [
-        "waystone.mod_5dk06z.wwyr8i",
-        "waystone.mod_69f90c.vdpyhr",
-        "waystone.mod_9v0l0z.rdlceo",
-        "waystone.mod_d75rdn.kskgam",
-        "waystone.mod_l91d8v.snk51q",
-        "waystone.mod_liwit7.byeam",
-        "waystone.mod_makhsy.u5lm1r",
-        "waystone.mod_o2qq9u.1cpcjl",
-        "waystone.mod_pqhy2v.vmzylg",
-        "waystone.mod_t2n4fj.p1z2he",
-        "waystone.mod_v7b3by.jrnsbj",
-        "waystone.mod_xmq641.4ld0he"
+        "waystone.mod_34rqy3.six9e0",
+        "waystone.mod_56z0hh.m1kql4",
+        "waystone.mod_aoickf.hs64ec",
+        "waystone.mod_aydi4r.b7cey0",
+        "waystone.mod_gdx9s4.dwsou1",
+        "waystone.mod_gg2k1u.yu7pyz",
+        "waystone.mod_j093zz.wsbvks",
+        "waystone.mod_ooeekt.liq8x6",
+        "waystone.mod_qtuv6n.fgr14s",
+        "waystone.mod_uh8acf.ps4v3y",
+        "waystone.mod_w4zi5g.77kg13",
+        "waystone.mod_xx5qmc.oaqik9"
       ],
       "regex": {
         "ru": "от.*огня|от.*холода|от.*молнии"
@@ -4929,5 +4913,6 @@
       "weight": 40,
       "count": 2
     }
-  }
+  },
+  "sourceHash": "b007c0388e85b8b8"
 }

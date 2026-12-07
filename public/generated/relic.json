@@ -1,10 +1,10 @@
 {
-  "version": "2026-07-06T10:08:18.235Z",
+  "version": "2026-12-07T18:39:01.216Z",
   "category": "relic",
   "source": "poe2db.tw",
   "tokens": [
     {
-      "id": "relic.sanctummaximumlife1",
+      "id": "relic.mod_z3jc8v",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -49,7 +49,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctummaximumlife2",
+      "id": "relic.mod_hmsnqq",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -94,7 +94,7 @@
       "level": 40
     },
     {
-      "id": "relic.sanctummaximumlife3",
+      "id": "relic.mod_hj5nlp",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -139,7 +139,7 @@
       "level": 55
     },
     {
-      "id": "relic.sanctummaximumlife4",
+      "id": "relic.mod_b5yaya",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -184,7 +184,7 @@
       "level": 67
     },
     {
-      "id": "relic.sanctummaximumlife5",
+      "id": "relic.mod_4sgqta",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -229,7 +229,7 @@
       "level": 76
     },
     {
-      "id": "relic.sanctummaximumhonour1",
+      "id": "relic.mod_p3nvuv",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -275,7 +275,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctummaximumhonour2",
+      "id": "relic.mod_sxndw",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -321,7 +321,7 @@
       "level": 40
     },
     {
-      "id": "relic.sanctummaximumhonour3",
+      "id": "relic.mod_kqp12x",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -367,7 +367,7 @@
       "level": 55
     },
     {
-      "id": "relic.sanctummaximumhonour4",
+      "id": "relic.mod_7koxhg",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -413,7 +413,7 @@
       "level": 67
     },
     {
-      "id": "relic.sanctummaximumhonour5",
+      "id": "relic.mod_wlzp0l",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -459,7 +459,7 @@
       "level": 76
     },
     {
-      "id": "relic.sanctumresolverecoverysmall1",
+      "id": "relic.mod_bpb1y9",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -506,7 +506,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumresolverecoverysmall2",
+      "id": "relic.mod_bo1txo",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -553,7 +553,7 @@
       "level": 50
     },
     {
-      "id": "relic.sanctumresolverecoverysmall3",
+      "id": "relic.mod_rx7axt",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -600,7 +600,7 @@
       "level": 70
     },
     {
-      "id": "relic.sanctumresolverecoverysmall4",
+      "id": "relic.mod_ubijcl",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -647,7 +647,7 @@
       "level": 75
     },
     {
-      "id": "relic.sanctumresolverecoverysmall5",
+      "id": "relic.mod_wbw18",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -694,7 +694,7 @@
       "level": 80
     },
     {
-      "id": "relic.sanctummonstersdoublegoldchance1",
+      "id": "relic.mod_f40b5z",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -733,7 +733,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctummonstersdoublegoldchance2",
+      "id": "relic.mod_4ryz63",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -772,7 +772,7 @@
       "level": 35
     },
     {
-      "id": "relic.sanctummonstersdoublegoldchance3",
+      "id": "relic.mod_a61wya",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -811,7 +811,7 @@
       "level": 54
     },
     {
-      "id": "relic.sanctummonstersdoublegoldchance4",
+      "id": "relic.mod_4wo3c8",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -850,7 +850,7 @@
       "level": 70
     },
     {
-      "id": "relic.sanctumfountaindoublegoldchance1",
+      "id": "relic.mod_xl5u0f",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -888,7 +888,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumfountaindoublegoldchance2",
+      "id": "relic.mod_2nj9zp",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -926,7 +926,7 @@
       "level": 35
     },
     {
-      "id": "relic.sanctumfountaindoublegoldchance3",
+      "id": "relic.mod_m47c64",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -964,7 +964,7 @@
       "level": 54
     },
     {
-      "id": "relic.sanctumfountaindoublegoldchance4",
+      "id": "relic.mod_76fxxu",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1002,7 +1002,7 @@
       "level": 70
     },
     {
-      "id": "relic.sanctumstartinggold1",
+      "id": "relic.mod_d6y8py",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1047,7 +1047,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumstartinggold2",
+      "id": "relic.mod_lamupy",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1092,7 +1092,7 @@
       "level": 40
     },
     {
-      "id": "relic.sanctumstartinggold3",
+      "id": "relic.mod_tebgpy",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1102,7 +1102,7 @@
         "ru": "Дарует святой воды в начале испытания: ##"
       },
       "regex": {
-        "ru": "святой воды в начале испытания:"
+        "ru": "50—59"
       },
       "familyKey": {
         "ru": "Дарует святой воды в начале испытания: #"
@@ -1137,97 +1137,7 @@
       "level": 55
     },
     {
-      "id": "relic.sanctumstartinggold4",
-      "category": "relic",
-      "origin": "normal",
-      "rawText": {
-        "ru": "Дарует святой воды в начале испытания: (40—49)"
-      },
-      "rawTextTemplate": {
-        "ru": "Дарует святой воды в начале испытания: ##"
-      },
-      "regex": {
-        "ru": "святой воды в начале испытания:"
-      },
-      "familyKey": {
-        "ru": "Дарует святой воды в начале испытания: #"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {
-          "ms": "Дворянский",
-          "fs": "Дворянская",
-          "ns": "Дворянское",
-          "mp": "Дворянские",
-          "fp": "Дворянские",
-          "np": "Дворянские"
-        }
-      },
-      "affix": "prefix",
-      "tags": [],
-      "ranges": [
-        [
-          40,
-          49
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        26
-      ],
-      "level": 67
-    },
-    {
-      "id": "relic.sanctumstartinggold5",
-      "category": "relic",
-      "origin": "normal",
-      "rawText": {
-        "ru": "Дарует святой воды в начале испытания: (50—59)"
-      },
-      "rawTextTemplate": {
-        "ru": "Дарует святой воды в начале испытания: ##"
-      },
-      "regex": {
-        "ru": "святой воды в начале испытания:"
-      },
-      "familyKey": {
-        "ru": "Дарует святой воды в начале испытания: #"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {
-          "ms": "Королевский",
-          "fs": "Королевская",
-          "ns": "Королевское",
-          "mp": "Королевские",
-          "fp": "Королевские",
-          "np": "Королевские"
-        }
-      },
-      "affix": "prefix",
-      "tags": [],
-      "ranges": [
-        [
-          50,
-          59
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        26
-      ],
-      "level": 76
-    },
-    {
-      "id": "relic.sanctumrelicquantity1",
+      "id": "relic.mod_1ewwrn",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1395,7 +1305,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumdefences2",
+      "id": "relic.mod_p1sl6h",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1443,7 +1353,7 @@
       "level": 50
     },
     {
-      "id": "relic.sanctumdefences3",
+      "id": "relic.mod_gq1tqx",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1491,7 +1401,7 @@
       "level": 65
     },
     {
-      "id": "relic.sanctumdefences4",
+      "id": "relic.mod_jt0s0i",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1539,7 +1449,7 @@
       "level": 75
     },
     {
-      "id": "relic.sanctumreducedtrapdamage2",
+      "id": "relic.mod_f3rx3s",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1585,7 +1495,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumreducedtrapdamage3",
+      "id": "relic.mod_zefu75",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1631,7 +1541,7 @@
       "level": 78
     },
     {
-      "id": "relic.sanctummovementspeed1",
+      "id": "relic.mod_cwx8r9",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1679,7 +1589,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctummovementspeed2",
+      "id": "relic.mod_gvhlyn",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1727,7 +1637,7 @@
       "level": 55
     },
     {
-      "id": "relic.sanctummovementspeed3",
+      "id": "relic.mod_b1syec",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1775,7 +1685,7 @@
       "level": 78
     },
     {
-      "id": "relic.sanctumdodgerolldistance1",
+      "id": "relic.mod_fvda3l",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1811,7 +1721,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumdodgerolldistance2",
+      "id": "relic.mod_jbfw6e",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1847,7 +1757,7 @@
       "level": 70
     },
     {
-      "id": "relic.sanctumslowresistance1",
+      "id": "relic.mod_990mgz",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1888,7 +1798,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumslowresistance2",
+      "id": "relic.mod_q0ms88",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1929,7 +1839,7 @@
       "level": 55
     },
     {
-      "id": "relic.sanctumslowresistance3",
+      "id": "relic.mod_rdhj42",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -1970,7 +1880,7 @@
       "level": 76
     },
     {
-      "id": "relic.sanctumreducedcritdamage1",
+      "id": "relic.mod_bxkj4f",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2011,7 +1921,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumreducedcritdamage2",
+      "id": "relic.mod_1si1qn",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2052,7 +1962,7 @@
       "level": 55
     },
     {
-      "id": "relic.sanctumreducedcritdamage3",
+      "id": "relic.mod_tze70z",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2093,7 +2003,7 @@
       "level": 76
     },
     {
-      "id": "relic.sanctumhonourresistance1",
+      "id": "relic.mod_d53z2p",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2132,7 +2042,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumhonourresistance2",
+      "id": "relic.mod_e1d6r6",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2171,7 +2081,7 @@
       "level": 40
     },
     {
-      "id": "relic.sanctumhonourresistance3",
+      "id": "relic.mod_s5qk5u",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2210,7 +2120,7 @@
       "level": 55
     },
     {
-      "id": "relic.sanctumhonourresistance4",
+      "id": "relic.mod_sr04em",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2249,7 +2159,7 @@
       "level": 67
     },
     {
-      "id": "relic.sanctumhonourresistance5",
+      "id": "relic.mod_d6usvm",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2288,7 +2198,7 @@
       "level": 76
     },
     {
-      "id": "relic.sanctumkeydropchance1",
+      "id": "relic.mod_44at3u",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2328,7 +2238,7 @@
       "level": 1
     },
     {
-      "id": "relic.sanctumkeydropchance2",
+      "id": "relic.mod_rm8i2j",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2368,7 +2278,7 @@
       "level": 50
     },
     {
-      "id": "relic.sanctumkeydropchance3",
+      "id": "relic.mod_2lq6vu",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2408,7 +2318,7 @@
       "level": 65
     },
     {
-      "id": "relic.sanctumkeydropchance4",
+      "id": "relic.mod_hegyed",
       "category": "relic",
       "origin": "normal",
       "rawText": {
@@ -2448,7 +2358,7 @@
       "level": 75
     },
     {
-      "id": "relic.sanctumcorruptionresolverecovered_corrupted",
+      "id": "relic.mod_f7akwe",
       "category": "relic",
       "origin": "corrupted",
       "rawText": {
@@ -2489,13 +2399,13 @@
     }
   ],
   "optimizationTable": {
-    "relic.sanctummaximumlife1:relic.sanctummaximumlife2:relic.sanctummaximumlife3:relic.sanctummaximumlife4:relic.sanctummaximumlife5": {
+    "relic.mod_4sgqta:relic.mod_b5yaya:relic.mod_hj5nlp:relic.mod_hmsnqq:relic.mod_z3jc8v": {
       "ids": [
-        "relic.sanctummaximumlife1",
-        "relic.sanctummaximumlife2",
-        "relic.sanctummaximumlife3",
-        "relic.sanctummaximumlife4",
-        "relic.sanctummaximumlife5"
+        "relic.mod_4sgqta",
+        "relic.mod_b5yaya",
+        "relic.mod_hj5nlp",
+        "relic.mod_hmsnqq",
+        "relic.mod_z3jc8v"
       ],
       "regex": {
         "ru": "здо"
@@ -2503,13 +2413,13 @@
       "weight": 3,
       "count": 5
     },
-    "relic.sanctummaximumhonour1:relic.sanctummaximumhonour2:relic.sanctummaximumhonour3:relic.sanctummaximumhonour4:relic.sanctummaximumhonour5": {
+    "relic.mod_7koxhg:relic.mod_kqp12x:relic.mod_p3nvuv:relic.mod_sxndw:relic.mod_wlzp0l": {
       "ids": [
-        "relic.sanctummaximumhonour1",
-        "relic.sanctummaximumhonour2",
-        "relic.sanctummaximumhonour3",
-        "relic.sanctummaximumhonour4",
-        "relic.sanctummaximumhonour5"
+        "relic.mod_7koxhg",
+        "relic.mod_kqp12x",
+        "relic.mod_p3nvuv",
+        "relic.mod_sxndw",
+        "relic.mod_wlzp0l"
       ],
       "regex": {
         "ru": "максимума чес"
@@ -2517,14 +2427,14 @@
       "weight": 13,
       "count": 5
     },
-    "relic.sanctumcorruptionresolverecovered_corrupted:relic.sanctumresolverecoverysmall1:relic.sanctumresolverecoverysmall2:relic.sanctumresolverecoverysmall3:relic.sanctumresolverecoverysmall4:relic.sanctumresolverecoverysmall5": {
+    "relic.mod_bo1txo:relic.mod_bpb1y9:relic.mod_f7akwe:relic.mod_rx7axt:relic.mod_ubijcl:relic.mod_wbw18": {
       "ids": [
-        "relic.sanctumcorruptionresolverecovered_corrupted",
-        "relic.sanctumresolverecoverysmall1",
-        "relic.sanctumresolverecoverysmall2",
-        "relic.sanctumresolverecoverysmall3",
-        "relic.sanctumresolverecoverysmall4",
-        "relic.sanctumresolverecoverysmall5"
+        "relic.mod_bo1txo",
+        "relic.mod_bpb1y9",
+        "relic.mod_f7akwe",
+        "relic.mod_rx7axt",
+        "relic.mod_ubijcl",
+        "relic.mod_wbw18"
       ],
       "regex": {
         "ru": "восстановления чес"
@@ -2532,12 +2442,12 @@
       "weight": 18,
       "count": 6
     },
-    "relic.sanctummonstersdoublegoldchance1:relic.sanctummonstersdoublegoldchance2:relic.sanctummonstersdoublegoldchance3:relic.sanctummonstersdoublegoldchance4": {
+    "relic.mod_4ryz63:relic.mod_4wo3c8:relic.mod_a61wya:relic.mod_f40b5z": {
       "ids": [
-        "relic.sanctummonstersdoublegoldchance1",
-        "relic.sanctummonstersdoublegoldchance2",
-        "relic.sanctummonstersdoublegoldchance3",
-        "relic.sanctummonstersdoublegoldchance4"
+        "relic.mod_4ryz63",
+        "relic.mod_4wo3c8",
+        "relic.mod_a61wya",
+        "relic.mod_f40b5z"
       ],
       "regex": {
         "ru": "выпасть двойное количество святой вод"
@@ -2545,12 +2455,12 @@
       "weight": 37,
       "count": 4
     },
-    "relic.sanctumfountaindoublegoldchance1:relic.sanctumfountaindoublegoldchance2:relic.sanctumfountaindoublegoldchance3:relic.sanctumfountaindoublegoldchance4": {
+    "relic.mod_2nj9zp:relic.mod_76fxxu:relic.mod_m47c64:relic.mod_xl5u0f": {
       "ids": [
-        "relic.sanctumfountaindoublegoldchance1",
-        "relic.sanctumfountaindoublegoldchance2",
-        "relic.sanctumfountaindoublegoldchance3",
-        "relic.sanctumfountaindoublegoldchance4"
+        "relic.mod_2nj9zp",
+        "relic.mod_76fxxu",
+        "relic.mod_m47c64",
+        "relic.mod_xl5u0f"
       ],
       "regex": {
         "ru": "даровать двойное количество святой вод"
@@ -2558,25 +2468,23 @@
       "weight": 38,
       "count": 4
     },
-    "relic.sanctumstartinggold1:relic.sanctumstartinggold2:relic.sanctumstartinggold3:relic.sanctumstartinggold4:relic.sanctumstartinggold5": {
+    "relic.mod_d6y8py:relic.mod_lamupy:relic.mod_tebgpy": {
       "ids": [
-        "relic.sanctumstartinggold1",
-        "relic.sanctumstartinggold2",
-        "relic.sanctumstartinggold3",
-        "relic.sanctumstartinggold4",
-        "relic.sanctumstartinggold5"
+        "relic.mod_d6y8py",
+        "relic.mod_lamupy",
+        "relic.mod_tebgpy"
       ],
       "regex": {
         "ru": "исп"
       },
       "weight": 3,
-      "count": 5
+      "count": 3
     },
-    "relic.mod_adffki:relic.mod_dtchb1:relic.sanctumrelicquantity1": {
+    "relic.mod_1ewwrn:relic.mod_adffki:relic.mod_dtchb1": {
       "ids": [
+        "relic.mod_1ewwrn",
         "relic.mod_adffki",
-        "relic.mod_dtchb1",
-        "relic.sanctumrelicquantity1"
+        "relic.mod_dtchb1"
       ],
       "regex": {
         "ru": "реликвий, выпадающих из мон"
@@ -2584,12 +2492,12 @@
       "weight": 27,
       "count": 3
     },
-    "relic.mod_xdjcm1:relic.sanctumdefences2:relic.sanctumdefences3:relic.sanctumdefences4": {
+    "relic.mod_gq1tqx:relic.mod_jt0s0i:relic.mod_p1sl6h:relic.mod_xdjcm1": {
       "ids": [
-        "relic.mod_xdjcm1",
-        "relic.sanctumdefences2",
-        "relic.sanctumdefences3",
-        "relic.sanctumdefences4"
+        "relic.mod_gq1tqx",
+        "relic.mod_jt0s0i",
+        "relic.mod_p1sl6h",
+        "relic.mod_xdjcm1"
       ],
       "regex": {
         "ru": "щит"
@@ -2597,10 +2505,10 @@
       "weight": 3,
       "count": 4
     },
-    "relic.sanctumreducedtrapdamage2:relic.sanctumreducedtrapdamage3": {
+    "relic.mod_f3rx3s:relic.mod_zefu75": {
       "ids": [
-        "relic.sanctumreducedtrapdamage2",
-        "relic.sanctumreducedtrapdamage3"
+        "relic.mod_f3rx3s",
+        "relic.mod_zefu75"
       ],
       "regex": {
         "ru": "уменьшенный на "
@@ -2608,11 +2516,11 @@
       "weight": 15,
       "count": 2
     },
-    "relic.sanctummovementspeed1:relic.sanctummovementspeed2:relic.sanctummovementspeed3": {
+    "relic.mod_b1syec:relic.mod_cwx8r9:relic.mod_gvhlyn": {
       "ids": [
-        "relic.sanctummovementspeed1",
-        "relic.sanctummovementspeed2",
-        "relic.sanctummovementspeed3"
+        "relic.mod_b1syec",
+        "relic.mod_cwx8r9",
+        "relic.mod_gvhlyn"
       ],
       "regex": {
         "ru": "пер"
@@ -2620,10 +2528,10 @@
       "weight": 3,
       "count": 3
     },
-    "relic.sanctumdodgerolldistance1:relic.sanctumdodgerolldistance2": {
+    "relic.mod_fvda3l:relic.mod_jbfw6e": {
       "ids": [
-        "relic.sanctumdodgerolldistance1",
-        "relic.sanctumdodgerolldistance2"
+        "relic.mod_fvda3l",
+        "relic.mod_jbfw6e"
       ],
       "regex": {
         "ru": "кув"
@@ -2631,11 +2539,11 @@
       "weight": 3,
       "count": 2
     },
-    "relic.sanctumslowresistance1:relic.sanctumslowresistance2:relic.sanctumslowresistance3": {
+    "relic.mod_990mgz:relic.mod_q0ms88:relic.mod_rdhj42": {
       "ids": [
-        "relic.sanctumslowresistance1",
-        "relic.sanctumslowresistance2",
-        "relic.sanctumslowresistance3"
+        "relic.mod_990mgz",
+        "relic.mod_q0ms88",
+        "relic.mod_rdhj42"
       ],
       "regex": {
         "ru": "вас"
@@ -2643,11 +2551,11 @@
       "weight": 3,
       "count": 3
     },
-    "relic.sanctumreducedcritdamage1:relic.sanctumreducedcritdamage2:relic.sanctumreducedcritdamage3": {
+    "relic.mod_1si1qn:relic.mod_bxkj4f:relic.mod_tze70z": {
       "ids": [
-        "relic.sanctumreducedcritdamage1",
-        "relic.sanctumreducedcritdamage2",
-        "relic.sanctumreducedcritdamage3"
+        "relic.mod_1si1qn",
+        "relic.mod_bxkj4f",
+        "relic.mod_tze70z"
       ],
       "regex": {
         "ru": "вам"
@@ -2655,13 +2563,13 @@
       "weight": 3,
       "count": 3
     },
-    "relic.sanctumhonourresistance1:relic.sanctumhonourresistance2:relic.sanctumhonourresistance3:relic.sanctumhonourresistance4:relic.sanctumhonourresistance5": {
+    "relic.mod_d53z2p:relic.mod_d6usvm:relic.mod_e1d6r6:relic.mod_s5qk5u:relic.mod_sr04em": {
       "ids": [
-        "relic.sanctumhonourresistance1",
-        "relic.sanctumhonourresistance2",
-        "relic.sanctumhonourresistance3",
-        "relic.sanctumhonourresistance4",
-        "relic.sanctumhonourresistance5"
+        "relic.mod_d53z2p",
+        "relic.mod_d6usvm",
+        "relic.mod_e1d6r6",
+        "relic.mod_s5qk5u",
+        "relic.mod_sr04em"
       ],
       "regex": {
         "ru": "сопротивлению чес"
@@ -2669,12 +2577,12 @@
       "weight": 17,
       "count": 5
     },
-    "relic.sanctumkeydropchance1:relic.sanctumkeydropchance2:relic.sanctumkeydropchance3:relic.sanctumkeydropchance4": {
+    "relic.mod_2lq6vu:relic.mod_44at3u:relic.mod_hegyed:relic.mod_rm8i2j": {
       "ids": [
-        "relic.sanctumkeydropchance1",
-        "relic.sanctumkeydropchance2",
-        "relic.sanctumkeydropchance3",
-        "relic.sanctumkeydropchance4"
+        "relic.mod_2lq6vu",
+        "relic.mod_44at3u",
+        "relic.mod_hegyed",
+        "relic.mod_rm8i2j"
       ],
       "regex": {
         "ru": "клю"
@@ -2682,16 +2590,16 @@
       "weight": 3,
       "count": 4
     },
-    "relic.sanctumfountaindoublegoldchance1:relic.sanctumfountaindoublegoldchance2:relic.sanctumfountaindoublegoldchance3:relic.sanctumfountaindoublegoldchance4:relic.sanctummonstersdoublegoldchance1:relic.sanctummonstersdoublegoldchance2:relic.sanctummonstersdoublegoldchance3:relic.sanctummonstersdoublegoldchance4": {
+    "relic.mod_2nj9zp:relic.mod_4ryz63:relic.mod_4wo3c8:relic.mod_76fxxu:relic.mod_a61wya:relic.mod_f40b5z:relic.mod_m47c64:relic.mod_xl5u0f": {
       "ids": [
-        "relic.sanctumfountaindoublegoldchance1",
-        "relic.sanctumfountaindoublegoldchance2",
-        "relic.sanctumfountaindoublegoldchance3",
-        "relic.sanctumfountaindoublegoldchance4",
-        "relic.sanctummonstersdoublegoldchance1",
-        "relic.sanctummonstersdoublegoldchance2",
-        "relic.sanctummonstersdoublegoldchance3",
-        "relic.sanctummonstersdoublegoldchance4"
+        "relic.mod_2nj9zp",
+        "relic.mod_4ryz63",
+        "relic.mod_4wo3c8",
+        "relic.mod_76fxxu",
+        "relic.mod_a61wya",
+        "relic.mod_f40b5z",
+        "relic.mod_m47c64",
+        "relic.mod_xl5u0f"
       ],
       "regex": {
         "ru": "выпас.*ть двойное количество святой воды|дарова.*ть двойное количество святой воды"
@@ -2699,24 +2607,24 @@
       "weight": 82,
       "count": 8
     },
-    "relic.sanctumcorruptionresolverecovered_corrupted:relic.sanctumhonourresistance1:relic.sanctumhonourresistance2:relic.sanctumhonourresistance3:relic.sanctumhonourresistance4:relic.sanctumhonourresistance5:relic.sanctummaximumhonour1:relic.sanctummaximumhonour2:relic.sanctummaximumhonour3:relic.sanctummaximumhonour4:relic.sanctummaximumhonour5:relic.sanctumresolverecoverysmall1:relic.sanctumresolverecoverysmall2:relic.sanctumresolverecoverysmall3:relic.sanctumresolverecoverysmall4:relic.sanctumresolverecoverysmall5": {
+    "relic.mod_7koxhg:relic.mod_bo1txo:relic.mod_bpb1y9:relic.mod_d53z2p:relic.mod_d6usvm:relic.mod_e1d6r6:relic.mod_f7akwe:relic.mod_kqp12x:relic.mod_p3nvuv:relic.mod_rx7axt:relic.mod_s5qk5u:relic.mod_sr04em:relic.mod_sxndw:relic.mod_ubijcl:relic.mod_wbw18:relic.mod_wlzp0l": {
       "ids": [
-        "relic.sanctumcorruptionresolverecovered_corrupted",
-        "relic.sanctumhonourresistance1",
-        "relic.sanctumhonourresistance2",
-        "relic.sanctumhonourresistance3",
-        "relic.sanctumhonourresistance4",
-        "relic.sanctumhonourresistance5",
-        "relic.sanctummaximumhonour1",
-        "relic.sanctummaximumhonour2",
-        "relic.sanctummaximumhonour3",
-        "relic.sanctummaximumhonour4",
-        "relic.sanctummaximumhonour5",
-        "relic.sanctumresolverecoverysmall1",
-        "relic.sanctumresolverecoverysmall2",
-        "relic.sanctumresolverecoverysmall3",
-        "relic.sanctumresolverecoverysmall4",
-        "relic.sanctumresolverecoverysmall5"
+        "relic.mod_7koxhg",
+        "relic.mod_bo1txo",
+        "relic.mod_bpb1y9",
+        "relic.mod_d53z2p",
+        "relic.mod_d6usvm",
+        "relic.mod_e1d6r6",
+        "relic.mod_f7akwe",
+        "relic.mod_kqp12x",
+        "relic.mod_p3nvuv",
+        "relic.mod_rx7axt",
+        "relic.mod_s5qk5u",
+        "relic.mod_sr04em",
+        "relic.mod_sxndw",
+        "relic.mod_ubijcl",
+        "relic.mod_wbw18",
+        "relic.mod_wlzp0l"
       ],
       "regex": {
         "ru": "максимума.*чести|восстановления.*чести|сопротивлению.*чести"
@@ -2724,5 +2632,6 @@
       "weight": 59,
       "count": 16
     }
-  }
+  },
+  "sourceHash": "b007c0388e85b8b8"
 }
