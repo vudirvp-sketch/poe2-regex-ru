@@ -5,6 +5,16 @@
  *
  *   npx tsx scripts/etl/parse-timeless-jewel.ts
  *
+ * iter 187 (2026-12-12, poe2db 1.0 update) — data-hover is now ENCRYPTED.
+ *   poe2db.tw migrated the `?s=` hover params from the readable URL-encoded
+ *   `Data\AlternatePassiveSkills\<key>` form to an opaque encrypted token
+ *   (`?s=LZ4…%3D`), so `decodeSourceKey()` can no longer recover the key.
+ *   The href slug (`Sacrifice_of_Flesh`) is still plain and unique per node, so
+ *   it is now the fallback identity. To keep node IDs stable for saved
+ *   favorites/URL-sync, the script first tries to reuse the sourceKey stored
+ *   in the EXISTING public/generated/timeless-jewel.json by matching slugs;
+ *   genuinely new nodes get a slug-derived key.
+ *
  * ## Why a separate script (not integrated into run-etl.ts)
  *
  *   1. Volume is tiny: 2 source pages, ~75 nodes total.
@@ -81,7 +91,8 @@ const JEWEL_SOURCES: JewelSource[] = [
   },
 ];
 
-/** Decode the `?s=Data%5CAlternatePassiveSkills%2F<key>` data-hover attribute. */
+/** Decode the legacy `?s=Data%5CAlternatePassiveSkills%2F<key>` data-hover attribute.
+ * Returns null for the encrypted `?s=LZ4…` format poe2db switched to (1.0). */
 function decodeSourceKey(dataHover: string): string | null {
   // Format: "?s=Data%5CAlternatePassiveSkills%2Fabyss_notable_1"
   const match = dataHover.match(/\bs=([^&]+)/);
@@ -161,6 +172,30 @@ function localizeIconUrl(remoteUrl: string): string {
   }
 }
 
+/**
+ * Load the previous generation's slug → sourceKey mapping for a jewel
+ * (iter 187). Keeps node ids (`undying-hate.abyss_keystone_3`) stable across
+ * regenerations when poe2db no longer exposes the original key.
+ */
+function loadLegacyKeyMap(jewelId: string): Map<string, string> {
+  const map = new Map<string, string>();
+  try {
+    if (!fs.existsSync(OUT_PATH)) return map;
+    const prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf-8')) as AtlasJewelCategoryData;
+    const jewel = prev.jewels?.find((j) => j.id === jewelId);
+    if (!jewel?.nodes) return map;
+    for (const node of jewel.nodes) {
+      if (node.slug && node.sourceKey) map.set(node.slug, node.sourceKey);
+    }
+    if (map.size > 0) {
+      console.log(`  [legacy] reusing ${map.size} existing sourceKeys for ${jewelId} (matched by slug)`);
+    }
+  } catch {
+    // Missing/corrupt previous file — start fresh with slug-derived keys.
+  }
+  return map;
+}
+
 function parseJewel(html: string, source: JewelSource): AtlasNodeToken[] {
   const $ = cheerio.load(html);
 
@@ -174,15 +209,24 @@ function parseJewel(html: string, source: JewelSource): AtlasNodeToken[] {
   }
 
   // The section header sits inside a container; sibling structure varies.
-  // Strategy: walk up to the nearest .table-responsive / .row container,
-  // then collect all `<div class="col">` blocks within it.
-  const container = sectionHeader.closest('div').parent().find('.col');
+  // iter 187: the id sits on the tab-pane <div> itself, so .col blocks must
+  // be searched WITHIN the section. The legacy climb-up
+  // (closest('div').parent().find('.col')) now also catches .col blocks from
+  // SIBLING tab-panes sharing the parent wrapper (e.g. #AbyssPassive — 25
+  // regular Abyss tree passives, NOT jewel notables) — keep it only as a
+  // fallback for older page layouts.
+  let container = sectionHeader.find('.col');
+  if (container.length === 0) {
+    container = sectionHeader.closest('div').parent().find('.col');
+  }
 
   if (container.length === 0) {
     throw new Error(
       `No .col blocks found near #${source.sectionAnchor} on ${source.url}.`,
     );
   }
+
+  const legacyKeyMap = loadLegacyKeyMap(source.id);
 
   const nodes: AtlasNodeToken[] = [];
   const seenKeys = new Set<string>();
@@ -193,15 +237,19 @@ function parseJewel(html: string, source: JewelSource): AtlasNodeToken[] {
     if ($link.length === 0) return;
 
     const dataHover = $link.attr('data-hover') ?? '';
-    const sourceKey = decodeSourceKey(dataHover);
-    if (!sourceKey) return;
-
-    // Slug from href: "/ru/Disciple_of_Darkness" → "Disciple_of_Darkness"
+    // href: legacy "/ru/<slug>" or the new bare "<slug>" — both yield the slug.
     const href = $link.attr('href') ?? '';
-    const slug = href.split('/').filter(Boolean).pop() ?? sourceKey;
-
-    const name = $link.text().trim();
+    // iter 187: the icon is now ALSO wrapped in an <a data-hover> (no text),
+    // so the name must come from the first anchor that has visible text.
+    const $nameLink = $el.find('a').filter((_, a) => $(a).text().trim().length > 0).first();
+    const name = $nameLink.text().trim();
     if (!name) return;
+    // iter 187: encrypted hover param — fall back to the href slug, reusing
+    // the legacy sourceKey when this node was already shipped before.
+    const slug = href.split('/').filter(Boolean).pop() ?? '';
+    if (!slug) return;
+    const legacyKey = legacyKeyMap.get(slug);
+    const sourceKey = decodeSourceKey(dataHover) ?? legacyKey ?? slug.toLowerCase();
 
     // Icon URL — first <img> with cdn.poe2db.tw src inside the block.
     // iter 178: download to public/icons/atlas-nodes/ and use local path.
@@ -246,7 +294,7 @@ function parseJewel(html: string, source: JewelSource): AtlasNodeToken[] {
 }
 
 async function main(): Promise<void> {
-  console.log('Timeless Jewel parser — iter 176');
+  console.log('Timeless Jewel parser — iter 187 (encrypted data-hover fallback)');
 
   const jewels: AtlasJewelCategoryData['jewels'] = [];
   const sourceHashes: string[] = [];

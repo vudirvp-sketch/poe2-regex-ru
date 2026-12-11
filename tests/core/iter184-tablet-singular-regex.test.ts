@@ -12,12 +12,16 @@
  *   roll=2 → «Карта обладает 2 дополнительными случайными свойствами»
  *
  * Fix (iter 184):
- * - i18n-overrides.json entry for tablet.mod_phqqax with singular
- *   rawText/rawTextTemplate (in-game authority) + EXPLICIT regex «случайн».
+ * - i18n-overrides.json entry for the token with EXPLICIT regex «случайн».
  * - «случайн» is the shared stem of «случайным» / «случайными» — the only
  *   token in the tablet category containing this stem (no cross-family FP).
  * - public/generated/tablet.json patched to match what applyI18nOverrides()
  *   would produce (manualOverride=true → iterative optimizer skips it).
+ *
+ * iter 187 (2026-12-12): poe2db 1.0 rewording changed the token hash id
+ * (mod_phqqax → mod_4w397c) — the override key was remapped in i18n-overrides.json.
+ * The test now locates the token by the «случайн» stem in its template instead
+ * of a hardcoded id, so a future id drift can no longer silently break it.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
@@ -29,7 +33,16 @@ const projectRoot = join(__dirname, '..', '..');
 const tabletJson = JSON.parse(readFileSync(join(projectRoot, 'public', 'generated', 'tablet.json'), 'utf-8'));
 const overridesJson = JSON.parse(readFileSync(join(projectRoot, 'scripts', 'etl', 'i18n-overrides.json'), 'utf-8'));
 
-const token = tabletJson.tokens.find((t: { id: string }) => t.id === 'tablet.mod_phqqax');
+// iter 187: locate by the «случайн» stem — poe2db 1.0 rewording changed the
+// token id (mod_phqqax → mod_4w397c); the stem is the stable identifier.
+const token = tabletJson.tokens.find(
+  (t: { id: string; rawTextTemplate: { ru: string } }) =>
+    t.rawTextTemplate.ru.toLowerCase().includes('случайн'),
+);
+if (!token) {
+  throw new Error('tablet.json: no token with «случайн» stem found — override lost?');
+}
+const tokenId: string = token.id;
 
 /** In-game item text of a Breach tablet with this mod (per user's captures). */
 function tabletWithModLine(modLine: string): GameItemText {
@@ -102,7 +115,7 @@ describe('iter 184 — «случайн» is unique within the tablet category',
   it('no OTHER tablet token text contains «случайн» (cross-family FP check)', () => {
     const fpTokens = tabletJson.tokens.filter(
       (t: { id: string; rawText: { ru: string } }) =>
-        t.id !== 'tablet.mod_phqqax' && t.rawText.ru.toLowerCase().includes('случайн')
+        t.id !== tokenId && t.rawText.ru.toLowerCase().includes('случайн')
     );
     expect(fpTokens).toEqual([]);
   });
@@ -116,16 +129,23 @@ describe('iter 184 — «случайн» is unique within the tablet category',
 // ─── SECTION 4: override entry is traceable (future ETL runs) ───
 
 describe('iter 184 — i18n-overrides.json entry present with source note', () => {
+  // iter 187: the override key tracks the live token id (mod_4w397c after the
+  // 1.0 rewording); locate by value so the assertion is id-drift-proof.
+  const overrideEntry = Object.entries(
+    overridesJson.overrides as Record<string, { rawText: string; rawTextTemplate?: string; regex?: string; source?: string }>,
+  ).find(([, v]) => v.regex === 'случайн' && v.rawText === 'Карта обладает 1 дополнительным случайным свойством');
+
   it('override exists with singular rawText + template + explicit regex', () => {
-    const o = overridesJson.overrides['tablet.mod_phqqax'];
-    expect(o).toBeDefined();
+    expect(overrideEntry, 'i18n-overrides.json: «случайн» override entry missing').toBeDefined();
+    const o = overrideEntry![1];
     expect(o.rawText).toBe('Карта обладает 1 дополнительным случайным свойством');
     expect(o.rawTextTemplate).toBe('Карта обладает ## дополнительным случайным свойством');
     expect(o.regex).toBe('случайн');
+    expect(overrideEntry![0]).toBe(tokenId);
   });
 
   it('override carries a source note referencing the in-game screenshot', () => {
-    const o = overridesJson.overrides['tablet.mod_phqqax'];
+    const o = overrideEntry![1];
     expect(o.source).toMatch(/in-game/i);
     expect(o.source).toMatch(/2026-12-03/);
   });

@@ -1,6 +1,14 @@
 # PoE2 Regex Architect — ETL Guide
 
-> **Version:** 16.0 | **Date:** 2026-06-17
+> **Version:** 17.0 | **Date:** 2026-12-12
+>
+> v17 — poe2db 1.0 refresh (iter 187): source pages re-fetched for patch 1.0;
+> tablet BTS key fixed to `#%`-form (the pre-1.0 key never matched → the BTS
+> token leaked into tablet.json); two waystone BTS wordings dropped (gone from
+> the 1.0 source); 5 tablet i18n-override keys remapped to live token ids
+> (includes the iter-184 «случайн» singular/plural fix); timeless-jewel parser
+> adapted to the encrypted `data-hover` format (slug-based fallback + legacy
+> key reuse).
 
 ---
 
@@ -138,8 +146,8 @@ Each mod object: `{ Name, Level, ModGenerationTypeID, ModFamilyList, DropChance,
 - `getImplicitTokensForCategory()` — generates proper implicit tokens with `affix: 'implicit'` and reversed regex format
 
 **FamilyKey patterns removed:**
-- Waystone: `На #% больше находимых в области путевых камней`, `#% увеличение эффективности монстров`, `На #% больше редкости находимых в этой области предметов`, `На #% больше размера групп монстров`
-- Tablet: `% увеличение количества находимых на карте путевых камней`
+- Waystone: `На #% больше находимых в области путевых камней`, `На #% больше редкости находимых в этой области предметов`, `На #% больше размера групп монстров`
+- Tablet: `#% увеличение количества находимых на карте путевых камней` (iter 187: `#`-prefixed — the pre-1.0 key without `#` never matched the normalized `##`→`#` template and the BTS token leaked; fixed)
 
 **Implicit tokens added (reversed regex format):**
 - Waystone: Шанс выпадения путевого камня, Редкость предметов, Размер групп монстров, Эффективность монстров, Доступно возрождений

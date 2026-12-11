@@ -225,23 +225,29 @@ describe('iter 128 — SECTION 3: WAYSTONE_IMPLICIT_SET_FAMILY_KEYS includes new
     expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).toContain('#% увеличение количества редких монстров');
   });
 
-  it('contains new "#% увеличение количества волшебных монстров" key', () => {
-    expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).toContain('#% увеличение количества волшебных монстров');
+  it('iter 187: "#% увеличение количества волшебных монстров" wording DROPPED (gone from poe2db 1.0 source)', () => {
+    // The wording disappeared from both normal and desecrated source pages in
+    // the 1.0 update — the key was removed from the list (stale keys are
+    // rejected by the KI-2 source-HTML hygiene test).
+    expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).not.toContain('#% увеличение количества волшебных монстров');
   });
 
   it('contains new "#% увеличение количества путевых камней, находимых в области" key', () => {
     expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).toContain('#% увеличение количества путевых камней, находимых в области');
   });
 
-  it('still contains the original 4 BTS keys (backward compat)', () => {
+  it('still contains the original BTS keys (backward compat, iter 187: 2 wordings dropped)', () => {
     expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).toContain('На #% больше находимых в области путевых камней');
-    expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).toContain('#% увеличение эффективности монстров');
+    // iter 187 (2026-12-12): '#% увеличение эффективности монстров' dropped —
+    // poe2db 1.0 source only lists the 'На #% больше эффективности монстров'
+    // variant; the duplicate '#%-form' key was removed (stale per KI-2).
+    expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).not.toContain('#% увеличение эффективности монстров');
     expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).toContain('На #% больше редкости находимых в этой области предметов');
     expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS).toContain('На #% больше размера групп монстров');
   });
 
-  it('has at least 10 BTS keys total (4 original + 6 new)', () => {
-    expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS.length).toBeGreaterThanOrEqual(10);
+  it('iter 187: has 8 BTS keys (two poe2db 1.0 wordings dropped)', () => {
+    expect(WAYSTONE_IMPLICIT_SET_FAMILY_KEYS.length).toBeGreaterThanOrEqual(8);
   });
 });
 

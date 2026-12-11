@@ -404,6 +404,14 @@ function inferAffix(text: string): AffixType {
  * на карте путевых камней` (no `#` before `%`). We match the source verbatim —
  * this is NOT a typo we should "fix" in the key, because the key must equal the
  * (normalized) `familyKey.ru` of generated tokens.
+ *
+ * iter 187 (2026-12-12, poe2db 1.0): poe2db switched the tablet wording to
+ * `##% увеличение количества находимых на карте путевых камней` (##-range
+ * template) — normalized `#% увеличение…`, so the key now carries the leading
+ * `#`. Two waystone wordings disappeared from the 1.0 source pages and were
+ * removed from the list below: `#% увеличение эффективности монстров` (only
+ * `На #% больше эффективности монстров` remains) and `#% увеличение количества
+ * волшебных монстров` (dropped entirely; `…редких монстров` remains).
  */
 export const WAYSTONE_IMPLICIT_SET_FAMILY_KEYS: string[] = [
   // ── Шанс выпадения путевого камня (waystone_drop_chance) ──
@@ -413,20 +421,26 @@ export const WAYSTONE_IMPLICIT_SET_FAMILY_KEYS: string[] = [
   'На #% больше редкости находимых в этой области предметов',
   // ── Размер групп монстров (pack_size) ──
   'На #% больше размера групп монстров',
-  // ── Эффективность монстров (monster_effectiveness) — two wordings ──
-  '#% увеличение эффективности монстров',
+  // ── Эффективность монстров (monster_effectiveness) ──
+  // iter 187: `#% увеличение эффективности монстров` wording removed from
+  // poe2db 1.0 pages — only `На #% больше…` variant remains.
   'На #% больше эффективности монстров',
   // ── Редкость монстров (monster_rarity) — NEW implicit iter 128 ──
   'На #% больше волшебных и редких монстров',
   '#% увеличение количества редких монстров',
-  '#% увеличение количества волшебных монстров',
+  // iter 187: `#% увеличение количества волшебных монстров` wording removed
+  // from poe2db 1.0 pages (normal + desecrated) — dropped from the list.
   // ── "Behind the scenes" stat without a direct implicit mapping ──
   // (added to monster property chance; no implicit token for it)
   'На #% больше шанса появления свойств у редких монстров',
 ];
 
 export const TABLET_IMPLICIT_SET_FAMILY_KEYS: string[] = [
-  '% увеличение количества находимых на карте путевых камней',
+  // iter 187: poe2db 1.0 lists this BTS with a ##-range template
+  // (`##% увеличение количества…`) — normalized to `#%`. The pre-1.0 key had
+  // no leading `#` and therefore NEVER matched (the BTS token leaked into
+  // tablet.json as a searchable "affix"); fixed together with the 1.0 refresh.
+  '#% увеличение количества находимых на карте путевых камней',
 ];
 
 /** All implicit-set bonus family keys by category */

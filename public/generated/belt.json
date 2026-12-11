@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-07T18:39:02.604Z",
+  "version": "2026-12-11T18:33:11.091Z",
   "category": "belt",
   "source": "poe2db.tw",
   "tokens": [
@@ -1871,7 +1871,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "+(60—69) к максимуму здоровья"
+        "ru": "+(60—79) к максимуму здоровья"
       },
       "rawTextTemplate": {
         "ru": "+## к максимуму здоровья"
@@ -1896,7 +1896,7 @@
       "ranges": [
         [
           60,
-          69
+          79
         ]
       ],
       "values": [],
@@ -1910,7 +1910,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "+(70—84) к максимуму здоровья"
+        "ru": "+(80—99) к максимуму здоровья"
       },
       "rawTextTemplate": {
         "ru": "+## к максимуму здоровья"
@@ -1934,8 +1934,8 @@
       ],
       "ranges": [
         [
-          70,
-          84
+          80,
+          99
         ]
       ],
       "values": [],
@@ -1946,45 +1946,6 @@
     },
     {
       "id": "belt.normal_45",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "+(85—99) к максимуму здоровья"
-      },
-      "rawTextTemplate": {
-        "ru": "+## к максимуму здоровья"
-      },
-      "regex": {
-        "ru": "максимуму здоровья"
-      },
-      "familyKey": {
-        "ru": "+# к максимуму здоровья"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "prefix",
-      "tags": [
-        "life"
-      ],
-      "ranges": [
-        [
-          85,
-          99
-        ]
-      ],
-      "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
-      "level": 46,
-      "functionalCategory": "resources"
-    },
-    {
-      "id": "belt.normal_46",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -2019,15 +1980,15 @@
       "values": [],
       "hasYofication": false,
       "yoficationPositions": [],
-      "level": 54,
+      "level": 46,
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.normal_47",
+      "id": "belt.normal_46",
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "+(120—149) к максимуму здоровья"
+        "ru": "+(120—139) к максимуму здоровья"
       },
       "rawTextTemplate": {
         "ru": "+## к максимуму здоровья"
@@ -2052,21 +2013,21 @@
       "ranges": [
         [
           120,
-          149
+          139
         ]
       ],
       "values": [],
       "hasYofication": false,
       "yoficationPositions": [],
-      "level": 60,
+      "level": 54,
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.normal_48",
+      "id": "belt.normal_47",
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "+(150—174) к максимуму здоровья"
+        "ru": "+(140—159) к максимуму здоровья"
       },
       "rawTextTemplate": {
         "ru": "+## к максимуму здоровья"
@@ -2090,8 +2051,47 @@
       ],
       "ranges": [
         [
-          150,
-          174
+          140,
+          159
+        ]
+      ],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 60,
+      "functionalCategory": "resources"
+    },
+    {
+      "id": "belt.normal_48",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "+(160—179) к максимуму здоровья"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к максимуму здоровья"
+      },
+      "regex": {
+        "ru": "максимуму здоровья"
+      },
+      "familyKey": {
+        "ru": "+# к максимуму здоровья"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "life"
+      ],
+      "ranges": [
+        [
+          160,
+          179
         ]
       ],
       "values": [],
@@ -4698,6 +4698,201 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
+        "ru": "Флаконы получают зарядов в секунду: (0.3—0.35)"
+      },
+      "rawTextTemplate": {
+        "ru": "Флаконы получают зарядов в секунду: ##"
+      },
+      "regex": {
+        "ru": "0.3—0"
+      },
+      "familyKey": {
+        "ru": "Флаконы получают зарядов в секунду: #"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [],
+      "ranges": [
+        [
+          0.3,
+          0.35
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        28
+      ],
+      "level": 1,
+      "functionalCategory": "flasks"
+    },
+    {
+      "id": "belt.normal_112",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Флаконы получают зарядов в секунду: (0.37—0.42)"
+      },
+      "rawTextTemplate": {
+        "ru": "Флаконы получают зарядов в секунду: ##"
+      },
+      "regex": {
+        "ru": "0.37—"
+      },
+      "familyKey": {
+        "ru": "Флаконы получают зарядов в секунду: #"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [],
+      "ranges": [
+        [
+          0.37,
+          0.42
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        28
+      ],
+      "level": 16,
+      "functionalCategory": "flasks"
+    },
+    {
+      "id": "belt.normal_113",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Флаконы получают зарядов в секунду: (0.43—0.48)"
+      },
+      "rawTextTemplate": {
+        "ru": "Флаконы получают зарядов в секунду: ##"
+      },
+      "regex": {
+        "ru": "0.43—"
+      },
+      "familyKey": {
+        "ru": "Флаконы получают зарядов в секунду: #"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [],
+      "ranges": [
+        [
+          0.43,
+          0.48
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        28
+      ],
+      "level": 32,
+      "functionalCategory": "flasks"
+    },
+    {
+      "id": "belt.normal_114",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Флаконы получают зарядов в секунду: (0.5—0.55)"
+      },
+      "rawTextTemplate": {
+        "ru": "Флаконы получают зарядов в секунду: ##"
+      },
+      "regex": {
+        "ru": "0.5—0"
+      },
+      "familyKey": {
+        "ru": "Флаконы получают зарядов в секунду: #"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [],
+      "ranges": [
+        [
+          0.5,
+          0.55
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        28
+      ],
+      "level": 55,
+      "functionalCategory": "flasks"
+    },
+    {
+      "id": "belt.normal_115",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Флаконы получают зарядов в секунду: (0.57—0.62)"
+      },
+      "rawTextTemplate": {
+        "ru": "Флаконы получают зарядов в секунду: ##"
+      },
+      "regex": {
+        "ru": "0.57—"
+      },
+      "familyKey": {
+        "ru": "Флаконы получают зарядов в секунду: #"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [],
+      "ranges": [
+        [
+          0.57,
+          0.62
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        28
+      ],
+      "level": 75,
+      "functionalCategory": "flasks"
+    },
+    {
+      "id": "belt.normal_116",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
         "ru": "(5—10)% увеличение количества получаемых зарядов флакона"
       },
       "rawTextTemplate": {
@@ -4734,7 +4929,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_112",
+      "id": "belt.normal_117",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -4774,7 +4969,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_113",
+      "id": "belt.normal_118",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -4814,7 +5009,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_114",
+      "id": "belt.normal_119",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -4854,7 +5049,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_115",
+      "id": "belt.normal_120",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -4894,7 +5089,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_116",
+      "id": "belt.normal_121",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -4934,7 +5129,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_117",
+      "id": "belt.normal_122",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -4975,7 +5170,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_118",
+      "id": "belt.normal_123",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5016,7 +5211,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_119",
+      "id": "belt.normal_124",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5057,7 +5252,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_120",
+      "id": "belt.normal_125",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5098,7 +5293,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_121",
+      "id": "belt.normal_126",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5139,7 +5334,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_122",
+      "id": "belt.normal_127",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5180,7 +5375,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.normal_123",
+      "id": "belt.normal_128",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5224,7 +5419,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_124",
+      "id": "belt.normal_129",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5268,7 +5463,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_125",
+      "id": "belt.normal_130",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5312,7 +5507,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_126",
+      "id": "belt.normal_131",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5356,7 +5551,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_127",
+      "id": "belt.normal_132",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5400,7 +5595,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_128",
+      "id": "belt.normal_133",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5444,7 +5639,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_129",
+      "id": "belt.normal_134",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5489,7 +5684,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_130",
+      "id": "belt.normal_135",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5534,7 +5729,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_131",
+      "id": "belt.normal_136",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5579,7 +5774,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_132",
+      "id": "belt.normal_137",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5624,7 +5819,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_133",
+      "id": "belt.normal_138",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5669,7 +5864,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.normal_134",
+      "id": "belt.normal_139",
       "category": "belt",
       "origin": "normal",
       "rawText": {
@@ -5712,6 +5907,402 @@
       ],
       "level": 81,
       "functionalCategory": "defence-stats"
+    },
+    {
+      "id": "belt.normal_140",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(51—60)% увеличение силы Горючести"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение силы Горючести"
+      },
+      "regex": {
+        "ru": "Горючести"
+      },
+      "familyKey": {
+        "ru": "#% увеличение силы Горючести"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "fire",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          51,
+          60
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        30
+      ],
+      "level": 15,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.normal_141",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(61—70)% увеличение силы Горючести"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение силы Горючести"
+      },
+      "regex": {
+        "ru": "Горючести"
+      },
+      "familyKey": {
+        "ru": "#% увеличение силы Горючести"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "fire",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          61,
+          70
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        30
+      ],
+      "level": 30,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.normal_142",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(71—80)% увеличение силы Горючести"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение силы Горючести"
+      },
+      "regex": {
+        "ru": "Горючести"
+      },
+      "familyKey": {
+        "ru": "#% увеличение силы Горючести"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "fire",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          71,
+          80
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        30
+      ],
+      "level": 45,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.normal_143",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(31—40)% повышение скорости накопления шкалы заморозки"
+      },
+      "rawTextTemplate": {
+        "ru": "##% повышение скорости накопления шкалы заморозки"
+      },
+      "regex": {
+        "ru": "заморозки"
+      },
+      "familyKey": {
+        "ru": "#% повышение скорости накопления шкалы заморозки"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "cold",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          31,
+          40
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        34
+      ],
+      "level": 15,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.normal_144",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(41—50)% повышение скорости накопления шкалы заморозки"
+      },
+      "rawTextTemplate": {
+        "ru": "##% повышение скорости накопления шкалы заморозки"
+      },
+      "regex": {
+        "ru": "заморозки"
+      },
+      "familyKey": {
+        "ru": "#% повышение скорости накопления шкалы заморозки"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "cold",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          41,
+          50
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        34
+      ],
+      "level": 30,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.normal_145",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(51—60)% повышение скорости накопления шкалы заморозки"
+      },
+      "rawTextTemplate": {
+        "ru": "##% повышение скорости накопления шкалы заморозки"
+      },
+      "regex": {
+        "ru": "заморозки"
+      },
+      "familyKey": {
+        "ru": "#% повышение скорости накопления шкалы заморозки"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "cold",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          51,
+          60
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        34
+      ],
+      "level": 45,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.normal_146",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(51—60)% увеличение шанса наложения шока"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение шанса наложения шока"
+      },
+      "regex": {
+        "ru": "наложения шока"
+      },
+      "familyKey": {
+        "ru": "#% увеличение шанса наложения шока"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "lightning",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          51,
+          60
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        31
+      ],
+      "level": 15,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.normal_147",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(61—70)% увеличение шанса наложения шока"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение шанса наложения шока"
+      },
+      "regex": {
+        "ru": "наложения шока"
+      },
+      "familyKey": {
+        "ru": "#% увеличение шанса наложения шока"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "lightning",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          61,
+          70
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        31
+      ],
+      "level": 30,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.normal_148",
+      "category": "belt",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(71—80)% увеличение шанса наложения шока"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение шанса наложения шока"
+      },
+      "regex": {
+        "ru": "наложения шока"
+      },
+      "familyKey": {
+        "ru": "#% увеличение шанса наложения шока"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "lightning",
+        "ailment"
+      ],
+      "ranges": [
+        [
+          71,
+          80
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        31
+      ],
+      "level": 45,
+      "functionalCategory": "ailments"
     },
     {
       "id": "belt.corrupted_0_corrupted",
@@ -6262,7 +6853,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.desecrated_5_desecrated",
+      "id": "belt.desecrated_4_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6303,7 +6894,7 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.desecrated_18_desecrated",
+      "id": "belt.desecrated_20_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6383,7 +6974,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "belt.desecrated_7_desecrated",
+      "id": "belt.desecrated_8_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6474,6 +7065,49 @@
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
+        "ru": "Дарует (6—12)% максимума маны в виде брони"
+      },
+      "rawTextTemplate": {
+        "ru": "Дарует ##% максимума маны в виде брони"
+      },
+      "regex": {
+        "ru": "виде брони"
+      },
+      "familyKey": {
+        "ru": "Дарует #% максимума маны в виде брони"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "kurgal_mod",
+        "mana",
+        "armour"
+      ],
+      "ranges": [
+        [
+          6,
+          12
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        35
+      ],
+      "level": 65,
+      "functionalCategory": "resources"
+    },
+    {
+      "id": "belt.desecrated_5_desecrated",
+      "category": "belt",
+      "origin": "desecrated",
+      "rawText": {
         "ru": "(10—15)% шанс сохранить заряды флаконов при их использовании"
       },
       "rawTextTemplate": {
@@ -6548,20 +7182,20 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "belt.desecrated_4_desecrated",
+      "id": "belt.desecrated_6_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
-        "ru": "Дарует (6—12)% максимума маны в виде брони"
+        "ru": "+(13—17)% к сопротивлениям огню и хаосу"
       },
       "rawTextTemplate": {
-        "ru": "Дарует ##% максимума маны в виде брони"
+        "ru": "+##% к сопротивлениям огню и хаосу"
       },
       "regex": {
-        "ru": "виде брони"
+        "ru": "огню и хаосу"
       },
       "familyKey": {
-        "ru": "Дарует #% максимума маны в виде брони"
+        "ru": "+#% к сопротивлениям огню и хаосу"
       },
       "regexPrefix": {
         "ru": ""
@@ -6570,28 +7204,30 @@
       "genderForms": {
         "ru": {}
       },
-      "affix": "prefix",
+      "affix": "suffix",
       "tags": [
-        "kurgal_mod",
-        "mana",
-        "armour"
+        "amanamu_mod",
+        "elemental",
+        "fire",
+        "chaos",
+        "resistance"
       ],
       "ranges": [
         [
-          6,
-          12
+          13,
+          17
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        35
+        21
       ],
       "level": 65,
-      "functionalCategory": "resources"
+      "functionalCategory": "resistances"
     },
     {
-      "id": "belt.desecrated_6_desecrated",
+      "id": "belt.desecrated_7_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6637,7 +7273,7 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "belt.desecrated_8_desecrated",
+      "id": "belt.desecrated_9_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6681,7 +7317,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.desecrated_14_desecrated",
+      "id": "belt.desecrated_17_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6723,97 +7359,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.desecrated_9_desecrated",
-      "category": "belt",
-      "origin": "desecrated",
-      "rawText": {
-        "ru": "+(13—17)% к сопротивлениям огню и хаосу"
-      },
-      "rawTextTemplate": {
-        "ru": "+##% к сопротивлениям огню и хаосу"
-      },
-      "regex": {
-        "ru": "огню и хаосу"
-      },
-      "familyKey": {
-        "ru": "+#% к сопротивлениям огню и хаосу"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "amanamu_mod",
-        "elemental",
-        "fire",
-        "chaos",
-        "resistance"
-      ],
-      "ranges": [
-        [
-          13,
-          17
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        21
-      ],
-      "level": 65,
-      "functionalCategory": "resistances"
-    },
-    {
       "id": "belt.desecrated_10_desecrated",
-      "category": "belt",
-      "origin": "desecrated",
-      "rawText": {
-        "ru": "(30—40)% повышение скорости регенерации маны"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости регенерации маны"
-      },
-      "regex": {
-        "ru": "регенерации маны"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости регенерации маны"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "kurgal_mod",
-        "mana"
-      ],
-      "ranges": [
-        [
-          30,
-          40
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        29,
-        31,
-        33
-      ],
-      "level": 65,
-      "functionalCategory": "resources"
-    },
-    {
-      "id": "belt.desecrated_11_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6858,7 +7404,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.desecrated_12_desecrated",
+      "id": "belt.desecrated_11_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6901,7 +7447,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.desecrated_13_desecrated",
+      "id": "belt.desecrated_12_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -6994,6 +7540,96 @@
       "functionalCategory": "ailments"
     },
     {
+      "id": "belt.desecrated_13_desecrated",
+      "category": "belt",
+      "origin": "desecrated",
+      "rawText": {
+        "ru": "(30—40)% повышение скорости регенерации маны"
+      },
+      "rawTextTemplate": {
+        "ru": "##% повышение скорости регенерации маны"
+      },
+      "regex": {
+        "ru": "регенерации маны"
+      },
+      "familyKey": {
+        "ru": "#% повышение скорости регенерации маны"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "kurgal_mod",
+        "mana"
+      ],
+      "ranges": [
+        [
+          30,
+          40
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        29,
+        31,
+        33
+      ],
+      "level": 65,
+      "functionalCategory": "resources"
+    },
+    {
+      "id": "belt.desecrated_14_desecrated",
+      "category": "belt",
+      "origin": "desecrated",
+      "rawText": {
+        "ru": "+(13—17)% к сопротивлениям молнии и хаосу"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к сопротивлениям молнии и хаосу"
+      },
+      "regex": {
+        "ru": "молнии и хаосу"
+      },
+      "familyKey": {
+        "ru": "+#% к сопротивлениям молнии и хаосу"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "ulaman_mod",
+        "elemental",
+        "lightning",
+        "chaos",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          13,
+          17
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        21
+      ],
+      "level": 65,
+      "functionalCategory": "resistances"
+    },
+    {
       "id": "belt.desecrated_15_desecrated",
       "category": "belt",
       "origin": "desecrated",
@@ -7043,52 +7679,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.desecrated_17_desecrated",
-      "category": "belt",
-      "origin": "desecrated",
-      "rawText": {
-        "ru": "+(13—17)% к сопротивлениям молнии и хаосу"
-      },
-      "rawTextTemplate": {
-        "ru": "+##% к сопротивлениям молнии и хаосу"
-      },
-      "regex": {
-        "ru": "молнии и хаосу"
-      },
-      "familyKey": {
-        "ru": "+#% к сопротивлениям молнии и хаосу"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "ulaman_mod",
-        "elemental",
-        "lightning",
-        "chaos",
-        "resistance"
-      ],
-      "ranges": [
-        [
-          13,
-          17
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        21
-      ],
-      "level": 65,
-      "functionalCategory": "resistances"
-    },
-    {
-      "id": "belt.desecrated_20_desecrated",
+      "id": "belt.desecrated_18_desecrated",
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
@@ -10572,45 +11163,6 @@
       "category": "belt",
       "origin": "essence",
       "rawText": {
-        "ru": "+(85—99) к максимуму здоровья"
-      },
-      "rawTextTemplate": {
-        "ru": "+## к максимуму здоровья"
-      },
-      "regex": {
-        "ru": "максимуму здоровья"
-      },
-      "familyKey": {
-        "ru": "+# к максимуму здоровья"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "prefix",
-      "tags": [
-        "life"
-      ],
-      "ranges": [
-        [
-          85,
-          99
-        ]
-      ],
-      "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
-      "level": 46,
-      "functionalCategory": "resources"
-    },
-    {
-      "id": "belt.increasedlife8_essence",
-      "category": "belt",
-      "origin": "essence",
-      "rawText": {
         "ru": "+(100—119) к максимуму здоровья"
       },
       "rawTextTemplate": {
@@ -10637,6 +11189,45 @@
         [
           100,
           119
+        ]
+      ],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 46,
+      "functionalCategory": "resources"
+    },
+    {
+      "id": "belt.increasedlife8_essence",
+      "category": "belt",
+      "origin": "essence",
+      "rawText": {
+        "ru": "+(120—139) к максимуму здоровья"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к максимуму здоровья"
+      },
+      "regex": {
+        "ru": "максимуму здоровья"
+      },
+      "familyKey": {
+        "ru": "+# к максимуму здоровья"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "life"
+      ],
+      "ranges": [
+        [
+          120,
+          139
         ]
       ],
       "values": [],
@@ -11936,45 +12527,6 @@
       "functionalCategory": "runes-barrier"
     },
     {
-      "id": "belt.alloyflaskchargespersecond1_essence",
-      "category": "belt",
-      "origin": "essence",
-      "rawText": {
-        "ru": "Флаконы получают зарядов в секунду: (0.75—1)"
-      },
-      "rawTextTemplate": {
-        "ru": "Флаконы получают зарядов в секунду: ##"
-      },
-      "regex": {
-        "ru": "0.75—"
-      },
-      "familyKey": {
-        "ru": "Флаконы получают зарядов в секунду: #"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [],
-      "ranges": [
-        [
-          0.75,
-          1
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        28
-      ],
-      "level": 45,
-      "functionalCategory": "flasks"
-    },
-    {
       "id": "belt.alloyeffectofresistancemods1_essence",
       "category": "belt",
       "origin": "essence",
@@ -12285,14 +12837,28 @@
       "weight": 11,
       "count": 5
     },
-    "belt.normal_111:belt.normal_112:belt.normal_113:belt.normal_114:belt.normal_115:belt.normal_116": {
+    "belt.normal_111:belt.normal_112:belt.normal_113:belt.normal_114:belt.normal_115": {
       "ids": [
         "belt.normal_111",
         "belt.normal_112",
         "belt.normal_113",
         "belt.normal_114",
-        "belt.normal_115",
-        "belt.normal_116"
+        "belt.normal_115"
+      ],
+      "regex": {
+        "ru": "0.3—0"
+      },
+      "weight": 5,
+      "count": 5
+    },
+    "belt.normal_116:belt.normal_117:belt.normal_118:belt.normal_119:belt.normal_120:belt.normal_121": {
+      "ids": [
+        "belt.normal_116",
+        "belt.normal_117",
+        "belt.normal_118",
+        "belt.normal_119",
+        "belt.normal_120",
+        "belt.normal_121"
       ],
       "regex": {
         "ru": "получаемых зарядов фла"
@@ -12300,14 +12866,14 @@
       "weight": 22,
       "count": 6
     },
-    "belt.normal_117:belt.normal_118:belt.normal_119:belt.normal_120:belt.normal_121:belt.normal_122": {
+    "belt.normal_122:belt.normal_123:belt.normal_124:belt.normal_125:belt.normal_126:belt.normal_127": {
       "ids": [
-        "belt.normal_117",
-        "belt.normal_118",
-        "belt.normal_119",
-        "belt.normal_120",
-        "belt.normal_121",
-        "belt.normal_122"
+        "belt.normal_122",
+        "belt.normal_123",
+        "belt.normal_124",
+        "belt.normal_125",
+        "belt.normal_126",
+        "belt.normal_127"
       ],
       "regex": {
         "ru": "количества зарядов фла"
@@ -12315,14 +12881,14 @@
       "weight": 22,
       "count": 6
     },
-    "belt.normal_123:belt.normal_124:belt.normal_125:belt.normal_126:belt.normal_127:belt.normal_128": {
+    "belt.normal_128:belt.normal_129:belt.normal_130:belt.normal_131:belt.normal_132:belt.normal_133": {
       "ids": [
-        "belt.normal_123",
-        "belt.normal_124",
-        "belt.normal_125",
-        "belt.normal_126",
-        "belt.normal_127",
-        "belt.normal_128"
+        "belt.normal_128",
+        "belt.normal_129",
+        "belt.normal_130",
+        "belt.normal_131",
+        "belt.normal_132",
+        "belt.normal_133"
       ],
       "regex": {
         "ru": "получаемых зарядов обе"
@@ -12330,14 +12896,14 @@
       "weight": 22,
       "count": 6
     },
-    "belt.normal_129:belt.normal_130:belt.normal_131:belt.normal_132:belt.normal_133:belt.normal_134": {
+    "belt.normal_134:belt.normal_135:belt.normal_136:belt.normal_137:belt.normal_138:belt.normal_139": {
       "ids": [
-        "belt.normal_129",
-        "belt.normal_130",
-        "belt.normal_131",
-        "belt.normal_132",
-        "belt.normal_133",
-        "belt.normal_134"
+        "belt.normal_134",
+        "belt.normal_135",
+        "belt.normal_136",
+        "belt.normal_137",
+        "belt.normal_138",
+        "belt.normal_139"
       ],
       "regex": {
         "ru": "используемых зарядов обе"
@@ -12345,10 +12911,46 @@
       "weight": 24,
       "count": 6
     },
-    "belt.desecrated_19_desecrated:belt.desecrated_3_desecrated": {
+    "belt.normal_140:belt.normal_141:belt.normal_142": {
+      "ids": [
+        "belt.normal_140",
+        "belt.normal_141",
+        "belt.normal_142"
+      ],
+      "regex": {
+        "ru": "Гор"
+      },
+      "weight": 3,
+      "count": 3
+    },
+    "belt.normal_143:belt.normal_144:belt.normal_145": {
+      "ids": [
+        "belt.normal_143",
+        "belt.normal_144",
+        "belt.normal_145"
+      ],
+      "regex": {
+        "ru": "замо"
+      },
+      "weight": 4,
+      "count": 3
+    },
+    "belt.normal_146:belt.normal_147:belt.normal_148": {
+      "ids": [
+        "belt.normal_146",
+        "belt.normal_147",
+        "belt.normal_148"
+      ],
+      "regex": {
+        "ru": "шок"
+      },
+      "weight": 3,
+      "count": 3
+    },
+    "belt.desecrated_19_desecrated:belt.desecrated_5_desecrated": {
       "ids": [
         "belt.desecrated_19_desecrated",
-        "belt.desecrated_3_desecrated"
+        "belt.desecrated_5_desecrated"
       ],
       "regex": {
         "ru": "их исп"
@@ -12356,7 +12958,7 @@
       "weight": 6,
       "count": 2
     },
-    "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_10_desecrated": {
+    "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated": {
       "ids": [
         "belt.breach_caster_10_breachborn",
         "belt.breach_caster_11_breachborn",
@@ -12364,7 +12966,7 @@
         "belt.breach_caster_13_breachborn",
         "belt.breach_caster_14_breachborn",
         "belt.breach_caster_15_breachborn",
-        "belt.desecrated_10_desecrated"
+        "belt.desecrated_13_desecrated"
       ],
       "regex": {
         "ru": "регенерации ман"
@@ -12599,7 +13201,7 @@
       "weight": 3,
       "count": 2
     },
-    "belt.breach_caster_22_breachborn:belt.breach_caster_23_breachborn:belt.breach_caster_24_breachborn:belt.breach_caster_25_breachborn:belt.breach_minion_4_breachborn:belt.breach_minion_5_breachborn:belt.breach_minion_6_breachborn:belt.breach_minion_7_breachborn:belt.breach_minion_8_breachborn:belt.breach_minion_9_breachborn:belt.corrupted_0_corrupted:belt.desecrated_1_desecrated:belt.desecrated_20_desecrated:belt.essencefirerecouplife1_essence:belt.increasedlife3_essence:belt.increasedlife7_essence:belt.increasedlife8_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48": {
+    "belt.breach_caster_22_breachborn:belt.breach_caster_23_breachborn:belt.breach_caster_24_breachborn:belt.breach_caster_25_breachborn:belt.breach_minion_4_breachborn:belt.breach_minion_5_breachborn:belt.breach_minion_6_breachborn:belt.breach_minion_7_breachborn:belt.breach_minion_8_breachborn:belt.breach_minion_9_breachborn:belt.corrupted_0_corrupted:belt.desecrated_18_desecrated:belt.desecrated_1_desecrated:belt.essencefirerecouplife1_essence:belt.increasedlife3_essence:belt.increasedlife7_essence:belt.increasedlife8_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48": {
       "ids": [
         "belt.breach_caster_22_breachborn",
         "belt.breach_caster_23_breachborn",
@@ -12612,8 +13214,8 @@
         "belt.breach_minion_8_breachborn",
         "belt.breach_minion_9_breachborn",
         "belt.corrupted_0_corrupted",
+        "belt.desecrated_18_desecrated",
         "belt.desecrated_1_desecrated",
-        "belt.desecrated_20_desecrated",
         "belt.essencefirerecouplife1_essence",
         "belt.increasedlife3_essence",
         "belt.increasedlife7_essence",
@@ -12635,7 +13237,7 @@
       "weight": 124,
       "count": 27
     },
-    "belt.breach_caster_16_breachborn:belt.breach_caster_17_breachborn:belt.breach_caster_18_breachborn:belt.breach_caster_19_breachborn:belt.breach_caster_20_breachborn:belt.breach_caster_21_breachborn:belt.breach_caster_31_breachborn:belt.breach_caster_32_breachborn:belt.breach_caster_33_breachborn:belt.breach_caster_34_breachborn:belt.normal_100:belt.normal_101:belt.normal_102:belt.normal_103:belt.normal_104:belt.normal_105:belt.normal_111:belt.normal_112:belt.normal_113:belt.normal_114:belt.normal_115:belt.normal_116:belt.normal_117:belt.normal_118:belt.normal_119:belt.normal_120:belt.normal_121:belt.normal_122:belt.normal_94:belt.normal_95:belt.normal_96:belt.normal_97:belt.normal_98:belt.normal_99": {
+    "belt.breach_caster_16_breachborn:belt.breach_caster_17_breachborn:belt.breach_caster_18_breachborn:belt.breach_caster_19_breachborn:belt.breach_caster_20_breachborn:belt.breach_caster_21_breachborn:belt.breach_caster_31_breachborn:belt.breach_caster_32_breachborn:belt.breach_caster_33_breachborn:belt.breach_caster_34_breachborn:belt.normal_100:belt.normal_101:belt.normal_102:belt.normal_103:belt.normal_104:belt.normal_105:belt.normal_116:belt.normal_117:belt.normal_118:belt.normal_119:belt.normal_120:belt.normal_121:belt.normal_122:belt.normal_123:belt.normal_124:belt.normal_125:belt.normal_126:belt.normal_127:belt.normal_94:belt.normal_95:belt.normal_96:belt.normal_97:belt.normal_98:belt.normal_99": {
       "ids": [
         "belt.breach_caster_16_breachborn",
         "belt.breach_caster_17_breachborn",
@@ -12653,11 +13255,6 @@
         "belt.normal_103",
         "belt.normal_104",
         "belt.normal_105",
-        "belt.normal_111",
-        "belt.normal_112",
-        "belt.normal_113",
-        "belt.normal_114",
-        "belt.normal_115",
         "belt.normal_116",
         "belt.normal_117",
         "belt.normal_118",
@@ -12665,6 +13262,11 @@
         "belt.normal_120",
         "belt.normal_121",
         "belt.normal_122",
+        "belt.normal_123",
+        "belt.normal_124",
+        "belt.normal_125",
+        "belt.normal_126",
+        "belt.normal_127",
         "belt.normal_94",
         "belt.normal_95",
         "belt.normal_96",
@@ -12721,11 +13323,11 @@
       "weight": 86,
       "count": 34
     },
-    "belt.corrupted_11_corrupted:belt.desecrated_12_desecrated:belt.desecrated_8_desecrated:belt.dexterity2_essence:belt.dexterity4_essence:belt.dexterity6_essence:belt.intelligence2_essence:belt.intelligence4_essence:belt.intelligence6_essence:belt.strength2_essence:belt.strength4_essence:belt.strength6_essence": {
+    "belt.corrupted_11_corrupted:belt.desecrated_11_desecrated:belt.desecrated_9_desecrated:belt.dexterity2_essence:belt.dexterity4_essence:belt.dexterity6_essence:belt.intelligence2_essence:belt.intelligence4_essence:belt.intelligence6_essence:belt.strength2_essence:belt.strength4_essence:belt.strength6_essence": {
       "ids": [
         "belt.corrupted_11_corrupted",
-        "belt.desecrated_12_desecrated",
-        "belt.desecrated_8_desecrated",
+        "belt.desecrated_11_desecrated",
+        "belt.desecrated_9_desecrated",
         "belt.dexterity2_essence",
         "belt.dexterity4_essence",
         "belt.dexterity6_essence",
@@ -12809,20 +13411,20 @@
       "weight": 67,
       "count": 11
     },
-    "belt.normal_123:belt.normal_124:belt.normal_125:belt.normal_126:belt.normal_127:belt.normal_128:belt.normal_129:belt.normal_130:belt.normal_131:belt.normal_132:belt.normal_133:belt.normal_134": {
+    "belt.normal_128:belt.normal_129:belt.normal_130:belt.normal_131:belt.normal_132:belt.normal_133:belt.normal_134:belt.normal_135:belt.normal_136:belt.normal_137:belt.normal_138:belt.normal_139": {
       "ids": [
-        "belt.normal_123",
-        "belt.normal_124",
-        "belt.normal_125",
-        "belt.normal_126",
-        "belt.normal_127",
         "belt.normal_128",
         "belt.normal_129",
         "belt.normal_130",
         "belt.normal_131",
         "belt.normal_132",
         "belt.normal_133",
-        "belt.normal_134"
+        "belt.normal_134",
+        "belt.normal_135",
+        "belt.normal_136",
+        "belt.normal_137",
+        "belt.normal_138",
+        "belt.normal_139"
       ],
       "regex": {
         "ru": "получа.*емых зарядов оберегов|использу.*емых зарядов оберегов"
@@ -12830,20 +13432,20 @@
       "weight": 61,
       "count": 12
     },
-    "belt.normal_111:belt.normal_112:belt.normal_113:belt.normal_114:belt.normal_115:belt.normal_116:belt.normal_123:belt.normal_124:belt.normal_125:belt.normal_126:belt.normal_127:belt.normal_128": {
+    "belt.normal_116:belt.normal_117:belt.normal_118:belt.normal_119:belt.normal_120:belt.normal_121:belt.normal_128:belt.normal_129:belt.normal_130:belt.normal_131:belt.normal_132:belt.normal_133": {
       "ids": [
-        "belt.normal_111",
-        "belt.normal_112",
-        "belt.normal_113",
-        "belt.normal_114",
-        "belt.normal_115",
         "belt.normal_116",
-        "belt.normal_123",
-        "belt.normal_124",
-        "belt.normal_125",
-        "belt.normal_126",
-        "belt.normal_127",
-        "belt.normal_128"
+        "belt.normal_117",
+        "belt.normal_118",
+        "belt.normal_119",
+        "belt.normal_120",
+        "belt.normal_121",
+        "belt.normal_128",
+        "belt.normal_129",
+        "belt.normal_130",
+        "belt.normal_131",
+        "belt.normal_132",
+        "belt.normal_133"
       ],
       "regex": {
         "ru": "получаемых зарядов.*флакона|получаемых зарядов.*оберегов"
@@ -12873,14 +13475,14 @@
       "weight": 55,
       "count": 13
     },
-    "belt.chaosresist1_essence:belt.chaosresist2_essence:belt.chaosresist4_essence:belt.desecrated_11_desecrated:belt.desecrated_17_desecrated:belt.desecrated_9_desecrated:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
+    "belt.chaosresist1_essence:belt.chaosresist2_essence:belt.chaosresist4_essence:belt.desecrated_10_desecrated:belt.desecrated_14_desecrated:belt.desecrated_6_desecrated:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
       "ids": [
         "belt.chaosresist1_essence",
         "belt.chaosresist2_essence",
         "belt.chaosresist4_essence",
-        "belt.desecrated_11_desecrated",
-        "belt.desecrated_17_desecrated",
-        "belt.desecrated_9_desecrated",
+        "belt.desecrated_10_desecrated",
+        "belt.desecrated_14_desecrated",
+        "belt.desecrated_6_desecrated",
         "belt.normal_33",
         "belt.normal_34",
         "belt.normal_35",
@@ -12894,11 +13496,11 @@
       "weight": 66,
       "count": 12
     },
-    "belt.desecrated_11_desecrated:belt.desecrated_17_desecrated:belt.desecrated_9_desecrated": {
+    "belt.desecrated_10_desecrated:belt.desecrated_14_desecrated:belt.desecrated_6_desecrated": {
       "ids": [
-        "belt.desecrated_11_desecrated",
-        "belt.desecrated_17_desecrated",
-        "belt.desecrated_9_desecrated"
+        "belt.desecrated_10_desecrated",
+        "belt.desecrated_14_desecrated",
+        "belt.desecrated_6_desecrated"
       ],
       "regex": {
         "ru": "огню.*и хаосу|холоду.*и хаосу|молнии.*и хаосу"
@@ -12906,11 +13508,11 @@
       "weight": 45,
       "count": 3
     },
-    "belt.desecrated_13_desecrated:belt.desecrated_16_desecrated:belt.desecrated_6_desecrated": {
+    "belt.desecrated_12_desecrated:belt.desecrated_16_desecrated:belt.desecrated_7_desecrated": {
       "ids": [
-        "belt.desecrated_13_desecrated",
+        "belt.desecrated_12_desecrated",
         "belt.desecrated_16_desecrated",
-        "belt.desecrated_6_desecrated"
+        "belt.desecrated_7_desecrated"
       ],
       "regex": {
         "ru": "поджога.*на вас|кровотечения.*на вас|отравления.*на вас"
@@ -12918,7 +13520,7 @@
       "weight": 55,
       "count": 3
     },
-    "belt.alloyrunicwardrechargerate1_essence:belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_10_desecrated": {
+    "belt.alloyrunicwardrechargerate1_essence:belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated": {
       "ids": [
         "belt.alloyrunicwardrechargerate1_essence",
         "belt.breach_caster_10_breachborn",
@@ -12927,7 +13529,7 @@
         "belt.breach_caster_13_breachborn",
         "belt.breach_caster_14_breachborn",
         "belt.breach_caster_15_breachborn",
-        "belt.desecrated_10_desecrated"
+        "belt.desecrated_13_desecrated"
       ],
       "regex": {
         "ru": "регенерации.*маны|регенерации.*рунического барьера"
@@ -12935,9 +13537,9 @@
       "weight": 50,
       "count": 8
     },
-    "belt.desecrated_13_desecrated:belt.desecrated_16_desecrated": {
+    "belt.desecrated_12_desecrated:belt.desecrated_16_desecrated": {
       "ids": [
-        "belt.desecrated_13_desecrated",
+        "belt.desecrated_12_desecrated",
         "belt.desecrated_16_desecrated"
       ],
       "regex": {
@@ -13001,9 +13603,9 @@
       "weight": 37,
       "count": 11
     },
-    "belt.desecrated_7_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
+    "belt.desecrated_8_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
       "ids": [
-        "belt.desecrated_7_desecrated",
+        "belt.desecrated_8_desecrated",
         "belt.normal_78",
         "belt.normal_79",
         "belt.normal_80",
@@ -13018,10 +13620,25 @@
       "weight": 33,
       "count": 8
     },
-    "belt.corrupted_10_corrupted:belt.desecrated_14_desecrated": {
+    "belt.corrupted_10_corrupted:belt.corrupted_8_corrupted:belt.desecrated_17_desecrated:belt.normal_140:belt.normal_141:belt.normal_142": {
       "ids": [
         "belt.corrupted_10_corrupted",
-        "belt.desecrated_14_desecrated"
+        "belt.corrupted_8_corrupted",
+        "belt.desecrated_17_desecrated",
+        "belt.normal_140",
+        "belt.normal_141",
+        "belt.normal_142"
+      ],
+      "regex": {
+        "ru": "Горюче.*сти|выносливо.*сти|к ловко.*сти|и ловко.*сти"
+      },
+      "weight": 52,
+      "count": 6
+    },
+    "belt.corrupted_10_corrupted:belt.desecrated_17_desecrated": {
+      "ids": [
+        "belt.corrupted_10_corrupted",
+        "belt.desecrated_17_desecrated"
       ],
       "regex": {
         "ru": "к.*ловкости|и.*ловкости"
@@ -13069,11 +13686,11 @@
       "weight": 39,
       "count": 6
     },
-    "belt.corrupted_10_corrupted:belt.corrupted_8_corrupted:belt.desecrated_14_desecrated": {
+    "belt.corrupted_10_corrupted:belt.corrupted_8_corrupted:belt.desecrated_17_desecrated": {
       "ids": [
         "belt.corrupted_10_corrupted",
         "belt.corrupted_8_corrupted",
-        "belt.desecrated_14_desecrated"
+        "belt.desecrated_17_desecrated"
       ],
       "regex": {
         "ru": "вынослив.*ости|к ловк.*ости|и ловк.*ости"
@@ -13081,7 +13698,7 @@
       "weight": 40,
       "count": 3
     },
-    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.desecrated_7_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
+    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.desecrated_8_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
       "ids": [
         "belt.breach_minion_14_breachborn",
         "belt.breach_minion_15_breachborn",
@@ -13089,7 +13706,7 @@
         "belt.breach_minion_17_breachborn",
         "belt.breach_minion_18_breachborn",
         "belt.breach_minion_19_breachborn",
-        "belt.desecrated_7_desecrated",
+        "belt.desecrated_8_desecrated",
         "belt.normal_78",
         "belt.normal_79",
         "belt.normal_80",
@@ -13104,10 +13721,10 @@
       "weight": 56,
       "count": 14
     },
-    "belt.corrupted_1_corrupted:belt.desecrated_4_desecrated": {
+    "belt.corrupted_1_corrupted:belt.desecrated_3_desecrated": {
       "ids": [
         "belt.corrupted_1_corrupted",
-        "belt.desecrated_4_desecrated"
+        "belt.desecrated_3_desecrated"
       ],
       "regex": {
         "ru": "повышени.*е брони|вид.*е брони"
@@ -13115,11 +13732,11 @@
       "weight": 30,
       "count": 2
     },
-    "belt.corrupted_6_corrupted:belt.desecrated_19_desecrated:belt.desecrated_3_desecrated:belt.essencecorruptfortwoenchantments1_essence:belt.lightningresist2_essence:belt.lightningresist4_essence:belt.lightningresist6_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32": {
+    "belt.corrupted_6_corrupted:belt.desecrated_19_desecrated:belt.desecrated_5_desecrated:belt.essencecorruptfortwoenchantments1_essence:belt.lightningresist2_essence:belt.lightningresist4_essence:belt.lightningresist6_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32": {
       "ids": [
         "belt.corrupted_6_corrupted",
         "belt.desecrated_19_desecrated",
-        "belt.desecrated_3_desecrated",
+        "belt.desecrated_5_desecrated",
         "belt.essencecorruptfortwoenchantments1_essence",
         "belt.lightningresist2_essence",
         "belt.lightningresist4_essence",
@@ -13139,9 +13756,9 @@
       "weight": 49,
       "count": 15
     },
-    "belt.desecrated_4_desecrated:belt.essencefirerecouplife1_essence": {
+    "belt.desecrated_3_desecrated:belt.essencefirerecouplife1_essence": {
       "ids": [
-        "belt.desecrated_4_desecrated",
+        "belt.desecrated_3_desecrated",
         "belt.essencefirerecouplife1_essence"
       ],
       "regex": {
@@ -13150,7 +13767,7 @@
       "weight": 26,
       "count": 2
     },
-    "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_10_desecrated:belt.increasedmana3_essence:belt.increasedmana6_essence:belt.increasedmana7_essence:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
+    "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated:belt.increasedmana3_essence:belt.increasedmana6_essence:belt.increasedmana7_essence:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
       "ids": [
         "belt.breach_caster_10_breachborn",
         "belt.breach_caster_11_breachborn",
@@ -13158,7 +13775,7 @@
         "belt.breach_caster_13_breachborn",
         "belt.breach_caster_14_breachborn",
         "belt.breach_caster_15_breachborn",
-        "belt.desecrated_10_desecrated",
+        "belt.desecrated_13_desecrated",
         "belt.increasedmana3_essence",
         "belt.increasedmana6_essence",
         "belt.increasedmana7_essence",
@@ -13178,10 +13795,10 @@
       "weight": 33,
       "count": 19
     },
-    "belt.desecrated_18_desecrated:belt.desecrated_5_desecrated": {
+    "belt.desecrated_20_desecrated:belt.desecrated_4_desecrated": {
       "ids": [
-        "belt.desecrated_18_desecrated",
-        "belt.desecrated_5_desecrated"
+        "belt.desecrated_20_desecrated",
+        "belt.desecrated_4_desecrated"
       ],
       "regex": {
         "ru": "оны.*м|оны.*з"
@@ -13253,14 +13870,36 @@
       "weight": 31,
       "count": 22
     },
-    "belt.breach_minion_28_breachborn:belt.breach_minion_29_breachborn:belt.breach_minion_30_breachborn:belt.breach_minion_31_breachborn:belt.breach_minion_32_breachborn:belt.desecrated_6_desecrated": {
+    "belt.normal_111:belt.normal_112": {
+      "ids": [
+        "belt.normal_111",
+        "belt.normal_112"
+      ],
+      "regex": {
+        "ru": "0.3.*—0|0.3.*7—"
+      },
+      "weight": 15,
+      "count": 2
+    },
+    "belt.normal_114:belt.normal_115": {
+      "ids": [
+        "belt.normal_114",
+        "belt.normal_115"
+      ],
+      "regex": {
+        "ru": "0.5.*—0|0.5.*7—"
+      },
+      "weight": 15,
+      "count": 2
+    },
+    "belt.breach_minion_28_breachborn:belt.breach_minion_29_breachborn:belt.breach_minion_30_breachborn:belt.breach_minion_31_breachborn:belt.breach_minion_32_breachborn:belt.desecrated_7_desecrated": {
       "ids": [
         "belt.breach_minion_28_breachborn",
         "belt.breach_minion_29_breachborn",
         "belt.breach_minion_30_breachborn",
         "belt.breach_minion_31_breachborn",
         "belt.breach_minion_32_breachborn",
-        "belt.desecrated_6_desecrated"
+        "belt.desecrated_7_desecrated"
       ],
       "regex": {
         "ru": "под.*жога на вас|под.*ношений"
@@ -13269,5 +13908,5 @@
       "count": 6
     }
   },
-  "sourceHash": "b007c0388e85b8b8"
+  "sourceHash": "a989468a6bc50cb4"
 }

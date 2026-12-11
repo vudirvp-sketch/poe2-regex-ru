@@ -1,14 +1,14 @@
 {
-  "version": "2026-12-07T18:38:59.901Z",
+  "version": "2026-12-11T18:33:10.066Z",
   "category": "jewel",
   "source": "poe2db.tw",
   "tokens": [
     {
-      "id": "jewel.mod_665j7w",
+      "id": "jewel.mod_l8yso7",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% повышение глобальной меткости"
+        "ru": "(6—9)% повышение глобальной меткости"
       },
       "rawTextTemplate": {
         "ru": "##% повышение глобальной меткости"
@@ -39,26 +39,26 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        13,
-        30
+        12,
+        29
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "other"
     },
     {
-      "id": "jewel.mod_l1y0fl",
+      "id": "jewel.mod_wxd2yz",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение силы накладываемых вами состояний"
+        "ru": "(8—12)% увеличение силы накладываемых вами состояний"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение силы накладываемых вами состояний"
@@ -90,8 +90,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -153,18 +153,19 @@
           "Приспеш",
           "проклятий",
           "умений",
-          "присутствия"
+          "присутствия",
+          "песчаных"
         ]
       },
       "jewelType": "shared",
       "functionalCategory": "area-duration"
     },
     {
-      "id": "jewel.mod_is2jx9",
+      "id": "jewel.mod_twlvh2",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение брони"
+        "ru": "(12—18)% повышение брони"
       },
       "rawTextTemplate": {
         "ru": "##% повышение брони"
@@ -195,8 +196,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -209,11 +210,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_y5kxwn",
+      "id": "jewel.mod_ob1ev3",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение количества разрушаемой брони"
+        "ru": "(8—12)% увеличение количества разрушаемой брони"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение количества разрушаемой брони"
@@ -242,8 +243,8 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -257,11 +258,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_4mokx7",
+      "id": "jewel.mod_987qs1",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона от атак"
+        "ru": "(8—12)% увеличение урона от атак"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от атак"
@@ -293,8 +294,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -307,11 +308,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_764thg",
+      "id": "jewel.mod_rvt5l0",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(3—7)% увеличение силы умений аур"
+        "ru": "(4—6)% увеличение силы умений аур"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение силы умений аур"
@@ -342,8 +343,8 @@
       ],
       "ranges": [
         [
-          3,
-          7
+          4,
+          6
         ]
       ],
       "values": [],
@@ -357,11 +358,11 @@
       "functionalCategory": "buff-skills"
     },
     {
-      "id": "jewel.mod_r2zyq",
+      "id": "jewel.mod_9t2d4",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона топорами"
+        "ru": "(8—12)% увеличение урона топорами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона топорами"
@@ -393,8 +394,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -407,11 +408,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_d5haza",
+      "id": "jewel.mod_ixxcly",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(3—7)% шанс наложить кровотечение при нанесении удара"
+        "ru": "(4—6)% шанс наложить кровотечение при нанесении удара"
       },
       "rawTextTemplate": {
         "ru": "##% шанс наложить кровотечение при нанесении удара"
@@ -443,8 +444,8 @@
       ],
       "ranges": [
         [
-          3,
-          7
+          4,
+          6
         ]
       ],
       "values": [],
@@ -460,11 +461,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_ec1qa7",
+      "id": "jewel.mod_z5pw3i",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% усиление эффекта ослепления"
+        "ru": "(6—9)% усиление эффекта ослепления"
       },
       "rawTextTemplate": {
         "ru": "##% усиление эффекта ослепления"
@@ -493,27 +494,27 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        12,
-        28,
-        31
+        11,
+        27,
+        30
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_s63yui",
+      "id": "jewel.mod_yjt7ca",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(3—7)% увеличение шанса блока"
+        "ru": "(4—6)% увеличение шанса блока"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение шанса блока"
@@ -542,8 +543,8 @@
       "tags": [],
       "ranges": [
         [
-          3,
-          7
+          4,
+          6
         ]
       ],
       "values": [],
@@ -556,11 +557,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_b6rfxs",
+      "id": "jewel.mod_a2ocyx",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение урона от ударов по редким и уникальным врагам"
+        "ru": "(12—18)% увеличение урона от ударов по редким и уникальным врагам"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от ударов по редким и уникальным врагам"
@@ -591,8 +592,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -606,11 +607,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_mn6kp5",
+      "id": "jewel.mod_n4giar",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% повышение меткости луками"
+        "ru": "(8—12)% повышение меткости луками"
       },
       "rawTextTemplate": {
         "ru": "##% повышение меткости луками"
@@ -641,8 +642,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -656,11 +657,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_pk8bwh",
+      "id": "jewel.mod_60bm0q",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона луками"
+        "ru": "(9—12)% увеличение урона луками"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона луками"
@@ -692,8 +693,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -706,11 +707,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_r274re",
+      "id": "jewel.mod_ur6nmp",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение урона, пока у вас активен оберег"
+        "ru": "(12—18)% увеличение урона, пока у вас активен оберег"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона, пока у вас активен оберег"
@@ -742,8 +743,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -758,11 +759,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_5fpldd",
+      "id": "jewel.mod_62i8fh",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(7—13)% увеличение урона хаосом"
+        "ru": "(8—12)% увеличение урона хаосом"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона хаосом"
@@ -794,8 +795,8 @@
       ],
       "ranges": [
         [
-          7,
-          13
+          8,
+          12
         ]
       ],
       "values": [],
@@ -808,11 +809,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_sxudmh",
+      "id": "jewel.mod_e2ag0j",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона от холода"
+        "ru": "(8—12)% увеличение урона от холода"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от холода"
@@ -845,8 +846,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -859,11 +860,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_5rcjkz",
+      "id": "jewel.mod_wu83yy",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Урон пробивает (5—10)% сопротивления холоду"
+        "ru": "Урон пробивает (6—9)% сопротивления холоду"
       },
       "rawTextTemplate": {
         "ru": "Урон пробивает ##% сопротивления холоду"
@@ -896,25 +897,25 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        32
+        31
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "penetration"
     },
     {
-      "id": "jewel.mod_bgyeco",
+      "id": "jewel.mod_z6ou67",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение урона, если вы недавно поглотили труп"
+        "ru": "(12—18)% увеличение урона, если вы недавно поглотили труп"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона, если вы недавно поглотили труп"
@@ -945,8 +946,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -960,11 +961,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_j05iep",
+      "id": "jewel.mod_1rdd5i",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение силы наносящих урон состояний, накладываемых вашими критическими ударами"
+        "ru": "(12—18)% увеличение силы наносящих урон состояний, накладываемых вашими критическими ударами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение силы наносящих урон состояний, накладываемых вашими критическими ударами"
@@ -997,8 +998,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -1012,11 +1013,11 @@
       "functionalCategory": "crit"
     },
     {
-      "id": "jewel.mod_svvmjl",
+      "id": "jewel.mod_j16mhk",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона самострелами"
+        "ru": "(9—12)% увеличение урона самострелами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона самострелами"
@@ -1048,8 +1049,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -1164,11 +1165,11 @@
       "functionalCategory": "buff-skills"
     },
     {
-      "id": "jewel.mod_2f8r6l",
+      "id": "jewel.mod_mr4pok",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона кинжалами"
+        "ru": "(9—12)% увеличение урона кинжалами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона кинжалами"
@@ -1200,8 +1201,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -1214,11 +1215,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_9ve7qk",
+      "id": "jewel.mod_9r7uie",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение урона по врагам с полностью разрушенной бронёй"
+        "ru": "(16—24)% увеличение урона по врагам с полностью разрушенной бронёй"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона по врагам с полностью разрушенной бронёй"
@@ -1249,8 +1250,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -1264,11 +1265,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_kzpdi6",
+      "id": "jewel.mod_z5uqv0",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона от стихий"
+        "ru": "(8—12)% увеличение урона от стихий"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от стихий"
@@ -1303,8 +1304,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -1317,11 +1318,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_semlex",
+      "id": "jewel.mod_9rjycw",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Улучшенные атаки наносят увеличенный на (10—20)% урон"
+        "ru": "Улучшенные атаки наносят увеличенный на (12—18)% урон"
       },
       "rawTextTemplate": {
         "ru": "Улучшенные атаки наносят увеличенный на ##% урон"
@@ -1353,8 +1354,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -1368,11 +1369,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_fsam8f",
+      "id": "jewel.mod_u9outk",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение максимума энергетического щита"
+        "ru": "(12—18)% увеличение максимума энергетического щита"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение максимума энергетического щита"
@@ -1403,8 +1404,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -1472,11 +1473,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_4gpaq4",
+      "id": "jewel.mod_oyqdz9",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение скорости перезарядки энергетического щита"
+        "ru": "(12—18)% повышение скорости перезарядки энергетического щита"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости перезарядки энергетического щита"
@@ -1507,8 +1508,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -1525,11 +1526,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_ank8rj",
+      "id": "jewel.mod_htxs1m",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение уклонения"
+        "ru": "(12—18)% увеличение уклонения"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение уклонения"
@@ -1560,8 +1561,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -1575,11 +1576,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_d6tyom",
+      "id": "jewel.mod_hsd4jg",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона от огня"
+        "ru": "(8—12)% увеличение урона от огня"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от огня"
@@ -1612,8 +1613,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -1626,11 +1627,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_hpfzjc",
+      "id": "jewel.mod_ime0db",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Урон пробивает (5—10)% сопротивления огню"
+        "ru": "Урон пробивает (6—9)% сопротивления огню"
       },
       "rawTextTemplate": {
         "ru": "Урон пробивает ##% сопротивления огню"
@@ -1663,25 +1664,25 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        32
+        31
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "penetration"
     },
     {
-      "id": "jewel.mod_uij56f",
+      "id": "jewel.mod_k6oyaq",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона кистенями"
+        "ru": "(9—12)% увеличение урона кистенями"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона кистенями"
@@ -1713,8 +1714,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -1728,11 +1729,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_fpwy7g",
+      "id": "jewel.mod_tkfv17",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(30—50)% увеличение энергетического щита от фокуса в руках"
+        "ru": "(32—48)% увеличение энергетического щита от фокуса в руках"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение энергетического щита от фокуса в руках"
@@ -1763,8 +1764,8 @@
       ],
       "ranges": [
         [
-          30,
-          50
+          32,
+          48
         ]
       ],
       "values": [],
@@ -1779,11 +1780,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_w3efj5",
+      "id": "jewel.mod_9bscu9",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Умения Вестников наносят увеличенный на (15—25)% урон"
+        "ru": "Умения Вестников наносят увеличенный на (16—24)% урон"
       },
       "rawTextTemplate": {
         "ru": "Умения Вестников наносят увеличенный на ##% урон"
@@ -1814,8 +1815,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -1829,11 +1830,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_ofi3q4",
+      "id": "jewel.mod_c2ygui",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение силы поджога"
+        "ru": "(8—12)% увеличение силы поджога"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение силы поджога"
@@ -1867,8 +1868,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -1881,11 +1882,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_q7sbar",
+      "id": "jewel.mod_txrt2f",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона от молнии"
+        "ru": "(8—12)% увеличение урона от молнии"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от молнии"
@@ -1918,8 +1919,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -1932,11 +1933,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_ss8pp2",
+      "id": "jewel.mod_1pd5b3",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Урон пробивает (5—10)% сопротивления молнии"
+        "ru": "Урон пробивает (6—9)% сопротивления молнии"
       },
       "rawTextTemplate": {
         "ru": "Урон пробивает ##% сопротивления молнии"
@@ -1969,25 +1970,25 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        32
+        31
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "penetration"
     },
     {
-      "id": "jewel.mod_spdhko",
+      "id": "jewel.mod_4125c1",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона булавами"
+        "ru": "(9—12)% увеличение урона булавами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона булавами"
@@ -2019,8 +2020,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -2129,11 +2130,11 @@
       "functionalCategory": "rage-charges"
     },
     {
-      "id": "jewel.mod_7jm1s2",
+      "id": "jewel.mod_xdmlbc",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона в ближнем бою"
+        "ru": "(8—12)% увеличение урона в ближнем бою"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона в ближнем бою"
@@ -2165,8 +2166,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -2185,11 +2186,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_ewgwh2",
+      "id": "jewel.mod_hiky8x",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение меткости приспешников"
+        "ru": "(12—18)% повышение меткости приспешников"
       },
       "rawTextTemplate": {
         "ru": "##% повышение меткости приспешников"
@@ -2221,8 +2222,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -2289,7 +2290,8 @@
         "ru": [
           "умений",
           "проклятий",
-          "присутствия"
+          "присутствия",
+          "песчаных"
         ]
       },
       "jewelType": "shared",
@@ -2299,11 +2301,11 @@
       }
     },
     {
-      "id": "jewel.mod_jo4ch9",
+      "id": "jewel.mod_47n5v1",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Приспешники имеют (5—15)% увеличение урона"
+        "ru": "Приспешники имеют (8—12)% увеличение урона"
       },
       "rawTextTemplate": {
         "ru": "Приспешники имеют ##% увеличение урона"
@@ -2335,8 +2337,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -2368,11 +2370,11 @@
       }
     },
     {
-      "id": "jewel.mod_cggkw1",
+      "id": "jewel.mod_baexsp",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Приспешники имеют (5—15)% увеличение максимума здоровья"
+        "ru": "Приспешники имеют (8—12)% увеличение максимума здоровья"
       },
       "rawTextTemplate": {
         "ru": "Приспешники имеют ##% увеличение максимума здоровья"
@@ -2404,8 +2406,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -2419,18 +2421,19 @@
       "regexExclude": {
         "ru": [
           "подношений",
-          "компаньонов"
+          "компаньонов",
+          "теней"
         ]
       },
       "jewelType": "shared",
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_au7igs",
+      "id": "jewel.mod_mc3nmm",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение максимума здоровья подношений"
+        "ru": "(16—24)% увеличение максимума здоровья подношений"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение максимума здоровья подношений"
@@ -2462,8 +2465,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -2477,11 +2480,11 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_gdne1e",
+      "id": "jewel.mod_k5s8g8",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение глобального физического урона"
+        "ru": "(8—12)% увеличение глобального физического урона"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение глобального физического урона"
@@ -2513,8 +2516,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -2528,11 +2531,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_x6zrt7",
+      "id": "jewel.mod_bka7pr",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение силы накладываемого вами отравления"
+        "ru": "(8—12)% увеличение силы накладываемого вами отравления"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение силы накладываемого вами отравления"
@@ -2557,8 +2560,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -2572,11 +2575,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_90o1h0",
+      "id": "jewel.mod_8je3ve",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона снарядов"
+        "ru": "(8—12)% увеличение урона снарядов"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона снарядов"
@@ -2607,8 +2610,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -2670,11 +2673,11 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "jewel.mod_nh1y25",
+      "id": "jewel.mod_1d5ei",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона боевыми посохами"
+        "ru": "(9—12)% увеличение урона боевыми посохами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона боевыми посохами"
@@ -2706,8 +2709,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -2769,11 +2772,11 @@
       "functionalCategory": "other"
     },
     {
-      "id": "jewel.mod_6haa0h",
+      "id": "jewel.mod_1u0pq0",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(18—32)% увеличение брони, уклонения и энергетического щита от щита в руках"
+        "ru": "(20—30)% увеличение брони, уклонения и энергетического щита от щита в руках"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение брони, уклонения и энергетического щита от щита в руках"
@@ -2802,8 +2805,8 @@
       "tags": [],
       "ranges": [
         [
-          18,
-          32
+          20,
+          30
         ]
       ],
       "values": [],
@@ -2866,15 +2869,15 @@
         15
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_7f2j1",
+      "id": "jewel.mod_xc99ys",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона копьями"
+        "ru": "(9—12)% увеличение урона копьями"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона копьями"
@@ -2899,8 +2902,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -2909,15 +2912,15 @@
         14
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_ppjbmq",
+      "id": "jewel.mod_asx8xw",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение урона от чар"
+        "ru": "(8—12)% увеличение урона от чар"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от чар"
@@ -2949,8 +2952,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -2963,11 +2966,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_o3wt9e",
+      "id": "jewel.mod_8gr32c",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение силы накладываемого вами кровотечения"
+        "ru": "(8—12)% увеличение силы накладываемого вами кровотечения"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение силы накладываемого вами кровотечения"
@@ -3001,8 +3004,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -3017,11 +3020,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_kgc2ed",
+      "id": "jewel.mod_wfcim",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона мечами"
+        "ru": "(9—12)% увеличение урона мечами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона мечами"
@@ -3053,8 +3056,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -3068,11 +3071,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_np71ok",
+      "id": "jewel.mod_nbgq2d",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение урона шипами"
+        "ru": "(12—18)% увеличение урона шипами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона шипами"
@@ -3103,8 +3106,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -3117,11 +3120,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_v2r1wr",
+      "id": "jewel.mod_y53ttb",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—18)% увеличение урона тотемов"
+        "ru": "(12—16)% увеличение урона тотемов"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона тотемов"
@@ -3152,8 +3155,8 @@
       ],
       "ranges": [
         [
-          10,
-          18
+          12,
+          16
         ]
       ],
       "values": [],
@@ -3167,11 +3170,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_rldve4",
+      "id": "jewel.mod_xnkx6t",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение здоровья тотема"
+        "ru": "(12—18)% увеличение здоровья тотема"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение здоровья тотема"
@@ -3202,8 +3205,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -3217,17 +3220,17 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_1kqh44",
+      "id": "jewel.mod_7grb6r",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона от ловушек"
+        "ru": "(9—12)% увеличение урона от ловушек"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от ловушек"
       },
       "regex": {
-        "ru": "ловушек"
+        "ru": "от ловушек"
       },
       "familyKey": {
         "ru": "#% увеличение урона от ловушек"
@@ -3252,8 +3255,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -3267,11 +3270,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_fktkkd",
+      "id": "jewel.mod_gvfxy1",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Срабатывающие чары наносят увеличенный на (10—18)% урон от чар"
+        "ru": "Срабатывающие чары наносят увеличенный на (12—16)% урон от чар"
       },
       "rawTextTemplate": {
         "ru": "Срабатывающие чары наносят увеличенный на ##% урон от чар"
@@ -3303,8 +3306,8 @@
       ],
       "ranges": [
         [
-          10,
-          18
+          12,
+          16
         ]
       ],
       "values": [],
@@ -3317,11 +3320,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_85sj3k",
+      "id": "jewel.mod_1amk2x",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение урона атаками без оружия"
+        "ru": "(9—12)% увеличение урона атаками без оружия"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона атаками без оружия"
@@ -3353,8 +3356,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -3368,11 +3371,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_wditcf",
+      "id": "jewel.mod_pr6bt7",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% усиление положительного эффекта боевого клича"
+        "ru": "(8—12)% усиление положительного эффекта боевого клича"
       },
       "rawTextTemplate": {
         "ru": "##% усиление положительного эффекта боевого клича"
@@ -3394,8 +3397,8 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -3409,11 +3412,11 @@
       "functionalCategory": "buff-skills"
     },
     {
-      "id": "jewel.mod_jhgqqc",
+      "id": "jewel.mod_8yg20r",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение урона боевыми кличами"
+        "ru": "(12—18)% увеличение урона боевыми кличами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона боевыми кличами"
@@ -3444,8 +3447,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -3458,11 +3461,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_5ac7q8",
+      "id": "jewel.mod_ltedrh",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% увеличение силы истощения"
+        "ru": "(6—9)% увеличение силы истощения"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение силы истощения"
@@ -3493,26 +3496,26 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        29
+        13,
+        28
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_szkiml",
+      "id": "jewel.mod_60kfty",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение урона снарядами, если за последние восемь секунд вы наносили удар в ближнем бою"
+        "ru": "(12—18)% увеличение урона снарядами, если за последние восемь секунд вы наносили удар в ближнем бою"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона снарядами, если за последние восемь секунд вы наносили удар в ближнем бою"
@@ -3544,8 +3547,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -3558,15 +3561,15 @@
         93
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_su6el3",
+      "id": "jewel.mod_nnnd00",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение урона в ближнем бою, если за последние восемь секунд вы наносили удар снарядами атак"
+        "ru": "(12—18)% увеличение урона в ближнем бою, если за последние восемь секунд вы наносили удар снарядами атак"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона в ближнем бою, если за последние восемь секунд вы наносили удар снарядами атак"
@@ -3598,8 +3601,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -3612,15 +3615,15 @@
         67
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_s7ardq",
+      "id": "jewel.mod_pilnus",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение урона Парирования"
+        "ru": "(16—24)% увеличение урона Парирования"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона Парирования"
@@ -3651,8 +3654,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -3661,15 +3664,15 @@
         15
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_v23dqm",
+      "id": "jewel.mod_743617",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Компаньоны наносят увеличенный на (10—20)% урон"
+        "ru": "Компаньоны наносят увеличенный на (12—18)% урон"
       },
       "rawTextTemplate": {
         "ru": "Компаньоны наносят увеличенный на ##% урон"
@@ -3701,8 +3704,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -3715,11 +3718,11 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_dstpng",
+      "id": "jewel.mod_sa7y8l",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение максимума здоровья компаньонов"
+        "ru": "(12—18)% увеличение максимума здоровья компаньонов"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение максимума здоровья компаньонов"
@@ -3751,8 +3754,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -3765,11 +3768,11 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_k640km",
+      "id": "jewel.mod_b777cd",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение урона помехами"
+        "ru": "(12—18)% увеличение урона помехами"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона помехами"
@@ -3800,8 +3803,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -3815,11 +3818,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_wrtzb8",
+      "id": "jewel.mod_fgmckm",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Удары атаками с (15—25)% шансом могут наложить Разрез"
+        "ru": "Удары атаками с (16—24)% шансом могут наложить Разрез"
       },
       "rawTextTemplate": {
         "ru": "Удары атаками с ##% шансом могут наложить Разрез"
@@ -3851,8 +3854,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -3865,11 +3868,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_q0s6bs",
+      "id": "jewel.mod_9jhoi7",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение области действия умений знамён"
+        "ru": "(9—12)% увеличение области действия умений знамён"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение области действия умений знамён"
@@ -3898,8 +3901,8 @@
       "tags": [],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -3914,11 +3917,11 @@
       "functionalCategory": "area-duration"
     },
     {
-      "id": "jewel.mod_n5pvk5",
+      "id": "jewel.mod_4phdi1",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение области действия присутствия"
+        "ru": "(16—24)% увеличение области действия присутствия"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение области действия присутствия"
@@ -3949,8 +3952,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -3962,6 +3965,210 @@
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "area-duration"
+    },
+    {
+      "id": "jewel.mod_2gsoz4",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(10—15)% увеличение урона умениями нападения из засады"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение урона умениями нападения из засады"
+      },
+      "regex": {
+        "ru": "засады"
+      },
+      "familyKey": {
+        "ru": "#% увеличение урона умениями нападения из засады"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {
+          "ms": "Внезапный",
+          "fs": "Внезапная",
+          "ns": "Внезапное",
+          "mp": "Внезапные",
+          "fp": "Внезапные",
+          "np": "Внезапные"
+        }
+      },
+      "affix": "prefix",
+      "tags": [
+        "damage"
+      ],
+      "ranges": [
+        [
+          10,
+          15
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        28,
+        40
+      ],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "jewel.mod_kvckge",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(8—12)% увеличение силы прокола"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение силы прокола"
+      },
+      "regex": {
+        "ru": "прокола"
+      },
+      "familyKey": {
+        "ru": "#% увеличение силы прокола"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {
+          "ms": "Колющий",
+          "fs": "Колющая",
+          "ns": "Колющее",
+          "mp": "Колющие",
+          "fp": "Колющие",
+          "np": "Колющие"
+        }
+      },
+      "affix": "prefix",
+      "tags": [
+        "physical"
+      ],
+      "ranges": [
+        [
+          8,
+          12
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14
+      ],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "jewel.mod_wsghyl",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(6—10)% к превосходящему шансу извлечь дополнительный Прокол"
+      },
+      "rawTextTemplate": {
+        "ru": "##% к превосходящему шансу извлечь дополнительный Прокол"
+      },
+      "regex": {
+        "ru": "дополнительный Прокол"
+      },
+      "familyKey": {
+        "ru": "#% к превосходящему шансу извлечь дополнительный Прокол"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {
+          "ms": "Садистский",
+          "fs": "Садистская",
+          "ns": "Садистское",
+          "mp": "Садистские",
+          "fp": "Садистские",
+          "np": "Садистские"
+        }
+      },
+      "affix": "prefix",
+      "tags": [
+        "damage",
+        "physical"
+      ],
+      "ranges": [
+        [
+          6,
+          10
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        12,
+        21,
+        35,
+        47
+      ],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "jewel.mod_374wt2",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(10—15)% увеличение урона умениями фрагментов"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение урона умениями фрагментов"
+      },
+      "regex": {
+        "ru": "фрагментов"
+      },
+      "familyKey": {
+        "ru": "#% увеличение урона умениями фрагментов"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {
+          "ms": "Скученный",
+          "fs": "Скученная",
+          "ns": "Скученное",
+          "mp": "Скученные",
+          "fp": "Скученные",
+          "np": "Скученные"
+        }
+      },
+      "affix": "prefix",
+      "tags": [
+        "damage"
+      ],
+      "ranges": [
+        [
+          10,
+          15
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        28,
+        40
+      ],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "damage-type"
     },
     {
       "id": "jewel.mod_kqgvve",
@@ -3984,7 +4191,14 @@
       },
       "hasMultiPlaceholder": false,
       "genderForms": {
-        "ru": {}
+        "ru": {
+          "ms": "Бредовый",
+          "fs": "Бредовая",
+          "ns": "Бредовое",
+          "mp": "Бредовые",
+          "fp": "Бредовые",
+          "np": "Бредовые"
+        }
       },
       "affix": "prefix",
       "tags": [],
@@ -4024,7 +4238,14 @@
       },
       "hasMultiPlaceholder": false,
       "genderForms": {
-        "ru": {}
+        "ru": {
+          "ms": "Бредовый",
+          "fs": "Бредовая",
+          "ns": "Бредовое",
+          "mp": "Бредовые",
+          "fp": "Бредовые",
+          "np": "Бредовые"
+        }
       },
       "affix": "prefix",
       "tags": [],
@@ -4059,7 +4280,14 @@
       },
       "hasMultiPlaceholder": false,
       "genderForms": {
-        "ru": {}
+        "ru": {
+          "ms": "Бредовый",
+          "fs": "Бредовая",
+          "ns": "Бредовое",
+          "mp": "Бредовые",
+          "fp": "Бредовые",
+          "np": "Бредовые"
+        }
       },
       "affix": "prefix",
       "tags": [],
@@ -4176,11 +4404,11 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "jewel.mod_dx5767",
+      "id": "jewel.mod_orpsk7",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение шанса наложения состояний"
+        "ru": "(8—12)% увеличение шанса наложения состояний"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение шанса наложения состояний"
@@ -4204,8 +4432,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -4219,11 +4447,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_61sb7w",
+      "id": "jewel.mod_hs26y5",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение порога стихийных состояний"
+        "ru": "(12—18)% увеличение порога стихийных состояний"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение порога стихийных состояний"
@@ -4247,8 +4475,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -4261,11 +4489,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_xd7vhh",
+      "id": "jewel.mod_nqg6ke",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение длительности разрушения брони"
+        "ru": "(12—18)% увеличение длительности разрушения брони"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности разрушения брони"
@@ -4281,21 +4509,14 @@
       },
       "hasMultiPlaceholder": false,
       "genderForms": {
-        "ru": {
-          "ms": "Резонирующий",
-          "fs": "Резонирующая",
-          "ns": "Резонирующее",
-          "mp": "Резонирующие",
-          "fp": "Резонирующие",
-          "np": "Резонирующие"
-        }
+        "ru": {}
       },
       "affix": "suffix",
       "tags": [],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -4310,11 +4531,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_b0xymi",
+      "id": "jewel.mod_2nb00t",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% повышение шанса критического удара атаками"
+        "ru": "(9—12)% повышение шанса критического удара атаками"
       },
       "rawTextTemplate": {
         "ru": "##% повышение шанса критического удара атаками"
@@ -4339,8 +4560,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -4354,11 +4575,11 @@
       "functionalCategory": "crit"
     },
     {
-      "id": "jewel.mod_1si702",
+      "id": "jewel.mod_3bu82z",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "+(10—20)% к бонусу критического урона для урона атаками"
+        "ru": "+(12—18)% к бонусу критического урона для урона атаками"
       },
       "rawTextTemplate": {
         "ru": "+##% к бонусу критического урона для урона атаками"
@@ -4384,8 +4605,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -4498,11 +4719,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_xwpyem",
+      "id": "jewel.mod_lhowd7",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% увеличение длительности кровотечения"
+        "ru": "(6—9)% увеличение длительности кровотечения"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности кровотечения"
@@ -4528,28 +4749,28 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        23,
-        38,
-        40
+        13,
+        22,
+        37,
+        39
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_zhr8fs",
+      "id": "jewel.mod_bltljc",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(3—7)% шанс ослепить врагов при нанесении удара атаками"
+        "ru": "(4—6)% шанс ослепить врагов при нанесении удара атаками"
       },
       "rawTextTemplate": {
         "ru": "##% шанс ослепить врагов при нанесении удара атаками"
@@ -4573,8 +4794,8 @@
       ],
       "ranges": [
         [
-          3,
-          7
+          4,
+          6
         ]
       ],
       "values": [],
@@ -4722,11 +4943,11 @@
       "functionalCategory": "other"
     },
     {
-      "id": "jewel.mod_8j3prk",
+      "id": "jewel.mod_41dzfu",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение длительности эффекта оберега"
+        "ru": "(8—12)% увеличение длительности эффекта оберега"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности эффекта оберега"
@@ -4750,8 +4971,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -4767,11 +4988,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_wqamd4",
+      "id": "jewel.mod_hdajxa",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение количества получаемых зарядов оберегов"
+        "ru": "(8—12)% увеличение количества получаемых зарядов оберегов"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение количества получаемых зарядов оберегов"
@@ -4795,8 +5016,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -4812,11 +5033,11 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_8zq7zq",
+      "id": "jewel.mod_yejgh8",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение длительности охлаждения на врагах"
+        "ru": "(16—24)% увеличение длительности охлаждения на врагах"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности охлаждения на врагах"
@@ -4842,8 +5063,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -4901,11 +5122,11 @@
       "functionalCategory": "skill-levels"
     },
     {
-      "id": "jewel.mod_wkqo4a",
+      "id": "jewel.mod_n01bxw",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% повышение шанса критического удара"
+        "ru": "(8—12)% повышение шанса критического удара"
       },
       "rawTextTemplate": {
         "ru": "##% повышение шанса критического удара"
@@ -4929,8 +5150,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -4952,11 +5173,11 @@
       "functionalCategory": "crit"
     },
     {
-      "id": "jewel.mod_1jeatc",
+      "id": "jewel.mod_txje93",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение бонуса к критическому урону"
+        "ru": "(12—18)% увеличение бонуса к критическому урону"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение бонуса к критическому урону"
@@ -4981,8 +5202,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -5003,11 +5224,11 @@
       "functionalCategory": "crit"
     },
     {
-      "id": "jewel.mod_xtgbaj",
+      "id": "jewel.mod_zcscdg",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение бонуса к критическому урону от чар"
+        "ru": "(12—18)% увеличение бонуса к критическому урону от чар"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение бонуса к критическому урону от чар"
@@ -5033,8 +5254,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -5138,14 +5359,14 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_r9cucj",
+      "id": "jewel.mod_s0untv",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "На (5—15)% быстрее активация проклятия"
+        "ru": "На 8% быстрее активация проклятия"
       },
       "rawTextTemplate": {
-        "ru": "На ##% быстрее активация проклятия"
+        "ru": "На #% быстрее активация проклятия"
       },
       "regex": {
         "ru": "проклятия"
@@ -5165,27 +5386,24 @@
         "caster",
         "curse"
       ],
-      "ranges": [
-        [
-          5,
-          15
-        ]
+      "ranges": [],
+      "values": [
+        8
       ],
-      "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        16
+        11
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "buff-skills"
     },
     {
-      "id": "jewel.mod_1kuxym",
+      "id": "jewel.mod_n2g6fg",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение длительности проклятий"
+        "ru": "(16—24)% увеличение длительности проклятий"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности проклятий"
@@ -5210,8 +5428,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -5225,11 +5443,11 @@
       "functionalCategory": "area-duration"
     },
     {
-      "id": "jewel.mod_jif6fk",
+      "id": "jewel.mod_jx0fqh",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% повышение шанса критического удара кинжалами"
+        "ru": "(9—12)% повышение шанса критического удара кинжалами"
       },
       "rawTextTemplate": {
         "ru": "##% повышение шанса критического удара кинжалами"
@@ -5254,8 +5472,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -5269,14 +5487,14 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_e33dlw",
+      "id": "jewel.mod_jur70t",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(2—4)% повышение скорости атаки кинжалами"
+        "ru": "6% повышение скорости атаки кинжалами"
       },
       "rawTextTemplate": {
-        "ru": "##% повышение скорости атаки кинжалами"
+        "ru": "#% повышение скорости атаки кинжалами"
       },
       "regex": {
         "ru": "атаки кинжалами"
@@ -5296,30 +5514,27 @@
         "attack",
         "speed"
       ],
-      "ranges": [
-        [
-          2,
-          4
-        ]
+      "ranges": [],
+      "values": [
+        6
       ],
-      "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        12
+        8
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_k7v06p",
+      "id": "jewel.mod_4njeiw",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(2—4)% от получаемого урона берется сначала из маны вместо здоровья"
+        "ru": "6% от получаемого урона берется сначала из маны вместо здоровья"
       },
       "rawTextTemplate": {
-        "ru": "##% от получаемого урона берется сначала из маны вместо здоровья"
+        "ru": "#% от получаемого урона берется сначала из маны вместо здоровья"
       },
       "regex": {
         "ru": "вместо здоровья"
@@ -5339,29 +5554,26 @@
         "life",
         "mana"
       ],
-      "ranges": [
-        [
-          2,
-          4
-        ]
+      "ranges": [],
+      "values": [
+        6
       ],
-      "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        29,
-        31,
-        54
+        25,
+        27,
+        50
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_ju5djn",
+      "id": "jewel.mod_pgmphc",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% увеличение длительности наносящих урон состояний на врагах"
+        "ru": "(6—9)% увеличение длительности наносящих урон состояний на врагах"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности наносящих урон состояний на врагах"
@@ -5385,26 +5597,26 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        23
+        13,
+        22
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_bmigen",
+      "id": "jewel.mod_i1vzum",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% шанс наложения оцепенения при нанесении удара"
+        "ru": "(6—9)% шанс наложения оцепенения при нанесении удара"
       },
       "rawTextTemplate": {
         "ru": "##% шанс наложения оцепенения при нанесении удара"
@@ -5426,30 +5638,30 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        18,
-        25,
-        27,
-        29,
-        41,
-        43
+        17,
+        24,
+        26,
+        28,
+        40,
+        42
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_fmxska",
+      "id": "jewel.mod_dq4i0r",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Отрицательные эффекты на вас заканчиваются на (5—10)% быстрее"
+        "ru": "Отрицательные эффекты на вас заканчиваются на (6—9)% быстрее"
       },
       "rawTextTemplate": {
         "ru": "Отрицательные эффекты на вас заканчиваются на ##% быстрее"
@@ -5471,15 +5683,15 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
         7,
-        59
+        58
       ],
       "level": 1,
       "regexExclude": {
@@ -5495,11 +5707,11 @@
       }
     },
     {
-      "id": "jewel.mod_6xejfh",
+      "id": "jewel.mod_5b33k",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% увеличение длительности поджога, шока и охлаждения на врагах"
+        "ru": "(6—9)% увеличение длительности поджога, шока и охлаждения на врагах"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности поджога, шока и охлаждения на врагах"
@@ -5527,16 +5739,16 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        23,
-        54
+        13,
+        22,
+        53
       ],
       "level": 1,
       "jewelType": "shared",
@@ -5587,11 +5799,11 @@
       "functionalCategory": "meta-skills"
     },
     {
-      "id": "jewel.mod_40sol4",
+      "id": "jewel.mod_5pfiko",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Наносящие урон состояния наносят урон на (3—7)% быстрее"
+        "ru": "Наносящие урон состояния наносят урон на (4—6)% быстрее"
       },
       "rawTextTemplate": {
         "ru": "Наносящие урон состояния наносят урон на ##% быстрее"
@@ -5616,8 +5828,8 @@
       ],
       "ranges": [
         [
-          3,
-          7
+          4,
+          6
         ]
       ],
       "values": [],
@@ -5639,11 +5851,11 @@
       }
     },
     {
-      "id": "jewel.mod_8xfqnw",
+      "id": "jewel.mod_lhqr2b",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение шанса критического удара кистенями"
+        "ru": "(9—12)% увеличение шанса критического удара кистенями"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение шанса критического удара кистенями"
@@ -5668,8 +5880,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -5684,11 +5896,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_yzxktz",
+      "id": "jewel.mod_pv2d6e",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% увеличение количества получаемых зарядов флакона"
+        "ru": "(6—9)% увеличение количества получаемых зарядов флакона"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение количества получаемых зарядов флакона"
@@ -5710,15 +5922,15 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        24
+        13,
+        23
       ],
       "level": 1,
       "regexExclude": {
@@ -5731,11 +5943,11 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "jewel.mod_hpjpwn",
+      "id": "jewel.mod_hycktw",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% увеличение длительности эффекта флакона"
+        "ru": "(6—9)% увеличение длительности эффекта флакона"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности эффекта флакона"
@@ -5757,15 +5969,15 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        23
+        13,
+        22
       ],
       "level": 1,
       "jewelType": "shared",
@@ -5814,11 +6026,11 @@
       "functionalCategory": "other"
     },
     {
-      "id": "jewel.mod_zel2yn",
+      "id": "jewel.mod_y36xxk",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение скорости накопления шкалы заморозки"
+        "ru": "(12—18)% повышение скорости накопления шкалы заморозки"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости накопления шкалы заморозки"
@@ -5844,8 +6056,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -5864,11 +6076,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_xxbuhi",
+      "id": "jewel.mod_oz514f",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(18—32)% увеличение порога заморозки"
+        "ru": "(20—30)% увеличение порога заморозки"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение порога заморозки"
@@ -5894,8 +6106,8 @@
       ],
       "ranges": [
         [
-          18,
-          32
+          20,
+          30
         ]
       ],
       "values": [],
@@ -5908,11 +6120,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_2k4vf6",
+      "id": "jewel.mod_6erxt3",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение силы Горючести"
+        "ru": "(12—18)% увеличение силы Горючести"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение силы Горючести"
@@ -5938,8 +6150,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -5953,11 +6165,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_4yzy57",
+      "id": "jewel.mod_4za63y",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% увеличение длительности эффекта умения"
+        "ru": "(6—9)% увеличение длительности эффекта умения"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности эффекта умения"
@@ -5979,16 +6191,16 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        23,
-        42
+        13,
+        22,
+        41
       ],
       "level": 1,
       "regexExclude": {
@@ -6000,11 +6212,11 @@
       "functionalCategory": "skill-levels"
     },
     {
-      "id": "jewel.mod_1wnizu",
+      "id": "jewel.mod_8gzvkg",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение дистанции отбрасывания"
+        "ru": "(8—12)% увеличение дистанции отбрасывания"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение дистанции отбрасывания"
@@ -6026,8 +6238,8 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -6085,11 +6297,11 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_gzhni",
+      "id": "jewel.mod_psukso",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение восстановления здоровья от флаконов"
+        "ru": "(8—12)% увеличение восстановления здоровья от флаконов"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение восстановления здоровья от флаконов"
@@ -6113,8 +6325,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -6128,11 +6340,11 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "jewel.mod_gmcqke",
+      "id": "jewel.mod_yk5x17",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение количества получаемых зарядов флакона здоровья"
+        "ru": "(12—18)% увеличение количества получаемых зарядов флакона здоровья"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение количества получаемых зарядов флакона здоровья"
@@ -6154,8 +6366,8 @@
       "tags": [],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -6169,11 +6381,11 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "jewel.mod_k92tj8",
+      "id": "jewel.mod_p9l04i",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение количества похищенного здоровья"
+        "ru": "(8—12)% увеличение количества похищенного здоровья"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение количества похищенного здоровья"
@@ -6197,8 +6409,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -6296,11 +6508,11 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_s3muj3",
+      "id": "jewel.mod_scfpgc",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% повышение скорости регенерации здоровья"
+        "ru": "(6—9)% повышение скорости регенерации здоровья"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости регенерации здоровья"
@@ -6324,28 +6536,28 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        13,
-        28,
-        30,
-        32
+        12,
+        27,
+        29,
+        31
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_4go2h8",
+      "id": "jewel.mod_hd9ec2",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% повышение скорости накопления шкалы оглушения булавами"
+        "ru": "(16—24)% повышение скорости накопления шкалы оглушения булавами"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости накопления шкалы оглушения булавами"
@@ -6376,8 +6588,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -6392,11 +6604,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_p21wj2",
+      "id": "jewel.mod_gebsc",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение восстановления маны от флаконов"
+        "ru": "(8—12)% увеличение восстановления маны от флаконов"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение восстановления маны от флаконов"
@@ -6420,8 +6632,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -6435,11 +6647,11 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "jewel.mod_lnx8ju",
+      "id": "jewel.mod_42zf8v",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение количества получаемых зарядов флакона маны"
+        "ru": "(12—18)% увеличение количества получаемых зарядов флакона маны"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение количества получаемых зарядов флакона маны"
@@ -6461,8 +6673,8 @@
       "tags": [],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -6476,11 +6688,11 @@
       "functionalCategory": "flasks"
     },
     {
-      "id": "jewel.mod_bi3isu",
+      "id": "jewel.mod_jmbono",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% увеличение количества похищенной маны"
+        "ru": "(8—12)% увеличение количества похищенной маны"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение количества похищенной маны"
@@ -6504,8 +6716,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -6560,11 +6772,11 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_q6nji8",
+      "id": "jewel.mod_w538va",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% повышение скорости регенерации маны"
+        "ru": "(8—12)% повышение скорости регенерации маны"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости регенерации маны"
@@ -6588,8 +6800,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -6605,11 +6817,11 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_b618b2",
+      "id": "jewel.mod_4lovqg",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Умения метки имеют (5—15)% повышение скорости сотворения чар"
+        "ru": "Умения метки имеют (8—12)% повышение скорости сотворения чар"
       },
       "rawTextTemplate": {
         "ru": "Умения метки имеют ##% повышение скорости сотворения чар"
@@ -6633,8 +6845,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -6657,11 +6869,11 @@
       }
     },
     {
-      "id": "jewel.mod_d5zh33",
+      "id": "jewel.mod_4ghgvs",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Умения меток имеют (18—32)% увеличение длительности эффекта умения"
+        "ru": "Умения меток имеют (20—30)% увеличение длительности эффекта умения"
       },
       "rawTextTemplate": {
         "ru": "Умения меток имеют ##% увеличение длительности эффекта умения"
@@ -6683,8 +6895,8 @@
       "tags": [],
       "ranges": [
         [
-          18,
-          32
+          20,
+          30
         ]
       ],
       "values": [],
@@ -6879,11 +7091,11 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_5ai0gr",
+      "id": "jewel.mod_ejjit5",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Приспешники имеют +(7—13)% к сопротивлению хаосу"
+        "ru": "Приспешники имеют +(8—12)% к сопротивлению хаосу"
       },
       "rawTextTemplate": {
         "ru": "Приспешники имеют +##% к сопротивлению хаосу"
@@ -6909,8 +7121,8 @@
       ],
       "ranges": [
         [
-          7,
-          13
+          8,
+          12
         ]
       ],
       "values": [],
@@ -6930,11 +7142,11 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_7dzvh0",
+      "id": "jewel.mod_nxbyyt",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Приспешники имеют (10—20)% повышение шанса критического удара"
+        "ru": "Приспешники имеют (12—18)% повышение шанса критического удара"
       },
       "rawTextTemplate": {
         "ru": "Приспешники имеют ##% повышение шанса критического удара"
@@ -6959,8 +7171,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -6986,11 +7198,11 @@
       }
     },
     {
-      "id": "jewel.mod_aw0oyt",
+      "id": "jewel.mod_ug6m83",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение бонуса к критическому урону приспешников"
+        "ru": "(16—24)% увеличение бонуса к критическому урону приспешников"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение бонуса к критическому урону приспешников"
@@ -7016,8 +7228,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -7032,11 +7244,11 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_dl3kn2",
+      "id": "jewel.mod_u4hmaf",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Приспешники имеют (6—16)% дополнительного уменьшения получаемого физического урона"
+        "ru": "Приспешники имеют (9—12)% дополнительного уменьшения получаемого физического урона"
       },
       "rawTextTemplate": {
         "ru": "Приспешники имеют ##% дополнительного уменьшения получаемого физического урона"
@@ -7061,8 +7273,8 @@
       ],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -7080,11 +7292,11 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_7ncmu6",
+      "id": "jewel.mod_p30fbh",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Приспешники имеют +(5—10)% к сопротивлению всем стихиям"
+        "ru": "Приспешники имеют +(6—9)% к сопротивлению всем стихиям"
       },
       "rawTextTemplate": {
         "ru": "Приспешники имеют +##% к сопротивлению всем стихиям"
@@ -7113,8 +7325,8 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
@@ -7122,19 +7334,19 @@
       "yoficationPositions": [
         5,
         14,
-        38,
-        45
+        37,
+        44
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_ix7usn",
+      "id": "jewel.mod_7uhwwd",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Приспешники воскрешаются на (5—15)% быстрее"
+        "ru": "Приспешники воскрешаются на (8—12)% быстрее"
       },
       "rawTextTemplate": {
         "ru": "Приспешники воскрешаются на ##% быстрее"
@@ -7158,8 +7370,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -7227,11 +7439,11 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "jewel.mod_euckz9",
+      "id": "jewel.mod_g3gr4j",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение длительности умений подношений"
+        "ru": "(16—24)% увеличение длительности умений подношений"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности умений подношений"
@@ -7255,8 +7467,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -7272,11 +7484,11 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_aj1xk2",
+      "id": "jewel.mod_g13xpl",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% шанс пронзить врага"
+        "ru": "(12—18)% шанс пронзить врага"
       },
       "rawTextTemplate": {
         "ru": "##% шанс пронзить врага"
@@ -7298,8 +7510,8 @@
       "tags": [],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -7310,11 +7522,11 @@
       "functionalCategory": "other"
     },
     {
-      "id": "jewel.mod_nxoa7u",
+      "id": "jewel.mod_mpyyb1",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение скорости накопления шкалы пригвождения"
+        "ru": "(12—18)% повышение скорости накопления шкалы пригвождения"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости накопления шкалы пригвождения"
@@ -7336,8 +7548,8 @@
       "tags": [],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -7352,11 +7564,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_7a59h",
+      "id": "jewel.mod_90647s",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% шанс отравить при нанесении удара"
+        "ru": "(6—9)% шанс отравить при нанесении удара"
       },
       "rawTextTemplate": {
         "ru": "##% шанс отравить при нанесении удара"
@@ -7380,26 +7592,26 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        29,
-        31
+        28,
+        30
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_krgc82",
+      "id": "jewel.mod_rw3dd",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% увеличение длительности яда"
+        "ru": "(6—9)% увеличение длительности яда"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности яда"
@@ -7424,26 +7636,26 @@
       ],
       "ranges": [
         [
-          5,
-          10
+          6,
+          9
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        23
+        13,
+        22
       ],
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_nuzdb5",
+      "id": "jewel.mod_26uaew",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение скорости накопления шкалы заморозки боевыми посохами"
+        "ru": "(12—18)% повышение скорости накопления шкалы заморозки боевыми посохами"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости накопления шкалы заморозки боевыми посохами"
@@ -7469,8 +7681,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -7610,11 +7822,11 @@
       "functionalCategory": "rage-charges"
     },
     {
-      "id": "jewel.mod_cs89lw",
+      "id": "jewel.mod_pttxn9",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение шанса наложения шока"
+        "ru": "(12—18)% увеличение шанса наложения шока"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение шанса наложения шока"
@@ -7640,8 +7852,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -7655,11 +7867,11 @@
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_w1hboq",
+      "id": "jewel.mod_eq9oy4",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение длительности шока"
+        "ru": "(16—24)% увеличение длительности шока"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности шока"
@@ -7685,8 +7897,8 @@
       ],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -7696,18 +7908,18 @@
         24
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_mkialb",
+      "id": "jewel.mod_4n57ro",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—10)% ослабление влияния замедления от отрицательных эффектов на вас"
+        "ru": "6% ослабление влияния замедления от отрицательных эффектов на вас"
       },
       "rawTextTemplate": {
-        "ru": "##% ослабление влияния замедления от отрицательных эффектов на вас"
+        "ru": "#% ослабление влияния замедления от отрицательных эффектов на вас"
       },
       "regex": {
         "ru": "эффектов на вас"
@@ -7724,22 +7936,19 @@
       },
       "affix": "suffix",
       "tags": [],
-      "ranges": [
-        [
-          5,
-          10
-        ]
+      "ranges": [],
+      "values": [
+        6
       ],
-      "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14,
-        30,
-        33,
-        48
+        9,
+        25,
+        28,
+        43
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "other"
     },
     {
@@ -7782,15 +7991,15 @@
         12
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_du0lie",
+      "id": "jewel.mod_9jqiyb",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% увеличение бонуса к критическому урону копьями"
+        "ru": "(12—18)% увеличение бонуса к критическому урону копьями"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение бонуса к критическому урону копьями"
@@ -7815,8 +8024,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -7826,15 +8035,15 @@
         35
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_64qqpn",
+      "id": "jewel.mod_vn6z11",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(5—15)% повышение шанса критического удара для чар"
+        "ru": "(8—12)% повышение шанса критического удара для чар"
       },
       "rawTextTemplate": {
         "ru": "##% повышение шанса критического удара для чар"
@@ -7859,8 +8068,8 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -7874,11 +8083,11 @@
       "functionalCategory": "crit"
     },
     {
-      "id": "jewel.mod_sioc8h",
+      "id": "jewel.mod_u20dbe",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение скорости накопления шкалы оглушения"
+        "ru": "(12—18)% повышение скорости накопления шкалы оглушения"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости накопления шкалы оглушения"
@@ -7900,8 +8109,8 @@
       "tags": [],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -7921,11 +8130,11 @@
       "functionalCategory": "other"
     },
     {
-      "id": "jewel.mod_aqkyv5",
+      "id": "jewel.mod_js2r60",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(6—16)% увеличение порога оглушения"
+        "ru": "(9—12)% увеличение порога оглушения"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение порога оглушения"
@@ -7947,8 +8156,8 @@
       "tags": [],
       "ranges": [
         [
-          6,
-          16
+          9,
+          12
         ]
       ],
       "values": [],
@@ -7968,20 +8177,20 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "jewel.mod_unop1x",
+      "id": "jewel.mod_q1rgo7",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Дарует дополнительный порог оглушения в размере (5—15)% от максимума энергетического щита"
+        "ru": "Добавляет (8—12)% от максимума энергетического щита к вашему порогу оглушения"
       },
       "rawTextTemplate": {
-        "ru": "Дарует дополнительный порог оглушения в размере ##% от максимума энергетического щита"
+        "ru": "Добавляет ##% от максимума энергетического щита к вашему порогу оглушения"
       },
       "regex": {
-        "ru": "от максимума энергетического щита"
+        "ru": "порогу оглушения"
       },
       "familyKey": {
-        "ru": "Дарует дополнительный порог оглушения в размере #% от максимума энергетического щита"
+        "ru": "Добавляет #% от максимума энергетического щита к вашему порогу оглушения"
       },
       "regexPrefix": {
         "ru": ""
@@ -7994,44 +8203,37 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        15,
         33,
-        44,
-        46,
-        71,
-        78
+        40,
+        57,
+        73
       ],
       "level": 1,
-      "regexExclude": {
-        "ru": [
-          "состояний"
-        ]
-      },
       "jewelType": "shared",
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_cgpq5s",
+      "id": "jewel.mod_9224qq",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "Дарует дополнительный порог состояний в размере (5—15)% от максимума энергетического щита"
+        "ru": "Добавляет (8—12)% от максимума энергетического щита к вашему порогу состояний"
       },
       "rawTextTemplate": {
-        "ru": "Дарует дополнительный порог состояний в размере ##% от максимума энергетического щита"
+        "ru": "Добавляет ##% от максимума энергетического щита к вашему порогу состояний"
       },
       "regex": {
-        "ru": "от максимума энергетического щита"
+        "ru": "порогу состояний"
       },
       "familyKey": {
-        "ru": "Дарует дополнительный порог состояний в размере #% от максимума энергетического щита"
+        "ru": "Добавляет #% от максимума энергетического щита к вашему порогу состояний"
       },
       "regexPrefix": {
         "ru": ""
@@ -8046,34 +8248,27 @@
       ],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        15,
-        44,
-        46,
-        71,
-        78
+        33,
+        40,
+        57
       ],
       "level": 1,
-      "regexExclude": {
-        "ru": [
-          "оглушения"
-        ]
-      },
       "jewelType": "shared",
       "functionalCategory": "resources"
     },
     {
-      "id": "jewel.mod_arw8sd",
+      "id": "jewel.mod_q3z7tn",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение порога оглушения если недавно вы не были оглушены"
+        "ru": "(16—24)% увеличение порога оглушения если недавно вы не были оглушены"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение порога оглушения если недавно вы не были оглушены"
@@ -8095,8 +8290,8 @@
       "tags": [],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -8109,7 +8304,7 @@
         66
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "defence-stats"
     },
     {
@@ -8157,11 +8352,11 @@
       "functionalCategory": "weapon-specific"
     },
     {
-      "id": "jewel.mod_q0cayh",
+      "id": "jewel.mod_2bslci",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение скорости установки тотемов"
+        "ru": "(12—18)% повышение скорости установки тотемов"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости установки тотемов"
@@ -8185,8 +8380,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -8200,53 +8395,11 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "jewel.mod_4gzg6c",
+      "id": "jewel.mod_jvopre",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(4—8)% повышение скорости броска ловушки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости броска ловушки"
-      },
-      "regex": {
-        "ru": "ловушки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости броска ловушки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "speed"
-      ],
-      "ranges": [
-        [
-          4,
-          8
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        12
-      ],
-      "level": 1,
-      "jewelType": "shared",
-      "functionalCategory": "offence-speed"
-    },
-    {
-      "id": "jewel.mod_vr3sas",
-      "category": "jewel",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(5—15)% повышение скорости перезарядки боевых кличей"
+        "ru": "(8—12)% повышение скорости перезарядки боевых кличей"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости перезарядки боевых кличей"
@@ -8268,8 +8421,8 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          15
+          8,
+          12
         ]
       ],
       "values": [],
@@ -8285,11 +8438,11 @@
       "functionalCategory": "buff-skills"
     },
     {
-      "id": "jewel.mod_w5oqnz",
+      "id": "jewel.mod_sgp7so",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(10—20)% повышение скорости применения боевых кличей"
+        "ru": "(12—18)% повышение скорости применения боевых кличей"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости применения боевых кличей"
@@ -8313,8 +8466,8 @@
       ],
       "ranges": [
         [
-          10,
-          20
+          12,
+          18
         ]
       ],
       "values": [],
@@ -8455,15 +8608,15 @@
         24
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "ailments"
     },
     {
-      "id": "jewel.mod_knitv6",
+      "id": "jewel.mod_nu3ok4",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение порога оглушения при парировании"
+        "ru": "(16—24)% увеличение порога оглушения при парировании"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение порога оглушения при парировании"
@@ -8485,8 +8638,8 @@
       "tags": [],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -8540,11 +8693,11 @@
       "functionalCategory": "other"
     },
     {
-      "id": "jewel.mod_2ri0wv",
+      "id": "jewel.mod_n57pvn",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—20)% повышение скорости накопления славы для умений знамен"
+        "ru": "(14—21)% повышение скорости накопления славы для умений знамен"
       },
       "rawTextTemplate": {
         "ru": "##% повышение скорости накопления славы для умений знамен"
@@ -8566,8 +8719,8 @@
       "tags": [],
       "ranges": [
         [
-          15,
-          20
+          14,
+          21
         ]
       ],
       "values": [],
@@ -8583,11 +8736,11 @@
       "functionalCategory": "rage-charges"
     },
     {
-      "id": "jewel.mod_gwvpjc",
+      "id": "jewel.mod_jmafhm",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—25)% увеличение длительности умений знамён"
+        "ru": "(16—24)% увеличение длительности умений знамён"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение длительности умений знамён"
@@ -8609,8 +8762,8 @@
       "tags": [],
       "ranges": [
         [
-          15,
-          25
+          16,
+          24
         ]
       ],
       "values": [],
@@ -8623,6 +8776,362 @@
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "area-duration"
+    },
+    {
+      "id": "jewel.mod_yolq7z",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(6—10)% повышение скорости перезарядки броска ловушек"
+      },
+      "rawTextTemplate": {
+        "ru": "##% повышение скорости перезарядки броска ловушек"
+      },
+      "regex": {
+        "ru": "броска ловушек"
+      },
+      "familyKey": {
+        "ru": "#% повышение скорости перезарядки броска ловушек"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          6,
+          10
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        13,
+        28,
+        30,
+        51
+      ],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "other"
+    },
+    {
+      "id": "jewel.mod_k8gko9",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "+(1—2) максимуму накладываемых вами Проколов на врагов"
+      },
+      "rawTextTemplate": {
+        "ru": "+## максимуму накладываемых вами Проколов на врагов"
+      },
+      "regex": {
+        "ru": "на врагов"
+      },
+      "familyKey": {
+        "ru": "+# максимуму накладываемых вами Проколов на врагов"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "damage",
+        "physical"
+      ],
+      "ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "jewel.mod_iumaa5",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(10—15)% увеличение максимума здоровья теней"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение максимума здоровья теней"
+      },
+      "regex": {
+        "ru": "теней"
+      },
+      "familyKey": {
+        "ru": "#% увеличение максимума здоровья теней"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {
+          "ms": "Углубляющий",
+          "fs": "Углубляющая",
+          "ns": "Углубляющее",
+          "mp": "Углубляющие",
+          "fp": "Углубляющие",
+          "np": "Углубляющие"
+        }
+      },
+      "affix": "suffix",
+      "tags": [
+        "life"
+      ],
+      "ranges": [
+        [
+          10,
+          15
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        40,
+        42
+      ],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "resources"
+    },
+    {
+      "id": "jewel.mod_24o13a",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(10—15)% увеличение длительности тени"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение длительности тени"
+      },
+      "regex": {
+        "ru": "длительности тени"
+      },
+      "familyKey": {
+        "ru": "#% увеличение длительности тени"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          10,
+          15
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        24,
+        34
+      ],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "other"
+    },
+    {
+      "id": "jewel.mod_944gvl",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Помехи с (4—6)%превосходящим шансом могут повторно зарядиться"
+      },
+      "rawTextTemplate": {
+        "ru": "Помехи с ##%превосходящим шансом могут повторно зарядиться"
+      },
+      "regex": {
+        "ru": "зарядиться"
+      },
+      "familyKey": {
+        "ru": "Помехи с #%превосходящим шансом могут повторно зарядиться"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          4,
+          6
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        3,
+        17
+      ],
+      "level": 1,
+      "jewelType": "emerald",
+      "functionalCategory": "other"
+    },
+    {
+      "id": "jewel.mod_g1lz6b",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(4—6)% увеличение области действия песчаных дисков"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение области действия песчаных дисков"
+      },
+      "regex": {
+        "ru": "дисков"
+      },
+      "familyKey": {
+        "ru": "#% увеличение области действия песчаных дисков"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "physical"
+      ],
+      "ranges": [
+        [
+          4,
+          6
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        13,
+        27,
+        36
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "jewel.mod_axm52c",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(4—6)% увеличение дальности перемещения песчаного диска"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение дальности перемещения песчаного диска"
+      },
+      "regex": {
+        "ru": "диска"
+      },
+      "familyKey": {
+        "ru": "#% увеличение дальности перемещения песчаного диска"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "physical"
+      ],
+      "ranges": [
+        [
+          4,
+          6
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        13,
+        29,
+        31,
+        33,
+        35,
+        41
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "jewel.mod_7u8rxk",
+      "category": "jewel",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(6—10)% к превосходящему шансу создать дополнительную расселину"
+      },
+      "rawTextTemplate": {
+        "ru": "##% к превосходящему шансу создать дополнительную расселину"
+      },
+      "regex": {
+        "ru": "расселину"
+      },
+      "familyKey": {
+        "ru": "#% к превосходящему шансу создать дополнительную расселину"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "physical",
+        "elemental",
+        "fire"
+      ],
+      "ranges": [
+        [
+          6,
+          10
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        12,
+        21,
+        47,
+        58
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "damage-type"
     },
     {
       "id": "jewel.mod_h7jszs",
@@ -9094,19 +9603,19 @@
     }
   ],
   "optimizationTable": {
-    "jewel.mod_1jeatc:jewel.mod_1pakh0:jewel.mod_4mxucf:jewel.mod_4yzy57:jewel.mod_7jm1s2:jewel.mod_ank8rj:jewel.mod_aqkyv5:jewel.mod_cggkw1:jewel.mod_fsam8f:jewel.mod_jo4ch9:jewel.mod_yzxktz": {
+    "jewel.mod_1pakh0:jewel.mod_47n5v1:jewel.mod_4mxucf:jewel.mod_4za63y:jewel.mod_baexsp:jewel.mod_htxs1m:jewel.mod_js2r60:jewel.mod_pv2d6e:jewel.mod_txje93:jewel.mod_u9outk:jewel.mod_xdmlbc": {
       "ids": [
-        "jewel.mod_1jeatc",
         "jewel.mod_1pakh0",
+        "jewel.mod_47n5v1",
         "jewel.mod_4mxucf",
-        "jewel.mod_4yzy57",
-        "jewel.mod_7jm1s2",
-        "jewel.mod_ank8rj",
-        "jewel.mod_aqkyv5",
-        "jewel.mod_cggkw1",
-        "jewel.mod_fsam8f",
-        "jewel.mod_jo4ch9",
-        "jewel.mod_yzxktz"
+        "jewel.mod_4za63y",
+        "jewel.mod_baexsp",
+        "jewel.mod_htxs1m",
+        "jewel.mod_js2r60",
+        "jewel.mod_pv2d6e",
+        "jewel.mod_txje93",
+        "jewel.mod_u9outk",
+        "jewel.mod_xdmlbc"
       ],
       "regex": {
         "ru": "увеличение.*области действия|увеличение.*максимума.*энергетического щита|увеличение.*максимума.*здоровья|увеличение.*уклонения|увеличение.*урона в ближнем бою|увеличение.*бонуса к критическому урону|увеличение.*количества получаемых зарядов флакона|увеличение.*длительности эффекта умения|увеличение.*порога оглушения"
@@ -9114,15 +9623,15 @@
       "weight": 317,
       "count": 11
     },
-    "jewel.mod_7dzvh0:jewel.mod_7spjc9:jewel.mod_am4lla:jewel.mod_is2jx9:jewel.mod_sioc8h:jewel.mod_wkqo4a:jewel.mod_zel2yn": {
+    "jewel.mod_7spjc9:jewel.mod_am4lla:jewel.mod_n01bxw:jewel.mod_nxbyyt:jewel.mod_twlvh2:jewel.mod_u20dbe:jewel.mod_y36xxk": {
       "ids": [
-        "jewel.mod_7dzvh0",
         "jewel.mod_7spjc9",
         "jewel.mod_am4lla",
-        "jewel.mod_is2jx9",
-        "jewel.mod_sioc8h",
-        "jewel.mod_wkqo4a",
-        "jewel.mod_zel2yn"
+        "jewel.mod_n01bxw",
+        "jewel.mod_nxbyyt",
+        "jewel.mod_twlvh2",
+        "jewel.mod_u20dbe",
+        "jewel.mod_y36xxk"
       ],
       "regex": {
         "ru": "повышение.*брони|повышение.*скорости.*атаки|повышение.*скорости.*сотворения чар|повышение.*скорости.*накопления шкалы.*заморозки|повышение.*скорости.*накопления шкалы.*оглушения|повышение.*шанса критического удара"
@@ -9143,64 +9652,52 @@
       "weight": 140,
       "count": 4
     },
-    "jewel.mod_1kuxym:jewel.mod_8zq7zq:jewel.mod_gwvpjc:jewel.mod_krgc82:jewel.mod_w1hboq:jewel.mod_xwpyem": {
+    "jewel.mod_24o13a:jewel.mod_eq9oy4:jewel.mod_jmafhm:jewel.mod_lhowd7:jewel.mod_n2g6fg:jewel.mod_rw3dd:jewel.mod_yejgh8": {
       "ids": [
-        "jewel.mod_1kuxym",
-        "jewel.mod_8zq7zq",
-        "jewel.mod_gwvpjc",
-        "jewel.mod_krgc82",
-        "jewel.mod_w1hboq",
-        "jewel.mod_xwpyem"
+        "jewel.mod_24o13a",
+        "jewel.mod_eq9oy4",
+        "jewel.mod_jmafhm",
+        "jewel.mod_lhowd7",
+        "jewel.mod_n2g6fg",
+        "jewel.mod_rw3dd",
+        "jewel.mod_yejgh8"
       ],
       "regex": {
-        "ru": "длительности.*кровотечения|длительности.*охлаждения на врагах|длительности.*проклятий|длительности.*яда|длительности.*шока|длительности.*умений знамён"
+        "ru": "длительности.*кровотечения|длительности.*охлаждения на врагах|длительности.*проклятий|длительности.*яда|длительности.*шока|длительности.*умений знамён|длительности.*тени"
       },
-      "weight": 150,
-      "count": 6
+      "weight": 169,
+      "count": 7
     },
-    "jewel.mod_4gpaq4:jewel.mod_cgpq5s:jewel.mod_fsam8f:jewel.mod_sx2rlh:jewel.mod_unop1x": {
+    "jewel.mod_4za63y:jewel.mod_8gr32c:jewel.mod_bka7pr:jewel.mod_htxs1m:jewel.mod_js2r60:jewel.mod_lhowd7:jewel.mod_ltedrh:jewel.mod_mpyyb1:jewel.mod_q1rgo7:jewel.mod_sbryhz:jewel.mod_u20dbe:jewel.mod_z5pw3i": {
       "ids": [
-        "jewel.mod_4gpaq4",
-        "jewel.mod_cgpq5s",
-        "jewel.mod_fsam8f",
-        "jewel.mod_sx2rlh",
-        "jewel.mod_unop1x"
-      ],
-      "regex": {
-        "ru": "увеличение максимума.*энергетического щита|начала перезарядки.*энергетического щита|скорости перезарядки.*энергетического щита|от максимума.*энергетического щита"
-      },
-      "weight": 161,
-      "count": 5
-    },
-    "jewel.mod_4yzy57:jewel.mod_5ac7q8:jewel.mod_ank8rj:jewel.mod_aqkyv5:jewel.mod_ec1qa7:jewel.mod_nxoa7u:jewel.mod_o3wt9e:jewel.mod_sbryhz:jewel.mod_sioc8h:jewel.mod_x6zrt7:jewel.mod_xwpyem": {
-      "ids": [
-        "jewel.mod_4yzy57",
-        "jewel.mod_5ac7q8",
-        "jewel.mod_ank8rj",
-        "jewel.mod_aqkyv5",
-        "jewel.mod_ec1qa7",
-        "jewel.mod_nxoa7u",
-        "jewel.mod_o3wt9e",
+        "jewel.mod_4za63y",
+        "jewel.mod_8gr32c",
+        "jewel.mod_bka7pr",
+        "jewel.mod_htxs1m",
+        "jewel.mod_js2r60",
+        "jewel.mod_lhowd7",
+        "jewel.mod_ltedrh",
+        "jewel.mod_mpyyb1",
+        "jewel.mod_q1rgo7",
         "jewel.mod_sbryhz",
-        "jewel.mod_sioc8h",
-        "jewel.mod_x6zrt7",
-        "jewel.mod_xwpyem"
+        "jewel.mod_u20dbe",
+        "jewel.mod_z5pw3i"
       ],
       "regex": {
-        "ru": "увеличение.*уклон.*ения|увеличение.*длительности эффекта ум.*ения|увеличение.*порога оглуш.*ения|ослепл.*ения|отравл.*ения|вами кровотеч.*ения|истощ.*ения|длительности кровотеч.*ения|передвиж.*ения|пригвожд.*ения|повышение скорости накопления шкалы оглуш.*ения"
+        "ru": "увеличение.*уклон.*ения|увеличение.*длительности эффекта ум.*ения|увеличение.*порога оглуш.*ения|ослепл.*ения|отравл.*ения|вами кровотеч.*ения|истощ.*ения|длительности кровотеч.*ения|передвиж.*ения|пригвожд.*ения|по.*вышение скорости накопления шкалы.*оглуш.*ения|по.*рогу.*оглуш.*ения"
       },
-      "weight": 260,
-      "count": 11
+      "weight": 285,
+      "count": 12
     },
-    "jewel.mod_caeit5:jewel.mod_cggkw1:jewel.mod_gmcqke:jewel.mod_k7v06p:jewel.mod_k92tj8:jewel.mod_s3muj3:jewel.mod_uoia3f": {
+    "jewel.mod_4njeiw:jewel.mod_baexsp:jewel.mod_caeit5:jewel.mod_p9l04i:jewel.mod_scfpgc:jewel.mod_uoia3f:jewel.mod_yk5x17": {
       "ids": [
+        "jewel.mod_4njeiw",
+        "jewel.mod_baexsp",
         "jewel.mod_caeit5",
-        "jewel.mod_cggkw1",
-        "jewel.mod_gmcqke",
-        "jewel.mod_k7v06p",
-        "jewel.mod_k92tj8",
-        "jewel.mod_s3muj3",
-        "jewel.mod_uoia3f"
+        "jewel.mod_p9l04i",
+        "jewel.mod_scfpgc",
+        "jewel.mod_uoia3f",
+        "jewel.mod_yk5x17"
       ],
       "regex": {
         "ru": "увеличение максимума.*здоровья|вместо.*здоровья|из.*здоровья|флакона.*здоровья|похищенного.*здоровья|виде.*здоровья|регенерации.*здоровья"
@@ -9208,14 +9705,14 @@
       "weight": 137,
       "count": 7
     },
-    "jewel.mod_6guazq:jewel.mod_d5zh33:jewel.mod_h7jszs:jewel.mod_hpjpwn:jewel.mod_kqgvve:jewel.mod_mkialb": {
+    "jewel.mod_4ghgvs:jewel.mod_4n57ro:jewel.mod_6guazq:jewel.mod_h7jszs:jewel.mod_hycktw:jewel.mod_kqgvve": {
       "ids": [
+        "jewel.mod_4ghgvs",
+        "jewel.mod_4n57ro",
         "jewel.mod_6guazq",
-        "jewel.mod_d5zh33",
         "jewel.mod_h7jszs",
-        "jewel.mod_hpjpwn",
-        "jewel.mod_kqgvve",
-        "jewel.mod_mkialb"
+        "jewel.mod_hycktw",
+        "jewel.mod_kqgvve"
       ],
       "regex": {
         "ru": "эффект.*а.*свойств-.*суф.*фиксов|эффект.*а.*свойств-.*пре.*фиксов|эффект.*а.*флакона|эффект.*а.*уме|эффект.*а.*Парирован|эффект.*ов на вас"
@@ -9223,10 +9720,10 @@
       "weight": 138,
       "count": 6
     },
-    "jewel.mod_5ai0gr:jewel.mod_e6wevs:jewel.mod_kcoue9:jewel.mod_s6f4m2:jewel.mod_uxgq8o": {
+    "jewel.mod_e6wevs:jewel.mod_ejjit5:jewel.mod_kcoue9:jewel.mod_s6f4m2:jewel.mod_uxgq8o": {
       "ids": [
-        "jewel.mod_5ai0gr",
         "jewel.mod_e6wevs",
+        "jewel.mod_ejjit5",
         "jewel.mod_kcoue9",
         "jewel.mod_s6f4m2",
         "jewel.mod_uxgq8o"
@@ -9237,11 +9734,23 @@
       "weight": 92,
       "count": 5
     },
-    "jewel.mod_7a59h:jewel.mod_bmigen:jewel.mod_d5haza": {
+    "jewel.mod_oyqdz9:jewel.mod_sx2rlh:jewel.mod_u9outk": {
       "ids": [
-        "jewel.mod_7a59h",
-        "jewel.mod_bmigen",
-        "jewel.mod_d5haza"
+        "jewel.mod_oyqdz9",
+        "jewel.mod_sx2rlh",
+        "jewel.mod_u9outk"
+      ],
+      "regex": {
+        "ru": "увеличение максимума.*энергетического щита|начала перезарядки.*энергетического щита|скорости перезарядки.*энергетического щита"
+      },
+      "weight": 126,
+      "count": 3
+    },
+    "jewel.mod_90647s:jewel.mod_i1vzum:jewel.mod_ixxcly": {
+      "ids": [
+        "jewel.mod_90647s",
+        "jewel.mod_i1vzum",
+        "jewel.mod_ixxcly"
       ],
       "regex": {
         "ru": "кровотечение.*при нанесении удара|оцепенения.*при нанесении удара|отравить.*при нанесении удара"
@@ -9249,11 +9758,11 @@
       "weight": 95,
       "count": 3
     },
-    "jewel.mod_7jm1s2:jewel.mod_a0y567:jewel.mod_szkiml": {
+    "jewel.mod_60kfty:jewel.mod_a0y567:jewel.mod_xdmlbc": {
       "ids": [
-        "jewel.mod_7jm1s2",
+        "jewel.mod_60kfty",
         "jewel.mod_a0y567",
-        "jewel.mod_szkiml"
+        "jewel.mod_xdmlbc"
       ],
       "regex": {
         "ru": "у.*величение урона.*в ближнем бою|у.*дара.*в ближнем бою"
@@ -9261,10 +9770,10 @@
       "weight": 56,
       "count": 3
     },
-    "jewel.mod_nh1y25:jewel.mod_nuzdb5:jewel.mod_z274du": {
+    "jewel.mod_1d5ei:jewel.mod_26uaew:jewel.mod_z274du": {
       "ids": [
-        "jewel.mod_nh1y25",
-        "jewel.mod_nuzdb5",
+        "jewel.mod_1d5ei",
+        "jewel.mod_26uaew",
         "jewel.mod_z274du"
       ],
       "regex": {
@@ -9273,11 +9782,24 @@
       "weight": 75,
       "count": 3
     },
-    "jewel.mod_5rcjkz:jewel.mod_hpfzjc:jewel.mod_ss8pp2": {
+    "jewel.mod_9224qq:jewel.mod_hs26y5:jewel.mod_orpsk7:jewel.mod_wxd2yz": {
       "ids": [
-        "jewel.mod_5rcjkz",
-        "jewel.mod_hpfzjc",
-        "jewel.mod_ss8pp2"
+        "jewel.mod_9224qq",
+        "jewel.mod_hs26y5",
+        "jewel.mod_orpsk7",
+        "jewel.mod_wxd2yz"
+      ],
+      "regex": {
+        "ru": "вами.*состояний|наложения.*состояний|стихийных.*состояний|порогу.*состояний"
+      },
+      "weight": 75,
+      "count": 4
+    },
+    "jewel.mod_1pd5b3:jewel.mod_ime0db:jewel.mod_wu83yy": {
+      "ids": [
+        "jewel.mod_1pd5b3",
+        "jewel.mod_ime0db",
+        "jewel.mod_wu83yy"
       ],
       "regex": {
         "ru": "сопротивления.*холоду|сопротивления.*огню|сопротивления.*молнии"
@@ -9285,10 +9807,10 @@
       "weight": 63,
       "count": 3
     },
-    "jewel.mod_7spjc9:jewel.mod_b618b2:jewel.mod_ba414f": {
+    "jewel.mod_4lovqg:jewel.mod_7spjc9:jewel.mod_ba414f": {
       "ids": [
+        "jewel.mod_4lovqg",
         "jewel.mod_7spjc9",
-        "jewel.mod_b618b2",
         "jewel.mod_ba414f"
       ],
       "regex": {
@@ -9297,14 +9819,14 @@
       "weight": 60,
       "count": 3
     },
-    "jewel.mod_fktkkd:jewel.mod_kgc2ed:jewel.mod_pk8bwh:jewel.mod_ppjbmq:jewel.mod_r2zyq:jewel.mod_v2r1wr": {
+    "jewel.mod_60bm0q:jewel.mod_9t2d4:jewel.mod_asx8xw:jewel.mod_gvfxy1:jewel.mod_wfcim:jewel.mod_y53ttb": {
       "ids": [
-        "jewel.mod_fktkkd",
-        "jewel.mod_kgc2ed",
-        "jewel.mod_pk8bwh",
-        "jewel.mod_ppjbmq",
-        "jewel.mod_r2zyq",
-        "jewel.mod_v2r1wr"
+        "jewel.mod_60bm0q",
+        "jewel.mod_9t2d4",
+        "jewel.mod_asx8xw",
+        "jewel.mod_gvfxy1",
+        "jewel.mod_wfcim",
+        "jewel.mod_y53ttb"
       ],
       "regex": {
         "ru": "урон.*а.*топорами|урон.*а.*луками|урон.*а.*от чар|урон.*а.*мечами|урон.*а.*тотемов|урон.* от чар"
@@ -9312,12 +9834,12 @@
       "weight": 96,
       "count": 6
     },
-    "jewel.mod_atixoo:jewel.mod_kcvuf:jewel.mod_sbryhz:jewel.mod_vr3sas": {
+    "jewel.mod_atixoo:jewel.mod_jvopre:jewel.mod_kcvuf:jewel.mod_sbryhz": {
       "ids": [
         "jewel.mod_atixoo",
+        "jewel.mod_jvopre",
         "jewel.mod_kcvuf",
-        "jewel.mod_sbryhz",
-        "jewel.mod_vr3sas"
+        "jewel.mod_sbryhz"
       ],
       "regex": {
         "ru": "пере.*зарядки.*умений|пере.*зарядки.*самострела|пере.*зарядки.*боевых кличей|пере.*движения"
@@ -9362,11 +9884,11 @@
       "weight": 87,
       "count": 5
     },
-    "jewel.mod_fktkkd:jewel.mod_ppjbmq:jewel.mod_xtgbaj": {
+    "jewel.mod_asx8xw:jewel.mod_gvfxy1:jewel.mod_zcscdg": {
       "ids": [
-        "jewel.mod_fktkkd",
-        "jewel.mod_ppjbmq",
-        "jewel.mod_xtgbaj"
+        "jewel.mod_asx8xw",
+        "jewel.mod_gvfxy1",
+        "jewel.mod_zcscdg"
       ],
       "regex": {
         "ru": "урон.*а.*от чар|урон.*у.*от чар"
@@ -9374,9 +9896,9 @@
       "weight": 31,
       "count": 3
     },
-    "jewel.mod_85sj3k:jewel.mod_e0ea8n:jewel.mod_oto1bz": {
+    "jewel.mod_1amk2x:jewel.mod_e0ea8n:jewel.mod_oto1bz": {
       "ids": [
-        "jewel.mod_85sj3k",
+        "jewel.mod_1amk2x",
         "jewel.mod_e0ea8n",
         "jewel.mod_oto1bz"
       ],
@@ -9386,12 +9908,12 @@
       "weight": 35,
       "count": 3
     },
-    "jewel.mod_764thg:jewel.mod_8wpis3:jewel.mod_91dj9d:jewel.mod_euckz9": {
+    "jewel.mod_8wpis3:jewel.mod_91dj9d:jewel.mod_g3gr4j:jewel.mod_rvt5l0": {
       "ids": [
-        "jewel.mod_764thg",
         "jewel.mod_8wpis3",
         "jewel.mod_91dj9d",
-        "jewel.mod_euckz9"
+        "jewel.mod_g3gr4j",
+        "jewel.mod_rvt5l0"
       ],
       "regex": {
         "ru": "умений.*аур|умений.*меток|умений.*подношений|умений.*будучи превращенным"
@@ -9399,12 +9921,12 @@
       "weight": 72,
       "count": 4
     },
-    "jewel.mod_e6wevs:jewel.mod_of3hi9:jewel.mod_q7sbar:jewel.mod_ss8pp2": {
+    "jewel.mod_1pd5b3:jewel.mod_e6wevs:jewel.mod_of3hi9:jewel.mod_txrt2f": {
       "ids": [
+        "jewel.mod_1pd5b3",
         "jewel.mod_e6wevs",
         "jewel.mod_of3hi9",
-        "jewel.mod_q7sbar",
-        "jewel.mod_ss8pp2"
+        "jewel.mod_txrt2f"
       ],
       "regex": {
         "ru": "от.*молнии|сопротивления.*молнии|максимальному сопротивлению.*молнии|к сопротивлению.*молнии"
@@ -9412,10 +9934,10 @@
       "weight": 92,
       "count": 4
     },
-    "jewel.mod_dl3kn2:jewel.mod_gdne1e": {
+    "jewel.mod_k5s8g8:jewel.mod_u4hmaf": {
       "ids": [
-        "jewel.mod_dl3kn2",
-        "jewel.mod_gdne1e"
+        "jewel.mod_k5s8g8",
+        "jewel.mod_u4hmaf"
       ],
       "regex": {
         "ru": "глобальн.*ого физического урона|получаем.*ого физического урона"
@@ -9456,22 +9978,10 @@
       "weight": 59,
       "count": 2
     },
-    "jewel.mod_61sb7w:jewel.mod_dx5767:jewel.mod_l1y0fl": {
+    "jewel.mod_kksrx:jewel.mod_n2g6fg:jewel.mod_pnbnmw": {
       "ids": [
-        "jewel.mod_61sb7w",
-        "jewel.mod_dx5767",
-        "jewel.mod_l1y0fl"
-      ],
-      "regex": {
-        "ru": "вами.*состояний|наложения.*состояний|стихийных.*состояний"
-      },
-      "weight": 57,
-      "count": 3
-    },
-    "jewel.mod_1kuxym:jewel.mod_kksrx:jewel.mod_pnbnmw": {
-      "ids": [
-        "jewel.mod_1kuxym",
         "jewel.mod_kksrx",
+        "jewel.mod_n2g6fg",
         "jewel.mod_pnbnmw"
       ],
       "regex": {
@@ -9480,11 +9990,11 @@
       "weight": 59,
       "count": 3
     },
-    "jewel.mod_2f8r6l:jewel.mod_e33dlw:jewel.mod_jif6fk": {
+    "jewel.mod_jur70t:jewel.mod_jx0fqh:jewel.mod_mr4pok": {
       "ids": [
-        "jewel.mod_2f8r6l",
-        "jewel.mod_e33dlw",
-        "jewel.mod_jif6fk"
+        "jewel.mod_jur70t",
+        "jewel.mod_jx0fqh",
+        "jewel.mod_mr4pok"
       ],
       "regex": {
         "ru": "урона.*кинжалами|удара.*кинжалами|атаки.*кинжалами"
@@ -9492,11 +10002,11 @@
       "weight": 50,
       "count": 3
     },
-    "jewel.mod_6xejfh:jewel.mod_8zq7zq:jewel.mod_ju5djn": {
+    "jewel.mod_5b33k:jewel.mod_pgmphc:jewel.mod_yejgh8": {
       "ids": [
-        "jewel.mod_6xejfh",
-        "jewel.mod_8zq7zq",
-        "jewel.mod_ju5djn"
+        "jewel.mod_5b33k",
+        "jewel.mod_pgmphc",
+        "jewel.mod_yejgh8"
       ],
       "regex": {
         "ru": "длительности охлаждения.*на врагах|состояний.*на врагах|шока и охлаждения.*на врагах"
@@ -9504,16 +10014,28 @@
       "weight": 84,
       "count": 3
     },
-    "jewel.mod_5ai0gr:jewel.mod_d5o3e6:jewel.mod_uxgq8o": {
+    "jewel.mod_d5o3e6:jewel.mod_ejjit5:jewel.mod_uxgq8o": {
       "ids": [
-        "jewel.mod_5ai0gr",
         "jewel.mod_d5o3e6",
+        "jewel.mod_ejjit5",
         "jewel.mod_uxgq8o"
       ],
       "regex": {
         "ru": "к.*сопротивлению хаосу|максимальному.*сопротивлению хаосу"
       },
       "weight": 57,
+      "count": 3
+    },
+    "jewel.mod_js2r60:jewel.mod_q1rgo7:jewel.mod_u20dbe": {
+      "ids": [
+        "jewel.mod_js2r60",
+        "jewel.mod_q1rgo7",
+        "jewel.mod_u20dbe"
+      ],
+      "regex": {
+        "ru": "повышение скорости накопления шкалы.*оглушения|увеличение порога.*оглушения|порогу.*оглушения"
+      },
+      "weight": 93,
       "count": 3
     },
     "jewel.mod_28ty77:jewel.mod_s6f4m2": {
@@ -9527,11 +10049,11 @@
       "weight": 55,
       "count": 2
     },
-    "jewel.mod_2f8r6l:jewel.mod_7f2j1:jewel.mod_uij56f": {
+    "jewel.mod_k6oyaq:jewel.mod_mr4pok:jewel.mod_xc99ys": {
       "ids": [
-        "jewel.mod_2f8r6l",
-        "jewel.mod_7f2j1",
-        "jewel.mod_uij56f"
+        "jewel.mod_k6oyaq",
+        "jewel.mod_mr4pok",
+        "jewel.mod_xc99ys"
       ],
       "regex": {
         "ru": "урона к.*инжала.*ми|урона к.*истеня.*ми|урона к.*опья.*ми"
@@ -9539,11 +10061,11 @@
       "weight": 57,
       "count": 3
     },
-    "jewel.mod_au7igs:jewel.mod_gzhni:jewel.mod_molc7": {
+    "jewel.mod_mc3nmm:jewel.mod_molc7:jewel.mod_psukso": {
       "ids": [
-        "jewel.mod_au7igs",
-        "jewel.mod_gzhni",
-        "jewel.mod_molc7"
+        "jewel.mod_mc3nmm",
+        "jewel.mod_molc7",
+        "jewel.mod_psukso"
       ],
       "regex": {
         "ru": "здоровья.*подношений|здоровья.*от флаконов|здоровья.*при убийстве"
@@ -9551,11 +10073,11 @@
       "weight": 65,
       "count": 3
     },
-    "jewel.mod_26n6rw:jewel.mod_7f2j1:jewel.mod_du0lie": {
+    "jewel.mod_26n6rw:jewel.mod_9jqiyb:jewel.mod_xc99ys": {
       "ids": [
         "jewel.mod_26n6rw",
-        "jewel.mod_7f2j1",
-        "jewel.mod_du0lie"
+        "jewel.mod_9jqiyb",
+        "jewel.mod_xc99ys"
       ],
       "regex": {
         "ru": "урон.*а.*копьями|урон.*у.*копьями|атаки.*копьями"
@@ -9574,11 +10096,11 @@
       "weight": 56,
       "count": 2
     },
-    "jewel.mod_1si702:jewel.mod_b0xymi:jewel.mod_zhr8fs": {
+    "jewel.mod_2nb00t:jewel.mod_3bu82z:jewel.mod_bltljc": {
       "ids": [
-        "jewel.mod_1si702",
-        "jewel.mod_b0xymi",
-        "jewel.mod_zhr8fs"
+        "jewel.mod_2nb00t",
+        "jewel.mod_3bu82z",
+        "jewel.mod_bltljc"
       ],
       "regex": {
         "ru": "критического удар.*а атаками|для урон.*а атаками|нанесении удар.*а атаками"
@@ -9586,13 +10108,13 @@
       "weight": 74,
       "count": 3
     },
-    "jewel.mod_7a59h:jewel.mod_7dzvh0:jewel.mod_bmigen:jewel.mod_d5haza:jewel.mod_wkqo4a": {
+    "jewel.mod_90647s:jewel.mod_i1vzum:jewel.mod_ixxcly:jewel.mod_n01bxw:jewel.mod_nxbyyt": {
       "ids": [
-        "jewel.mod_7a59h",
-        "jewel.mod_7dzvh0",
-        "jewel.mod_bmigen",
-        "jewel.mod_d5haza",
-        "jewel.mod_wkqo4a"
+        "jewel.mod_90647s",
+        "jewel.mod_i1vzum",
+        "jewel.mod_ixxcly",
+        "jewel.mod_n01bxw",
+        "jewel.mod_nxbyyt"
       ],
       "regex": {
         "ru": "повышение шанса критического.*удара|кровотечение при нанесении.*удара|оцепенения при нанесении.*удара|отравить при нанесении.*удара"
@@ -9611,9 +10133,9 @@
       "weight": 56,
       "count": 2
     },
-    "jewel.mod_85sj3k:jewel.mod_oto1bz": {
+    "jewel.mod_1amk2x:jewel.mod_oto1bz": {
       "ids": [
-        "jewel.mod_85sj3k",
+        "jewel.mod_1amk2x",
         "jewel.mod_oto1bz"
       ],
       "regex": {
@@ -9622,11 +10144,11 @@
       "weight": 20,
       "count": 2
     },
-    "jewel.mod_is2jx9:jewel.mod_xd7vhh:jewel.mod_y5kxwn": {
+    "jewel.mod_nqg6ke:jewel.mod_ob1ev3:jewel.mod_twlvh2": {
       "ids": [
-        "jewel.mod_is2jx9",
-        "jewel.mod_xd7vhh",
-        "jewel.mod_y5kxwn"
+        "jewel.mod_nqg6ke",
+        "jewel.mod_ob1ev3",
+        "jewel.mod_twlvh2"
       ],
       "regex": {
         "ru": "повышение.*брони|разруш.*аемой.*брони|разруш.*ения.*брони"
@@ -9634,10 +10156,25 @@
       "weight": 57,
       "count": 3
     },
-    "jewel.mod_gwvpjc:jewel.mod_q0s6bs": {
+    "jewel.mod_7grb6r:jewel.mod_987qs1:jewel.mod_hsd4jg:jewel.mod_i5jucj:jewel.mod_txrt2f:jewel.mod_z5uqv0": {
       "ids": [
-        "jewel.mod_gwvpjc",
-        "jewel.mod_q0s6bs"
+        "jewel.mod_7grb6r",
+        "jewel.mod_987qs1",
+        "jewel.mod_hsd4jg",
+        "jewel.mod_i5jucj",
+        "jewel.mod_txrt2f",
+        "jewel.mod_z5uqv0"
+      ],
+      "regex": {
+        "ru": "от.*атак|от.*стихий|от.*огня|от.*молнии|от.*ловушек|от.*врага"
+      },
+      "weight": 61,
+      "count": 6
+    },
+    "jewel.mod_9jhoi7:jewel.mod_jmafhm": {
+      "ids": [
+        "jewel.mod_9jhoi7",
+        "jewel.mod_jmafhm"
       ],
       "regex": {
         "ru": "д.*ействия.*умений знамён|д.*лительности.*умений знамён"
@@ -9645,13 +10182,13 @@
       "weight": 55,
       "count": 2
     },
-    "jewel.mod_e6wevs:jewel.mod_knitv6:jewel.mod_of3hi9:jewel.mod_q7sbar:jewel.mod_ss8pp2:jewel.mod_z81xg6": {
+    "jewel.mod_1pd5b3:jewel.mod_e6wevs:jewel.mod_nu3ok4:jewel.mod_of3hi9:jewel.mod_txrt2f:jewel.mod_z81xg6": {
       "ids": [
+        "jewel.mod_1pd5b3",
         "jewel.mod_e6wevs",
-        "jewel.mod_knitv6",
+        "jewel.mod_nu3ok4",
         "jewel.mod_of3hi9",
-        "jewel.mod_q7sbar",
-        "jewel.mod_ss8pp2",
+        "jewel.mod_txrt2f",
         "jewel.mod_z81xg6"
       ],
       "regex": {
@@ -9660,12 +10197,12 @@
       "weight": 125,
       "count": 6
     },
-    "jewel.mod_64qqpn:jewel.mod_7spjc9:jewel.mod_b618b2:jewel.mod_ba414f": {
+    "jewel.mod_4lovqg:jewel.mod_7spjc9:jewel.mod_ba414f:jewel.mod_vn6z11": {
       "ids": [
-        "jewel.mod_64qqpn",
+        "jewel.mod_4lovqg",
         "jewel.mod_7spjc9",
-        "jewel.mod_b618b2",
-        "jewel.mod_ba414f"
+        "jewel.mod_ba414f",
+        "jewel.mod_vn6z11"
       ],
       "regex": {
         "ru": "дл.*я чар|повышение скорости сотворени.*я чар|атаки и сотворени.*я чар"
@@ -9673,10 +10210,10 @@
       "weight": 70,
       "count": 4
     },
-    "jewel.mod_vr3sas:jewel.mod_w5oqnz": {
+    "jewel.mod_jvopre:jewel.mod_sgp7so": {
       "ids": [
-        "jewel.mod_vr3sas",
-        "jewel.mod_w5oqnz"
+        "jewel.mod_jvopre",
+        "jewel.mod_sgp7so"
       ],
       "regex": {
         "ru": "п.*ерезарядки.*боевых кличей|п.*рименения.*боевых кличей"
@@ -9684,10 +10221,10 @@
       "weight": 56,
       "count": 2
     },
-    "jewel.mod_xd7vhh:jewel.mod_y5kxwn:jewel.mod_z81xg6": {
+    "jewel.mod_nqg6ke:jewel.mod_ob1ev3:jewel.mod_z81xg6": {
       "ids": [
-        "jewel.mod_xd7vhh",
-        "jewel.mod_y5kxwn",
+        "jewel.mod_nqg6ke",
+        "jewel.mod_ob1ev3",
         "jewel.mod_z81xg6"
       ],
       "regex": {
@@ -9696,11 +10233,11 @@
       "weight": 65,
       "count": 3
     },
-    "jewel.mod_nh1y25:jewel.mod_o0k8y4:jewel.mod_spdhko": {
+    "jewel.mod_1d5ei:jewel.mod_4125c1:jewel.mod_o0k8y4": {
       "ids": [
-        "jewel.mod_nh1y25",
-        "jewel.mod_o0k8y4",
-        "jewel.mod_spdhko"
+        "jewel.mod_1d5ei",
+        "jewel.mod_4125c1",
+        "jewel.mod_o0k8y4"
       ],
       "regex": {
         "ru": "урона б.*улавами|урона б.*оевыми посохами|урона б.*удучи превращенным"
@@ -9708,11 +10245,11 @@
       "weight": 69,
       "count": 3
     },
-    "jewel.mod_8xfqnw:jewel.mod_a0y567:jewel.mod_jif6fk": {
+    "jewel.mod_a0y567:jewel.mod_jx0fqh:jewel.mod_lhqr2b": {
       "ids": [
-        "jewel.mod_8xfqnw",
         "jewel.mod_a0y567",
-        "jewel.mod_jif6fk"
+        "jewel.mod_jx0fqh",
+        "jewel.mod_lhqr2b"
       ],
       "regex": {
         "ru": "удара.*ки.*нжала.*ми|удара.*ки.*стеня.*ми|удара.*в ближнем бою"
@@ -9720,10 +10257,10 @@
       "weight": 62,
       "count": 3
     },
-    "jewel.mod_mn6kp5:jewel.mod_pk8bwh:jewel.mod_vnnpjy": {
+    "jewel.mod_60bm0q:jewel.mod_n4giar:jewel.mod_vnnpjy": {
       "ids": [
-        "jewel.mod_mn6kp5",
-        "jewel.mod_pk8bwh",
+        "jewel.mod_60bm0q",
+        "jewel.mod_n4giar",
         "jewel.mod_vnnpjy"
       ],
       "regex": {
@@ -9732,11 +10269,11 @@
       "weight": 44,
       "count": 3
     },
-    "jewel.mod_5rcjkz:jewel.mod_a4hrrs:jewel.mod_kcoue9": {
+    "jewel.mod_a4hrrs:jewel.mod_kcoue9:jewel.mod_wu83yy": {
       "ids": [
-        "jewel.mod_5rcjkz",
         "jewel.mod_a4hrrs",
-        "jewel.mod_kcoue9"
+        "jewel.mod_kcoue9",
+        "jewel.mod_wu83yy"
       ],
       "regex": {
         "ru": "сопротивления.*холоду|максимальному сопротивлению.*холоду|к сопротивлению.*холоду"
@@ -9744,10 +10281,10 @@
       "weight": 81,
       "count": 3
     },
-    "jewel.mod_o3wt9e:jewel.mod_xwpyem": {
+    "jewel.mod_8gr32c:jewel.mod_lhowd7": {
       "ids": [
-        "jewel.mod_o3wt9e",
-        "jewel.mod_xwpyem"
+        "jewel.mod_8gr32c",
+        "jewel.mod_lhowd7"
       ],
       "regex": {
         "ru": "вам.*и кровотечения|длительност.*и кровотечения"
@@ -9755,9 +10292,9 @@
       "weight": 47,
       "count": 2
     },
-    "jewel.mod_svvmjl:jewel.mod_tqnqww": {
+    "jewel.mod_j16mhk:jewel.mod_tqnqww": {
       "ids": [
-        "jewel.mod_svvmjl",
+        "jewel.mod_j16mhk",
         "jewel.mod_tqnqww"
       ],
       "regex": {
@@ -9766,10 +10303,10 @@
       "weight": 39,
       "count": 2
     },
-    "jewel.mod_aw0oyt:jewel.mod_ewgwh2": {
+    "jewel.mod_hiky8x:jewel.mod_ug6m83": {
       "ids": [
-        "jewel.mod_aw0oyt",
-        "jewel.mod_ewgwh2"
+        "jewel.mod_hiky8x",
+        "jewel.mod_ug6m83"
       ],
       "regex": {
         "ru": "меткости.*приспешников|урону.*приспешников"
@@ -9777,11 +10314,11 @@
       "weight": 42,
       "count": 2
     },
-    "jewel.mod_aw0oyt:jewel.mod_du0lie:jewel.mod_xtgbaj": {
+    "jewel.mod_9jqiyb:jewel.mod_ug6m83:jewel.mod_zcscdg": {
       "ids": [
-        "jewel.mod_aw0oyt",
-        "jewel.mod_du0lie",
-        "jewel.mod_xtgbaj"
+        "jewel.mod_9jqiyb",
+        "jewel.mod_ug6m83",
+        "jewel.mod_zcscdg"
       ],
       "regex": {
         "ru": "урону.*от чар|урону.*приспешников|урону.*копьями"
@@ -9789,10 +10326,10 @@
       "weight": 48,
       "count": 3
     },
-    "jewel.mod_q6nji8:jewel.mod_s3muj3": {
+    "jewel.mod_scfpgc:jewel.mod_w538va": {
       "ids": [
-        "jewel.mod_q6nji8",
-        "jewel.mod_s3muj3"
+        "jewel.mod_scfpgc",
+        "jewel.mod_w538va"
       ],
       "regex": {
         "ru": "регенерации.*здоровья|регенерации.*маны"
@@ -9800,10 +10337,10 @@
       "weight": 39,
       "count": 2
     },
-    "jewel.mod_8xfqnw:jewel.mod_uij56f": {
+    "jewel.mod_k6oyaq:jewel.mod_lhqr2b": {
       "ids": [
-        "jewel.mod_8xfqnw",
-        "jewel.mod_uij56f"
+        "jewel.mod_k6oyaq",
+        "jewel.mod_lhqr2b"
       ],
       "regex": {
         "ru": "у.*рон.*а кистенями|у.*дар.*а кистенями"
@@ -9811,11 +10348,11 @@
       "weight": 39,
       "count": 2
     },
-    "jewel.mod_dl3kn2:jewel.mod_gdne1e:jewel.mod_jo4ch9": {
+    "jewel.mod_47n5v1:jewel.mod_k5s8g8:jewel.mod_u4hmaf": {
       "ids": [
-        "jewel.mod_dl3kn2",
-        "jewel.mod_gdne1e",
-        "jewel.mod_jo4ch9"
+        "jewel.mod_47n5v1",
+        "jewel.mod_k5s8g8",
+        "jewel.mod_u4hmaf"
       ],
       "regex": {
         "ru": "увеличение.*урона|глобального физического.*урона|получаемого физического.*урона"
@@ -9823,11 +10360,11 @@
       "weight": 79,
       "count": 3
     },
-    "jewel.mod_k640km:jewel.mod_nh1y25:jewel.mod_nuzdb5:jewel.mod_z274du": {
+    "jewel.mod_1d5ei:jewel.mod_26uaew:jewel.mod_b777cd:jewel.mod_z274du": {
       "ids": [
-        "jewel.mod_k640km",
-        "jewel.mod_nh1y25",
-        "jewel.mod_nuzdb5",
+        "jewel.mod_1d5ei",
+        "jewel.mod_26uaew",
+        "jewel.mod_b777cd",
         "jewel.mod_z274du"
       ],
       "regex": {
@@ -9836,12 +10373,12 @@
       "weight": 89,
       "count": 4
     },
-    "jewel.mod_9yf795:jewel.mod_au7igs:jewel.mod_euckz9:jewel.mod_kcvuf": {
+    "jewel.mod_9yf795:jewel.mod_g3gr4j:jewel.mod_kcvuf:jewel.mod_mc3nmm": {
       "ids": [
         "jewel.mod_9yf795",
-        "jewel.mod_au7igs",
-        "jewel.mod_euckz9",
-        "jewel.mod_kcvuf"
+        "jewel.mod_g3gr4j",
+        "jewel.mod_kcvuf",
+        "jewel.mod_mc3nmm"
       ],
       "regex": {
         "ru": "раст.*ений|здоровья поднош.*ений|перезарядки ум.*ений|умений поднош.*ений"
@@ -9849,10 +10386,10 @@
       "weight": 73,
       "count": 4
     },
-    "jewel.mod_xxbuhi:jewel.mod_zel2yn": {
+    "jewel.mod_oz514f:jewel.mod_y36xxk": {
       "ids": [
-        "jewel.mod_xxbuhi",
-        "jewel.mod_zel2yn"
+        "jewel.mod_oz514f",
+        "jewel.mod_y36xxk"
       ],
       "regex": {
         "ru": "по.*вышение скорости накопления шкалы.*заморозки|по.*рога.*заморозки"
@@ -9860,10 +10397,10 @@
       "weight": 68,
       "count": 2
     },
-    "jewel.mod_gzhni:jewel.mod_p21wj2": {
+    "jewel.mod_gebsc:jewel.mod_psukso": {
       "ids": [
-        "jewel.mod_gzhni",
-        "jewel.mod_p21wj2"
+        "jewel.mod_gebsc",
+        "jewel.mod_psukso"
       ],
       "regex": {
         "ru": "здоровья.*от флаконов|маны.*от флаконов"
@@ -9871,10 +10408,10 @@
       "weight": 39,
       "count": 2
     },
-    "jewel.mod_au7igs:jewel.mod_euckz9": {
+    "jewel.mod_g3gr4j:jewel.mod_mc3nmm": {
       "ids": [
-        "jewel.mod_au7igs",
-        "jewel.mod_euckz9"
+        "jewel.mod_g3gr4j",
+        "jewel.mod_mc3nmm"
       ],
       "regex": {
         "ru": "здоровья.*подношений|умений.*подношений"
@@ -9882,11 +10419,11 @@
       "weight": 39,
       "count": 2
     },
-    "jewel.mod_bkjsej:jewel.mod_l1y0fl:jewel.mod_o3wt9e": {
+    "jewel.mod_8gr32c:jewel.mod_bkjsej:jewel.mod_wxd2yz": {
       "ids": [
+        "jewel.mod_8gr32c",
         "jewel.mod_bkjsej",
-        "jewel.mod_l1y0fl",
-        "jewel.mod_o3wt9e"
+        "jewel.mod_wxd2yz"
       ],
       "regex": {
         "ru": "вами.*состояний|вами.*шока|вами.*кровотечения"
@@ -9894,10 +10431,10 @@
       "weight": 45,
       "count": 3
     },
-    "jewel.mod_cs89lw:jewel.mod_dx5767": {
+    "jewel.mod_orpsk7:jewel.mod_pttxn9": {
       "ids": [
-        "jewel.mod_cs89lw",
-        "jewel.mod_dx5767"
+        "jewel.mod_orpsk7",
+        "jewel.mod_pttxn9"
       ],
       "regex": {
         "ru": "наложения.*состояний|наложения.*шока"
@@ -9905,10 +10442,10 @@
       "weight": 36,
       "count": 2
     },
-    "jewel.mod_28ty77:jewel.mod_hpfzjc:jewel.mod_s6f4m2": {
+    "jewel.mod_28ty77:jewel.mod_ime0db:jewel.mod_s6f4m2": {
       "ids": [
         "jewel.mod_28ty77",
-        "jewel.mod_hpfzjc",
+        "jewel.mod_ime0db",
         "jewel.mod_s6f4m2"
       ],
       "regex": {
@@ -9917,11 +10454,11 @@
       "weight": 75,
       "count": 3
     },
-    "jewel.mod_bi3isu:jewel.mod_lnx8ju:jewel.mod_q6nji8": {
+    "jewel.mod_42zf8v:jewel.mod_jmbono:jewel.mod_w538va": {
       "ids": [
-        "jewel.mod_bi3isu",
-        "jewel.mod_lnx8ju",
-        "jewel.mod_q6nji8"
+        "jewel.mod_42zf8v",
+        "jewel.mod_jmbono",
+        "jewel.mod_w538va"
       ],
       "regex": {
         "ru": "флакона.*маны|похищенной.*маны|регенерации.*маны"
@@ -9929,11 +10466,11 @@
       "weight": 48,
       "count": 3
     },
-    "jewel.mod_bkjsej:jewel.mod_cs89lw:jewel.mod_w1hboq": {
+    "jewel.mod_bkjsej:jewel.mod_eq9oy4:jewel.mod_pttxn9": {
       "ids": [
         "jewel.mod_bkjsej",
-        "jewel.mod_cs89lw",
-        "jewel.mod_w1hboq"
+        "jewel.mod_eq9oy4",
+        "jewel.mod_pttxn9"
       ],
       "regex": {
         "ru": "наложения.*шока|вами.*шока|длительности.*шока"
@@ -9941,21 +10478,10 @@
       "weight": 45,
       "count": 3
     },
-    "jewel.mod_aqkyv5:jewel.mod_sioc8h": {
+    "jewel.mod_k5s8g8:jewel.mod_l8yso7": {
       "ids": [
-        "jewel.mod_aqkyv5",
-        "jewel.mod_sioc8h"
-      ],
-      "regex": {
-        "ru": "повышение скорости накопления шкалы.*оглушения|увеличение порога.*оглушения"
-      },
-      "weight": 75,
-      "count": 2
-    },
-    "jewel.mod_665j7w:jewel.mod_gdne1e": {
-      "ids": [
-        "jewel.mod_665j7w",
-        "jewel.mod_gdne1e"
+        "jewel.mod_k5s8g8",
+        "jewel.mod_l8yso7"
       ],
       "regex": {
         "ru": "глобально.*й меткости|глобально.*го физического урона"
@@ -9963,23 +10489,10 @@
       "weight": 53,
       "count": 2
     },
-    "jewel.mod_4mokx7:jewel.mod_d6tyom:jewel.mod_i5jucj:jewel.mod_kzpdi6": {
+    "jewel.mod_hiky8x:jewel.mod_n4giar": {
       "ids": [
-        "jewel.mod_4mokx7",
-        "jewel.mod_d6tyom",
-        "jewel.mod_i5jucj",
-        "jewel.mod_kzpdi6"
-      ],
-      "regex": {
-        "ru": "от.*атак|от.*стихий|от.*огня|от.*врага"
-      },
-      "weight": 38,
-      "count": 4
-    },
-    "jewel.mod_ewgwh2:jewel.mod_mn6kp5": {
-      "ids": [
-        "jewel.mod_ewgwh2",
-        "jewel.mod_mn6kp5"
+        "jewel.mod_hiky8x",
+        "jewel.mod_n4giar"
       ],
       "regex": {
         "ru": "меткости.*луками|меткости.*приспешников"
@@ -9987,10 +10500,10 @@
       "weight": 39,
       "count": 2
     },
-    "jewel.mod_pnbnmw:jewel.mod_q0s6bs": {
+    "jewel.mod_9jhoi7:jewel.mod_pnbnmw": {
       "ids": [
-        "jewel.mod_pnbnmw",
-        "jewel.mod_q0s6bs"
+        "jewel.mod_9jhoi7",
+        "jewel.mod_pnbnmw"
       ],
       "regex": {
         "ru": "действия.*проклятий|действия.*умений знамён"
@@ -9998,10 +10511,10 @@
       "weight": 43,
       "count": 2
     },
-    "jewel.mod_4gpaq4:jewel.mod_hof1hr": {
+    "jewel.mod_hof1hr:jewel.mod_oyqdz9": {
       "ids": [
-        "jewel.mod_4gpaq4",
-        "jewel.mod_hof1hr"
+        "jewel.mod_hof1hr",
+        "jewel.mod_oyqdz9"
       ],
       "regex": {
         "ru": "скорости.*перезарядки энергетического щита|скорости.*снарядов"
@@ -10009,10 +10522,10 @@
       "weight": 61,
       "count": 2
     },
-    "jewel.mod_26n6rw:jewel.mod_e33dlw": {
+    "jewel.mod_26n6rw:jewel.mod_jur70t": {
       "ids": [
         "jewel.mod_26n6rw",
-        "jewel.mod_e33dlw"
+        "jewel.mod_jur70t"
       ],
       "regex": {
         "ru": "атаки к.*инжала.*ми|атаки к.*опья.*ми"
@@ -10020,10 +10533,10 @@
       "weight": 37,
       "count": 2
     },
-    "jewel.mod_bi3isu:jewel.mod_k92tj8": {
+    "jewel.mod_jmbono:jewel.mod_p9l04i": {
       "ids": [
-        "jewel.mod_bi3isu",
-        "jewel.mod_k92tj8"
+        "jewel.mod_jmbono",
+        "jewel.mod_p9l04i"
       ],
       "regex": {
         "ru": "похищенно.*го здоровья|похищенно.*й маны"
@@ -10031,9 +10544,9 @@
       "weight": 40,
       "count": 2
     },
-    "jewel.mod_r2zyq:jewel.mod_rg0sep": {
+    "jewel.mod_9t2d4:jewel.mod_rg0sep": {
       "ids": [
-        "jewel.mod_r2zyq",
+        "jewel.mod_9t2d4",
         "jewel.mod_rg0sep"
       ],
       "regex": {
@@ -10042,12 +10555,12 @@
       "weight": 31,
       "count": 2
     },
-    "jewel.mod_bkjsej:jewel.mod_cs89lw:jewel.mod_s63yui:jewel.mod_w1hboq": {
+    "jewel.mod_bkjsej:jewel.mod_eq9oy4:jewel.mod_pttxn9:jewel.mod_yjt7ca": {
       "ids": [
         "jewel.mod_bkjsej",
-        "jewel.mod_cs89lw",
-        "jewel.mod_s63yui",
-        "jewel.mod_w1hboq"
+        "jewel.mod_eq9oy4",
+        "jewel.mod_pttxn9",
+        "jewel.mod_yjt7ca"
       ],
       "regex": {
         "ru": "бл.*ока|вами ш.*ока|наложения ш.*ока|длительности ш.*ока"
@@ -10055,10 +10568,10 @@
       "weight": 56,
       "count": 4
     },
-    "jewel.mod_6haa0h:jewel.mod_fpwy7g": {
+    "jewel.mod_1u0pq0:jewel.mod_tkfv17": {
       "ids": [
-        "jewel.mod_6haa0h",
-        "jewel.mod_fpwy7g"
+        "jewel.mod_1u0pq0",
+        "jewel.mod_tkfv17"
       ],
       "regex": {
         "ru": "фокус.*а в руках|щит.*а в руках"
@@ -10066,10 +10579,10 @@
       "weight": 31,
       "count": 2
     },
-    "jewel.mod_4go2h8:jewel.mod_spdhko": {
+    "jewel.mod_4125c1:jewel.mod_hd9ec2": {
       "ids": [
-        "jewel.mod_4go2h8",
-        "jewel.mod_spdhko"
+        "jewel.mod_4125c1",
+        "jewel.mod_hd9ec2"
       ],
       "regex": {
         "ru": "урона.*булавами|оглушения.*булавами"
@@ -10077,9 +10590,9 @@
       "weight": 35,
       "count": 2
     },
-    "jewel.mod_90o1h0:jewel.mod_hof1hr": {
+    "jewel.mod_8je3ve:jewel.mod_hof1hr": {
       "ids": [
-        "jewel.mod_90o1h0",
+        "jewel.mod_8je3ve",
         "jewel.mod_hof1hr"
       ],
       "regex": {
@@ -10088,10 +10601,10 @@
       "weight": 34,
       "count": 2
     },
-    "jewel.mod_q0cayh:jewel.mod_v2r1wr": {
+    "jewel.mod_2bslci:jewel.mod_y53ttb": {
       "ids": [
-        "jewel.mod_q0cayh",
-        "jewel.mod_v2r1wr"
+        "jewel.mod_2bslci",
+        "jewel.mod_y53ttb"
       ],
       "regex": {
         "ru": "у.*рона.*тотемов|у.*становки.*тотемов"
@@ -10099,10 +10612,10 @@
       "weight": 37,
       "count": 2
     },
-    "jewel.mod_gmcqke:jewel.mod_lnx8ju": {
+    "jewel.mod_42zf8v:jewel.mod_yk5x17": {
       "ids": [
-        "jewel.mod_gmcqke",
-        "jewel.mod_lnx8ju"
+        "jewel.mod_42zf8v",
+        "jewel.mod_yk5x17"
       ],
       "regex": {
         "ru": "флакона.*здоровья|флакона.*маны"
@@ -10110,9 +10623,9 @@
       "weight": 31,
       "count": 2
     },
-    "jewel.mod_mn6kp5:jewel.mod_vnnpjy": {
+    "jewel.mod_n4giar:jewel.mod_vnnpjy": {
       "ids": [
-        "jewel.mod_mn6kp5",
+        "jewel.mod_n4giar",
         "jewel.mod_vnnpjy"
       ],
       "regex": {
@@ -10121,10 +10634,10 @@
       "weight": 32,
       "count": 2
     },
-    "jewel.mod_j05iep:jewel.mod_r2zyq:jewel.mod_rg0sep": {
+    "jewel.mod_1rdd5i:jewel.mod_9t2d4:jewel.mod_rg0sep": {
       "ids": [
-        "jewel.mod_j05iep",
-        "jewel.mod_r2zyq",
+        "jewel.mod_1rdd5i",
+        "jewel.mod_9t2d4",
         "jewel.mod_rg0sep"
       ],
       "regex": {
@@ -10133,10 +10646,21 @@
       "weight": 43,
       "count": 3
     },
-    "jewel.mod_jhgqqc:jewel.mod_kgc2ed:jewel.mod_y9k2x2": {
+    "jewel.mod_7grb6r:jewel.mod_yolq7z": {
       "ids": [
-        "jewel.mod_jhgqqc",
-        "jewel.mod_kgc2ed",
+        "jewel.mod_7grb6r",
+        "jewel.mod_yolq7z"
+      ],
+      "regex": {
+        "ru": "от.*ловушек|броска.*ловушек"
+      },
+      "weight": 27,
+      "count": 2
+    },
+    "jewel.mod_8yg20r:jewel.mod_wfcim:jewel.mod_y9k2x2": {
+      "ids": [
+        "jewel.mod_8yg20r",
+        "jewel.mod_wfcim",
         "jewel.mod_y9k2x2"
       ],
       "regex": {
@@ -10145,11 +10669,11 @@
       "weight": 39,
       "count": 3
     },
-    "jewel.mod_dstpng:jewel.mod_gzhni:jewel.mod_p21wj2": {
+    "jewel.mod_gebsc:jewel.mod_psukso:jewel.mod_sa7y8l": {
       "ids": [
-        "jewel.mod_dstpng",
-        "jewel.mod_gzhni",
-        "jewel.mod_p21wj2"
+        "jewel.mod_gebsc",
+        "jewel.mod_psukso",
+        "jewel.mod_sa7y8l"
       ],
       "regex": {
         "ru": "компань.*онов|здоровья от флак.*онов|маны от флак.*онов"
@@ -10157,10 +10681,10 @@
       "weight": 55,
       "count": 3
     },
-    "jewel.mod_hpjpwn:jewel.mod_yzxktz": {
+    "jewel.mod_hycktw:jewel.mod_pv2d6e": {
       "ids": [
-        "jewel.mod_hpjpwn",
-        "jewel.mod_yzxktz"
+        "jewel.mod_hycktw",
+        "jewel.mod_pv2d6e"
       ],
       "regex": {
         "ru": "увеличение количества получаемых зарядов.*флакона|эффекта.*флакона"
@@ -10168,10 +10692,10 @@
       "weight": 66,
       "count": 2
     },
-    "jewel.mod_90o1h0:jewel.mod_svvmjl": {
+    "jewel.mod_8je3ve:jewel.mod_j16mhk": {
       "ids": [
-        "jewel.mod_90o1h0",
-        "jewel.mod_svvmjl"
+        "jewel.mod_8je3ve",
+        "jewel.mod_j16mhk"
       ],
       "regex": {
         "ru": "урона с.*амострелами|урона с.*нарядов"
@@ -10179,10 +10703,10 @@
       "weight": 37,
       "count": 2
     },
-    "jewel.mod_4go2h8:jewel.mod_arw8sd": {
+    "jewel.mod_hd9ec2:jewel.mod_q3z7tn": {
       "ids": [
-        "jewel.mod_4go2h8",
-        "jewel.mod_arw8sd"
+        "jewel.mod_hd9ec2",
+        "jewel.mod_q3z7tn"
       ],
       "regex": {
         "ru": "оглушен.*ия булавами|оглушен.*ы"
@@ -10201,9 +10725,20 @@
       "weight": 43,
       "count": 2
     },
-    "jewel.mod_kgc2ed:jewel.mod_y9k2x2": {
+    "jewel.mod_9224qq:jewel.mod_q1rgo7": {
       "ids": [
-        "jewel.mod_kgc2ed",
+        "jewel.mod_9224qq",
+        "jewel.mod_q1rgo7"
+      ],
+      "regex": {
+        "ru": "порогу.*оглушения|порогу.*состояний"
+      },
+      "weight": 35,
+      "count": 2
+    },
+    "jewel.mod_wfcim:jewel.mod_y9k2x2": {
+      "ids": [
+        "jewel.mod_wfcim",
         "jewel.mod_y9k2x2"
       ],
       "regex": {
@@ -10212,10 +10747,10 @@
       "weight": 27,
       "count": 2
     },
-    "jewel.mod_kksrx:jewel.mod_ofi3q4": {
+    "jewel.mod_c2ygui:jewel.mod_kksrx": {
       "ids": [
-        "jewel.mod_kksrx",
-        "jewel.mod_ofi3q4"
+        "jewel.mod_c2ygui",
+        "jewel.mod_kksrx"
       ],
       "regex": {
         "ru": "силы п.*роклятий|силы п.*оджога"
@@ -10223,11 +10758,11 @@
       "weight": 31,
       "count": 2
     },
-    "jewel.mod_n5pvk5:jewel.mod_nxoa7u:jewel.mod_w5oqnz": {
+    "jewel.mod_4phdi1:jewel.mod_mpyyb1:jewel.mod_sgp7so": {
       "ids": [
-        "jewel.mod_n5pvk5",
-        "jewel.mod_nxoa7u",
-        "jewel.mod_w5oqnz"
+        "jewel.mod_4phdi1",
+        "jewel.mod_mpyyb1",
+        "jewel.mod_sgp7so"
       ],
       "regex": {
         "ru": "при.*сутствия|при.*гвождения|при.*менения боевых кличей"
@@ -10235,10 +10770,22 @@
       "weight": 55,
       "count": 3
     },
-    "jewel.mod_8j3prk:jewel.mod_wqamd4": {
+    "jewel.mod_g13xpl:jewel.mod_kvckge:jewel.mod_s0untv": {
       "ids": [
-        "jewel.mod_8j3prk",
-        "jewel.mod_wqamd4"
+        "jewel.mod_g13xpl",
+        "jewel.mod_kvckge",
+        "jewel.mod_s0untv"
+      ],
+      "regex": {
+        "ru": "про.*кола|про.*клятия|про.*нзить врага"
+      },
+      "weight": 38,
+      "count": 3
+    },
+    "jewel.mod_41dzfu:jewel.mod_hdajxa": {
+      "ids": [
+        "jewel.mod_41dzfu",
+        "jewel.mod_hdajxa"
       ],
       "regex": {
         "ru": "оберег.*а|оберег.*ов"
@@ -10246,10 +10793,10 @@
       "weight": 20,
       "count": 2
     },
-    "jewel.mod_ec1qa7:jewel.mod_x6zrt7": {
+    "jewel.mod_bka7pr:jewel.mod_z5pw3i": {
       "ids": [
-        "jewel.mod_ec1qa7",
-        "jewel.mod_x6zrt7"
+        "jewel.mod_bka7pr",
+        "jewel.mod_z5pw3i"
       ],
       "regex": {
         "ru": "о.*слеп.*ления|о.*трав.*ления"
@@ -10257,10 +10804,10 @@
       "weight": 29,
       "count": 2
     },
-    "jewel.mod_bkjsej:jewel.mod_w1hboq": {
+    "jewel.mod_bkjsej:jewel.mod_eq9oy4": {
       "ids": [
         "jewel.mod_bkjsej",
-        "jewel.mod_w1hboq"
+        "jewel.mod_eq9oy4"
       ],
       "regex": {
         "ru": "вам.*и шока|длительност.*и шока"
@@ -10268,10 +10815,10 @@
       "weight": 31,
       "count": 2
     },
-    "jewel.mod_2k4vf6:jewel.mod_665j7w:jewel.mod_ynqitf": {
+    "jewel.mod_6erxt3:jewel.mod_l8yso7:jewel.mod_ynqitf": {
       "ids": [
-        "jewel.mod_2k4vf6",
-        "jewel.mod_665j7w",
+        "jewel.mod_6erxt3",
+        "jewel.mod_l8yso7",
         "jewel.mod_ynqitf"
       ],
       "regex": {
@@ -10280,9 +10827,9 @@
       "weight": 56,
       "count": 3
     },
-    "jewel.mod_aj1xk2:jewel.mod_i5jucj": {
+    "jewel.mod_g13xpl:jewel.mod_i5jucj": {
       "ids": [
-        "jewel.mod_aj1xk2",
+        "jewel.mod_g13xpl",
         "jewel.mod_i5jucj"
       ],
       "regex": {
@@ -10291,10 +10838,22 @@
       "weight": 25,
       "count": 2
     },
-    "jewel.mod_7a59h:jewel.mod_x6zrt7": {
+    "jewel.mod_g1lz6b:jewel.mod_hiky8x:jewel.mod_ug6m83": {
       "ids": [
-        "jewel.mod_7a59h",
-        "jewel.mod_x6zrt7"
+        "jewel.mod_g1lz6b",
+        "jewel.mod_hiky8x",
+        "jewel.mod_ug6m83"
+      ],
+      "regex": {
+        "ru": "дис.*ков|меткости приспешни.*ков|урону приспешни.*ков"
+      },
+      "weight": 53,
+      "count": 3
+    },
+    "jewel.mod_90647s:jewel.mod_bka7pr": {
+      "ids": [
+        "jewel.mod_90647s",
+        "jewel.mod_bka7pr"
       ],
       "regex": {
         "ru": "отрав.*ления|отрав.*ить при нанесении удара"
@@ -10302,21 +10861,10 @@
       "weight": 43,
       "count": 2
     },
-    "jewel.mod_1kqh44:jewel.mod_4gzg6c": {
-      "ids": [
-        "jewel.mod_1kqh44",
-        "jewel.mod_4gzg6c"
-      ],
-      "regex": {
-        "ru": "ловуш.*ек|ловуш.*ки"
-      },
-      "weight": 19,
-      "count": 2
-    },
-    "jewel.mod_a9u5n7:jewel.mod_p21wj2": {
+    "jewel.mod_a9u5n7:jewel.mod_gebsc": {
       "ids": [
         "jewel.mod_a9u5n7",
-        "jewel.mod_p21wj2"
+        "jewel.mod_gebsc"
       ],
       "regex": {
         "ru": "маны.*от флаконов|маны.*при убийстве"
@@ -10324,11 +10872,11 @@
       "weight": 36,
       "count": 2
     },
-    "jewel.mod_1pakh0:jewel.mod_4mxucf:jewel.mod_n5pvk5": {
+    "jewel.mod_1pakh0:jewel.mod_4mxucf:jewel.mod_4phdi1": {
       "ids": [
         "jewel.mod_1pakh0",
         "jewel.mod_4mxucf",
-        "jewel.mod_n5pvk5"
+        "jewel.mod_4phdi1"
       ],
       "regex": {
         "ru": "увеличение области дей.*ствия|присут.*ствия"
@@ -10336,10 +10884,10 @@
       "weight": 43,
       "count": 3
     },
-    "jewel.mod_4mokx7:jewel.mod_su6el3": {
+    "jewel.mod_987qs1:jewel.mod_nnnd00": {
       "ids": [
-        "jewel.mod_4mokx7",
-        "jewel.mod_su6el3"
+        "jewel.mod_987qs1",
+        "jewel.mod_nnnd00"
       ],
       "regex": {
         "ru": "от.*атак|снарядами.*атак"
@@ -10347,10 +10895,10 @@
       "weight": 24,
       "count": 2
     },
-    "jewel.mod_1wnizu:jewel.mod_s7ardq": {
+    "jewel.mod_8gzvkg:jewel.mod_pilnus": {
       "ids": [
-        "jewel.mod_1wnizu",
-        "jewel.mod_s7ardq"
+        "jewel.mod_8gzvkg",
+        "jewel.mod_pilnus"
       ],
       "regex": {
         "ru": "Париро.*вания|отбрасы.*вания"
@@ -10358,10 +10906,10 @@
       "weight": 28,
       "count": 2
     },
-    "jewel.mod_j05iep:jewel.mod_szkiml": {
+    "jewel.mod_1rdd5i:jewel.mod_60kfty": {
       "ids": [
-        "jewel.mod_j05iep",
-        "jewel.mod_szkiml"
+        "jewel.mod_1rdd5i",
+        "jewel.mod_60kfty"
       ],
       "regex": {
         "ru": "удар.*ами|удар.* в ближнем бою"
@@ -10369,22 +10917,10 @@
       "weight": 30,
       "count": 2
     },
-    "jewel.mod_cgpq5s:jewel.mod_q7sbar:jewel.mod_unop1x": {
+    "jewel.mod_3bu82z:jewel.mod_vn6z11": {
       "ids": [
-        "jewel.mod_cgpq5s",
-        "jewel.mod_q7sbar",
-        "jewel.mod_unop1x"
-      ],
-      "regex": {
-        "ru": "от м.*олнии|от м.*аксимума энергетического щита"
-      },
-      "weight": 47,
-      "count": 3
-    },
-    "jewel.mod_1si702:jewel.mod_64qqpn": {
-      "ids": [
-        "jewel.mod_1si702",
-        "jewel.mod_64qqpn"
+        "jewel.mod_3bu82z",
+        "jewel.mod_vn6z11"
       ],
       "regex": {
         "ru": "для.*урона атаками|для.*чар"
@@ -10392,9 +10928,20 @@
       "weight": 27,
       "count": 2
     },
-    "jewel.mod_665j7w:jewel.mod_ynqitf": {
+    "jewel.mod_axm52c:jewel.mod_g1lz6b": {
       "ids": [
-        "jewel.mod_665j7w",
+        "jewel.mod_axm52c",
+        "jewel.mod_g1lz6b"
+      ],
+      "regex": {
+        "ru": "диск.*ов|диск.*а"
+      },
+      "weight": 16,
+      "count": 2
+    },
+    "jewel.mod_l8yso7:jewel.mod_ynqitf": {
+      "ids": [
+        "jewel.mod_l8yso7",
         "jewel.mod_ynqitf"
       ],
       "regex": {
@@ -10403,15 +10950,26 @@
       "weight": 44,
       "count": 2
     },
-    "jewel.mod_aj1xk2:jewel.mod_r9cucj": {
+    "jewel.mod_9r7uie:jewel.mod_yolq7z": {
       "ids": [
-        "jewel.mod_aj1xk2",
-        "jewel.mod_r9cucj"
+        "jewel.mod_9r7uie",
+        "jewel.mod_yolq7z"
       ],
       "regex": {
-        "ru": "про.*клятия|про.*нзить врага"
+        "ru": "бро.*нёй|бро.*ска ловушек"
       },
-      "weight": 28,
+      "weight": 25,
+      "count": 2
+    },
+    "jewel.mod_7u8rxk:jewel.mod_9yf795": {
+      "ids": [
+        "jewel.mod_7u8rxk",
+        "jewel.mod_9yf795"
+      ],
+      "regex": {
+        "ru": "рас.*тений|рас.*селину"
+      },
+      "weight": 22,
       "count": 2
     },
     "jewel.mod_239rj9:jewel.mod_ip0so8": {
@@ -10425,6 +10983,17 @@
       "weight": 15,
       "count": 2
     },
+    "jewel.mod_hdajxa:jewel.mod_k8gko9": {
+      "ids": [
+        "jewel.mod_hdajxa",
+        "jewel.mod_k8gko9"
+      ],
+      "regex": {
+        "ru": "обере.*гов|на вра.*гов"
+      },
+      "weight": 22,
+      "count": 2
+    },
     "jewel.mod_drjokh:jewel.mod_gag3b": {
       "ids": [
         "jewel.mod_drjokh",
@@ -10436,16 +11005,16 @@
       "weight": 15,
       "count": 2
     },
-    "jewel.mod_7dzvh0:jewel.mod_7spjc9:jewel.mod_am4lla:jewel.mod_b618b2:jewel.mod_is2jx9:jewel.mod_sioc8h:jewel.mod_wkqo4a:jewel.mod_zel2yn": {
+    "jewel.mod_4lovqg:jewel.mod_7spjc9:jewel.mod_am4lla:jewel.mod_n01bxw:jewel.mod_nxbyyt:jewel.mod_twlvh2:jewel.mod_u20dbe:jewel.mod_y36xxk": {
       "ids": [
-        "jewel.mod_7dzvh0",
+        "jewel.mod_4lovqg",
         "jewel.mod_7spjc9",
         "jewel.mod_am4lla",
-        "jewel.mod_b618b2",
-        "jewel.mod_is2jx9",
-        "jewel.mod_sioc8h",
-        "jewel.mod_wkqo4a",
-        "jewel.mod_zel2yn"
+        "jewel.mod_n01bxw",
+        "jewel.mod_nxbyyt",
+        "jewel.mod_twlvh2",
+        "jewel.mod_u20dbe",
+        "jewel.mod_y36xxk"
       ],
       "regex": {
         "ru": "повышение.*брони|повышение.*скорости.*атаки|повышение.*скорости.*сотворения чар|повышение.*скорости.*накопления шкалы.*заморозки|повышение.*скорости.*накопления шкалы.*оглушения|повышение.*шанса критического удара"
@@ -10454,5 +11023,5 @@
       "count": 8
     }
   },
-  "sourceHash": "b007c0388e85b8b8"
+  "sourceHash": "a989468a6bc50cb4"
 }
