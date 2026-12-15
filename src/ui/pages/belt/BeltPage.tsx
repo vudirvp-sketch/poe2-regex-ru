@@ -12,9 +12,12 @@
  * See STATUS.md → OP-1.
  */
 import { useCallback } from 'react';
-import { useCategoryPage } from '@ui/hooks/useCategoryPage';
+import { useCategoryPage, useFilterStore } from '@ui/hooks/useCategoryPage';
+import { useItemLevelFilters } from '@ui/hooks/useItemLevelFilters';
 import { VirtualizedModList } from '@ui/components/VirtualizedModList';
 import { CategoryControlPanel } from '@ui/components/CategoryControlPanel';
+// iter 189: shared item-level «Предмет» block (item level + required level).
+import { ItemParamsControl } from '@ui/components/panel-controls';
 import { RegexOutput } from '@ui/components/RegexOutput';
 import { ProfilePanel } from '@ui/components/ProfilePanel';
 import { PageStateWrapper } from '@ui/components/PageStateWrapper';
@@ -30,6 +33,14 @@ import { MobileRegexBar } from '@ui/components/MobileRegexBar';
 import { t } from '@shared/i18n';
 
 export function BeltPage() {
+  // iter 189: item-level «Предмет» block (item level min–max + required
+  // character level) — shared hook, same block on ring/amulet/vendor.
+  // useFilterStore BEFORE useCategoryPage (WaystonePage iter 184
+  // pattern) so the store instance exists for both the hook and the page
+  // config.
+  const useStore = useFilterStore('belt');
+  const itemLevelFilters = useItemLevelFilters(useStore);
+
   const {
     data, loading, error,
     regex, isRegexOverflow, regexParts,
@@ -56,7 +67,11 @@ export function BeltPage() {
     pinnedIds, togglePinned,
     // iter 159: MIXED-mode 3-state chip (want / opt / exclude)
     optionalIds, toggleOptional,
-  } = useCategoryPage({ categoryId: 'belt' });
+  } = useCategoryPage({
+    categoryId: 'belt',
+    filterStore: useStore,
+    extraAstNodes: itemLevelFilters.nodes,
+  });
 
   // Phase 5 (iter 136): Family-level pinned toggle.
   // FilterChip's onTogglePinned expects (ids: string[]) => void,
@@ -156,6 +171,17 @@ export function BeltPage() {
                 // iter 181 (KI#55): pinned family-group count — without this
                 // the toggle stays disabled when only favorites (⭐) are set.
                 pinnedCount={pinnedGroupCount}
+                // iter 189: shared item-level block in the standardized
+                // «Предмет» group (CategoryControlPanel wraps extraControls
+                // in the same labeled group on every tab).
+                extraControls={
+                  <ItemParamsControl
+                    itemLevelMin={itemLevelFilters.itemLevelMin}
+                    charLevelMin={itemLevelFilters.charLevelMin}
+                    setItemLevelMin={itemLevelFilters.setItemLevelMin}
+                    setCharLevelMin={itemLevelFilters.setCharLevelMin}
+                  />
+                }
               />
             }
             basket={

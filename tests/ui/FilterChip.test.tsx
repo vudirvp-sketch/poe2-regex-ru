@@ -1171,4 +1171,94 @@ describe('FilterChip', () => {
       expect(badges.length).toBeGreaterThan(0);
     });
   });
+
+  // ─── iter 189: 3-hue state system (want=gold / opt=BLUE / exclude=red) ───
+
+  /**
+   * Helper: render a chip with given selection sets and return the outer
+   * container div className (where the state fill + ring classes live).
+   */
+  function renderStateChipAndGetClass(opts: {
+    selected?: string[];
+    excluded?: string[];
+    optional?: string[];
+    mixedMode?: boolean;
+  }): string {
+    const group = makeGroup();
+    const { container } = render(
+      <FilterChip
+        group={group}
+        selectedIds={new Set(opts.selected ?? [])}
+        excludedIds={new Set(opts.excluded ?? [])}
+        optionalIds={new Set(opts.optional ?? [])}
+        mixedMode={opts.mixedMode ?? true}
+        onToggleTokens={vi.fn()}
+        onToggleExclude={vi.fn()}
+        onToggleOptional={vi.fn()}
+      />
+    );
+    const outerDiv = container.firstChild as HTMLElement;
+    return outerDiv.className;
+  }
+
+  describe('3-hue state system + explicit ring (iter 189)', () => {
+    it('WANT (full) → gold fill + gold ring class; tier/affix border kept', () => {
+      const cls = renderStateChipAndGetClass({ selected: ['t1', 't2'] });
+      expect(cls).toContain('bg-chip-active');
+      expect(cls).toContain('chip-state-want');
+      // Affix/tier left border survives for WANT chips (tier info preserved).
+      expect(cls).toContain('border-l-bl-');
+    });
+
+    it('WANT (partial) → SAME gold hue, weaker fill/ring (was blue pre-189)', () => {
+      const cls = renderStateChipAndGetClass({ selected: ['t1'] });
+      expect(cls).toContain('bg-chip-active-partial');
+      expect(cls).toContain('chip-state-want-partial');
+    });
+
+    it('EXCLUDE (full) → red fill + red ring class', () => {
+      const cls = renderStateChipAndGetClass({ excluded: ['t1', 't2'] });
+      expect(cls).toContain('bg-chip-excluded');
+      expect(cls).toContain('chip-state-excluded');
+      expect(cls).toContain('border-l-bl-red');
+    });
+
+    it('EXCLUDE (partial) → same red hue, weaker fill/ring', () => {
+      const cls = renderStateChipAndGetClass({ excluded: ['t1'] });
+      expect(cls).toContain('bg-chip-excluded-partial');
+      expect(cls).toContain('chip-state-excluded-partial');
+    });
+
+    it('OPT (full) → BLUE fill + BLUE ring + dashed left border (was amber-800)', () => {
+      const cls = renderStateChipAndGetClass({ optional: ['t1', 't2'] });
+      expect(cls).toContain('bg-chip-optional');
+      expect(cls).toContain('chip-state-opt');
+      expect(cls).toContain('border-l-bl-blue');
+      expect(cls).toContain('chip-opt');
+      // No amber leftovers on the OPT state.
+      expect(cls).not.toContain('border-l-bl-amber-dim');
+    });
+
+    it('OPT (partial) → same blue hue, weaker fill/ring', () => {
+      const cls = renderStateChipAndGetClass({ optional: ['t1'] });
+      expect(cls).toContain('bg-chip-optional-partial');
+      expect(cls).toContain('chip-state-opt-partial');
+    });
+
+    it('NONE → neutral chip, NO state ring, no state fill', () => {
+      const cls = renderStateChipAndGetClass({});
+      expect(cls).toContain('bg-chip');
+      expect(cls).not.toContain('bg-chip-active');
+      expect(cls).not.toContain('bg-chip-optional');
+      expect(cls).not.toContain('bg-chip-excluded');
+      expect(cls).not.toMatch(/chip-state-/);
+    });
+
+    it('OPT state suppressed outside MIXED mode (backward compat)', () => {
+      const cls = renderStateChipAndGetClass({ optional: ['t1', 't2'], mixedMode: false });
+      expect(cls).toContain('bg-chip');
+      expect(cls).not.toContain('bg-chip-optional');
+    });
+  });
+
 });

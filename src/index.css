@@ -75,13 +75,38 @@
      scan a wall of chips at a glance. Partial/excluded/optional states
      previously borrowed shared section/indicator tokens (10-15% alpha) and are
      now given dedicated, noticeably stronger chip-only tokens so other
-     components (RegexOutput overflow bar, SelectedBasket) are unaffected. */
-  --chip-bg-selected: rgba(207, 158, 74, 0.36);
-  --chip-bg-selected-partial: rgba(59, 130, 246, 0.22);   /* blue-500/22 — "some tiers selected" */
+     components (RegexOutput overflow bar, SelectedBasket) are unaffected.
+     iter 189 (3-hue state system + explicit border): the three selection
+     states are now assigned three maximally separated HUE FAMILIES so that
+     adjacent chips of different states read instantly apart (user report: the
+     OPT state, previously amber-800, blended with both the neutral chip bg and
+     the gold WANT state):
+       WANT  (обязательный)  → gold   (brand accent, warm)
+       OPT   (опциональный)  → blue  (cool — furthest hue from gold AND red)
+       EXCL  (исключённый)   → red   (alarm)
+     Partial states keep the SAME hue as their full state at lower alpha
+     (previously partial-WANT was blue — a 4th hue that collided with the new
+     OPT blue and made "some tiers selected" look like a different state).
+     The explicit per-chip 1px outline ring (--chip-ring-*) is the "hard
+     border" the user asked for: adjacent chips of different states now have a
+     visible boundary even at equal background lightness. */
+  --chip-bg-selected: rgba(207, 158, 74, 0.42);
+  --chip-bg-selected-partial: rgba(207, 158, 74, 0.20);    /* same gold, weaker — was blue-500/22 */
   --chip-bg-excluded: rgba(153, 27, 27, 0.5);             /* red-800/50 — full exclude */
-  --chip-bg-excluded-partial: rgba(153, 27, 27, 0.26);   /* red-800/26 — partial exclude */
-  --chip-bg-optional: rgba(146, 64, 14, 0.55);           /* amber-800/55 — full OPT */
-  --chip-bg-optional-partial: rgba(146, 64, 14, 0.35);   /* amber-800/35 — partial OPT */
+  --chip-bg-excluded-partial: rgba(153, 27, 27, 0.28);     /* red-800/28 — partial exclude */
+  --chip-bg-optional: rgba(37, 99, 235, 0.45);            /* blue-600/45 — full OPT (was amber-800) */
+  --chip-bg-optional-partial: rgba(37, 99, 235, 0.28);    /* blue-600/28 — partial OPT */
+
+  /* iter 189: explicit 1px state outline rings (rendered via outer box-shadow
+     so they never shift layout and never collide with the border-l-2 tier /
+     affix accent). Bright accent shades — the ring, not the background alone,
+     is the primary "state border" signal. */
+  --chip-ring-selected: rgba(200, 154, 74, 0.7);           /* gold ring — WANT */
+  --chip-ring-selected-partial: rgba(200, 154, 74, 0.42);
+  --chip-ring-excluded: rgba(239, 68, 68, 0.65);           /* red ring — EXCLUDE */
+  --chip-ring-excluded-partial: rgba(239, 68, 68, 0.4);
+  --chip-ring-optional: rgba(96, 165, 250, 0.8);          /* blue ring — OPT */
+  --chip-ring-optional-partial: rgba(96, 165, 250, 0.45);
 
   /* Border colors — warm */
   --input-border: #4A3A2C;
@@ -1751,21 +1776,66 @@ input:focus:not(:focus-visible),
   }
 }
 
+/* ─── iter 189: .chip-state-* — explicit 1px outline ring per chip state ─── */
+/* Applied to the FilterChip outer div (alongside the bg-chip-* fill token).
+   Rendered as an OUTER box-shadow ring so:
+   - it never affects layout (no size change on state toggle),
+   - it never collides with the border-l-2 affix/tier accent (which stays
+     intact for WANT chips and communicates tier/affix info),
+   - it survives border-radius (follows the rounded corners).
+   This is the "hard border" between adjacent chips of different states the
+   user asked for — the ring uses a bright accent shade while the background
+   fill uses a deep shade, so lightness- AND hue-blind users get both cues. */
+.chip-state-want           { box-shadow: 0 0 0 1px var(--chip-ring-selected); }
+.chip-state-want-partial   { box-shadow: 0 0 0 1px var(--chip-ring-selected-partial); }
+.chip-state-excluded       { box-shadow: 0 0 0 1px var(--chip-ring-excluded); }
+.chip-state-excluded-partial { box-shadow: 0 0 0 1px var(--chip-ring-excluded-partial); }
+.chip-state-opt            { box-shadow: 0 0 0 1px var(--chip-ring-optional); }
+.chip-state-opt-partial    { box-shadow: 0 0 0 1px var(--chip-ring-optional-partial); }
+
 /* ─── iter 159: .chip-opt — MIXED-mode OPT state visual marker ─── */
 /* Applied to FilterChip outer div when ANY member of the chip's family group
    is in `optionalIds` (MIXED search-logic mode only). The dashed border-left
    distinguishes OPT from MUST (solid border) and EXCLUDE (solid red border)
    at a glance — the user can scan a category page and immediately see which
    chips are "I want this OR something else" vs "I strictly need this".
-   Border-left color is set via Tailwind class `border-l-bl-amber-dim` on the
-   chip div; this CSS rule adds the dashed style + a subtle outline glow so
-   OPT chips read as "soft / negotiable" rather than "selected but a different
-   color". */
+   iter 189: the border-left color is now set via the Tailwind class
+   `border-l-bl-blue` on the chip div (OPT moved from the amber family to the
+   blue family — see the 3-hue state system above); this CSS rule adds the
+   dashed style, the explicit ring lives in .chip-state-opt above. */
 .chip-opt {
   border-left-style: dashed !important;
   /* 2px dashed reads better at 12px text size than 1px (which can be mistaken
      for a rendering artefact on low-DPI displays). */
   border-left-width: 2px;
+}
+
+/* ─── iter 189: .panel-group — standardized control-panel groups ─── */
+/* The category control panel (CategoryControlPanel) is a flex-wrap row of
+   semantic GROUPS, each with a tiny uppercase label. Root cause of the old
+   "endless strip of unrelated functions" complaint: every iteration appended
+   new controls as bare flex items, so query logic, numeric range, display
+   settings and item-level conditions all flowed into ONE undifferentiated
+   wrapping line — different on every tab. The group label is the visual
+   separator: it survives line wraps (unlike border-l dividers, which end up
+   mid-line or leading a wrapped line) and gives each tab's panel the same
+   reading rhythm: «Логика» → «Значения» → «Вид» → «Предмет». */
+.panel-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.panel-group__label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim-val);
+  white-space: nowrap;
+  user-select: none;
 }
 
 /* ─── Phase 4.5 (iter 137): .icon-legend — static legend in right aside ─── */

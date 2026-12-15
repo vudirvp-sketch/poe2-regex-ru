@@ -37,6 +37,8 @@ import { MobileRegexBar } from '@ui/components/MobileRegexBar';
 import { t } from '@shared/i18n';
 import { literal, or, range } from '@core/ast';
 import type { ASTNode } from '@shared/types';
+// iter 189: shared panel primitives — unified chip toggles + number inputs.
+import { ToggleChip, PanelNumberInput } from '@ui/components/panel-controls';
 
 const TABLET_TYPES = [
   { id: 'breach', label: 'Бездна', regex: 'бездн', color: 'text-accent-purple' },
@@ -261,50 +263,54 @@ export function TabletPage() {
                 // the toggle stays disabled when only favorites (⭐) are set.
                 pinnedCount={pinnedGroupCount}
                 extraControls={
-                  <div className="flex flex-wrap items-center gap-2 ml-2 pl-2 border-l border-edge-panel">
+                  // iter 189 (panel standardization): tablet type/rarity/uses
+                  // conditions use the SAME ToggleChip/PanelNumberInput
+                  // primitives as waystone's «Предмет» group and the shared
+                  // ItemParamsControl — was a hand-rolled div with
+                  // differently-shaped chips (rounded, px-1.5) that made each
+                  // tab's panel look subtly different.
+                  <>
                     {/* Tablet type buttons */}
-                    <span className="text-[12px] text-dim">{t('tablet.type_label')}</span>
                     {TABLET_TYPES.map(typeDef => (
-                      <button key={typeDef.id}
+                      <ToggleChip
+                        key={typeDef.id}
+                        active={selectedTypes.has(typeDef.id)}
                         onClick={() => toggleType(typeDef.id)}
+                        activeColorClass={typeDef.color}
                         title={typeDef.id === 'expedition' ? EXPEDITION_NOTE : undefined}
-                        className={`px-1.5 py-0.5 rounded text-[12px] font-medium transition-colors border ${
-                          selectedTypes.has(typeDef.id)
-                            ? 'bg-raised border-accent-amber text-bright'
-                            : 'bg-surface border-edge-panel text-dim hover:border-edge'
-                        } ${typeDef.id === 'expedition' ? 'opacity-60' : ''}`}
+                        dimmed={typeDef.id === 'expedition'}
                       >
-                        <span className={selectedTypes.has(typeDef.id) ? typeDef.color : ''}>
-                          {typeDef.label}
-                        </span>
-                      </button>
+                        {typeDef.label}
+                      </ToggleChip>
                     ))}
 
                     {/* Rarity buttons */}
-                    <span className="text-[12px] text-dim ml-1">{t('tablet.rarity_label')}</span>
+                    <span className="text-[12px] text-dim">{t('tablet.rarity_label')}</span>
                     {RARITY_OPTIONS.map(rarityDef => (
-                      <button key={rarityDef.id}
+                      <ToggleChip
+                        key={rarityDef.id}
+                        active={selectedRarities.has(rarityDef.id)}
                         onClick={() => toggleRarity(rarityDef.id)}
-                        className={`px-1.5 py-0.5 rounded text-[12px] font-medium transition-colors border ${
-                          selectedRarities.has(rarityDef.id)
-                            ? 'bg-raised border-accent-amber text-bright'
-                            : 'bg-surface border-edge-panel text-dim hover:border-edge'
-                        }`}
+                        activeColorClass={rarityDef.color}
                       >
-                        <span className={selectedRarities.has(rarityDef.id) ? rarityDef.color : ''}>
-                          {rarityDef.label}
-                        </span>
-                      </button>
+                        {rarityDef.label}
+                      </ToggleChip>
                     ))}
 
                     {/* Uses remaining */}
-                    <span className="text-[12px] text-dim ml-1">{t('tablet.uses_label')}</span>
-                    <input type="number" step="1" min={1} max={30} value={usesMin ?? ''}
-                      onChange={(e) => { const v = parseInt(e.target.value, 10); setUsesMin(e.target.value === '' ? null : isNaN(v) ? null : v); }}
-                      placeholder="≥N"
-                      className="w-14 px-1.5 py-0.5 bg-surface border border-edge rounded text-xs text-bright placeholder-ghost-alt focus:outline-none focus:border-accent-amber"
-                    />
-                  </div>
+                    <label className="flex items-center gap-1" title={t('tablet.uses_tooltip')}>
+                      <span className="text-[12px] text-dim">{t('tablet.uses_label')}</span>
+                      <PanelNumberInput
+                        value={usesMin}
+                        onChange={(v) => setUsesMin(v)}
+                        min={1}
+                        max={30}
+                        placeholder="≥N"
+                        ariaLabel={t('tablet.uses_label')}
+                      />
+                      <span className="text-[10px] text-dim" aria-hidden="true">1–30</span>
+                    </label>
+                  </>
                 }
               />
             }

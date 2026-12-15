@@ -28,9 +28,20 @@ import { buildAstFromSelections } from '@ui/hooks/useCategoryPage';
 import { compile } from '@core/compiler';
 import { optimize } from '@core/optimizer';
 import type { SearchLogic } from '@shared/types';
+import { literal, and } from '@core/ast';
+import { buildItemLevelNode, buildCharLevelNode } from '@ui/components/item-level-conditions';
 
 const LOCALE = 'ru' as const;
 const vendorData = buildVendorCategoryData();
+
+// iter 189: compile raw extraAstNodes (the shared item-level block) exactly
+// the way useCategoryPage composes them: optimize + compile.
+function compileViaAstNodes(nodes: import('@shared/types').ASTNode[]): string {
+  // Mirror useRegexBuilder: single node stays bare, several get AND-wrapped.
+  const ast = nodes.length === 1 ? nodes[0] : and(...nodes);
+  const optimized = optimize(ast);
+  return compile(optimized, { round10: true });
+}
 
 function compileViaAstPipeline(
   selectedIds: Set<string>,
@@ -126,62 +137,58 @@ describe('Vendor regex: buildAstFromSelections output verification', () => {
     });
   });
 
-  describe('numeric properties — reversed pattern (corrected vs legacy)', () => {
+  describe('item-level conditions — reversed pattern (iter 189 shared block)', () => {
+    // iter 189: the old numeric chips («atr-itemlevel» / «atr-charlevel»)
+    // were replaced by the shared «Предмет» panel block. Its regex shapes are
+    // built by src/ui/components/item-level-conditions.ts and composed into
+    // the page AST as extraAstNodes — these tests verify the SAME reversed
+    // "suffix.*number" shapes (Path D, no parens after .*) the chips had.
+    // Min-only by design: a ≤ bound is not expressible (see the module header).
     it('item level ≥50 — produces reversed "suffix.*number"', () => {
       // In PoE2: "Уровень предмета: 50" → text BEFORE number
       // iter 125 FIX: (A|B|...) after .* bridge is ignored in-game.
-      // Distribute via Path D: `suffix.*A|suffix.*B|...` (top-level |).
-      const selectedIds = new Set(['atr-itemlevel']);
-      const perTokenRanges = { 'atr-itemlevel': { min: 50, filterSlotIndex: 0 } };
-      const result = compileViaAstPipeline(selectedIds, new Set(), perTokenRanges, 'and', true);
+      // iter 190: valueCap=99 drops the dead `\d{3,}` alternative; a
+      // round-decade threshold (≥50) then has a SINGLE alternative → no `|`.
+      const node = buildItemLevelNode(50);
+      expect(node).toBeDefined();
+      const result = compileViaAstNodes([node!]);
 
-      expect(result).toContain('уровень предмета');
-      // Reversed + Path D distribution: top-level | (no parens after .*)
-      expect(result).toContain('уровень предмета.*[5-9][0-9]');
-      expect(result).toContain('|');
-      expect(result).toContain('уровень предмета.*\\d{3,}');
+      expect(result).toBe('"уровень предмета.*[5-9][0-9]"');
+      expect(result).not.toContain('\\d{3,}');
       expect(result).not.toMatch(/уровень предмета\.\*\(/);
     });
 
-    it('char level ≥30 — produces reversed pattern', () => {
-      // iter 125 FIX: same as item level — Path D distribution.
-      const selectedIds = new Set(['atr-charlevel']);
-      const perTokenRanges = { 'atr-charlevel': { min: 30, filterSlotIndex: 0 } };
-      const result = compileViaAstPipeline(selectedIds, new Set(), perTokenRanges, 'and', true);
+    it('required character level ≥30 — produces reversed pattern', () => {
+      // «Требуется: Уровень 30» — the iter 189 suffix (the old chip matched
+      // «требуемый уровень», a phrase the RU client never shows).
+      // iter 190: single alternative for round-decade thresholds (valueCap=99).
+      const node = buildCharLevelNode(30);
+      expect(node).toBeDefined();
+      const result = compileViaAstNodes([node!]);
 
-      expect(result).toContain('требуемый уровень');
-      expect(result).toContain('требуемый уровень.*[3-9][0-9]');
-      expect(result).toContain('|');
-      expect(result).toContain('требуемый уровень.*\\d{3,}');
-      expect(result).not.toMatch(/требуемый уровень\.\*\(/);
+      expect(result).toBe('"требуется: уровень.*[3-9][0-9]"');
+      expect(result).not.toContain('\\d{3,}');
+      expect(result).not.toMatch(/требуется: уровень\.\*\(/);
     });
 
-    it('numeric + non-numeric combined (AND mode)', () => {
-      const selectedIds = new Set(['atr-itemlevel', 'atr-quality']);
-      const perTokenRanges = { 'atr-itemlevel': { min: 50, filterSlotIndex: 0 } };
-      const result = compileViaAstPipeline(selectedIds, new Set(), perTokenRanges, 'and', true);
+    it('item level + non-numeric vendor chip combined (AND mode)', () => {
+      // Mixed composition: the shared block's nodes AND a regular vendor chip
+      // (mirrors VendorPage: extraAstNodes + selected chips in one AST).
+      const result = compileViaAstNodes([
+        buildItemLevelNode(50)!,
+        literal('качеств'),
+      ]);
 
       expect(result).toContain('уровень предмета');
       expect(result).toContain('качеств');
       expect(result).toContain('" "');  // Two AND-joined groups
     });
 
-    it('numeric excluded without value → suffix as literal', () => {
-      const selectedIds = new Set(['atr-itemlevel']);
-      const excludedIds = new Set(['atr-itemlevel']);
-      const result = compileViaAstPipeline(selectedIds, excludedIds, {}, 'and', true);
-      // When excluded without numeric value, suffix used as literal for exclusion
-      expect(result).toContain('уровень предмета');
-      expect(result).toContain('!');
-    });
-
-    it('OR mode: non-numeric + numeric', () => {
-      const selectedIds = new Set(['res-fire', 'atr-itemlevel']);
-      const perTokenRanges = { 'atr-itemlevel': { min: 50, filterSlotIndex: 0 } };
-      const result = compileViaAstPipeline(selectedIds, new Set(), perTokenRanges, 'or', true);
-
-      expect(result).toContain('огню');
-      expect(result).toContain('уровень предмета');
+    it('both bounds ≤1/null → no nodes (no regex noise)', () => {
+      expect(buildCharLevelNode(null)).toBeUndefined();
+      expect(buildCharLevelNode(1)).toBeUndefined();
+      expect(buildItemLevelNode(null)).toBeUndefined();
+      expect(buildItemLevelNode(1)).toBeUndefined();
     });
   });
 

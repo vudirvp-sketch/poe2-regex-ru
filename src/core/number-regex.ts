@@ -24,7 +24,7 @@
  *
  * Language-independent: operates on digit strings only.
  */
-export function generateNumberRegex(number: string, round10: boolean): string {
+export function generateNumberRegex(number: string, round10: boolean, valueCap?: number): string {
   const numbers = number.match(/\d/g);
   if (numbers === null) return '';
 
@@ -39,6 +39,14 @@ export function generateNumberRegex(number: string, round10: boolean): string {
     return '';
   }
 
+  // iter 190 (valueCap): when the node's real game domain cannot contain
+  // 3-digit values (e.g. item/char level — user-verified: no item with level
+  // ≥100 exists), the `\d{3,}` (100+) alternative is dead weight. Dropping it
+  // keeps the in-game match set identical and shortens the pattern by up to
+  // ~26 chars per condition. Only applies to two-digit thresholds; a ≥100
+  // threshold keeps `\d{3,}` (correctly matches nothing in such a domain).
+  const drop3 = valueCap !== undefined && valueCap < 100;
+
   if (quant >= 100) return threeDigitMin(quant);
 
   if (quant > 9) {
@@ -48,15 +56,17 @@ export function generateNumberRegex(number: string, round10: boolean): string {
 
     if (D0 === 9) {
       // 90-99: "9[0-9]" matches 90-99, "\d{3,}" matches 100+
-      if (d1 === '0') return `(9[0-9]|\\d{3,})`;
-      if (D1 === 9) return `(99|\\d{3,})`;
-      return `(9[${d1}-9]|\\d{3,})`;
+      if (d1 === '0') return drop3 ? '9[0-9]' : `(9[0-9]|\\d{3,})`;
+      if (D1 === 9) return drop3 ? '99' : `(99|\\d{3,})`;
+      return drop3 ? `9[${d1}-9]` : `(9[${d1}-9]|\\d{3,})`;
     }
     // ≥N0: "[d0-9][0-9]" matches d0* to 99, "\d{3,}" matches 100+
-    if (d1 === '0') return `([${d0}-9][0-9]|\\d{3,})`;
+    if (d1 === '0') return drop3 ? `[${d0}-9][0-9]` : `([${d0}-9][0-9]|\\d{3,})`;
     // ≥Nd1: "d0[d1-9]" matches d0d1-d09, "[D0+1-9][0-9]" matches (d0+1)*-99
     //       "\d{3,}" matches 100+
-    return `(${d0}[${d1}-9]|[${D0 + 1}-9][0-9]|\\d{3,})`;
+    return drop3
+      ? `(${d0}[${d1}-9]|[${D0 + 1}-9][0-9])`
+      : `(${d0}[${d1}-9]|[${D0 + 1}-9][0-9]|\\d{3,})`;
   }
 
   if (quant <= 9) {

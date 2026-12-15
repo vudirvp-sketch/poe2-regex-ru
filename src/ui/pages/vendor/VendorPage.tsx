@@ -21,10 +21,14 @@
  * The plan's invariant I4 targets mod strings from ETL, not vendor labels.
  */
 import { useMemo, useCallback } from 'react';
-import { useCategoryPage } from '@ui/hooks/useCategoryPage';
+import { useCategoryPage, useFilterStore } from '@ui/hooks/useCategoryPage';
+import { useItemLevelFilters } from '@ui/hooks/useItemLevelFilters';
 import { buildVendorCategoryData } from '@data/vendor-adapter';
 import { FilterChip } from '@ui/components/FilterChip';
 import { CategoryControlPanel } from '@ui/components/CategoryControlPanel';
+// iter 189: shared item-level «Предмет» block (replaces the old
+// «Ур. предмета ≥N» / «Треб. уровень ≥N» chips — see vendor-properties.ts).
+import { ItemParamsControl } from '@ui/components/panel-controls';
 import { RegexOutput } from '@ui/components/RegexOutput';
 import { StatusPanel } from '@ui/components/StatusPanel';
 import { MobileRegexBar } from '@ui/components/MobileRegexBar';
@@ -108,8 +112,23 @@ function groupFamiliesByGroup(families: FamilyGroup[]): Map<string, FamilyGroup[
 }
 
 export function VendorPage() {
+  // iter 189: item-level «Предмет» block — same shared block as ring/amulet/
+  // belt (item level min–max + required character level). Replaces the two
+  // numeric chips that previously lived inside the chip flow («Ур. предмета
+  // ≥N», «Треб. уровень ≥N») — the block is easier to spot, supports a max
+  // bound, and the old «Треб. уровень» chip was a dead pattern anyway (it
+  // matched «требуемый уровень», a phrase the RU client never shows — the
+  // game line is «Требуется: Уровень N»).
+  const useStore = useFilterStore('vendor');
+  const itemLevelFilters = useItemLevelFilters(useStore);
+
   const vendorData = useMemo(() => buildVendorCategoryData(), []);
-  const state = useCategoryPage({ categoryId: 'vendor', customData: vendorData });
+  const state = useCategoryPage({
+    categoryId: 'vendor',
+    customData: vendorData,
+    filterStore: useStore,
+    extraAstNodes: itemLevelFilters.nodes,
+  });
 
   const {
     data,
@@ -231,6 +250,16 @@ export function VendorPage() {
           setSearchLogic={setSearchLogic}
           excludedCount={excludeCount}
           activeTokenCount={activeGroupCount}
+          // iter 189: shared item-level block in the standardized «Предмет»
+          // group — same as ring/amulet/belt tabs.
+          extraControls={
+            <ItemParamsControl
+              itemLevelMin={itemLevelFilters.itemLevelMin}
+              charLevelMin={itemLevelFilters.charLevelMin}
+              setItemLevelMin={itemLevelFilters.setItemLevelMin}
+              setCharLevelMin={itemLevelFilters.setCharLevelMin}
+            />
+          }
           clearButton={
             selectedIds.size > 0 ? (
               <button

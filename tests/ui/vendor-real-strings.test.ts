@@ -21,6 +21,8 @@ import { compile } from '@core/compiler';
 import { optimize } from '@core/optimizer';
 import { matchPoE2RegexItem, type GameItemText } from '@core/poe2-regex-matcher';
 import type { SearchLogic } from '@shared/types';
+// iter 189: shared item-level builders (replaced the numeric vendor chips).
+import { buildItemLevelNode, buildCharLevelNode } from '@ui/components/item-level-conditions';
 
 const LOCALE = 'ru' as const;
 const vendorData = buildVendorCategoryData();
@@ -457,10 +459,19 @@ describe('iter 185: no dead patterns remain (every chip matches something real)'
     expect(hit, `chip «${label}» regex «${regex}» matches NOTHING in the real-string corpus`).toBe(true);
   });
 
-  it('numeric chips keep their suffixes (Ур. предмета / Треб. уровень)', () => {
-    const ilvl = VENDOR_PROPERTIES.find(p => p.id === 'atr-itemlevel');
-    expect(ilvl?.numericSuffix).toBe('уровень предмета');
-    const req = VENDOR_PROPERTIES.find(p => p.id === 'atr-charlevel');
-    expect(req?.numericSuffix).toBe('требуемый уровень');
+  it('iter 189: numeric level chips are GONE — replaced by the shared «Предмет» block', () => {
+    // The two numeric chips were removed in iter 189 (replaced by
+    // ItemParamsControl + item-level-conditions.ts). Guard against an
+    // accidental reintroduction: the panel block owns this functionality now.
+    expect(VENDOR_PROPERTIES.find(p => p.id === 'atr-itemlevel')).toBeUndefined();
+    expect(VENDOR_PROPERTIES.find(p => p.id === 'atr-charlevel')).toBeUndefined();
+    // The shared builders carry the correct suffixes (the old «Треб. уровень»
+    // chip matched «требуемый уровень» — a phrase the RU client never shows).
+    const ilvlNode = buildItemLevelNode(50);
+    expect(ilvlNode).toBeDefined();
+    expect(compile(optimize(ilvlNode!), { round10: true })).toContain('уровень предмета.*[5-9][0-9]');
+    const reqNode = buildCharLevelNode(30);
+    expect(reqNode).toBeDefined();
+    expect(compile(optimize(reqNode!), { round10: true })).toContain('требуется: уровень.*[3-9][0-9]');
   });
 });

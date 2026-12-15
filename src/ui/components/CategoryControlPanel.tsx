@@ -194,252 +194,236 @@ export const CategoryControlPanel: React.FC<CategoryControlPanelProps> = ({
 
   return (
     <div role="toolbar" aria-label={t('control.panel')}>
-      <div className="flex flex-wrap gap-2.5 items-center">
-        {/* Search logic toggle: AND/OR/MIXED.
-            iter 159: added MIXED button (combined AND+OR pattern).
-            AND/OR keep the existing amber-600 active style; MIXED gets
-            amber-soft (amber-400) so the user can tell at a glance that
-            chip behavior has changed (shift+click = opt, right-click = exclude). */}
-        <div className="flex gap-1 items-center" role="radiogroup" aria-label={t('logic.label')}
-          onKeyDown={(e) => handleRadioKeyDown(e, logicOptions, searchLogic)}
-        >
-          <button
-            onClick={() => setSearchLogic('and')}
-            role="radio"
-            aria-checked={searchLogic === 'and'}
-            className={`px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${
-              searchLogic === 'and' ? 'bg-amber-600 text-bright' : 'bg-surface text-muted hover:bg-chip-hover'
-            }`}
+      {/* iter 189 (panel standardization): the toolbar is now a row of LABELED
+          GROUPS (`.panel-group` in index.css), identical on every category tab:
+            Логика   — query semantics (И/ИЛИ/Смешанный) + selection counters
+            Значения — rolled-value range (≥/≤), round10, threshold
+            Вид      — display settings (sort mode, «Мои», clear)
+            Предмет  — item-level conditions (category-specific slot)
+          Root cause of the pre-iter-189 "endless strip of unrelated functions"
+          complaint: controls were appended as bare flex items across iterations,
+          so semantics interleaved and every tab wrapped in its own order. The
+          group label is the only separator — it survives line wraps (a
+          border-l divider can end up mid-line or leading a wrapped line) and
+          gives every tab the same reading rhythm. */}
+      <div className="flex flex-wrap gap-x-4 gap-y-2 items-center">
+        {/* ── Group: Логика (query semantics + counters) ── */}
+        <div className="panel-group">
+          <span className="panel-group__label" aria-hidden="true">{t('panel.group_logic')}</span>
+          <div className="flex gap-1 items-center" role="radiogroup" aria-label={t('logic.label')}
+            onKeyDown={(e) => handleRadioKeyDown(e, logicOptions, searchLogic)}
           >
-            {t('logic.and')}
-          </button>
-          <button
-            onClick={() => setSearchLogic('or')}
-            role="radio"
-            aria-checked={searchLogic === 'or'}
-            className={`px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${
-              searchLogic === 'or' ? 'bg-amber-600 text-bright' : 'bg-surface text-muted hover:bg-chip-hover'
-            }`}
-          >
-            {t('logic.or')}
-          </button>
-          <button
-            onClick={() => setSearchLogic('mixed')}
-            role="radio"
-            aria-checked={searchLogic === 'mixed'}
-            title={t('logic.mixed_tooltip')}
-            className={`px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${
-              searchLogic === 'mixed' ? 'bg-accent-amber-soft text-bright' : 'bg-surface text-muted hover:bg-chip-hover'
-            }`}
-          >
-            {t('logic.mixed')}
-          </button>
-          {/* iter 162: explicit ⓘ glyph next to the MIXED chip.
-              Opens a delayed (350ms hover) Tooltip with the same content as
-              `logic.mixed_tooltip`. The MIXED chip itself only has the native
-              `title` attribute (instant browser tooltip) — the ⓘ gives
-              beginners a VISIBLE cue that there's help available for the
-              shift+click (OPT) and right-click (EXCLUDE) gestures.
-              Sibling of the MIXED `<button>` (NOT nested inside) — valid
-              ARIA tree. The `-ml-0.5` pulls the glyph visually closer to
-              the chip so they read as one unit. */}
-          <Tooltip
-            content={t('logic.mixed_tooltip')}
-            ariaLabel={t('logic.mixed_aria')}
-            className="-ml-0.5 text-[12px] text-muted hover:text-accent-amber-soft"
-          />
-        </div>
-
-        {/* Active tokens counter (overflow counter).
-            iter 161: counts family groups (affixes), not raw tokens.
-            A 12-tier affix chip = 1 family group → displays as «1 выбрано». */}
-        {activeTokenCount > 0 && (
-          <span className="text-[12px] text-muted font-medium">
-            {activeTokenCount} {t('selected')}
-          </span>
-        )}
-
-        {/* iter 161: Optional counter (MIXED mode only).
-            Shows the number of family groups marked as OPT (shift+click).
-            Visual cue that the user has opted-in some affixes as "at least 1
-            of these". Hidden when 0 OR when not in MIXED mode. */}
-        {searchLogic === 'mixed' && optionalCount > 0 && (
-          <span className="text-[12px] text-accent-amber-warn font-medium" title={t('logic.mixed_tooltip')}>
-            {optionalCount} {t('summary.optional').toLowerCase()}
-          </span>
-        )}
-
-        {/* Exclude summary indicator.
-            iter 161: counts family groups, not tokens. */}
-        {excludedCount > 0 && (
-          <span className="text-[12px] text-accent-red font-medium">
-            {excludedCount} {t('summary.exclude').toLowerCase()}
-          </span>
-        )}
-
-        {/* iter 163: removed inline "Shift+клик" hint.
-            Previously (iter 161) we showed an inline hint here when the user
-            enabled MIXED mode but hadn't marked any OPT yet. As of iter 162
-            there is a permanent ⓘ glyph next to the MIXED chip that opens a
-            delayed tooltip explaining shift+click (OPT) and right-click
-            (EXCLUDE). The inline hint became redundant — the ⓘ is always
-            visible and provides the same info via hover. Keeping the inline
-            hint would just add visual noise next to the toolbar. */}
-
-        {/* Range filter — iter 61 (Phase 8 polish): removed always-on `⚠ Диапазон`
-            visible badge (was firing on every range use = pure noise). The FP
-            warning is now in the title of the range container — hover to see.
-            Visible badges kept ONLY for specific/actionable warnings: `⚠ ≥40`
-            (PoE2 boundary at 40) and `⚠ Округл.` (round10 + >50 range AND fallback). */}
-        {hasRangedTokens && (
-          <>
-            <div
-              className="flex items-center gap-1 text-[13px]"
-              title={(minValue !== null || maxValue !== null) ? t('range.notation_fp_warning') : undefined}
-            >
-              <span className="text-dim">&ge;</span>
-              <input
-                type="number"
-                step="1"
-                min={0}
-                value={minValue ?? ''}
-                onChange={(e) => { const v = parseInt(e.target.value, 10); setMinValue(e.target.value === '' || isNaN(v) || v < 0 ? null : v); }}
-                placeholder={t('range.min')}
-                aria-label={t('range.min_aria')}
-                className="w-16 px-1.5 py-1 bg-surface border border-edge rounded text-[13px] text-bright placeholder-ghost-alt focus:outline-none focus:border-accent-amber"
-              />
-              <span className="text-dim">&le;</span>
-              <input
-                type="number"
-                step="1"
-                min={0}
-                value={maxValue ?? ''}
-                onChange={(e) => { const v = parseInt(e.target.value, 10); setMaxValue(e.target.value === '' || isNaN(v) || v < 0 ? null : v); }}
-                placeholder={t('range.max')}
-                aria-label={t('range.max_aria')}
-                className="w-16 px-1.5 py-1 bg-surface border border-edge rounded text-[13px] text-bright placeholder-ghost-alt focus:outline-none focus:border-accent-amber"
-              />
-            </div>
-            {/* iter 70: text-dim → text-muted for better contrast */}
-            {minValue !== null && maxValue !== null && (
-              <span className="text-[12px] text-muted">
-                {minValue} &le; N &le; {maxValue}
-              </span>
-            )}
-            {minValue !== null && maxValue === null && (
-              <span className="text-[12px] text-muted">N &ge; {minValue}</span>
-            )}
-            {maxValue !== null && minValue === null && (
-              <span className="text-[12px] text-muted">N &le; {maxValue}</span>
-            )}
-            {rangedSuffixes.length > 0 && (minValue !== null || maxValue !== null) && (
-              <span className="text-[12px] text-dim">
-                {t('suffixes.label')}: {rangedSuffixes.slice(0, 3).join(', ')}{rangedSuffixes.length > 3 ? '...' : ''}
-              </span>
-            )}
-            {/* Number boundary warning for ≥40 — PoE2 regex limitation (specific, actionable) */}
-            {minValue !== null && minValue >= 40 && (
-              <span className="text-[12px] text-accent-amber-warn" title={t('range.boundary_warning')}>
-                ⚠ ≥40
-              </span>
-            )}
-            {/* Round10 + AND fallback warning: range >50 values uses AND fallback,
-                where round10 expands each side independently (specific, actionable) */}
-            {round10Enabled && minValue !== null && maxValue !== null && (maxValue - minValue + 1) > MAX_ENUMERATE_RANGE && (
-              <span className="text-[12px] text-accent-amber-warn" title={t('range.round10_and_warning')}>
-                ⚠ Округл.
-              </span>
-            )}
-          </>
-        )}
-
-        {/* Round10 toggle */}
-        {showRound10Toggle && (
-          <label className="flex items-center gap-1 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={round10Enabled}
-              onChange={(e) => setRound10Enabled(e.target.checked)}
-              className="w-3.5 h-3.5 rounded bg-raised border-edge text-accent-amber"
-            />
-            <span className="text-[12px] text-muted">{t('round10')}</span>
-          </label>
-        )}
-
-        {/* Threshold mode toggle */}
-        {hasRangedTokens && minValue !== null && maxValue !== null && (
-          <label className="flex items-center gap-1 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={thresholdEnabled}
-              onChange={(e) => setThresholdEnabled(e.target.checked)}
-              className="w-3.5 h-3.5 rounded bg-raised border-edge text-accent-amber"
-            />
-            <span className="text-[12px] text-muted" title={t('threshold.tooltip')}>{t('threshold.label')}</span>
-          </label>
-        )}
-
-        {/* Clear button slot */}
-        {clearButton}
-
-        {/* iter 106 (P4): within-block sort mode (alpha vs tier-first).
-            iter 148 (toolbar refactor): replaced 2-button radiogroup with
-            compact <select>. */}
-        {showSortMode && setSortMode && (
-          <select
-            value={sortMode}
-            onChange={(e) => onSetSortMode(e.target.value as SortMode)}
-            aria-label={t('sort.label_short')}
-            className="px-2.5 py-1.5 bg-surface border border-edge rounded text-[13px] text-bright focus:outline-none focus:border-accent-amber cursor-pointer"
-          >
-            <option value="alpha">{t('sort.alpha')}</option>
-            <option value="tier-first">{t('sort.tier_first')}</option>
-          </select>
-        )}
-
-        {/* Phase 3 (iter 135): show-selected-only toggle.
-            iter 148 (toolbar refactor): replaced 2-button radiogroup with
-            compact <select>. Old long label «Режим отображения аффиксов»
-            replaced with short aria-label «Показывать» (filter.show_mode_label_short)
-            — the user is already in the affix list, no need to re-state
-            context.
-            iter 181 (KI#55): the toggle's filter logic (in
-            `VirtualizedModList.visibleGroups`) keeps family groups that have
-            at least one selected OR excluded OR pinned member (and optional
-            in MIXED mode). Previously the toggle's disable condition + counter
-            only considered `selectedCount` (want), so the toggle stayed
-            disabled even when the user had pinned favorites or excluded
-            affixes — making the feature look broken. Fix: totalVisibleCount
-            = selected + excluded + optional + pinned; disabled when 0; the
-            counter shows what the user will actually see when the toggle is
-            on. The label is now «Мои (N)» instead of «Выбранные (N)» to
-            reflect that it includes favorites and excludes, not just wants.
-            Backward compat: when onSetShowSelectedOnly is NOT provided
-            (e.g. VendorPage uses custom FilterChip), the select is NOT rendered. */}
-        {onSetShowSelectedOnly && (() => {
-          const totalVisibleCount =
-            selectedCount + excludedCount + optionalCount + pinnedCount;
-          return (
-            <select
-              value={showSelectedOnly ? 'selected' : 'all'}
-              onChange={(e) => onSetShowSelectedOnly(e.target.value === 'selected')}
-              disabled={totalVisibleCount === 0}
-              aria-label={t('filter.show_mode_label_short')}
-              title={t('filter.show_mode_hint')}
-              className={`px-2.5 py-1.5 bg-surface border border-edge rounded text-[13px] text-bright focus:outline-none focus:border-accent-amber cursor-pointer ${
-                totalVisibleCount === 0 ? 'opacity-50 cursor-not-allowed' : ''
+            <button
+              onClick={() => setSearchLogic('and')}
+              role="radio"
+              aria-checked={searchLogic === 'and'}
+              className={`px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${
+                searchLogic === 'and' ? 'bg-amber-600 text-bright' : 'bg-surface text-muted hover:bg-chip-hover'
               }`}
             >
-              <option value="all">{t('filter.show_all')}</option>
-              <option value="selected">
-                {t('filter.show_selected').replace('{n}', String(totalVisibleCount))}
-              </option>
-            </select>
-          );
-        })()}
+              {t('logic.and')}
+            </button>
+            <button
+              onClick={() => setSearchLogic('or')}
+              role="radio"
+              aria-checked={searchLogic === 'or'}
+              className={`px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${
+                searchLogic === 'or' ? 'bg-amber-600 text-bright' : 'bg-surface text-muted hover:bg-chip-hover'
+              }`}
+            >
+              {t('logic.or')}
+            </button>
+            <button
+              onClick={() => setSearchLogic('mixed')}
+              role="radio"
+              aria-checked={searchLogic === 'mixed'}
+              title={t('logic.mixed_tooltip')}
+              className={`px-2.5 py-1.5 rounded text-[13px] font-medium transition-colors ${
+                searchLogic === 'mixed' ? 'bg-accent-amber-soft text-bright' : 'bg-surface text-muted hover:bg-chip-hover'
+              }`}
+            >
+              {t('logic.mixed')}
+            </button>
+            {/* iter 162: ⓘ glyph — delayed Tooltip with the MIXED-mode gestures
+                (shift/ctrl+click = OPT, right-click = EXCLUDE). Sibling of the
+                MIXED button — valid ARIA tree. */}
+            <Tooltip
+              content={t('logic.mixed_tooltip')}
+              ariaLabel={t('logic.mixed_aria')}
+              className="-ml-0.5 text-[12px] text-muted hover:text-accent-amber-soft"
+            />
+          </div>
 
-        {/* Category-specific controls slot */}
-        {extraControls}
+          {/* Active tokens counter (family groups, not raw tokens — iter 161). */}
+          {activeTokenCount > 0 && (
+            <span className="text-[12px] text-muted font-medium">
+              {activeTokenCount} {t('selected')}
+            </span>
+          )}
+
+          {/* Optional counter (MIXED mode only) — blue since iter 189: the OPT
+              state moved from the amber family to the blue family (3-hue state
+              system), so the counter matches the chips it counts. */}
+          {searchLogic === 'mixed' && optionalCount > 0 && (
+            <span className="text-[12px] text-accent-blue font-medium" title={t('logic.mixed_tooltip')}>
+              {optionalCount} {t('summary.optional').toLowerCase()}
+            </span>
+          )}
+
+          {/* Exclude summary counter (family groups — iter 161). */}
+          {excludedCount > 0 && (
+            <span className="text-[12px] text-accent-red font-medium">
+              {excludedCount} {t('summary.exclude').toLowerCase()}
+            </span>
+          )}
+        </div>
+
+        {/* ── Group: Значения (rolled-value range + rounding) ──
+            Shown when the category has ranged tokens OR the caller forces the
+            round10 toggle (VendorPage — numeric chips without ranged tokens). */}
+        {(hasRangedTokens || showRound10Toggle) && (
+          <div className="panel-group">
+            <span className="panel-group__label" aria-hidden="true">{t('panel.group_values')}</span>
+            {hasRangedTokens && (
+              <>
+                <div
+                  className="flex items-center gap-1 text-[13px]"
+                  title={(minValue !== null || maxValue !== null) ? t('range.notation_fp_warning') : undefined}
+                >
+                  <span className="text-dim">&ge;</span>
+                  <input
+                    type="number"
+                    step="1"
+                    min={0}
+                    value={minValue ?? ''}
+                    onChange={(e) => { const v = parseInt(e.target.value, 10); setMinValue(e.target.value === '' || isNaN(v) || v < 0 ? null : v); }}
+                    placeholder={t('range.min')}
+                    aria-label={t('range.min_aria')}
+                    className="w-16 px-1.5 py-1 bg-surface border border-edge rounded text-[13px] text-bright placeholder-ghost-alt focus:outline-none focus:border-accent-amber"
+                  />
+                  <span className="text-dim">&le;</span>
+                  <input
+                    type="number"
+                    step="1"
+                    min={0}
+                    value={maxValue ?? ''}
+                    onChange={(e) => { const v = parseInt(e.target.value, 10); setMaxValue(e.target.value === '' || isNaN(v) || v < 0 ? null : v); }}
+                    placeholder={t('range.max')}
+                    aria-label={t('range.max_aria')}
+                    className="w-16 px-1.5 py-1 bg-surface border border-edge rounded text-[13px] text-bright placeholder-ghost-alt focus:outline-none focus:border-accent-amber"
+                  />
+                </div>
+                {minValue !== null && maxValue !== null && (
+                  <span className="text-[12px] text-muted">
+                    {minValue} &le; N &le; {maxValue}
+                  </span>
+                )}
+                {minValue !== null && maxValue === null && (
+                  <span className="text-[12px] text-muted">N &ge; {minValue}</span>
+                )}
+                {maxValue !== null && minValue === null && (
+                  <span className="text-[12px] text-muted">N &le; {maxValue}</span>
+                )}
+                {rangedSuffixes.length > 0 && (minValue !== null || maxValue !== null) && (
+                  <span className="text-[12px] text-dim">
+                    {t('suffixes.label')}: {rangedSuffixes.slice(0, 3).join(', ')}{rangedSuffixes.length > 3 ? '...' : ''}
+                  </span>
+                )}
+                {/* ≥40 boundary warning — PoE2 regex limitation (specific, actionable) */}
+                {minValue !== null && minValue >= 40 && (
+                  <span className="text-[12px] text-accent-amber-warn" title={t('range.boundary_warning')}>
+                    ⚠ ≥40
+                  </span>
+                )}
+                {/* Round10 + AND fallback warning (>50 values) */}
+                {round10Enabled && minValue !== null && maxValue !== null && (maxValue - minValue + 1) > MAX_ENUMERATE_RANGE && (
+                  <span className="text-[12px] text-accent-amber-warn" title={t('range.round10_and_warning')}>
+                    ⚠ Округл.
+                  </span>
+                )}
+              </>
+            )}
+            {/* Round10 toggle */}
+            {showRound10Toggle && (
+              <label className="flex items-center gap-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={round10Enabled}
+                  onChange={(e) => setRound10Enabled(e.target.checked)}
+                  className="w-3.5 h-3.5 rounded bg-raised border-edge text-accent-amber"
+                />
+                <span className="text-[12px] text-muted">{t('round10')}</span>
+              </label>
+            )}
+            {/* Threshold mode toggle */}
+            {hasRangedTokens && minValue !== null && maxValue !== null && (
+              <label className="flex items-center gap-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={thresholdEnabled}
+                  onChange={(e) => setThresholdEnabled(e.target.checked)}
+                  className="w-3.5 h-3.5 rounded bg-raised border-edge text-accent-amber"
+                />
+                <span className="text-[12px] text-muted" title={t('threshold.tooltip')}>{t('threshold.label')}</span>
+              </label>
+            )}
+          </div>
+        )}
+
+        {/* ── Group: Вид (display settings) ── */}
+        <div className="panel-group">
+          <span className="panel-group__label" aria-hidden="true">{t('panel.group_view')}</span>
+          {/* Within-block sort mode (alpha vs tier-first) — compact <select>
+              since iter 148. */}
+          {showSortMode && setSortMode && (
+            <select
+              value={sortMode}
+              onChange={(e) => onSetSortMode(e.target.value as SortMode)}
+              aria-label={t('sort.label_short')}
+              className="px-2.5 py-1.5 bg-surface border border-edge rounded text-[13px] text-bright focus:outline-none focus:border-accent-amber cursor-pointer"
+            >
+              <option value="alpha">{t('sort.alpha')}</option>
+              <option value="tier-first">{t('sort.tier_first')}</option>
+            </select>
+          )}
+          {/* Show-selected-only toggle («Все» / «Мои (N)») — iter 135/148/181:
+              totalVisibleCount = selected + excluded + optional + pinned. */}
+          {onSetShowSelectedOnly && (() => {
+            const totalVisibleCount =
+              selectedCount + excludedCount + optionalCount + pinnedCount;
+            return (
+              <select
+                value={showSelectedOnly ? 'selected' : 'all'}
+                onChange={(e) => onSetShowSelectedOnly(e.target.value === 'selected')}
+                disabled={totalVisibleCount === 0}
+                aria-label={t('filter.show_mode_label_short')}
+                title={t('filter.show_mode_hint')}
+                className={`px-2.5 py-1.5 bg-surface border border-edge rounded text-[13px] text-bright focus:outline-none focus:border-accent-amber cursor-pointer ${
+                  totalVisibleCount === 0 ? 'opacity-50 cursor-not-allowed' : ''
+                }`}
+              >
+                <option value="all">{t('filter.show_all')}</option>
+                <option value="selected">
+                  {t('filter.show_selected').replace('{n}', String(totalVisibleCount))}
+                </option>
+              </select>
+            );
+          })()}
+          {/* Clear button slot (VendorPage) */}
+          {clearButton}
+        </div>
+
+        {/* ── Group: Предмет (item-level conditions — category slot) ──
+            iter 189: extraControls are wrapped in the same labeled group on
+            every tab («Предмет»): waystone tier/rarity/осквернён/делириум,
+            tablet type/rarity/uses, jewel type, and the new ItemParamsControl
+            (item level / required character level) on ring/amulet/belt/vendor. */}
+        {extraControls && (
+          <div className="panel-group">
+            <span className="panel-group__label" aria-hidden="true">{t('panel.group_item')}</span>
+            {extraControls}
+          </div>
+        )}
       </div>
     </div>
   );

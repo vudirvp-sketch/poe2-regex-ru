@@ -103,12 +103,13 @@ const AFFIX_BADGE: Record<AffixType, { label: string; className: string }> = {
 
 /** State-specific styling for basket chips.
  *  - want: standard chip bg + ✗ icon (click to deselect)
- *  - opt: amber-tinted bg + amber dashed border + ⇄ icon (matches FilterChip)
+ *  - opt: blue-tinted bg + blue dashed border + ⇄ icon (matches FilterChip's
+ *    iter 189 blue OPT state — was amber before the 3-hue state system)
  *  - exclude: red-tinted bg + ✗ icon (click to un-exclude) */
 function chipClassForState(state: BasketChipState): string {
   switch (state) {
     case 'opt':
-      return 'bg-amber-900/20 border border-amber-600/50 border-dashed chip-opt';
+      return 'bg-blue-900/30 border border-blue-600/50 border-dashed';
     case 'exclude':
       return 'bg-indicator-red/30 border border-red-700/50';
     case 'want':
@@ -293,7 +294,7 @@ export const SelectedBasket: React.FC<SelectedBasketProps> = ({
                 {/* State icon — visual cue for click action. */}
                 <span
                   className={`text-[12px] font-bold shrink-0 ${
-                    state === 'opt' ? 'text-accent-amber-warn' : state === 'exclude' ? 'text-accent-red' : 'text-muted'
+                    state === 'opt' ? 'text-accent-blue' : state === 'exclude' ? 'text-accent-red' : 'text-muted'
                   }`}
                   aria-hidden="true"
                 >

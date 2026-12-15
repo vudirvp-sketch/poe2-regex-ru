@@ -135,10 +135,19 @@ export const VENDOR_PROPERTIES: VendorProperty[] = [
   { id: 'mod-dex', label: 'Ловкость', regex: 'к ловкости', group: 'Характеристики' },
 
   // ─── Item level ───
-  { id: 'atr-itemlevel', label: 'Ур. предмета ≥N', regex: '', group: 'Уровень',
-    hasNumericInput: true, numericSuffix: 'уровень предмета' },
-  { id: 'atr-charlevel', label: 'Треб. уровень ≥N', regex: '', group: 'Уровень',
-    hasNumericInput: true, numericSuffix: 'требуемый уровень' },
+  // iter 189: the two numeric chips «Ур. предмета ≥N» / «Треб. уровень ≥N»
+  // were REMOVED and replaced by the shared item-level «Предмет» block in the
+  // control panel (ItemParamsControl + useItemLevelFilters — see
+  // src/ui/components/item-level-conditions.ts). Reasons:
+  //  1. «Треб. уровень» was a DEAD pattern — it matched «требуемый уровень»,
+  //     a phrase the RU client never renders; the actual game line is
+  //     «Требуется: Уровень N» (user's Ctrl+C capture, upload/«Класс предмета
+  //     Пояса.txt»). The new block uses the correct suffix.
+  //  2. Two same-purpose UIs (chips in the flow + nothing in the panel) vs one
+  //     standardized panel block on every jewellery tab — the block is easier
+  //     to spot and supports a max bound (chips were min-only).
+  // The 'Уровень' GROUP_ORDER entry is kept — groupFamiliesByGroup only emits
+  // groups that exist, so it silently disappears from the chip flow.
 
   // ─── Item rarity ───
   { id: 'itemtype-rare', label: 'Редкий', regex: 'редк', group: 'Редкость предмета' },

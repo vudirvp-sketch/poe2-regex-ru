@@ -78,6 +78,35 @@ describe('generateNumberRegex', () => {
     });
   });
 
+  // ─── iter 190: valueCap — drop the dead `\d{3,}` (100+) alternative ───
+  // Game domains that cannot contain 3-digit values (item level, required
+  // character level — user-verified: no item with level ≥100 exists).
+
+  describe('valueCap < 100 (iter 190)', () => {
+    it('two alternatives remain when threshold is mid-decade', () => {
+      expect(generateNumberRegex('75', false, 99)).toBe('(7[5-9]|[8-9][0-9])');
+    });
+    it('round-decade threshold → single alternative, no parens', () => {
+      expect(generateNumberRegex('50', false, 99)).toBe('[5-9][0-9]');
+      expect(generateNumberRegex('10', false, 99)).toBe('[1-9][0-9]');
+    });
+    it('90s thresholds → single alternative', () => {
+      expect(generateNumberRegex('90', false, 99)).toBe('9[0-9]');
+      expect(generateNumberRegex('99', false, 99)).toBe('99');
+      expect(generateNumberRegex('95', false, 99)).toBe('9[5-9]');
+    });
+    it('single-digit thresholds keep \\d{2,} (still covers 10–99)', () => {
+      expect(generateNumberRegex('5', false, 99)).toBe('([5-9]|\\d{2,})');
+    });
+    it('≥100 thresholds keep \\d{3,} (correctly matches nothing)', () => {
+      expect(generateNumberRegex('100', false, 99)).toBe('\\d{3,}');
+    });
+    it('valueCap ≥ 100 → no change (full pattern kept)', () => {
+      expect(generateNumberRegex('75', false, 100)).toBe('(7[5-9]|[8-9][0-9]|\\d{3,})');
+      expect(generateNumberRegex('75', false, undefined)).toBe('(7[5-9]|[8-9][0-9]|\\d{3,})');
+    });
+  });
+
   // ─── Phase 9-10: Enumerated range regex tests (with decade grouping) ───
 
   describe('generateEnumeratedRangeRegex', () => {

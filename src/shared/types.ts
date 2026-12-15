@@ -203,7 +203,7 @@ export type ASTNode =
   | { type: 'MIXED_OR'; children: ASTNode[]; options?: MixedOrOptions }
   | { type: 'EXCLUDE'; child: ASTNode }
   | { type: 'LITERAL'; value: string; tokenId?: string }
-  | { type: 'RANGE'; min?: number; max?: number; suffix?: string; prefix?: string; exact?: boolean; anchorStart?: boolean; anchorEnd?: string; reversed?: boolean; colonAnchor?: boolean; threshold?: boolean; signPrefix?: '+' | '-' }
+  | { type: 'RANGE'; min?: number; max?: number; suffix?: string; prefix?: string; exact?: boolean; anchorStart?: boolean; anchorEnd?: string; reversed?: boolean; colonAnchor?: boolean; threshold?: boolean; signPrefix?: '+' | '-'; valueCap?: number }
   | { type: 'MULTI_RANGE'; slots: Array<{ min?: number; max?: number; prefix: string }>; suffix: string; exact?: boolean; threshold?: boolean };
 // prefix: only for dual-number mods ("От ## до ## ..."), anchors number within same block
 // signPrefix: '+' or '-' when the template has +## or -## before the number.
@@ -211,6 +211,11 @@ export type ASTNode =
 //   '-' → compiler emits - before number regex (e.g. -(1[0-9]|[0-9])%.*suffix)
 //   Also provides implicit anchoring: \+ or - prevents FP from range notation numbers
 //   (range notation numbers like 27 in (27-50) never have a +/- sign before them).
+// valueCap: iter 190 — the maximum value that can exist in the node's REAL
+//   game domain (e.g. 99 for item/char level: user-verified in-game that no
+//   item has level ≥100). When provided and <100, generateNumberRegex drops
+//   the dead `\d{3,}` (100+) alternative from two-digit ≥min patterns — same
+//   in-game matches, up to ~26 chars shorter per condition (search budget).
 // anchorStart: when true, adds ^ before the number pattern to prevent range notation FP.
 //   Set when rawTextTemplate starts with ## or [+-]## (number at position 0 of the mod block).
 //   Verified in-game (Phase 9b): ^ anchors to start of mod block in PoE2 search.

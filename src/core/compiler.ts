@@ -267,7 +267,7 @@ function normalizeAst(node: ASTNode): ASTNode {
         // Verified in-game: threshold patterns have NO FP from range notation.
         if (node.threshold) {
           // Convert to ≥min only (drop max, keep threshold=false to avoid recursion)
-          return { type: 'RANGE', min: node.min, max: undefined, suffix: node.suffix, prefix: node.prefix, exact: node.exact, anchorStart: node.anchorStart, anchorEnd: node.anchorEnd, reversed: node.reversed, colonAnchor: node.colonAnchor, signPrefix: node.signPrefix };
+          return { type: 'RANGE', min: node.min, max: undefined, suffix: node.suffix, prefix: node.prefix, exact: node.exact, anchorStart: node.anchorStart, anchorEnd: node.anchorEnd, reversed: node.reversed, colonAnchor: node.colonAnchor, signPrefix: node.signPrefix, valueCap: node.valueCap };
         }
         const range = node.max - node.min + 1;
         if (range <= MAX_ENUMERATE_RANGE) {
@@ -278,8 +278,8 @@ function normalizeAst(node: ASTNode): ASTNode {
         return {
           type: 'AND',
           children: [
-            { type: 'RANGE', min: node.min, max: undefined, suffix: node.suffix, prefix: node.prefix, exact: node.exact, anchorStart: node.anchorStart, anchorEnd: node.anchorEnd, reversed: node.reversed, colonAnchor: node.colonAnchor, signPrefix: node.signPrefix },
-            { type: 'RANGE', min: undefined, max: node.max, suffix: node.suffix, prefix: node.prefix, exact: node.exact, anchorStart: node.anchorStart, anchorEnd: node.anchorEnd, reversed: node.reversed, colonAnchor: node.colonAnchor, signPrefix: node.signPrefix },
+            { type: 'RANGE', min: node.min, max: undefined, suffix: node.suffix, prefix: node.prefix, exact: node.exact, anchorStart: node.anchorStart, anchorEnd: node.anchorEnd, reversed: node.reversed, colonAnchor: node.colonAnchor, signPrefix: node.signPrefix, valueCap: node.valueCap },
+            { type: 'RANGE', min: undefined, max: node.max, suffix: node.suffix, prefix: node.prefix, exact: node.exact, anchorStart: node.anchorStart, anchorEnd: node.anchorEnd, reversed: node.reversed, colonAnchor: node.colonAnchor, signPrefix: node.signPrefix, valueCap: node.valueCap },
           ],
         };
       }
@@ -528,7 +528,7 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
       // ≥ min: generate regex matching numbers ≥ min
       if (ast.min !== undefined) {
         const minStr = ast.min.toString();
-        const numRegex = generateNumberRegex(minStr, useRound10);
+        const numRegex = generateNumberRegex(minStr, useRound10, ast.valueCap);
         if (!numRegex) return '';
         if (compiledSuffix) {
           if (ast.reversed) {

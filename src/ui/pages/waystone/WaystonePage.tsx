@@ -41,6 +41,8 @@ import { MobileRegexBar } from '@ui/components/MobileRegexBar';
 import { t } from '@shared/i18n';
 import { literal, exclude } from '@core/ast';
 import type { ASTNode } from '@shared/types';
+// iter 189: shared panel primitives — unified chip toggles + number inputs.
+import { ToggleChip, PanelNumberInput } from '@ui/components/panel-controls';
 // iter 184: direct URL re-sync when ONLY an item-level condition changes.
 import { syncToUrl } from '@store/url-sync';
 // iter 184 (Issues B+C): item-level tier/rarity conditions.
@@ -307,95 +309,78 @@ export function WaystonePage() {
                 // the toggle stays disabled when only favorites (⭐) are set.
                 pinnedCount={pinnedGroupCount}
                 extraControls={
-                  // iter 148 (toolbar refactor): map-state filters restyled
-                  // from bare checkboxes + text labels to colored chip-toggles
-                  // that visually distinguish them as DATA filters (not UI
-                  // settings). Each chip keeps the underlying <input
-                  // type="checkbox"> for native ARIA + keyboard (Space toggle),
-                  // but the wrapper <label> is styled as a chip that
-                  // highlights when active.
-                  //  - Осквернён  → purple (text-accent-purple)
-                  //  - Неосквернён → emerald
-                  //  - Делириум   → blue
-                  // Осквернён + Неосквернён remain mutually exclusive (toggling
-                  // one off inverts the other) — same logic as before iter 148.
+                  // iter 189 (panel standardization): waystone item-level
+                  // conditions render with the SAME primitives as every other
+                  // tab — <ToggleChip> pill chips + <PanelNumberInput> fields.
+                  // The group label «Предмет» comes from CategoryControlPanel's
+                  // extraControls wrapper (was a bare border-l separated div).
                   //
-                  // iter 184 (Issues B+C): the row now also carries the tier
-                  // selects (Ур. от … до …) and the item-grade chip toggles
-                  // (Обычный/Волшебный/Редкий). flex-wrap so narrow screens
-                  // wrap instead of overflowing the toolbar.
-                  <div className="flex flex-wrap items-center gap-1.5 ml-2 pl-2 border-l border-edge-panel">
-                    <label
-                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-[12px] font-medium cursor-pointer transition-colors border ${
-                        corrupted
-                          ? 'bg-raised border-accent-purple text-accent-purple'
-                          : 'bg-surface border-edge text-muted hover:bg-chip-hover'
-                      }`}
+                  // iter 189 (tier inputs): the two 17-option <select>s
+                  // (Ур. «любой»..16) are replaced by two small numeric
+                  // inputs + a static «1–16» range hint — scrolling a
+                  // dropdown to reach 15/16 was slow, typing is direct
+                  // (user request). Clamping logic (min ≤ max) is unchanged.
+                  <>
+                    {/* Map-state toggles. Осквернён + Неосквернён remain
+                        mutually exclusive (toggling one on turns the other
+                        off) — logic unchanged since iter 148; only the markup
+                        is unified via ToggleChip (iter 189). */}
+                    <ToggleChip
+                      active={corrupted}
+                      onClick={() => { const next = !corrupted; setCorrupted(next); if (next) setUncorrupted(false); }}
+                      activeColorClass="text-accent-purple"
                     >
-                      <input type="checkbox" checked={corrupted}
-                        onChange={(e) => { setCorrupted(e.target.checked); if (e.target.checked) setUncorrupted(false); }}
-                        className="sr-only" />
                       {t('waystone.corrupted_label')}
-                    </label>
-                    <label
-                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-[12px] font-medium cursor-pointer transition-colors border ${
-                        uncorrupted
-                          ? 'bg-raised border-accent-emerald text-accent-emerald'
-                          : 'bg-surface border-edge text-muted hover:bg-chip-hover'
-                      }`}
+                    </ToggleChip>
+                    <ToggleChip
+                      active={uncorrupted}
+                      onClick={() => { const next = !uncorrupted; setUncorrupted(next); if (next) setCorrupted(false); }}
+                      activeColorClass="text-accent-emerald"
                     >
-                      <input type="checkbox" checked={uncorrupted}
-                        onChange={(e) => { setUncorrupted(e.target.checked); if (e.target.checked) setCorrupted(false); }}
-                        className="sr-only" />
                       {t('waystone.uncorrupted_label')}
-                    </label>
-                    <label
-                      className={`flex items-center gap-1 px-2 py-1 rounded-full text-[12px] font-medium cursor-pointer transition-colors border ${
-                        delirious
-                          ? 'bg-raised border-accent-blue text-accent-blue'
-                          : 'bg-surface border-edge text-muted hover:bg-chip-hover'
-                      }`}
+                    </ToggleChip>
+                    <ToggleChip
+                      active={delirious}
+                      onClick={() => setDelirious(!delirious)}
+                      activeColorClass="text-accent-blue"
                     >
-                      <input type="checkbox" checked={delirious}
-                        onChange={(e) => setDelirious(e.target.checked)}
-                        className="sr-only" />
                       {t('waystone.delirious_label')}
+                    </ToggleChip>
+
+                    {/* Tier min/max numeric inputs (iter 189, was <select>s).
+                        The tier is matched in the item TYPE block «Путевой
+                        камень (Ур. N)» — see waystone-item-conditions.ts. */}
+                    <label className="flex items-center gap-1" title={t('waystone.tier_input_tooltip')}>
+                      <span className="text-[12px] text-dim whitespace-nowrap">{t('waystone.tier_label')}</span>
+                      <PanelNumberInput
+                        value={tierMin}
+                        onChange={(v) => {
+                          const parsed = v === null ? null : Math.max(1, Math.min(WAYSTONE_MAX_TIER, v));
+                          handleTierMinChange(parsed);
+                        }}
+                        min={1}
+                        max={WAYSTONE_MAX_TIER}
+                        placeholder="1"
+                        ariaLabel={t('waystone.tier_min_aria')}
+                      />
+                      <span className="text-dim text-[13px]" aria-hidden="true">—</span>
+                      <PanelNumberInput
+                        value={tierMax}
+                        onChange={(v) => {
+                          const parsed = v === null ? null : Math.max(1, Math.min(WAYSTONE_MAX_TIER, v));
+                          handleTierMaxChange(parsed);
+                        }}
+                        min={1}
+                        max={WAYSTONE_MAX_TIER}
+                        placeholder={String(WAYSTONE_MAX_TIER)}
+                        ariaLabel={t('waystone.tier_max_aria')}
+                      />
+                      <span className="text-[10px] text-dim" aria-hidden="true">{t('waystone.tier_hint')}</span>
                     </label>
 
-                    {/* iter 184 (Issue B): tier min/max selects. The tier is
-                        matched in the item TYPE block «Путевой камень (Ур. N)»
-                        — NOT an affix, so it lives here with the other
-                        item-level conditions, not in ModList. */}
-                    <span className="text-[12px] text-dim ml-1" aria-hidden="true">{t('waystone.tier_label')}</span>
-                    <label className="sr-only" htmlFor="waystone-tier-min">{t('waystone.tier_min_aria')}</label>
-                    <select
-                      id="waystone-tier-min"
-                      value={tierMin ?? ''}
-                      onChange={(e) => handleTierMinChange(e.target.value === '' ? null : Number(e.target.value))}
-                      className="w-[4.5rem] px-1.5 py-0.5 bg-surface border border-edge rounded text-xs text-bright focus:outline-none focus:border-accent-amber cursor-pointer"
-                    >
-                      <option value="">{t('waystone.tier_any')}</option>
-                      {Array.from({ length: WAYSTONE_MAX_TIER }, (_, i) => i + 1).map(tier => (
-                        <option key={tier} value={tier}>{tier}</option>
-                      ))}
-                    </select>
-                    <span className="text-[12px] text-dim" aria-hidden="true">—</span>
-                    <label className="sr-only" htmlFor="waystone-tier-max">{t('waystone.tier_max_aria')}</label>
-                    <select
-                      id="waystone-tier-max"
-                      value={tierMax ?? ''}
-                      onChange={(e) => handleTierMaxChange(e.target.value === '' ? null : Number(e.target.value))}
-                      className="w-[4.5rem] px-1.5 py-0.5 bg-surface border border-edge rounded text-xs text-bright focus:outline-none focus:border-accent-amber cursor-pointer"
-                    >
-                      <option value="">{t('waystone.tier_any')}</option>
-                      {Array.from({ length: WAYSTONE_MAX_TIER }, (_, i) => i + 1).map(tier => (
-                        <option key={tier} value={tier}>{tier}</option>
-                      ))}
-                    </select>
-
-                    {/* iter 184 (Issue C): item-grade chip toggles. Colors
-                        follow the project's rarity convention (normal = plain
-                        bright, magic = blue, rare = amber). */}
+                    {/* Item-grade chip toggles (iter 184 Issue C). Colors follow
+                        the project's rarity convention (normal = plain bright,
+                        magic = blue, rare = amber). */}
                     <span className="text-[12px] text-dim ml-1">{t('waystone.rarity_label')}</span>
                     {WAYSTONE_RARITY_IDS.map(rarityId => {
                       const isSelected = selectedRarities.has(rarityId);
@@ -405,22 +390,17 @@ export function WaystonePage() {
                           ? 'text-accent-blue'
                           : 'text-accent-amber';
                       return (
-                        <button key={rarityId} type="button"
+                        <ToggleChip
+                          key={rarityId}
+                          active={isSelected}
                           onClick={() => toggleRarity(rarityId)}
-                          aria-pressed={isSelected}
-                          className={`px-2 py-1 rounded-full text-[12px] font-medium transition-colors border cursor-pointer ${
-                            isSelected
-                              ? 'bg-raised border-accent-amber'
-                              : 'bg-surface border-edge-panel text-dim hover:border-edge'
-                          }`}
+                          activeColorClass={colorClass}
                         >
-                          <span className={isSelected ? colorClass : ''}>
-                            {t(`waystone.rarity_${rarityId}`)}
-                          </span>
-                        </button>
+                          {t(`waystone.rarity_${rarityId}`)}
+                        </ToggleChip>
                       );
                     })}
-                  </div>
+                  </>
                 }
               />
             }

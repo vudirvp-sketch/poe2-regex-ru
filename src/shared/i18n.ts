@@ -164,6 +164,8 @@ const translations: Record<Locale, Record<string, string>> = {
     'tablet.type_label': 'Тип:',
     'tablet.rarity_label': 'Редкость:',
     'tablet.uses_label': 'Исп.:',
+    // iter 189: tooltip for the uses-remaining numeric field.
+    'tablet.uses_tooltip': '«Осталось зарядов» у плитки. Пусто — любое количество.',
     'tablet.summary_types': '+ типы:',
     'tablet.summary_rarity': '+ редкость:',
     'tablet.summary_uses': '+ ≥{n} использ.',
@@ -191,6 +193,28 @@ const translations: Record<Locale, Record<string, string>> = {
     'waystone.rarity_magic': 'Волшебный',
     'waystone.rarity_rare': 'Редкий',
     'waystone.summary_rarity': '+ редкость:',
+
+    // iter 189: standardized control-panel group labels (CategoryControlPanel).
+    // One reading rhythm on every tab: Логика → Значения → Вид → Предмет.
+    'panel.group_logic': 'Логика',
+    'panel.group_values': 'Значения',
+    'panel.group_view': 'Вид',
+    'panel.group_item': 'Предмет',
+
+    // iter 189: shared item-level «Предмет» block (ring/amulet/belt/vendor).
+    // Field labels are short; tooltips spell out the matched game line.
+    'item_params.item_level_label': 'Ур. предмета',
+    'item_params.item_level_tooltip': 'Строка «Уровень предмета: N» в свойствах предмета. Пусто — любой уровень.',
+    'item_params.item_level_min_aria': 'Минимальный уровень предмета',
+    'item_params.item_level_max_aria': 'Максимальный уровень предмета',
+    'item_params.char_level_label': 'Треб. уровень',
+    'item_params.char_level_tooltip': 'Строка «Требуется: Уровень N» в требованиях предмета. Пусто — любой уровень. Индексация блока требования игрой проверяется — см. «Обновления».',
+    'item_params.char_level_aria': 'Минимальный требуемый уровень персонажа',
+
+    // iter 189: waystone tier input fields (was: two 17-option <select>s).
+    'waystone.tier_hint': '1–16',
+    'waystone.tier_input_tooltip': 'Уровень камня в блоке типа «Путевой камень (Ур. N)». Диапазон 1–16; пусто — любой.',
+
 
     // JewelPage type filter
     'jewel.type_all': 'Все',

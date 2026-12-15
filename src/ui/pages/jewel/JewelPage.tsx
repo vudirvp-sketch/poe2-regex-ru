@@ -50,6 +50,8 @@ import { t } from '@shared/i18n';
 import { classifyJewelType, type JewelTypeCategory, JEWEL_TYPE_LABELS } from '@shared/mod-classifier';
 import { groupTokensByFamily } from '@shared/family-grouper';
 import type { GameToken } from '@shared/types';
+// iter 189: shared panel primitives — unified chip toggles.
+import { ToggleChip } from '@ui/components/panel-controls';
 
 /** Jewel type filter options for the control panel */
 const JEWEL_TYPE_OPTIONS: { id: JewelTypeCategory | 'all'; labelKey: string; colorClass: string }[] = [
@@ -289,23 +291,20 @@ export function JewelPage() {
                 // the toggle stays disabled when only favorites (⭐) are set.
                 pinnedCount={pinnedGroupCount}
                 extraControls={
-                  <div className="flex flex-wrap items-center gap-2 ml-2 pl-2 border-l border-edge-panel">
-                    <span className="text-[12px] text-dim">{t('jewel.type_label')}</span>
-                    {JEWEL_TYPE_OPTIONS.map(opt => (
-                      <button key={opt.id}
-                        onClick={() => setJewelTypeFilter(opt.id)}
-                        className={`px-1.5 py-0.5 rounded text-[12px] font-medium transition-colors border ${
-                          jewelTypeFilter === opt.id
-                            ? 'bg-raised border-accent-amber text-bright'
-                            : 'bg-surface border-edge-panel text-dim hover:border-edge'
-                        }`}
-                      >
-                        <span className={jewelTypeFilter === opt.id ? opt.colorClass : ''}>
-                          {t(opt.labelKey)}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
+                  // iter 189 (panel standardization): jewel type filter uses
+                  // the shared ToggleChip primitive — same shape as every
+                  // other tab's «Предмет» group (was hand-rolled rounded chips
+                  // with px-1.5 padding).
+                  <>{JEWEL_TYPE_OPTIONS.map(opt => (
+                    <ToggleChip
+                      key={opt.id}
+                      active={jewelTypeFilter === opt.id}
+                      onClick={() => setJewelTypeFilter(opt.id)}
+                      activeColorClass={opt.colorClass}
+                    >
+                      {t(opt.labelKey)}
+                    </ToggleChip>
+                  ))}</>
                 }
               />
             }

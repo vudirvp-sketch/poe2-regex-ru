@@ -440,22 +440,29 @@ export const FilterChip: React.FC<FilterChipProps> = ({
   // a leading state glyph (✓ / ✕ / ⊕) so the three states are distinguishable
   // at a glance AND without relying on color alone (shape cue for
   // color-blind users).
+  // iter 189 (3-hue state system): WANT=gold, OPT=blue, EXCLUDE=red.
+  // Root cause of the old problem: OPT shared the amber family with WANT and
+  // the neutral chip bg — three warm tones on a warm brown page. Each state
+  // now ALSO gets an explicit 1px outline ring (.chip-state-*) — the "hard
+  // border" between adjacent chips — while border-l-2 keeps carrying the
+  // affix/tier accent for WANT chips (and is overridden by the state color
+  // for OPT/EXCLUDE, as before iter 189).
   let bgClass: string;
   const tierOpacity = group.priorityTier === 'S' ? '' : group.priorityTier === 'C' ? 'opacity-80' : '';
   if (selectionState === 'full') {
-    bgClass = `bg-chip-active ${effectiveBorderClass} text-bright ${tierOpacity}`;
+    bgClass = `bg-chip-active chip-state-want ${effectiveBorderClass} text-bright ${tierOpacity}`;
   } else if (selectionState === 'partial') {
-    bgClass = `bg-chip-active-partial ${effectiveBorderClass} text-soft ${tierOpacity}`;
+    bgClass = `bg-chip-active-partial chip-state-want-partial ${effectiveBorderClass} text-soft ${tierOpacity}`;
   } else if (selectionState === 'excluded') {
-    bgClass = `bg-chip-excluded border-l-bl-red text-bright ${tierOpacity}`;
+    bgClass = `bg-chip-excluded border-l-bl-red chip-state-excluded text-bright ${tierOpacity}`;
   } else if (selectionState === 'partial-excluded') {
-    bgClass = `bg-chip-excluded-partial border-l-bl-red text-soft ${tierOpacity}`;
+    bgClass = `bg-chip-excluded-partial border-l-bl-red chip-state-excluded-partial text-soft ${tierOpacity}`;
   } else if (selectionState === 'full-optional') {
-    // OPT (full): amber-tinted bg + amber-dim dashed border + brighter text
-    bgClass = `bg-chip-optional border-l-bl-amber-dim text-bright chip-opt ${tierOpacity}`;
+    // OPT (full): blue fill + blue dashed border + blue ring + brighter text
+    bgClass = `bg-chip-optional border-l-bl-blue chip-state-opt text-bright chip-opt ${tierOpacity}`;
   } else if (selectionState === 'partial-optional') {
-    // OPT (partial): same family, dimmer text
-    bgClass = `bg-chip-optional-partial border-l-bl-amber-dim text-soft chip-opt ${tierOpacity}`;
+    // OPT (partial): same blue family, dimmer fill/ring/text
+    bgClass = `bg-chip-optional-partial border-l-bl-blue chip-state-opt-partial text-soft chip-opt ${tierOpacity}`;
   } else {
     bgClass = `bg-chip ${effectiveBorderClass} text-soft hover:bg-chip-hover ${tierOpacity}`;
   }
@@ -469,13 +476,15 @@ export const FilterChip: React.FC<FilterChipProps> = ({
     : selectionState === 'excluded' || selectionState === 'partial-excluded' ? '✕'
     : selectionState === 'full-optional' || selectionState === 'partial-optional' ? '⊕'
     : null;
+  // iter 189: the leading glyph keeps the state hue family (gold ✓ / blue ⊕ /
+  // red ✕) — with the chip-state ring below it is the second non-fill cue.
   const stateGlyphClass =
     selectionState === 'full' ? 'text-accent-amber'
-    : selectionState === 'partial' ? 'text-muted'
+    : selectionState === 'partial' ? 'text-accent-amber-dim'
     : selectionState === 'excluded' ? 'text-accent-red-soft'
-    : selectionState === 'partial-excluded' ? 'text-muted'
-    : selectionState === 'full-optional' ? 'text-accent-amber'
-    : 'text-muted';
+    : selectionState === 'partial-excluded' ? 'text-accent-red-dim'
+    : selectionState === 'full-optional' ? 'text-accent-blue'
+    : 'text-accent-blue-soft';
 
   // Range display: inline compact format
   // For dual-number mods: show both slot ranges
@@ -525,7 +534,7 @@ export const FilterChip: React.FC<FilterChipProps> = ({
       // Inline badges (⚡ ⚓ 2x ×N) shrink from text-[12px] → text-[10px] for
       // proportional visual density.
       // iter 159: in MIXED mode, right-click on this outer div toggles exclude.
-      className={`filter-chip inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[12px] border-l-2 transition-[background-color,border-color,color,opacity] duration-150 ease-in-out ${bgClass}${hasRanges && isSelectedForRanges ? ' chip-with-range' : ''}`}
+      className={`filter-chip inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[12px] border-l-2 transition-[background-color,border-color,color,opacity,box-shadow] duration-150 ease-in-out ${bgClass}${hasRanges && isSelectedForRanges ? ' chip-with-range' : ''}`}
       style={{ maxWidth: '100%', overflowWrap: 'break-word' }}
       title={tooltip}
       data-family-key={group.familyKey}
@@ -615,8 +624,8 @@ export const FilterChip: React.FC<FilterChipProps> = ({
           onClick={handleOptClick}
           className={`shrink-0 w-5 h-5 flex items-center justify-center rounded text-[12px] font-bold transition-colors ${
             isOptional
-              ? 'bg-amber-700/60 text-bright hover:bg-amber-600/70'
-              : 'bg-raised text-muted hover:bg-chip-hover hover:text-accent-amber-soft'
+              ? 'bg-blue-800/70 text-bright hover:bg-blue-700/80'
+              : 'bg-raised text-muted hover:bg-chip-hover hover:text-accent-blue'
           }`}
           title={isOptional ? t('chip.unopt_tooltip') : t('chip.opt_tooltip')}
           aria-label={isOptional ? t('chip.unopt_aria') : t('chip.opt_aria')}
