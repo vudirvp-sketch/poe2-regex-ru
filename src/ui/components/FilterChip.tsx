@@ -434,25 +434,48 @@ export const FilterChip: React.FC<FilterChipProps> = ({
   // glance. The dashed border style is applied via the `chip-opt` CSS class
   // (defined in src/index.css) — keeps the JSX clean and lets future visual
   // tweaks be CSS-only.
+  // iter 188 (contrast pass, user feedback): every state now uses a dedicated
+  // chip-only background token (bg-chip-active / -partial / -excluded /
+  // -optional, see src/index.css) at roughly double the previous alpha, plus
+  // a leading state glyph (✓ / ✕ / ⊕) so the three states are distinguishable
+  // at a glance AND without relying on color alone (shape cue for
+  // color-blind users).
   let bgClass: string;
   const tierOpacity = group.priorityTier === 'S' ? '' : group.priorityTier === 'C' ? 'opacity-80' : '';
   if (selectionState === 'full') {
     bgClass = `bg-chip-active ${effectiveBorderClass} text-bright ${tierOpacity}`;
   } else if (selectionState === 'partial') {
-    bgClass = `bg-section-blue ${effectiveBorderClass} text-soft ${tierOpacity}`;
+    bgClass = `bg-chip-active-partial ${effectiveBorderClass} text-soft ${tierOpacity}`;
   } else if (selectionState === 'excluded') {
-    bgClass = `bg-indicator-red border-l-bl-red text-bright ${tierOpacity}`;
+    bgClass = `bg-chip-excluded border-l-bl-red text-bright ${tierOpacity}`;
   } else if (selectionState === 'partial-excluded') {
-    bgClass = `bg-section-blue border-l-bl-red text-soft ${tierOpacity}`;
+    bgClass = `bg-chip-excluded-partial border-l-bl-red text-soft ${tierOpacity}`;
   } else if (selectionState === 'full-optional') {
     // OPT (full): amber-tinted bg + amber-dim dashed border + brighter text
-    bgClass = `bg-amber-900/30 border-l-bl-amber-dim text-bright chip-opt ${tierOpacity}`;
+    bgClass = `bg-chip-optional border-l-bl-amber-dim text-bright chip-opt ${tierOpacity}`;
   } else if (selectionState === 'partial-optional') {
     // OPT (partial): same family, dimmer text
-    bgClass = `bg-amber-900/20 border-l-bl-amber-dim text-soft chip-opt ${tierOpacity}`;
+    bgClass = `bg-chip-optional-partial border-l-bl-amber-dim text-soft chip-opt ${tierOpacity}`;
   } else {
     bgClass = `bg-chip ${effectiveBorderClass} text-soft hover:bg-chip-hover ${tierOpacity}`;
   }
+
+  // iter 188: leading state glyph — non-color cue that survives low contrast
+  // vision, low-DPI screens and color-blindness (shapes ✓/✕/⊕ differ even
+  // when hues don't). aria-hidden: the chip's aria-label already announces
+  // the state in words (chip.selected / chip.excluded / chip.optional).
+  const stateGlyph =
+    selectionState === 'full' || selectionState === 'partial' ? '✓'
+    : selectionState === 'excluded' || selectionState === 'partial-excluded' ? '✕'
+    : selectionState === 'full-optional' || selectionState === 'partial-optional' ? '⊕'
+    : null;
+  const stateGlyphClass =
+    selectionState === 'full' ? 'text-accent-amber'
+    : selectionState === 'partial' ? 'text-muted'
+    : selectionState === 'excluded' ? 'text-accent-red-soft'
+    : selectionState === 'partial-excluded' ? 'text-muted'
+    : selectionState === 'full-optional' ? 'text-accent-amber'
+    : 'text-muted';
 
   // Range display: inline compact format
   // For dual-number mods: show both slot ranges
@@ -543,6 +566,11 @@ export const FilterChip: React.FC<FilterChipProps> = ({
         onKeyDown={handleKeyDown}
         className="flex items-center gap-1 cursor-pointer leading-tight min-w-0 overflow-hidden"
       >
+        {stateGlyph && (
+          <span className={`text-[10px] font-bold shrink-0 ${stateGlyphClass}`} aria-hidden="true">
+            {stateGlyph}
+          </span>
+        )}
         <span>{displayText}</span>
         {isCollapsed && isSelected && (
           <span className="text-[10px] text-accent-amber-soft shrink-0" title={t('chip.optimizer_collapsed')} aria-label={t('chip.optimizer_collapsed')}>

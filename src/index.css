@@ -70,7 +70,18 @@
   --deep-bg: #070503;
   --chip-bg: rgba(58, 44, 34, 0.4);
   --chip-bg-hover: rgba(74, 56, 44, 0.5);
-  --chip-bg-selected: rgba(200, 154, 74, 0.18);
+  /* iter 188 (chip state contrast): --chip-bg-selected lifted from 0.18 → 0.36
+     alpha — user feedback: selected/excluded/optional chips were too faint to
+     scan a wall of chips at a glance. Partial/excluded/optional states
+     previously borrowed shared section/indicator tokens (10-15% alpha) and are
+     now given dedicated, noticeably stronger chip-only tokens so other
+     components (RegexOutput overflow bar, SelectedBasket) are unaffected. */
+  --chip-bg-selected: rgba(207, 158, 74, 0.36);
+  --chip-bg-selected-partial: rgba(59, 130, 246, 0.22);   /* blue-500/22 — "some tiers selected" */
+  --chip-bg-excluded: rgba(153, 27, 27, 0.5);             /* red-800/50 — full exclude */
+  --chip-bg-excluded-partial: rgba(153, 27, 27, 0.26);   /* red-800/26 — partial exclude */
+  --chip-bg-optional: rgba(146, 64, 14, 0.55);           /* amber-800/55 — full OPT */
+  --chip-bg-optional-partial: rgba(146, 64, 14, 0.35);   /* amber-800/35 — partial OPT */
 
   /* Border colors — warm */
   --input-border: #4A3A2C;
@@ -267,6 +278,11 @@
   --color-chip: var(--chip-bg);
   --color-chip-hover: var(--chip-bg-hover);
   --color-chip-active: var(--chip-bg-selected);
+  --color-chip-active-partial: var(--chip-bg-selected-partial);
+  --color-chip-excluded: var(--chip-bg-excluded);
+  --color-chip-excluded-partial: var(--chip-bg-excluded-partial);
+  --color-chip-optional: var(--chip-bg-optional);
+  --color-chip-optional-partial: var(--chip-bg-optional-partial);
   --color-tick: var(--checkbox-bg);
 
   /* Text levels → text-bright, text-soft, text-muted, text-dim, text-faint */

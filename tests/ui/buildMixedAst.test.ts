@@ -432,6 +432,37 @@ describe('buildMixedAstFromSelections', () => {
     // Should compile to `"!BAD" "MUST"` — not `"!BAD|BAD" "MUST"`.
     expect(compile(result!)).toBe('"!BAD" "MUST"');
   });
+
+  // ─── iter 188 regression: MUST ranged tokens across families ───
+  // The MUST path delegates to buildAstFromSelections with searchLogic='and';
+  // before iter 188 that merged cross-family ranged tokens sharing the same
+  // numeric range into a single OR group, silently weakening MUST semantics.
+
+  it('iter 188: MUST ranged tokens from different families → separate quoted groups', () => {
+    const mustTokens = [
+      makeRangedToken('m_fire', '+#% к сопротивлению огню', 'сопротивлению огню', [[6, 45]], {
+        rawTextTemplate: { ru: '+##% к сопротивлению огню' },
+      }),
+      makeRangedToken('m_cold', '+#% к сопротивлению холоду', 'сопротивлению холоду', [[6, 45]], {
+        rawTextTemplate: { ru: '+##% к сопротивлению холоду' },
+      }),
+    ];
+    const result = buildMixedAstFromSelections(
+      mustTokens,
+      [],
+      new Set<string>(),
+      1,
+      2,
+      false,
+      LOCALE,
+      {}
+    );
+    expect(result).not.toBeNull();
+    // Each MUST family = its own quoted group (AND across blocks)
+    expect(compile(result!)).toBe(
+      '"^\\+(1|2).*сопротивлению огню" "^\\+(1|2).*сопротивлению холоду"'
+    );
+  });
 });
 
 // ─── truncateMixedOrLiterals tests ───

@@ -460,9 +460,22 @@ export function buildAstFromSelections(
       // Track which tokens are handled by range groups (have effective min/max)
       const handledTokenIds = new Set<string>();
 
-      // Group ranged tokens by (prefix, min, max, exact, slotIndex, isExcluded) — NOT by suffix.
-      // This allows merging tokens with different suffixes but the same numeric
-      // range into a single RANGE node with OR-joined suffixes.
+      // Group ranged tokens by (prefix, min, max, exact, slotIndex, isExcluded)
+      // — NOT by suffix.
+      //
+      // iter 188 (AND/OR ranged fix): the group key additionally includes the
+      // token's familyKey in "want" groups when searchLogic is NOT 'or'.
+      // Why: the old key merged tokens from DIFFERENT mod families that happen
+      // to share the same numeric range into a single RANGE node with
+      // OR-joined suffixes — hard-coding OR semantics and making the AND mode
+      // toggle produce byte-identical regex ("AND silently degraded to OR").
+      // With familyKey in the key, AND mode keeps one RANGE group per mod
+      // family (same-family tiers still merge — OR within family), which are
+      // then AND-joined as separate quoted groups, matching the semantics of
+      // the literal path (pushLiteralsWithFamilyLogic):
+      //   AND across families, OR within a family.
+      // OR mode and excluded tokens intentionally keep the old merge: a single
+      // OR group is exactly what those states mean.
       const rangeGroups = new Map<string, {
         suffixes: string[];
         prefix: string;
@@ -537,9 +550,15 @@ export function buildAstFromSelections(
 
         if (multiSlots.length < 2) continue; // Still need 2+ effective slots
 
-        // Group key: combine suffix + slot data for merging
+        // Group key: combine suffix + slot data for merging.
+        // iter 188: in AND mode, "want" groups additionally split by familyKey
+        // so dual-number mods from different families stay separate AND-joined
+        // quoted groups (consistent with the single-slot RANGE path above).
+        // In practice the suffix is already part of the key, so this only
+        // matters for the exotic case of identical suffixes across families.
+        const mrFamilyScope = searchLogic !== 'or' && !isExcluded ? token.familyKey[locale] : '';
         const slotKey = multiSlots.map(s => `${s.prefix}::${s.min ?? ''}::${s.max ?? ''}`).join('||');
-        const groupKey = `${suffix}::${slotKey}::${isPerToken}::${isExcluded ? 'excl' : 'want'}`;
+        const groupKey = `${suffix}::${slotKey}::${isPerToken}::${isExcluded ? 'excl' : 'want'}::fam${mrFamilyScope}`;
 
         const existing = multiRangeGroups.get(groupKey);
         if (existing) {
@@ -630,8 +649,11 @@ export function buildAstFromSelections(
           // Detect sign prefix from rawTextTemplate: +## or -## before the number
           const signPrefix = getSignPrefix(token, locale);
 
-          // Group by (prefix, min, max, exact, slotIndex, isExcluded, signPrefix) — NOT by suffix
-          const groupKey = `${prefix}::${hasMin ? slot.min : ''}::${hasMax ? slot.max : ''}::${isPerToken}::slot${slot.slotIndex}::${isExcluded ? 'excl' : 'want'}::sign${signPrefix ?? ''}`;
+          // Group by (prefix, min, max, exact, slotIndex, isExcluded, signPrefix)
+          // — NOT by suffix. In AND mode, "want" groups additionally split by
+          // familyKey (see the rangeGroups declaration comment above).
+          const familyScope = searchLogic !== 'or' && !isExcluded ? token.familyKey[locale] : '';
+          const groupKey = `${prefix}::${hasMin ? slot.min : ''}::${hasMax ? slot.max : ''}::${isPerToken}::slot${slot.slotIndex}::${isExcluded ? 'excl' : 'want'}::sign${signPrefix ?? ''}::fam${familyScope}`;
 
           const existing = rangeGroups.get(groupKey);
           if (existing) {

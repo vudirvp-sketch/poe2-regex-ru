@@ -319,6 +319,89 @@ describe('buildAstFromSelections', () => {
     expect(result).toContain('к сопротивлению огню');
   });
 
+  // ─── iter 188 regression: AND/OR must differ for cross-family RANGED tokens ───
+  // Bug: the RANGE group key ignored familyKey, so AND mode merged different
+  // mod families sharing the same numeric range into a single OR-joined group —
+  // identical output to OR mode ("AND silently degraded to OR").
+
+  describe('iter 188: cross-family ranged tokens, AND vs OR', () => {
+    // Mirrors real ring.json resistance tokens: same +##% template shape,
+    // same global min/max filter, three different element families.
+    const resistTokens = [
+      makeRangedToken('res_lightning_t1', '+#% к сопротивлению молнии', 'сопротивлению молнии', [[6, 45]], {
+        rawTextTemplate: { ru: '+##% к сопротивлению молнии' },
+      }),
+      makeRangedToken('res_fire_t1', '+#% к сопротивлению огню', 'сопротивлению огню', [[6, 45]], {
+        rawTextTemplate: { ru: '+##% к сопротивлению огню' },
+      }),
+      makeRangedToken('res_cold_t1', '+#% к сопротивлению холоду', 'сопротивлению холоду', [[6, 45]], {
+        rawTextTemplate: { ru: '+##% к сопротивлению холоду' },
+      }),
+    ];
+
+    it('AND mode: different families with min/max → separate AND-joined quoted groups', () => {
+      const ast = buildAstFromSelections(resistTokens, new Set(), 1, 2, false, LOCALE, {}, 'and');
+      expect(ast).not.toBeNull();
+
+      const result = compile(ast!, { round10: false });
+      // Each family gets its own quoted group; space between groups = AND
+      expect(result).toBe(
+        '"^\\+(1|2).*сопротивлению молнии" "^\\+(1|2).*сопротивлению огню" "^\\+(1|2).*сопротивлению холоду"'
+      );
+    });
+
+    it('OR mode: same tokens → single merged alternation group (unchanged)', () => {
+      const ast = buildAstFromSelections(resistTokens, new Set(), 1, 2, false, LOCALE, {}, 'or');
+      expect(ast).not.toBeNull();
+
+      const result = compile(ast!, { round10: false });
+      expect(result).toBe(
+        '"^\\+(1|2).*(сопротивлению молнии|сопротивлению огню|сопротивлению холоду)"'
+      );
+    });
+
+    it('AND and OR produce DIFFERENT regex for cross-family ranged tokens', () => {
+      const andAst = buildAstFromSelections(resistTokens, new Set(), 1, 2, false, LOCALE, {}, 'and');
+      const orAst = buildAstFromSelections(resistTokens, new Set(), 1, 2, false, LOCALE, {}, 'or');
+      const andOut = compile(andAst!, { round10: false });
+      const orOut = compile(orAst!, { round10: false });
+      // The exact regression this fixes: both modes used to be byte-identical
+      expect(andOut).not.toBe(orOut);
+      expect(andOut).toContain('" "'); // 3 quoted AND groups
+      expect(orOut).not.toContain('" "'); // 1 quoted OR group
+    });
+
+    it('AND mode: same-family tiers with min/max still merge into ONE group', () => {
+      // Same family, different tiers → OR within family (any tier matches),
+      // i.e. family-splitting must NOT split tiers of one family apart.
+      const tokens = [
+        makeRangedToken('fire_t1', '+#% к сопротивлению огню', 'сопротивлению огню', [[6, 15]], {
+          rawTextTemplate: { ru: '+##% к сопротивлению огню' },
+        }),
+        makeRangedToken('fire_t2', '+#% к сопротивлению огню', 'сопротивлению огню', [[16, 45]], {
+          rawTextTemplate: { ru: '+##% к сопротивлению огню' },
+        }),
+      ];
+      const ast = buildAstFromSelections(tokens, new Set(), 20, 30, false, LOCALE, {}, 'and');
+      expect(ast).not.toBeNull();
+
+      const result = compile(ast!, { round10: false });
+      expect(result).toBe('"^\\+(2[0-9]|30).*сопротивлению огню"');
+    });
+
+    it('AND mode: excluded ranged tokens from different families still merge into one !BAD group', () => {
+      // Exclude semantics stay merged regardless of mode: NOT(any of these).
+      const excludedIds = new Set(resistTokens.map(t => t.id));
+      const ast = buildAstFromSelections(resistTokens, excludedIds, 1, 2, false, LOCALE, {}, 'and');
+      expect(ast).not.toBeNull();
+
+      const result = compile(ast!, { round10: false });
+      expect(result).toBe(
+        '"!^\\+(1|2).*(сопротивлению молнии|сопротивлению огню|сопротивлению холоду)"'
+      );
+    });
+  });
+
   it('returns null for empty selection', () => {
     const ast = buildAstFromSelections([], new Set(), null, null, true, LOCALE, {}, 'and');
     expect(ast).toBeNull();
