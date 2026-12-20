@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15T00:47:27.109Z",
+  "version": "2026-12-20T18:19:12.398Z",
   "category": "jewel",
   "source": "poe2db.tw",
   "tokens": [
@@ -7484,20 +7484,20 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_g13xpl",
+      "id": "jewel.mod_m3fh58",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "(12—18)% шанс пронзить врага"
+        "ru": "+(12—18)% Surpassing chance to Pierce a target"
       },
       "rawTextTemplate": {
-        "ru": "##% шанс пронзить врага"
+        "ru": "+##% Surpassing chance to Pierce a target"
       },
       "regex": {
-        "ru": "пронзить врага"
+        "ru": "target"
       },
       "familyKey": {
-        "ru": "#% шанс пронзить врага"
+        "ru": "+#% Surpassing chance to Pierce a target"
       },
       "regexPrefix": {
         "ru": ""
@@ -10770,18 +10770,6 @@
       "weight": 55,
       "count": 3
     },
-    "jewel.mod_g13xpl:jewel.mod_kvckge:jewel.mod_s0untv": {
-      "ids": [
-        "jewel.mod_g13xpl",
-        "jewel.mod_kvckge",
-        "jewel.mod_s0untv"
-      ],
-      "regex": {
-        "ru": "про.*кола|про.*клятия|про.*нзить врага"
-      },
-      "weight": 38,
-      "count": 3
-    },
     "jewel.mod_41dzfu:jewel.mod_hdajxa": {
       "ids": [
         "jewel.mod_41dzfu",
@@ -10826,17 +10814,6 @@
       },
       "weight": 56,
       "count": 3
-    },
-    "jewel.mod_g13xpl:jewel.mod_i5jucj": {
-      "ids": [
-        "jewel.mod_g13xpl",
-        "jewel.mod_i5jucj"
-      ],
-      "regex": {
-        "ru": "пронзить.*врага|от.*врага"
-      },
-      "weight": 25,
-      "count": 2
     },
     "jewel.mod_g1lz6b:jewel.mod_hiky8x:jewel.mod_ug6m83": {
       "ids": [
@@ -10915,6 +10892,17 @@
         "ru": "удар.*ами|удар.* в ближнем бою"
       },
       "weight": 30,
+      "count": 2
+    },
+    "jewel.mod_kvckge:jewel.mod_s0untv": {
+      "ids": [
+        "jewel.mod_kvckge",
+        "jewel.mod_s0untv"
+      ],
+      "regex": {
+        "ru": "прок.*ола|прок.*лятия"
+      },
+      "weight": 21,
       "count": 2
     },
     "jewel.mod_3bu82z:jewel.mod_vn6z11": {
@@ -11023,5 +11011,5 @@
       "count": 8
     }
   },
-  "sourceHash": "cbe3b3d2d6687cdc"
+  "sourceHash": "5344eb4725040000"
 }

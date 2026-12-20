@@ -17,7 +17,9 @@ import { useItemLevelFilters } from '@ui/hooks/useItemLevelFilters';
 import { VirtualizedModList } from '@ui/components/VirtualizedModList';
 import { CategoryControlPanel } from '@ui/components/CategoryControlPanel';
 // iter 189: shared item-level «Предмет» block (item level + required level).
-import { ItemParamsControl } from '@ui/components/panel-controls';
+import { ItemParamsControl, PriceControl } from '@ui/components/panel-controls';
+// iter 191: «Цена» block — trade-note price filter (currency + ≤ max).
+import { usePriceFilter } from '@ui/hooks/usePriceFilter';
 import { RegexOutput } from '@ui/components/RegexOutput';
 import { ProfilePanel } from '@ui/components/ProfilePanel';
 import { PageStateWrapper } from '@ui/components/PageStateWrapper';
@@ -39,6 +41,9 @@ export function BeltPage() {
   // pattern) so the store instance exists for both the hook and the page
   // config.
   const useStore = useFilterStore('belt');
+
+  // iter 191: «Цена» block — trade-note price filter (shared hook).
+  const priceFilter = usePriceFilter(useStore);
   const itemLevelFilters = useItemLevelFilters(useStore);
 
   const {
@@ -70,7 +75,7 @@ export function BeltPage() {
   } = useCategoryPage({
     categoryId: 'belt',
     filterStore: useStore,
-    extraAstNodes: itemLevelFilters.nodes,
+    extraAstNodes: [...itemLevelFilters.nodes, ...priceFilter.nodes],
   });
 
   // Phase 5 (iter 136): Family-level pinned toggle.
@@ -182,6 +187,8 @@ export function BeltPage() {
                     setCharLevelMin={itemLevelFilters.setCharLevelMin}
                   />
                 }
+                // iter 191: «Цена» group — trade-note price filter.
+                priceControls={<PriceControl {...priceFilter} />}
               />
             }
             basket={

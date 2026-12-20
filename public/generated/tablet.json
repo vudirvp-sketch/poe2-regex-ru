@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15T00:47:25.907Z",
+  "version": "2026-12-20T18:19:11.427Z",
   "category": "tablet",
   "source": "poe2db.tw",
   "tokens": [
@@ -1029,11 +1029,11 @@
       }
     },
     {
-      "id": "tablet.mod_o60jmh",
+      "id": "tablet.mod_8c5rr9",
       "category": "tablet",
       "origin": "normal",
       "rawText": {
-        "ru": "(20—30)% уменьшение количества дани, требуемой для откладывания наград в алтарях Ритуала на карте"
+        "ru": "(30—20)% уменьшение количества дани, требуемой для откладывания наград в алтарях Ритуала на карте"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение количества дани, требуемой для откладывания наград в алтарях Ритуала на карте"
@@ -1055,8 +1055,8 @@
       "tags": [],
       "ranges": [
         [
-          20,
-          30
+          30,
+          20
         ]
       ],
       "values": [],
@@ -1071,11 +1071,11 @@
       "level": 1
     },
     {
-      "id": "tablet.mod_88qasy",
+      "id": "tablet.mod_jg8w4w",
       "category": "tablet",
       "origin": "normal",
       "rawText": {
-        "ru": "(20—30)% уменьшение стоимости в дани для обновления наград в алтарях Ритуала на карте"
+        "ru": "(30—20)% уменьшение стоимости в дани для обновления наград в алтарях Ритуала на карте"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение стоимости в дани для обновления наград в алтарях Ритуала на карте"
@@ -1097,8 +1097,8 @@
       "tags": [],
       "ranges": [
         [
-          20,
-          30
+          30,
+          20
         ]
       ],
       "values": [],
@@ -2802,14 +2802,14 @@
       "level": 1
     },
     {
-      "id": "tablet.mod_8nc4yf",
+      "id": "tablet.mod_u5s3g8",
       "category": "tablet",
       "origin": "normal",
       "rawText": {
-        "ru": "Экспедиции на карте содержат (1—2) дополнительных заточенных боссов"
+        "ru": "Экспедиции на карте содержат 1 дополнительных заточенных боссов"
       },
       "rawTextTemplate": {
-        "ru": "Экспедиции на карте содержат ## дополнительных заточенных боссов"
+        "ru": "Экспедиции на карте содержат # дополнительных заточенных боссов"
       },
       "regex": {
         "ru": "заточенных боссов"
@@ -2826,20 +2826,17 @@
       },
       "affix": "suffix",
       "tags": [],
-      "ranges": [
-        [
-          1,
-          2
-        ]
+      "ranges": [],
+      "values": [
+        1
       ],
-      "values": [],
       "hasYofication": true,
       "yoficationPositions": [
         4,
         18,
         23,
-        43,
-        55
+        39,
+        51
       ],
       "level": 1
     },
@@ -2885,11 +2882,11 @@
       "level": 1
     },
     {
-      "id": "tablet.mod_4ej297",
+      "id": "tablet.mod_9098el",
       "category": "tablet",
       "origin": "normal",
       "rawText": {
-        "ru": "Туман Делириума на карте рассеивается на (20—30)% медленнее"
+        "ru": "Туман Делириума на карте рассеивается на (30—20)% медленнее"
       },
       "rawTextTemplate": {
         "ru": "Туман Делириума на карте рассеивается на ##% медленнее"
@@ -2911,8 +2908,8 @@
       "tags": [],
       "ranges": [
         [
-          20,
-          30
+          30,
+          20
         ]
       ],
       "values": [],
@@ -3972,10 +3969,10 @@
       "weight": 41,
       "count": 2
     },
-    "tablet.mod_87tys9:tablet.mod_8nc4yf": {
+    "tablet.mod_87tys9:tablet.mod_u5s3g8": {
       "ids": [
         "tablet.mod_87tys9",
-        "tablet.mod_8nc4yf"
+        "tablet.mod_u5s3g8"
       ],
       "regex": {
         "ru": "уникаль.*ных боссов|заточен.*ных боссов"
@@ -4084,9 +4081,9 @@
       "weight": 30,
       "count": 2
     },
-    "tablet.mod_4ej297:tablet.mod_ypihik": {
+    "tablet.mod_9098el:tablet.mod_ypihik": {
       "ids": [
-        "tablet.mod_4ej297",
+        "tablet.mod_9098el",
         "tablet.mod_ypihik"
       ],
       "regex": {
@@ -4107,11 +4104,11 @@
       "weight": 59,
       "count": 3
     },
-    "tablet.mod_3sd3mr:tablet.mod_4ej297:tablet.mod_7jrajl": {
+    "tablet.mod_3sd3mr:tablet.mod_7jrajl:tablet.mod_9098el": {
       "ids": [
         "tablet.mod_3sd3mr",
-        "tablet.mod_4ej297",
-        "tablet.mod_7jrajl"
+        "tablet.mod_7jrajl",
+        "tablet.mod_9098el"
       ],
       "regex": {
         "ru": "личиваю.*тся|появляе.*тся|ссеивае.*тся"
@@ -4187,10 +4184,10 @@
       "weight": 26,
       "count": 2
     },
-    "tablet.mod_3sd3mr:tablet.mod_4ej297": {
+    "tablet.mod_3sd3mr:tablet.mod_9098el": {
       "ids": [
         "tablet.mod_3sd3mr",
-        "tablet.mod_4ej297"
+        "tablet.mod_9098el"
       ],
       "regex": {
         "ru": "появля.*ется|ссеива.*ется"
@@ -4262,5 +4259,5 @@
       "count": 3
     }
   },
-  "sourceHash": "cbe3b3d2d6687cdc"
+  "sourceHash": "5344eb4725040000"
 }

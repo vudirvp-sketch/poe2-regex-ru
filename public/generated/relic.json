@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15T00:47:27.803Z",
+  "version": "2026-12-20T18:19:12.786Z",
   "category": "relic",
   "source": "poe2db.tw",
   "tokens": [
@@ -1449,11 +1449,11 @@
       "level": 75
     },
     {
-      "id": "relic.mod_f3rx3s",
+      "id": "relic.mod_a0415k",
       "category": "relic",
       "origin": "normal",
       "rawText": {
-        "ru": "Ловушки наносят уменьшенный на (5—7)% урон"
+        "ru": "Ловушки наносят уменьшенный на (7—5)% урон"
       },
       "rawTextTemplate": {
         "ru": "Ловушки наносят уменьшенный на ##% урон"
@@ -1482,8 +1482,8 @@
       "tags": [],
       "ranges": [
         [
-          5,
-          7
+          7,
+          5
         ]
       ],
       "values": [],
@@ -1495,11 +1495,11 @@
       "level": 1
     },
     {
-      "id": "relic.mod_zefu75",
+      "id": "relic.mod_ead19l",
       "category": "relic",
       "origin": "normal",
       "rawText": {
-        "ru": "Ловушки наносят уменьшенный на (8—10)% урон"
+        "ru": "Ловушки наносят уменьшенный на (10—8)% урон"
       },
       "rawTextTemplate": {
         "ru": "Ловушки наносят уменьшенный на ##% урон"
@@ -1528,8 +1528,8 @@
       "tags": [],
       "ranges": [
         [
-          8,
-          10
+          10,
+          8
         ]
       ],
       "values": [],
@@ -1757,11 +1757,11 @@
       "level": 70
     },
     {
-      "id": "relic.mod_990mgz",
+      "id": "relic.mod_k8dgcb",
       "category": "relic",
       "origin": "normal",
       "rawText": {
-        "ru": "(8—11)% ослабление влияния замедления от отрицательных эффектов на вас"
+        "ru": "(11—8)% ослабление влияния замедления от отрицательных эффектов на вас"
       },
       "rawTextTemplate": {
         "ru": "##% ослабление влияния замедления от отрицательных эффектов на вас"
@@ -1783,8 +1783,8 @@
       "tags": [],
       "ranges": [
         [
-          8,
-          11
+          11,
+          8
         ]
       ],
       "values": [],
@@ -1798,11 +1798,11 @@
       "level": 1
     },
     {
-      "id": "relic.mod_q0ms88",
+      "id": "relic.mod_dmfn26",
       "category": "relic",
       "origin": "normal",
       "rawText": {
-        "ru": "(12—15)% ослабление влияния замедления от отрицательных эффектов на вас"
+        "ru": "(15—12)% ослабление влияния замедления от отрицательных эффектов на вас"
       },
       "rawTextTemplate": {
         "ru": "##% ослабление влияния замедления от отрицательных эффектов на вас"
@@ -1824,8 +1824,8 @@
       "tags": [],
       "ranges": [
         [
-          12,
-          15
+          15,
+          12
         ]
       ],
       "values": [],
@@ -1839,11 +1839,11 @@
       "level": 55
     },
     {
-      "id": "relic.mod_rdhj42",
+      "id": "relic.mod_q8itas",
       "category": "relic",
       "origin": "normal",
       "rawText": {
-        "ru": "(16—20)% ослабление влияния замедления от отрицательных эффектов на вас"
+        "ru": "(20—16)% ослабление влияния замедления от отрицательных эффектов на вас"
       },
       "rawTextTemplate": {
         "ru": "##% ослабление влияния замедления от отрицательных эффектов на вас"
@@ -1865,8 +1865,8 @@
       "tags": [],
       "ranges": [
         [
-          16,
-          20
+          20,
+          16
         ]
       ],
       "values": [],
@@ -2505,10 +2505,10 @@
       "weight": 3,
       "count": 4
     },
-    "relic.mod_f3rx3s:relic.mod_zefu75": {
+    "relic.mod_a0415k:relic.mod_ead19l": {
       "ids": [
-        "relic.mod_f3rx3s",
-        "relic.mod_zefu75"
+        "relic.mod_a0415k",
+        "relic.mod_ead19l"
       ],
       "regex": {
         "ru": "уменьшенный на "
@@ -2539,11 +2539,11 @@
       "weight": 3,
       "count": 2
     },
-    "relic.mod_990mgz:relic.mod_q0ms88:relic.mod_rdhj42": {
+    "relic.mod_dmfn26:relic.mod_k8dgcb:relic.mod_q8itas": {
       "ids": [
-        "relic.mod_990mgz",
-        "relic.mod_q0ms88",
-        "relic.mod_rdhj42"
+        "relic.mod_dmfn26",
+        "relic.mod_k8dgcb",
+        "relic.mod_q8itas"
       ],
       "regex": {
         "ru": "вас"
@@ -2633,5 +2633,5 @@
       "count": 16
     }
   },
-  "sourceHash": "cbe3b3d2d6687cdc"
+  "sourceHash": "5344eb4725040000"
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15T00:47:30.299Z",
+  "version": "2026-12-20T18:19:14.667Z",
   "category": "ring",
   "source": "poe2db.tw",
   "tokens": [
@@ -7625,402 +7625,6 @@
       "category": "ring",
       "origin": "normal",
       "rawText": {
-        "ru": "(51—60)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_175",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(61—70)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          61,
-          70
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_176",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(71—80)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          71,
-          80
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_177",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(31—40)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "скорости накопления шкалы заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          31,
-          40
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_178",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(41—50)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "скорости накопления шкалы заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          41,
-          50
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_179",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(51—60)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "скорости накопления шкалы заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_180",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(51—60)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_181",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(61—70)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          61,
-          70
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_182",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(71—80)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          71,
-          80
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "ring.normal_183",
-      "category": "ring",
-      "origin": "normal",
-      "rawText": {
         "ru": "(8—12)% увеличение урона от огня"
       },
       "rawTextTemplate": {
@@ -8060,7 +7664,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_184",
+      "id": "ring.normal_175",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8103,7 +7707,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_185",
+      "id": "ring.normal_176",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8146,7 +7750,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_186",
+      "id": "ring.normal_177",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8189,7 +7793,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_187",
+      "id": "ring.normal_178",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8232,7 +7836,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_188",
+      "id": "ring.normal_179",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8275,7 +7879,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_189",
+      "id": "ring.normal_180",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8318,7 +7922,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_190",
+      "id": "ring.normal_181",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8361,7 +7965,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_191",
+      "id": "ring.normal_182",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8404,7 +8008,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_192",
+      "id": "ring.normal_183",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8447,7 +8051,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_193",
+      "id": "ring.normal_184",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8490,7 +8094,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_194",
+      "id": "ring.normal_185",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8533,7 +8137,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_195",
+      "id": "ring.normal_186",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8576,7 +8180,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_196",
+      "id": "ring.normal_187",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8619,7 +8223,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_197",
+      "id": "ring.normal_188",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8662,7 +8266,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_198",
+      "id": "ring.normal_189",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8705,7 +8309,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_199",
+      "id": "ring.normal_190",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8748,7 +8352,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_200",
+      "id": "ring.normal_191",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8791,7 +8395,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_201",
+      "id": "ring.normal_192",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8833,7 +8437,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_202",
+      "id": "ring.normal_193",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8875,7 +8479,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_203",
+      "id": "ring.normal_194",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8917,7 +8521,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_204",
+      "id": "ring.normal_195",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -8959,7 +8563,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_205",
+      "id": "ring.normal_196",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -9001,7 +8605,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_206",
+      "id": "ring.normal_197",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -9043,7 +8647,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "ring.normal_207",
+      "id": "ring.normal_198",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -9086,7 +8690,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "ring.normal_208",
+      "id": "ring.normal_199",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -9129,7 +8733,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "ring.normal_209",
+      "id": "ring.normal_200",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -9172,7 +8776,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "ring.normal_210",
+      "id": "ring.normal_201",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -9215,7 +8819,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "ring.normal_211",
+      "id": "ring.normal_202",
       "category": "ring",
       "origin": "normal",
       "rawText": {
@@ -16220,50 +15824,14 @@
       "weight": 3,
       "count": 3
     },
-    "ring.normal_174:ring.normal_175:ring.normal_176": {
+    "ring.normal_174:ring.normal_175:ring.normal_176:ring.normal_177:ring.normal_178:ring.normal_179": {
       "ids": [
         "ring.normal_174",
         "ring.normal_175",
-        "ring.normal_176"
-      ],
-      "regex": {
-        "ru": "Гор"
-      },
-      "weight": 3,
-      "count": 3
-    },
-    "ring.normal_177:ring.normal_178:ring.normal_179": {
-      "ids": [
+        "ring.normal_176",
         "ring.normal_177",
         "ring.normal_178",
         "ring.normal_179"
-      ],
-      "regex": {
-        "ru": "скорости накопления шкалы зам"
-      },
-      "weight": 29,
-      "count": 3
-    },
-    "ring.normal_180:ring.normal_181:ring.normal_182": {
-      "ids": [
-        "ring.normal_180",
-        "ring.normal_181",
-        "ring.normal_182"
-      ],
-      "regex": {
-        "ru": "наложения шок"
-      },
-      "weight": 13,
-      "count": 3
-    },
-    "ring.normal_183:ring.normal_184:ring.normal_185:ring.normal_186:ring.normal_187:ring.normal_188": {
-      "ids": [
-        "ring.normal_183",
-        "ring.normal_184",
-        "ring.normal_185",
-        "ring.normal_186",
-        "ring.normal_187",
-        "ring.normal_188"
       ],
       "regex": {
         "ru": "увеличение урона от огн"
@@ -16271,14 +15839,14 @@
       "weight": 23,
       "count": 6
     },
-    "ring.normal_189:ring.normal_190:ring.normal_191:ring.normal_192:ring.normal_193:ring.normal_194": {
+    "ring.normal_180:ring.normal_181:ring.normal_182:ring.normal_183:ring.normal_184:ring.normal_185": {
       "ids": [
-        "ring.normal_189",
-        "ring.normal_190",
-        "ring.normal_191",
-        "ring.normal_192",
-        "ring.normal_193",
-        "ring.normal_194"
+        "ring.normal_180",
+        "ring.normal_181",
+        "ring.normal_182",
+        "ring.normal_183",
+        "ring.normal_184",
+        "ring.normal_185"
       ],
       "regex": {
         "ru": "увеличение урона от хол"
@@ -16286,14 +15854,14 @@
       "weight": 23,
       "count": 6
     },
-    "ring.normal_195:ring.normal_196:ring.normal_197:ring.normal_198:ring.normal_199:ring.normal_200": {
+    "ring.normal_186:ring.normal_187:ring.normal_188:ring.normal_189:ring.normal_190:ring.normal_191": {
       "ids": [
-        "ring.normal_195",
-        "ring.normal_196",
-        "ring.normal_197",
-        "ring.normal_198",
-        "ring.normal_199",
-        "ring.normal_200"
+        "ring.normal_186",
+        "ring.normal_187",
+        "ring.normal_188",
+        "ring.normal_189",
+        "ring.normal_190",
+        "ring.normal_191"
       ],
       "regex": {
         "ru": "увеличение урона от мол"
@@ -16301,14 +15869,14 @@
       "weight": 23,
       "count": 6
     },
-    "ring.normal_201:ring.normal_202:ring.normal_203:ring.normal_204:ring.normal_205:ring.normal_206": {
+    "ring.normal_192:ring.normal_193:ring.normal_194:ring.normal_195:ring.normal_196:ring.normal_197": {
       "ids": [
-        "ring.normal_201",
-        "ring.normal_202",
-        "ring.normal_203",
-        "ring.normal_204",
-        "ring.normal_205",
-        "ring.normal_206"
+        "ring.normal_192",
+        "ring.normal_193",
+        "ring.normal_194",
+        "ring.normal_195",
+        "ring.normal_196",
+        "ring.normal_197"
       ],
       "regex": {
         "ru": "хаосо"
@@ -16316,13 +15884,13 @@
       "weight": 5,
       "count": 6
     },
-    "ring.normal_207:ring.normal_208:ring.normal_209:ring.normal_210:ring.normal_211": {
+    "ring.normal_198:ring.normal_199:ring.normal_200:ring.normal_201:ring.normal_202": {
       "ids": [
-        "ring.normal_207",
-        "ring.normal_208",
-        "ring.normal_209",
-        "ring.normal_210",
-        "ring.normal_211"
+        "ring.normal_198",
+        "ring.normal_199",
+        "ring.normal_200",
+        "ring.normal_201",
+        "ring.normal_202"
       ],
       "regex": {
         "ru": "скорости сотворения чар"
@@ -16596,7 +16164,7 @@
       "weight": 3,
       "count": 2
     },
-    "ring.breach_caster_10_breachborn:ring.breach_caster_11_breachborn:ring.breach_caster_12_breachborn:ring.breach_caster_13_breachborn:ring.breach_caster_6_breachborn:ring.breach_caster_7_breachborn:ring.breach_caster_8_breachborn:ring.breach_caster_9_breachborn:ring.breach_minion_0_breachborn:ring.breach_minion_1_breachborn:ring.breach_minion_2_breachborn:ring.breach_minion_3_breachborn:ring.breach_minion_4_breachborn:ring.breach_minion_5_breachborn:ring.breach_minion_6_breachborn:ring.breach_minion_7_breachborn:ring.corrupted_6_corrupted:ring.corrupted_8_corrupted:ring.normal_183:ring.normal_184:ring.normal_185:ring.normal_186:ring.normal_187:ring.normal_188:ring.normal_189:ring.normal_190:ring.normal_191:ring.normal_192:ring.normal_193:ring.normal_194:ring.normal_195:ring.normal_196:ring.normal_197:ring.normal_198:ring.normal_199:ring.normal_200": {
+    "ring.breach_caster_10_breachborn:ring.breach_caster_11_breachborn:ring.breach_caster_12_breachborn:ring.breach_caster_13_breachborn:ring.breach_caster_6_breachborn:ring.breach_caster_7_breachborn:ring.breach_caster_8_breachborn:ring.breach_caster_9_breachborn:ring.breach_minion_0_breachborn:ring.breach_minion_1_breachborn:ring.breach_minion_2_breachborn:ring.breach_minion_3_breachborn:ring.breach_minion_4_breachborn:ring.breach_minion_5_breachborn:ring.breach_minion_6_breachborn:ring.breach_minion_7_breachborn:ring.corrupted_6_corrupted:ring.corrupted_8_corrupted:ring.normal_174:ring.normal_175:ring.normal_176:ring.normal_177:ring.normal_178:ring.normal_179:ring.normal_180:ring.normal_181:ring.normal_182:ring.normal_183:ring.normal_184:ring.normal_185:ring.normal_186:ring.normal_187:ring.normal_188:ring.normal_189:ring.normal_190:ring.normal_191": {
       "ids": [
         "ring.breach_caster_10_breachborn",
         "ring.breach_caster_11_breachborn",
@@ -16616,6 +16184,15 @@
         "ring.breach_minion_7_breachborn",
         "ring.corrupted_6_corrupted",
         "ring.corrupted_8_corrupted",
+        "ring.normal_174",
+        "ring.normal_175",
+        "ring.normal_176",
+        "ring.normal_177",
+        "ring.normal_178",
+        "ring.normal_179",
+        "ring.normal_180",
+        "ring.normal_181",
+        "ring.normal_182",
         "ring.normal_183",
         "ring.normal_184",
         "ring.normal_185",
@@ -16624,16 +16201,7 @@
         "ring.normal_188",
         "ring.normal_189",
         "ring.normal_190",
-        "ring.normal_191",
-        "ring.normal_192",
-        "ring.normal_193",
-        "ring.normal_194",
-        "ring.normal_195",
-        "ring.normal_196",
-        "ring.normal_197",
-        "ring.normal_198",
-        "ring.normal_199",
-        "ring.normal_200"
+        "ring.normal_191"
       ],
       "regex": {
         "ru": "увеличение.*урона.* от.*огня|увеличение.*урона.* от.*холода|увеличение.*урона.* от.*молнии|увеличение.*урона.* от.*чар|увеличение.*урона|увеличение.*бонуса к критическому урону"
@@ -16931,25 +16499,6 @@
       "weight": 78,
       "count": 21
     },
-    "ring.corrupted_7_corrupted:ring.desecrated_18_desecrated:ring.normal_177:ring.normal_178:ring.normal_179:ring.normal_207:ring.normal_208:ring.normal_209:ring.normal_210:ring.normal_211": {
-      "ids": [
-        "ring.corrupted_7_corrupted",
-        "ring.desecrated_18_desecrated",
-        "ring.normal_177",
-        "ring.normal_178",
-        "ring.normal_179",
-        "ring.normal_207",
-        "ring.normal_208",
-        "ring.normal_209",
-        "ring.normal_210",
-        "ring.normal_211"
-      ],
-      "regex": {
-        "ru": "скорости.*накопления шкалы заморозки|скорости.*сотворения чар|скорости.*умений"
-      },
-      "weight": 78,
-      "count": 10
-    },
     "ring.chaosresist1_essence:ring.chaosresist2_essence:ring.chaosresist4_essence:ring.corrupted_1_corrupted:ring.desecrated_10_desecrated:ring.desecrated_16_desecrated:ring.desecrated_7_desecrated:ring.normal_57:ring.normal_58:ring.normal_59:ring.normal_60:ring.normal_61:ring.normal_62": {
       "ids": [
         "ring.chaosresist1_essence",
@@ -16972,50 +16521,17 @@
       "weight": 66,
       "count": 13
     },
-    "ring.corrupted_10_corrupted:ring.desecrated_13_desecrated:ring.desecrated_19_desecrated:ring.desecrated_20_desecrated:ring.desecrated_2_desecrated:ring.normal_10:ring.normal_11:ring.normal_12:ring.normal_13:ring.normal_14:ring.normal_15:ring.normal_157:ring.normal_158:ring.normal_159:ring.normal_160:ring.normal_161:ring.normal_162:ring.normal_163:ring.normal_164:ring.normal_174:ring.normal_175:ring.normal_176:ring.normal_8:ring.normal_9": {
-      "ids": [
-        "ring.corrupted_10_corrupted",
-        "ring.desecrated_13_desecrated",
-        "ring.desecrated_19_desecrated",
-        "ring.desecrated_20_desecrated",
-        "ring.desecrated_2_desecrated",
-        "ring.normal_10",
-        "ring.normal_11",
-        "ring.normal_12",
-        "ring.normal_13",
-        "ring.normal_14",
-        "ring.normal_15",
-        "ring.normal_157",
-        "ring.normal_158",
-        "ring.normal_159",
-        "ring.normal_160",
-        "ring.normal_161",
-        "ring.normal_162",
-        "ring.normal_163",
-        "ring.normal_164",
-        "ring.normal_174",
-        "ring.normal_175",
-        "ring.normal_176",
-        "ring.normal_8",
-        "ring.normal_9"
-      ],
-      "regex": {
-        "ru": "Горюче.*сти|к ловко.*сти|метко.*сти|выносливо.*сти|яро.*сти|и ловко.*сти|восприимчиво.*сти"
-      },
-      "weight": 90,
-      "count": 24
-    },
-    "ring.breach_minion_14_breachborn:ring.breach_minion_15_breachborn:ring.breach_minion_16_breachborn:ring.breach_minion_17_breachborn:ring.normal_207:ring.normal_208:ring.normal_209:ring.normal_210:ring.normal_211": {
+    "ring.breach_minion_14_breachborn:ring.breach_minion_15_breachborn:ring.breach_minion_16_breachborn:ring.breach_minion_17_breachborn:ring.normal_198:ring.normal_199:ring.normal_200:ring.normal_201:ring.normal_202": {
       "ids": [
         "ring.breach_minion_14_breachborn",
         "ring.breach_minion_15_breachborn",
         "ring.breach_minion_16_breachborn",
         "ring.breach_minion_17_breachborn",
-        "ring.normal_207",
-        "ring.normal_208",
-        "ring.normal_209",
-        "ring.normal_210",
-        "ring.normal_211"
+        "ring.normal_198",
+        "ring.normal_199",
+        "ring.normal_200",
+        "ring.normal_201",
+        "ring.normal_202"
       ],
       "regex": {
         "ru": "скорост.*и сотворения чар|атаки .*и сотворения чар"
@@ -17172,7 +16688,7 @@
       "weight": 36,
       "count": 18
     },
-    "ring.breach_caster_24_breachborn:ring.breach_caster_25_breachborn:ring.breach_caster_26_breachborn:ring.breach_caster_27_breachborn:ring.breach_caster_28_breachborn:ring.breach_caster_29_breachborn:ring.breach_minion_14_breachborn:ring.breach_minion_15_breachborn:ring.breach_minion_16_breachborn:ring.breach_minion_17_breachborn:ring.normal_207:ring.normal_208:ring.normal_209:ring.normal_210:ring.normal_211": {
+    "ring.breach_caster_24_breachborn:ring.breach_caster_25_breachborn:ring.breach_caster_26_breachborn:ring.breach_caster_27_breachborn:ring.breach_caster_28_breachborn:ring.breach_caster_29_breachborn:ring.breach_minion_14_breachborn:ring.breach_minion_15_breachborn:ring.breach_minion_16_breachborn:ring.breach_minion_17_breachborn:ring.normal_198:ring.normal_199:ring.normal_200:ring.normal_201:ring.normal_202": {
       "ids": [
         "ring.breach_caster_24_breachborn",
         "ring.breach_caster_25_breachborn",
@@ -17184,11 +16700,11 @@
         "ring.breach_minion_15_breachborn",
         "ring.breach_minion_16_breachborn",
         "ring.breach_minion_17_breachborn",
-        "ring.normal_207",
-        "ring.normal_208",
-        "ring.normal_209",
-        "ring.normal_210",
-        "ring.normal_211"
+        "ring.normal_198",
+        "ring.normal_199",
+        "ring.normal_200",
+        "ring.normal_201",
+        "ring.normal_202"
       ],
       "regex": {
         "ru": "дл.*я чар|скорости сотворени.*я чар|атаки и сотворени.*я чар"
@@ -17210,6 +16726,22 @@
         "ru": "здоровья.*за каждого убитого врага|здоровья.*при убийстве"
       },
       "weight": 57,
+      "count": 7
+    },
+    "ring.corrupted_7_corrupted:ring.desecrated_18_desecrated:ring.normal_198:ring.normal_199:ring.normal_200:ring.normal_201:ring.normal_202": {
+      "ids": [
+        "ring.corrupted_7_corrupted",
+        "ring.desecrated_18_desecrated",
+        "ring.normal_198",
+        "ring.normal_199",
+        "ring.normal_200",
+        "ring.normal_201",
+        "ring.normal_202"
+      ],
+      "regex": {
+        "ru": "скорости.*сотворения чар|скорости.*умений"
+      },
+      "weight": 41,
       "count": 7
     },
     "ring.desecrated_15_desecrated:ring.desecrated_6_desecrated": {
@@ -17309,17 +16841,17 @@
       "weight": 32,
       "count": 10
     },
-    "ring.lightningresist2_essence:ring.lightningresist4_essence:ring.lightningresist6_essence:ring.normal_195:ring.normal_196:ring.normal_197:ring.normal_198:ring.normal_199:ring.normal_200:ring.normal_44:ring.normal_45:ring.normal_46:ring.normal_47:ring.normal_48:ring.normal_49:ring.normal_50:ring.normal_51": {
+    "ring.lightningresist2_essence:ring.lightningresist4_essence:ring.lightningresist6_essence:ring.normal_186:ring.normal_187:ring.normal_188:ring.normal_189:ring.normal_190:ring.normal_191:ring.normal_44:ring.normal_45:ring.normal_46:ring.normal_47:ring.normal_48:ring.normal_49:ring.normal_50:ring.normal_51": {
       "ids": [
         "ring.lightningresist2_essence",
         "ring.lightningresist4_essence",
         "ring.lightningresist6_essence",
-        "ring.normal_195",
-        "ring.normal_196",
-        "ring.normal_197",
-        "ring.normal_198",
-        "ring.normal_199",
-        "ring.normal_200",
+        "ring.normal_186",
+        "ring.normal_187",
+        "ring.normal_188",
+        "ring.normal_189",
+        "ring.normal_190",
+        "ring.normal_191",
         "ring.normal_44",
         "ring.normal_45",
         "ring.normal_46",
@@ -17505,5 +17037,5 @@
       "count": 7
     }
   },
-  "sourceHash": "cbe3b3d2d6687cdc"
+  "sourceHash": "5344eb4725040000"
 }

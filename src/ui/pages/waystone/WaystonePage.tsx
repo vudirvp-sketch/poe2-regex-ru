@@ -42,7 +42,9 @@ import { t } from '@shared/i18n';
 import { literal, exclude } from '@core/ast';
 import type { ASTNode } from '@shared/types';
 // iter 189: shared panel primitives — unified chip toggles + number inputs.
-import { ToggleChip, PanelNumberInput } from '@ui/components/panel-controls';
+import { ToggleChip, PanelNumberInput, PriceControl } from '@ui/components/panel-controls';
+// iter 191: «Цена» block — trade-note price filter (currency + ≤ max).
+import { usePriceFilter } from '@ui/hooks/usePriceFilter';
 // iter 184: direct URL re-sync when ONLY an item-level condition changes.
 import { syncToUrl } from '@store/url-sync';
 // iter 184 (Issues B+C): item-level tier/rarity conditions.
@@ -73,6 +75,9 @@ export function WaystonePage() {
   // This eliminates the previous `react-hooks/set-state-in-effect` lint error
   // caused by reading filterStore inside a useEffect.
   const useStore = useFilterStore('waystone');
+
+  // iter 191: «Цена» block — trade-note price filter (shared hook).
+  const priceFilter = usePriceFilter(useStore);
 
   const [corrupted, setCorrupted] = useState<boolean>(() => {
     const v = useStore.getState().getExtraState('corrupted');
@@ -119,8 +124,8 @@ export function WaystonePage() {
     nodes.push(...buildWaystoneTierNodes(tierMin, tierMax));
     const rarityNode = buildWaystoneRarityNode(selectedRarities);
     if (rarityNode) nodes.push(rarityNode);
-    return nodes;
-  }, [corrupted, uncorrupted, delirious, tierMin, tierMax, selectedRarities]);
+    return [...nodes, ...priceFilter.nodes];
+  }, [corrupted, uncorrupted, delirious, tierMin, tierMax, selectedRarities, priceFilter.nodes]);
 
   const {
     data, loading, error,
@@ -402,6 +407,8 @@ export function WaystonePage() {
                     })}
                   </>
                 }
+                // iter 191: «Цена» group — trade-note price filter.
+                priceControls={<PriceControl {...priceFilter} />}
               />
             }
             basket={

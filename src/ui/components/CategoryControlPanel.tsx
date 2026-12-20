@@ -68,6 +68,14 @@ interface CategoryControlPanelProps {
   /** Slot for category-specific controls (waystone state, tablet types, etc.) */
   extraControls?: React.ReactNode;
   /**
+   * iter 191: «Цена» group slot — trade-note price filter (currency chips +
+   * max-price field). Rendered in its own labeled group AFTER «Предмет».
+   * Used by every category tab with a trade note (jewel/tablet/waystone/
+   * ring/amulet/belt/relic); NOT timeless-jewel (atlas search) / vendor.
+   * When omitted, the group is not rendered (backward compat).
+   */
+  priceControls?: React.ReactNode;
+  /**
    * Explicitly show round10 toggle regardless of hasRangedTokens.
    * Used by VendorPage which has numeric inputs but no ranged mod tokens.
    */
@@ -156,6 +164,8 @@ export const CategoryControlPanel: React.FC<CategoryControlPanelProps> = ({
   thresholdEnabled,
   setThresholdEnabled,
   extraControls,
+  // iter 191: «Цена» group slot (trade-note price filter).
+  priceControls,
   showRound10,
   clearButton,
   sortMode = 'alpha',
@@ -422,6 +432,18 @@ export const CategoryControlPanel: React.FC<CategoryControlPanelProps> = ({
           <div className="panel-group">
             <span className="panel-group__label" aria-hidden="true">{t('panel.group_item')}</span>
             {extraControls}
+          </div>
+        )}
+
+        {/* ── Group: Цена (trade-note price filter — iter 191) ──
+            Currency chips (Экз./Хаос/Бож.) + ≤ max-price field. Wraps the
+            <PriceControl> primitive in the same labeled-group rhythm as
+            Логика/Значения/Вид/Предмет. Rendered only when the page passes
+            the slot (category tabs with a trade note). */}
+        {priceControls && (
+          <div className="panel-group">
+            <span className="panel-group__label" aria-hidden="true">{t('panel.group_price')}</span>
+            {priceControls}
           </div>
         )}
       </div>

@@ -200,6 +200,16 @@ const translations: Record<Locale, Record<string, string>> = {
     'panel.group_values': 'Значения',
     'panel.group_view': 'Вид',
     'panel.group_item': 'Предмет',
+    // iter 191: «Цена» group (trade-note price filter).
+    'panel.group_price': 'Цена',
+
+    // iter 191: «Цена» block — trade-note currency chips + max-price field.
+    // The game writes the note in ENGLISH even in the RU client
+    // («Примечание: ~b/o 88 exalted»), so the tooltip says so.
+    'price.currency_tooltip': 'Валюта в ноте цены предмета («Примечание: ~b/o N exalted/chaos/divine» — в клиенте слова английские даже с русским текстом). 1 валюта = только она; 2–3 = любая из выбранных.',
+    'price.max_label': 'Цена',
+    'price.max_tooltip': 'Максимальная цена в ноте: подсветит предметы «~b/o N …» с N не больше введённого. Пусто — не фильтровать по цене.',
+    'price.max_aria': 'Максимальная цена в ноте',
 
     // iter 189: shared item-level «Предмет» block (ring/amulet/belt/vendor).
     // Field labels are short; tooltips spell out the matched game line.

@@ -38,7 +38,9 @@ import { t } from '@shared/i18n';
 import { literal, or, range } from '@core/ast';
 import type { ASTNode } from '@shared/types';
 // iter 189: shared panel primitives — unified chip toggles + number inputs.
-import { ToggleChip, PanelNumberInput } from '@ui/components/panel-controls';
+import { ToggleChip, PanelNumberInput, PriceControl } from '@ui/components/panel-controls';
+// iter 191: «Цена» block — trade-note price filter (currency + ≤ max).
+import { usePriceFilter } from '@ui/hooks/usePriceFilter';
 
 const TABLET_TYPES = [
   { id: 'breach', label: 'Бездна', regex: 'бездн', color: 'text-accent-purple' },
@@ -62,6 +64,10 @@ export function TabletPage() {
   // can lazy-init selectedTypes/selectedRarities/usesMin from the URL-restored
   // extraState. Eliminates the previous `react-hooks/set-state-in-effect` lint error.
   const useStore = useFilterStore('tablet');
+
+  // iter 191: «Цена» block — trade-note price filter (shared hook: extraState
+  // lazy-init + write-back + URL sync; see usePriceFilter.ts).
+  const priceFilter = usePriceFilter(useStore);
 
   const [selectedTypes, setSelectedTypes] = useState<Set<string>>(() => {
     const v = useStore.getState().getExtraState('selectedTypes');
@@ -99,8 +105,8 @@ export function TabletPage() {
     if (usesMin !== null && usesMin > 0) {
       nodes.push(range(usesMin, undefined, 'использ'));
     }
-    return nodes;
-  }, [selectedTypes, selectedRarities, usesMin]);
+    return [...nodes, ...priceFilter.nodes];
+  }, [selectedTypes, selectedRarities, usesMin, priceFilter.nodes]);
 
   const {
     data, loading, error,
@@ -312,6 +318,9 @@ export function TabletPage() {
                     </label>
                   </>
                 }
+                // iter 191: «Цена» group — trade-note price filter (currency
+                // chips + ≤ max-price field), wrapped in its own labeled group.
+                priceControls={<PriceControl {...priceFilter} />}
               />
             }
             basket={

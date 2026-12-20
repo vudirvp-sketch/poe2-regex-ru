@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15T00:47:31.955Z",
+  "version": "2026-12-20T18:19:15.513Z",
   "category": "amulet",
   "source": "poe2db.tw",
   "tokens": [
@@ -8066,402 +8066,6 @@
       "category": "amulet",
       "origin": "normal",
       "rawText": {
-        "ru": "(51—60)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_191",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(61—70)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          61,
-          70
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_192",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(71—80)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          71,
-          80
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_193",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(31—40)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          31,
-          40
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_194",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(41—50)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          41,
-          50
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_195",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(51—60)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_196",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(51—60)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_197",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(61—70)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          61,
-          70
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_198",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(71—80)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          71,
-          80
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "amulet.normal_199",
-      "category": "amulet",
-      "origin": "normal",
-      "rawText": {
         "ru": "(10—12)% полученного урона восполняется в виде здоровья"
       },
       "rawTextTemplate": {
@@ -8500,7 +8104,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_200",
+      "id": "amulet.normal_191",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8542,7 +8146,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_201",
+      "id": "amulet.normal_192",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8584,7 +8188,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_202",
+      "id": "amulet.normal_193",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8626,7 +8230,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_203",
+      "id": "amulet.normal_194",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8668,7 +8272,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_204",
+      "id": "amulet.normal_195",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8711,7 +8315,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_205",
+      "id": "amulet.normal_196",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8754,7 +8358,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_206",
+      "id": "amulet.normal_197",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8797,7 +8401,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_207",
+      "id": "amulet.normal_198",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8840,7 +8444,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_208",
+      "id": "amulet.normal_199",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8883,7 +8487,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.normal_209",
+      "id": "amulet.normal_200",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8930,7 +8534,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "amulet.normal_210",
+      "id": "amulet.normal_201",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -8977,7 +8581,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "amulet.normal_211",
+      "id": "amulet.normal_202",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9024,7 +8628,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "amulet.normal_212",
+      "id": "amulet.normal_203",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9071,7 +8675,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "amulet.normal_213",
+      "id": "amulet.normal_204",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9118,7 +8722,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "amulet.normal_214",
+      "id": "amulet.normal_205",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9165,7 +8769,7 @@
       "functionalCategory": "damage-type"
     },
     {
-      "id": "amulet.normal_215",
+      "id": "amulet.normal_206",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9208,7 +8812,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "amulet.normal_216",
+      "id": "amulet.normal_207",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9251,7 +8855,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "amulet.normal_217",
+      "id": "amulet.normal_208",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9294,7 +8898,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "amulet.normal_218",
+      "id": "amulet.normal_209",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9337,7 +8941,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "amulet.normal_219",
+      "id": "amulet.normal_210",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -9380,7 +8984,7 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "amulet.normal_220",
+      "id": "amulet.normal_211",
       "category": "amulet",
       "origin": "normal",
       "rawText": {
@@ -10299,7 +9903,7 @@
       "category": "amulet",
       "origin": "desecrated",
       "rawText": {
-        "ru": "(10—15)% уменьшение требований к характеристикам у снаряжения и камней умений"
+        "ru": "(15—10)% уменьшение требований к характеристикам у снаряжения и камней умений"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение требований к характеристикам у снаряжения и камней умений"
@@ -10323,8 +9927,8 @@
       ],
       "ranges": [
         [
-          10,
-          15
+          15,
+          10
         ]
       ],
       "values": [],
@@ -13287,50 +12891,14 @@
       "weight": 3,
       "count": 5
     },
-    "amulet.normal_190:amulet.normal_191:amulet.normal_192": {
-      "ids": [
-        "amulet.normal_190",
-        "amulet.normal_191",
-        "amulet.normal_192"
-      ],
-      "regex": {
-        "ru": "Гор"
-      },
-      "weight": 3,
-      "count": 3
-    },
-    "amulet.normal_193:amulet.normal_194:amulet.normal_195": {
-      "ids": [
-        "amulet.normal_193",
-        "amulet.normal_194",
-        "amulet.normal_195"
-      ],
-      "regex": {
-        "ru": "зам"
-      },
-      "weight": 3,
-      "count": 3
-    },
-    "amulet.normal_196:amulet.normal_197:amulet.normal_198": {
-      "ids": [
-        "amulet.normal_196",
-        "amulet.normal_197",
-        "amulet.normal_198"
-      ],
-      "regex": {
-        "ru": "шок"
-      },
-      "weight": 3,
-      "count": 3
-    },
-    "amulet.damagetakengainedaslife4_essence:amulet.normal_199:amulet.normal_200:amulet.normal_201:amulet.normal_202:amulet.normal_203": {
+    "amulet.damagetakengainedaslife4_essence:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194": {
       "ids": [
         "amulet.damagetakengainedaslife4_essence",
-        "amulet.normal_199",
-        "amulet.normal_200",
-        "amulet.normal_201",
-        "amulet.normal_202",
-        "amulet.normal_203"
+        "amulet.normal_190",
+        "amulet.normal_191",
+        "amulet.normal_192",
+        "amulet.normal_193",
+        "amulet.normal_194"
       ],
       "regex": {
         "ru": "восполняется в виде здо"
@@ -13338,13 +12906,13 @@
       "weight": 23,
       "count": 6
     },
-    "amulet.normal_204:amulet.normal_205:amulet.normal_206:amulet.normal_207:amulet.normal_208": {
+    "amulet.normal_195:amulet.normal_196:amulet.normal_197:amulet.normal_198:amulet.normal_199": {
       "ids": [
-        "amulet.normal_204",
-        "amulet.normal_205",
-        "amulet.normal_206",
-        "amulet.normal_207",
-        "amulet.normal_208"
+        "amulet.normal_195",
+        "amulet.normal_196",
+        "amulet.normal_197",
+        "amulet.normal_198",
+        "amulet.normal_199"
       ],
       "regex": {
         "ru": "восполняется в виде ман"
@@ -13352,14 +12920,14 @@
       "weight": 23,
       "count": 5
     },
-    "amulet.normal_209:amulet.normal_210:amulet.normal_211:amulet.normal_212:amulet.normal_213:amulet.normal_214": {
+    "amulet.normal_200:amulet.normal_201:amulet.normal_202:amulet.normal_203:amulet.normal_204:amulet.normal_205": {
       "ids": [
-        "amulet.normal_209",
-        "amulet.normal_210",
-        "amulet.normal_211",
-        "amulet.normal_212",
-        "amulet.normal_213",
-        "amulet.normal_214"
+        "amulet.normal_200",
+        "amulet.normal_201",
+        "amulet.normal_202",
+        "amulet.normal_203",
+        "amulet.normal_204",
+        "amulet.normal_205"
       ],
       "regex": {
         "ru": "увеличение урона от чар"
@@ -13372,14 +12940,14 @@
         ]
       }
     },
-    "amulet.normal_215:amulet.normal_216:amulet.normal_217:amulet.normal_218:amulet.normal_219:amulet.normal_220": {
+    "amulet.normal_206:amulet.normal_207:amulet.normal_208:amulet.normal_209:amulet.normal_210:amulet.normal_211": {
       "ids": [
-        "amulet.normal_215",
-        "amulet.normal_216",
-        "amulet.normal_217",
-        "amulet.normal_218",
-        "amulet.normal_219",
-        "amulet.normal_220"
+        "amulet.normal_206",
+        "amulet.normal_207",
+        "amulet.normal_208",
+        "amulet.normal_209",
+        "amulet.normal_210",
+        "amulet.normal_211"
       ],
       "regex": {
         "ru": "сотворения чар"
@@ -13498,7 +13066,7 @@
       "weight": 151,
       "count": 50
     },
-    "amulet.corrupted_0_corrupted:amulet.damagetakengainedaslife4_essence:amulet.desecrated_19_desecrated:amulet.desecrated_29_desecrated:amulet.increasedlife2_essence:amulet.increasedlife6_essence:amulet.increasedlife7_essence:amulet.normal_199:amulet.normal_200:amulet.normal_201:amulet.normal_202:amulet.normal_203:amulet.normal_69:amulet.normal_70:amulet.normal_71:amulet.normal_72:amulet.normal_73:amulet.normal_74:amulet.normal_75:amulet.normal_76:amulet.normal_77:amulet.normal_78:amulet.normal_79:amulet.normal_80": {
+    "amulet.corrupted_0_corrupted:amulet.damagetakengainedaslife4_essence:amulet.desecrated_19_desecrated:amulet.desecrated_29_desecrated:amulet.increasedlife2_essence:amulet.increasedlife6_essence:amulet.increasedlife7_essence:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194:amulet.normal_69:amulet.normal_70:amulet.normal_71:amulet.normal_72:amulet.normal_73:amulet.normal_74:amulet.normal_75:amulet.normal_76:amulet.normal_77:amulet.normal_78:amulet.normal_79:amulet.normal_80": {
       "ids": [
         "amulet.corrupted_0_corrupted",
         "amulet.damagetakengainedaslife4_essence",
@@ -13507,11 +13075,11 @@
         "amulet.increasedlife2_essence",
         "amulet.increasedlife6_essence",
         "amulet.increasedlife7_essence",
-        "amulet.normal_199",
-        "amulet.normal_200",
-        "amulet.normal_201",
-        "amulet.normal_202",
-        "amulet.normal_203",
+        "amulet.normal_190",
+        "amulet.normal_191",
+        "amulet.normal_192",
+        "amulet.normal_193",
+        "amulet.normal_194",
         "amulet.normal_69",
         "amulet.normal_70",
         "amulet.normal_71",
@@ -13676,7 +13244,7 @@
       "weight": 71,
       "count": 20
     },
-    "amulet.corrupted_1_corrupted:amulet.increasedmana3_essence:amulet.increasedmana7_essence:amulet.increasedmana8_essence:amulet.normal_153:amulet.normal_154:amulet.normal_155:amulet.normal_156:amulet.normal_157:amulet.normal_158:amulet.normal_204:amulet.normal_205:amulet.normal_206:amulet.normal_207:amulet.normal_208:amulet.normal_81:amulet.normal_82:amulet.normal_83:amulet.normal_84:amulet.normal_85:amulet.normal_86:amulet.normal_87:amulet.normal_88:amulet.normal_89:amulet.normal_90:amulet.normal_91:amulet.normal_92:amulet.normal_93:amulet.normal_94:amulet.normal_95:amulet.normal_96": {
+    "amulet.corrupted_1_corrupted:amulet.increasedmana3_essence:amulet.increasedmana7_essence:amulet.increasedmana8_essence:amulet.normal_153:amulet.normal_154:amulet.normal_155:amulet.normal_156:amulet.normal_157:amulet.normal_158:amulet.normal_195:amulet.normal_196:amulet.normal_197:amulet.normal_198:amulet.normal_199:amulet.normal_81:amulet.normal_82:amulet.normal_83:amulet.normal_84:amulet.normal_85:amulet.normal_86:amulet.normal_87:amulet.normal_88:amulet.normal_89:amulet.normal_90:amulet.normal_91:amulet.normal_92:amulet.normal_93:amulet.normal_94:amulet.normal_95:amulet.normal_96": {
       "ids": [
         "amulet.corrupted_1_corrupted",
         "amulet.increasedmana3_essence",
@@ -13688,11 +13256,11 @@
         "amulet.normal_156",
         "amulet.normal_157",
         "amulet.normal_158",
-        "amulet.normal_204",
-        "amulet.normal_205",
-        "amulet.normal_206",
-        "amulet.normal_207",
-        "amulet.normal_208",
+        "amulet.normal_195",
+        "amulet.normal_196",
+        "amulet.normal_197",
+        "amulet.normal_198",
+        "amulet.normal_199",
         "amulet.normal_81",
         "amulet.normal_82",
         "amulet.normal_83",
@@ -13749,20 +13317,20 @@
       "weight": 156,
       "count": 7
     },
-    "amulet.damagetakengainedaslife4_essence:amulet.desecrated_16_desecrated:amulet.normal_199:amulet.normal_200:amulet.normal_201:amulet.normal_202:amulet.normal_203:amulet.normal_204:amulet.normal_205:amulet.normal_206:amulet.normal_207:amulet.normal_208": {
+    "amulet.damagetakengainedaslife4_essence:amulet.desecrated_16_desecrated:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194:amulet.normal_195:amulet.normal_196:amulet.normal_197:amulet.normal_198:amulet.normal_199": {
       "ids": [
         "amulet.damagetakengainedaslife4_essence",
         "amulet.desecrated_16_desecrated",
-        "amulet.normal_199",
-        "amulet.normal_200",
-        "amulet.normal_201",
-        "amulet.normal_202",
-        "amulet.normal_203",
-        "amulet.normal_204",
-        "amulet.normal_205",
-        "amulet.normal_206",
-        "amulet.normal_207",
-        "amulet.normal_208"
+        "amulet.normal_190",
+        "amulet.normal_191",
+        "amulet.normal_192",
+        "amulet.normal_193",
+        "amulet.normal_194",
+        "amulet.normal_195",
+        "amulet.normal_196",
+        "amulet.normal_197",
+        "amulet.normal_198",
+        "amulet.normal_199"
       ],
       "regex": {
         "ru": "восп.*олняется в виде.*здоровья|восп.*олняется в виде.*маны|восп.*риимчивости"
@@ -13802,14 +13370,14 @@
       "weight": 66,
       "count": 12
     },
-    "amulet.corrupted_1_corrupted:amulet.normal_204:amulet.normal_205:amulet.normal_206:amulet.normal_207:amulet.normal_208": {
+    "amulet.corrupted_1_corrupted:amulet.normal_195:amulet.normal_196:amulet.normal_197:amulet.normal_198:amulet.normal_199": {
       "ids": [
         "amulet.corrupted_1_corrupted",
-        "amulet.normal_204",
-        "amulet.normal_205",
-        "amulet.normal_206",
-        "amulet.normal_207",
-        "amulet.normal_208"
+        "amulet.normal_195",
+        "amulet.normal_196",
+        "amulet.normal_197",
+        "amulet.normal_198",
+        "amulet.normal_199"
       ],
       "regex": {
         "ru": "восполня.*ется в виде маны|похища.*ется в виде маны"
@@ -13863,7 +13431,7 @@
       "weight": 41,
       "count": 2
     },
-    "amulet.normal_114:amulet.normal_115:amulet.normal_116:amulet.normal_117:amulet.normal_118:amulet.normal_119:amulet.normal_120:amulet.normal_209:amulet.normal_210:amulet.normal_211:amulet.normal_212:amulet.normal_213:amulet.normal_214": {
+    "amulet.normal_114:amulet.normal_115:amulet.normal_116:amulet.normal_117:amulet.normal_118:amulet.normal_119:amulet.normal_120:amulet.normal_200:amulet.normal_201:amulet.normal_202:amulet.normal_203:amulet.normal_204:amulet.normal_205": {
       "ids": [
         "amulet.normal_114",
         "amulet.normal_115",
@@ -13872,49 +13440,18 @@
         "amulet.normal_118",
         "amulet.normal_119",
         "amulet.normal_120",
-        "amulet.normal_209",
-        "amulet.normal_210",
-        "amulet.normal_211",
-        "amulet.normal_212",
-        "amulet.normal_213",
-        "amulet.normal_214"
+        "amulet.normal_200",
+        "amulet.normal_201",
+        "amulet.normal_202",
+        "amulet.normal_203",
+        "amulet.normal_204",
+        "amulet.normal_205"
       ],
       "regex": {
         "ru": "увеличение у.*клонения|увеличение у.*рона от чар"
       },
       "weight": 48,
       "count": 13
-    },
-    "amulet.corrupted_7_corrupted:amulet.desecrated_16_desecrated:amulet.desecrated_24_desecrated:amulet.normal_10:amulet.normal_11:amulet.normal_12:amulet.normal_13:amulet.normal_14:amulet.normal_15:amulet.normal_159:amulet.normal_160:amulet.normal_161:amulet.normal_162:amulet.normal_163:amulet.normal_164:amulet.normal_165:amulet.normal_166:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_8:amulet.normal_9": {
-      "ids": [
-        "amulet.corrupted_7_corrupted",
-        "amulet.desecrated_16_desecrated",
-        "amulet.desecrated_24_desecrated",
-        "amulet.normal_10",
-        "amulet.normal_11",
-        "amulet.normal_12",
-        "amulet.normal_13",
-        "amulet.normal_14",
-        "amulet.normal_15",
-        "amulet.normal_159",
-        "amulet.normal_160",
-        "amulet.normal_161",
-        "amulet.normal_162",
-        "amulet.normal_163",
-        "amulet.normal_164",
-        "amulet.normal_165",
-        "amulet.normal_166",
-        "amulet.normal_190",
-        "amulet.normal_191",
-        "amulet.normal_192",
-        "amulet.normal_8",
-        "amulet.normal_9"
-      ],
-      "regex": {
-        "ru": "Горюче.*сти|к ловко.*сти|метко.*сти|и ловко.*сти|восприимчиво.*сти"
-      },
-      "weight": 66,
-      "count": 22
     },
     "amulet.corrupted_7_corrupted:amulet.desecrated_16_desecrated:amulet.desecrated_24_desecrated:amulet.normal_10:amulet.normal_11:amulet.normal_12:amulet.normal_13:amulet.normal_14:amulet.normal_15:amulet.normal_159:amulet.normal_160:amulet.normal_161:amulet.normal_162:amulet.normal_163:amulet.normal_164:amulet.normal_165:amulet.normal_166:amulet.normal_8:amulet.normal_9": {
       "ids": [
@@ -14040,23 +13577,23 @@
       "weight": 27,
       "count": 4
     },
-    "amulet.normal_128:amulet.normal_129:amulet.normal_130:amulet.normal_209:amulet.normal_210:amulet.normal_211:amulet.normal_212:amulet.normal_213:amulet.normal_214:amulet.normal_215:amulet.normal_216:amulet.normal_217:amulet.normal_218:amulet.normal_219:amulet.normal_220": {
+    "amulet.normal_128:amulet.normal_129:amulet.normal_130:amulet.normal_200:amulet.normal_201:amulet.normal_202:amulet.normal_203:amulet.normal_204:amulet.normal_205:amulet.normal_206:amulet.normal_207:amulet.normal_208:amulet.normal_209:amulet.normal_210:amulet.normal_211": {
       "ids": [
         "amulet.normal_128",
         "amulet.normal_129",
         "amulet.normal_130",
+        "amulet.normal_200",
+        "amulet.normal_201",
+        "amulet.normal_202",
+        "amulet.normal_203",
+        "amulet.normal_204",
+        "amulet.normal_205",
+        "amulet.normal_206",
+        "amulet.normal_207",
+        "amulet.normal_208",
         "amulet.normal_209",
         "amulet.normal_210",
-        "amulet.normal_211",
-        "amulet.normal_212",
-        "amulet.normal_213",
-        "amulet.normal_214",
-        "amulet.normal_215",
-        "amulet.normal_216",
-        "amulet.normal_217",
-        "amulet.normal_218",
-        "amulet.normal_219",
-        "amulet.normal_220"
+        "amulet.normal_211"
       ],
       "regex": {
         "ru": "умений.*чар|увеличение урона от.*чар|сотворения.*чар"
@@ -14164,5 +13701,5 @@
       "count": 4
     }
   },
-  "sourceHash": "cbe3b3d2d6687cdc"
+  "sourceHash": "5344eb4725040000"
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15T00:47:28.917Z",
+  "version": "2026-12-20T18:19:13.844Z",
   "category": "belt",
   "source": "poe2db.tw",
   "tokens": [
@@ -5133,7 +5133,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(8—10)% уменьшение используемого количества зарядов флакона"
+        "ru": "(10—8)% уменьшение используемого количества зарядов флакона"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение используемого количества зарядов флакона"
@@ -5155,8 +5155,8 @@
       "tags": [],
       "ranges": [
         [
-          8,
-          10
+          10,
+          8
         ]
       ],
       "values": [],
@@ -5174,7 +5174,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(11—13)% уменьшение используемого количества зарядов флакона"
+        "ru": "(13—11)% уменьшение используемого количества зарядов флакона"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение используемого количества зарядов флакона"
@@ -5196,8 +5196,8 @@
       "tags": [],
       "ranges": [
         [
-          11,
-          13
+          13,
+          11
         ]
       ],
       "values": [],
@@ -5215,7 +5215,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(14—16)% уменьшение используемого количества зарядов флакона"
+        "ru": "(16—14)% уменьшение используемого количества зарядов флакона"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение используемого количества зарядов флакона"
@@ -5237,8 +5237,8 @@
       "tags": [],
       "ranges": [
         [
-          14,
-          16
+          16,
+          14
         ]
       ],
       "values": [],
@@ -5256,7 +5256,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(17—19)% уменьшение используемого количества зарядов флакона"
+        "ru": "(19—17)% уменьшение используемого количества зарядов флакона"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение используемого количества зарядов флакона"
@@ -5278,8 +5278,8 @@
       "tags": [],
       "ranges": [
         [
-          17,
-          19
+          19,
+          17
         ]
       ],
       "values": [],
@@ -5297,7 +5297,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(20—22)% уменьшение используемого количества зарядов флакона"
+        "ru": "(22—20)% уменьшение используемого количества зарядов флакона"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение используемого количества зарядов флакона"
@@ -5319,8 +5319,8 @@
       "tags": [],
       "ranges": [
         [
-          20,
-          22
+          22,
+          20
         ]
       ],
       "values": [],
@@ -5338,7 +5338,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(23—25)% уменьшение используемого количества зарядов флакона"
+        "ru": "(25—23)% уменьшение используемого количества зарядов флакона"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение используемого количества зарядов флакона"
@@ -5360,8 +5360,8 @@
       "tags": [],
       "ranges": [
         [
-          23,
-          25
+          25,
+          23
         ]
       ],
       "values": [],
@@ -5643,7 +5643,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(8—10)% уменьшение количества используемых зарядов оберегов"
+        "ru": "(10—8)% уменьшение количества используемых зарядов оберегов"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение количества используемых зарядов оберегов"
@@ -5667,8 +5667,8 @@
       ],
       "ranges": [
         [
-          8,
-          10
+          10,
+          8
         ]
       ],
       "values": [],
@@ -5688,7 +5688,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(11—13)% уменьшение количества используемых зарядов оберегов"
+        "ru": "(13—11)% уменьшение количества используемых зарядов оберегов"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение количества используемых зарядов оберегов"
@@ -5712,8 +5712,8 @@
       ],
       "ranges": [
         [
-          11,
-          13
+          13,
+          11
         ]
       ],
       "values": [],
@@ -5733,7 +5733,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(14—16)% уменьшение количества используемых зарядов оберегов"
+        "ru": "(16—14)% уменьшение количества используемых зарядов оберегов"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение количества используемых зарядов оберегов"
@@ -5757,8 +5757,8 @@
       ],
       "ranges": [
         [
-          14,
-          16
+          16,
+          14
         ]
       ],
       "values": [],
@@ -5778,7 +5778,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(17—19)% уменьшение количества используемых зарядов оберегов"
+        "ru": "(19—17)% уменьшение количества используемых зарядов оберегов"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение количества используемых зарядов оберегов"
@@ -5802,8 +5802,8 @@
       ],
       "ranges": [
         [
-          17,
-          19
+          19,
+          17
         ]
       ],
       "values": [],
@@ -5823,7 +5823,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(20—22)% уменьшение количества используемых зарядов оберегов"
+        "ru": "(22—20)% уменьшение количества используемых зарядов оберегов"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение количества используемых зарядов оберегов"
@@ -5847,8 +5847,8 @@
       ],
       "ranges": [
         [
-          20,
-          22
+          22,
+          20
         ]
       ],
       "values": [],
@@ -5868,7 +5868,7 @@
       "category": "belt",
       "origin": "normal",
       "rawText": {
-        "ru": "(23—25)% уменьшение количества используемых зарядов оберегов"
+        "ru": "(25—23)% уменьшение количества используемых зарядов оберегов"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение количества используемых зарядов оберегов"
@@ -5892,8 +5892,8 @@
       ],
       "ranges": [
         [
-          23,
-          25
+          25,
+          23
         ]
       ],
       "values": [],
@@ -5907,402 +5907,6 @@
       ],
       "level": 81,
       "functionalCategory": "defence-stats"
-    },
-    {
-      "id": "belt.normal_140",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(51—60)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "belt.normal_141",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(61—70)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          61,
-          70
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "belt.normal_142",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(71—80)% увеличение силы Горючести"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение силы Горючести"
-      },
-      "regex": {
-        "ru": "Горючести"
-      },
-      "familyKey": {
-        "ru": "#% увеличение силы Горючести"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          71,
-          80
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        30
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "belt.normal_143",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(31—40)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          31,
-          40
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "belt.normal_144",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(41—50)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          41,
-          50
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "belt.normal_145",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(51—60)% повышение скорости накопления шкалы заморозки"
-      },
-      "rawTextTemplate": {
-        "ru": "##% повышение скорости накопления шкалы заморозки"
-      },
-      "regex": {
-        "ru": "заморозки"
-      },
-      "familyKey": {
-        "ru": "#% повышение скорости накопления шкалы заморозки"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        14,
-        34
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "belt.normal_146",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(51—60)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          51,
-          60
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 15,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "belt.normal_147",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(61—70)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          61,
-          70
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 30,
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "belt.normal_148",
-      "category": "belt",
-      "origin": "normal",
-      "rawText": {
-        "ru": "(71—80)% увеличение шанса наложения шока"
-      },
-      "rawTextTemplate": {
-        "ru": "##% увеличение шанса наложения шока"
-      },
-      "regex": {
-        "ru": "наложения шока"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения шока"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "ailment"
-      ],
-      "ranges": [
-        [
-          71,
-          80
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        15,
-        31
-      ],
-      "level": 45,
-      "functionalCategory": "ailments"
     },
     {
       "id": "belt.corrupted_0_corrupted",
@@ -7451,7 +7055,7 @@
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
-        "ru": "(20—30)% уменьшение длительности кровотечения на вас"
+        "ru": "(30—20)% уменьшение длительности кровотечения на вас"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение длительности кровотечения на вас"
@@ -7477,8 +7081,8 @@
       ],
       "ranges": [
         [
-          20,
-          30
+          30,
+          20
         ]
       ],
       "values": [],
@@ -7498,7 +7102,7 @@
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
-        "ru": "(20—30)% уменьшение длительности отравления на вас"
+        "ru": "(30—20)% уменьшение длительности отравления на вас"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение длительности отравления на вас"
@@ -7524,8 +7128,8 @@
       ],
       "ranges": [
         [
-          20,
-          30
+          30,
+          20
         ]
       ],
       "values": [],
@@ -7634,7 +7238,7 @@
       "category": "belt",
       "origin": "desecrated",
       "rawText": {
-        "ru": "(17—25)% уменьшение силы замедления у отрицательных эффектов на вас, если недавно вы использовали оберег"
+        "ru": "(25—17)% уменьшение силы замедления у отрицательных эффектов на вас, если недавно вы использовали оберег"
       },
       "rawTextTemplate": {
         "ru": "##% уменьшение силы замедления у отрицательных эффектов на вас, если недавно вы использовали оберег"
@@ -7659,8 +7263,8 @@
       ],
       "ranges": [
         [
-          17,
-          25
+          25,
+          17
         ]
       ],
       "values": [],
@@ -12911,42 +12515,6 @@
       "weight": 24,
       "count": 6
     },
-    "belt.normal_140:belt.normal_141:belt.normal_142": {
-      "ids": [
-        "belt.normal_140",
-        "belt.normal_141",
-        "belt.normal_142"
-      ],
-      "regex": {
-        "ru": "Гор"
-      },
-      "weight": 3,
-      "count": 3
-    },
-    "belt.normal_143:belt.normal_144:belt.normal_145": {
-      "ids": [
-        "belt.normal_143",
-        "belt.normal_144",
-        "belt.normal_145"
-      ],
-      "regex": {
-        "ru": "замо"
-      },
-      "weight": 4,
-      "count": 3
-    },
-    "belt.normal_146:belt.normal_147:belt.normal_148": {
-      "ids": [
-        "belt.normal_146",
-        "belt.normal_147",
-        "belt.normal_148"
-      ],
-      "regex": {
-        "ru": "шок"
-      },
-      "weight": 3,
-      "count": 3
-    },
     "belt.desecrated_19_desecrated:belt.desecrated_5_desecrated": {
       "ids": [
         "belt.desecrated_19_desecrated",
@@ -13620,21 +13188,6 @@
       "weight": 33,
       "count": 8
     },
-    "belt.corrupted_10_corrupted:belt.corrupted_8_corrupted:belt.desecrated_17_desecrated:belt.normal_140:belt.normal_141:belt.normal_142": {
-      "ids": [
-        "belt.corrupted_10_corrupted",
-        "belt.corrupted_8_corrupted",
-        "belt.desecrated_17_desecrated",
-        "belt.normal_140",
-        "belt.normal_141",
-        "belt.normal_142"
-      ],
-      "regex": {
-        "ru": "Горюче.*сти|выносливо.*сти|к ловко.*сти|и ловко.*сти"
-      },
-      "weight": 52,
-      "count": 6
-    },
     "belt.corrupted_10_corrupted:belt.desecrated_17_desecrated": {
       "ids": [
         "belt.corrupted_10_corrupted",
@@ -13908,5 +13461,5 @@
       "count": 6
     }
   },
-  "sourceHash": "cbe3b3d2d6687cdc"
+  "sourceHash": "5344eb4725040000"
 }

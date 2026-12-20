@@ -13,9 +13,12 @@
  * 25 groups). See src/shared/mod-classifier.ts → classifyRelicCategory().
  */
 import { useCallback } from 'react';
-import { useCategoryPage } from '@ui/hooks/useCategoryPage';
+import { useCategoryPage, useFilterStore } from '@ui/hooks/useCategoryPage';
 import { ModList } from '@ui/components/ModList';
 import { CategoryControlPanel } from '@ui/components/CategoryControlPanel';
+// iter 191: «Цена» block — trade-note price filter (currency + ≤ max).
+import { PriceControl } from '@ui/components/panel-controls';
+import { usePriceFilter } from '@ui/hooks/usePriceFilter';
 import { RegexOutput } from '@ui/components/RegexOutput';
 import { ProfilePanel } from '@ui/components/ProfilePanel';
 import { PageStateWrapper } from '@ui/components/PageStateWrapper';
@@ -34,6 +37,12 @@ import { MobileRegexBar } from '@ui/components/MobileRegexBar';
 import { t } from '@shared/i18n';
 
 export function RelicPage() {
+  // iter 191: «Цена» block — trade-note price filter. useFilterStore BEFORE
+  // useCategoryPage (the WaystonePage iter 184 pattern) so the store instance
+  // exists for both the hook and the page config.
+  const useStore = useFilterStore('relic');
+  const priceFilter = usePriceFilter(useStore);
+
   const {
     data, loading, error,
     regex, isRegexOverflow, regexParts,
@@ -59,7 +68,7 @@ export function RelicPage() {
     pinnedIds, togglePinned,
     // iter 159: MIXED-mode 3-state chip (want / opt / exclude)
     optionalIds, toggleOptional,
-  } = useCategoryPage({ categoryId: 'relic' });
+  } = useCategoryPage({ categoryId: 'relic', filterStore: useStore, extraAstNodes: priceFilter.nodes });
 
   // Phase 5 (iter 136): Family-level pinned toggle.
   // FilterChip's onTogglePinned expects (ids: string[]) => void,
@@ -156,6 +165,8 @@ export function RelicPage() {
                 // iter 181 (KI#55): pinned family-group count — without this
                 // the toggle stays disabled when only favorites (⭐) are set.
                 pinnedCount={pinnedGroupCount}
+                // iter 191: «Цена» group — trade-note price filter.
+                priceControls={<PriceControl {...priceFilter} />}
               />
             }
             basket={

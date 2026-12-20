@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15T00:47:27.159Z",
+  "version": "2026-12-20T18:19:12.443Z",
   "category": "jewel-desecrated",
   "source": "poe2db.tw",
   "tokens": [
@@ -1454,7 +1454,58 @@
       "functionalCategory": "buff-skills"
     },
     {
-      "id": "jewel-desecrated.mod_rfp7w6.kf75fq",
+      "id": "jewel-desecrated.mod_izhaok.pzbcmc",
+      "category": "jewel-desecrated",
+      "origin": "desecrated",
+      "rawText": {
+        "ru": "15% увеличение шанса наложения кровотечения"
+      },
+      "rawTextTemplate": {
+        "ru": "#% увеличение шанса наложения кровотечения"
+      },
+      "regex": {
+        "ru": "наложения кровотечения"
+      },
+      "familyKey": {
+        "ru": "#% увеличение шанса наложения кровотечения"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {
+          "ms": "Бессветный",
+          "fs": "Бессветная",
+          "ns": "Бессветное",
+          "mp": "Бессветные",
+          "fp": "Бессветные",
+          "np": "Бессветные"
+        }
+      },
+      "affix": "prefix",
+      "tags": [
+        "damage",
+        "physical",
+        "ailment"
+      ],
+      "ranges": [],
+      "values": [
+        15
+      ],
+      "hasYofication": true,
+      "yoficationPositions": [
+        10,
+        26,
+        37,
+        39
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "jewel-desecrated.mod_izhaok.kf75fq",
       "category": "jewel-desecrated",
       "origin": "desecrated",
       "rawText": {
@@ -1501,57 +1552,6 @@
         14,
         50,
         52
-      ],
-      "level": 1,
-      "jewelType": "shared",
-      "functionalCategory": "ailments"
-    },
-    {
-      "id": "jewel-desecrated.mod_rfp7w6.pzbcmc",
-      "category": "jewel-desecrated",
-      "origin": "desecrated",
-      "rawText": {
-        "ru": "15% увеличение шанса наложения кровотечения"
-      },
-      "rawTextTemplate": {
-        "ru": "#% увеличение шанса наложения кровотечения"
-      },
-      "regex": {
-        "ru": "наложения кровотечения"
-      },
-      "familyKey": {
-        "ru": "#% увеличение шанса наложения кровотечения"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {
-          "ms": "Бессветный",
-          "fs": "Бессветная",
-          "ns": "Бессветное",
-          "mp": "Бессветные",
-          "fp": "Бессветные",
-          "np": "Бессветные"
-        }
-      },
-      "affix": "prefix",
-      "tags": [
-        "damage",
-        "physical",
-        "ailment"
-      ],
-      "ranges": [],
-      "values": [
-        15
-      ],
-      "hasYofication": true,
-      "yoficationPositions": [
-        10,
-        26,
-        37,
-        39
       ],
       "level": 1,
       "jewelType": "shared",
@@ -2569,28 +2569,28 @@
       "weight": 52,
       "count": 4
     },
-    "jewel-desecrated.mod_1hoszq.94gfrd:jewel-desecrated.mod_38l65n.5qhcxi:jewel-desecrated.mod_ldjy55.94gfrd:jewel-desecrated.mod_rfp7w6.kf75fq:jewel-desecrated.mod_rfp7w6.pzbcmc:jewel-desecrated.mod_t1xcyw.fz1xv": {
+    "jewel-desecrated.mod_1hoszq.94gfrd:jewel-desecrated.mod_38l65n.5qhcxi:jewel-desecrated.mod_izhaok.kf75fq:jewel-desecrated.mod_izhaok.pzbcmc:jewel-desecrated.mod_ldjy55.94gfrd:jewel-desecrated.mod_t1xcyw.fz1xv": {
       "ids": [
         "jewel-desecrated.mod_1hoszq.94gfrd",
         "jewel-desecrated.mod_38l65n.5qhcxi",
+        "jewel-desecrated.mod_izhaok.kf75fq",
+        "jewel-desecrated.mod_izhaok.pzbcmc",
         "jewel-desecrated.mod_ldjy55.94gfrd",
-        "jewel-desecrated.mod_rfp7w6.kf75fq",
-        "jewel-desecrated.mod_rfp7w6.pzbcmc",
         "jewel-desecrated.mod_t1xcyw.fz1xv"
       ],
       "regex": {
-        "ru": "увеличение уклон.*ения|отравл.*ения|вами кровотеч.*ения|наложения кровотеч.*ения|силы истощ.*ения"
+        "ru": "увеличение уклон.*ения|отравл.*ения|наложения кровотеч.*ения|вами кровотеч.*ения|силы истощ.*ения"
       },
       "weight": 97,
       "count": 6
     },
-    "jewel-desecrated.mod_rfp7w6.kf75fq:jewel-desecrated.mod_rfp7w6.pzbcmc": {
+    "jewel-desecrated.mod_izhaok.kf75fq:jewel-desecrated.mod_izhaok.pzbcmc": {
       "ids": [
-        "jewel-desecrated.mod_rfp7w6.kf75fq",
-        "jewel-desecrated.mod_rfp7w6.pzbcmc"
+        "jewel-desecrated.mod_izhaok.kf75fq",
+        "jewel-desecrated.mod_izhaok.pzbcmc"
       ],
       "regex": {
-        "ru": "вами.*кровотечения|наложения.*кровотечения"
+        "ru": "наложения.*кровотечения|вами.*кровотечения"
       },
       "weight": 42,
       "count": 2
@@ -2642,10 +2642,10 @@
       "weight": 36,
       "count": 4
     },
-    "jewel-desecrated.mod_o8n5zg.4tmt3n:jewel-desecrated.mod_rfp7w6.kf75fq": {
+    "jewel-desecrated.mod_izhaok.kf75fq:jewel-desecrated.mod_o8n5zg.4tmt3n": {
       "ids": [
-        "jewel-desecrated.mod_o8n5zg.4tmt3n",
-        "jewel-desecrated.mod_rfp7w6.kf75fq"
+        "jewel-desecrated.mod_izhaok.kf75fq",
+        "jewel-desecrated.mod_o8n5zg.4tmt3n"
       ],
       "regex": {
         "ru": "вами.*кровотечения|вами.*состояний"
@@ -2689,5 +2689,5 @@
       "count": 4
     }
   },
-  "sourceHash": "cbe3b3d2d6687cdc"
+  "sourceHash": "5344eb4725040000"
 }

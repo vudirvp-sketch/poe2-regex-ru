@@ -19,6 +19,11 @@
  *                       iter 189). Renders nothing when all fields are unset
  *                       is NOT desirable — the fields must stay visible for
  *                       discoverability; the block is compact (one row).
+ * - <PriceControl>     — iter 191: the «Цена» group content: trade-note
+ *                       currency chips (Экз./Хаос/Бож.) + max-price field.
+ *                       Used by jewel / tablet / waystone / ring / amulet /
+ *                       belt / relic pages (every tab with a trade note;
+ *                       NOT timeless-jewel / vendor).
  */
 import React from 'react';
 import { t } from '@shared/i18n';
@@ -28,6 +33,11 @@ import {
   parseItemLevelInput,
   parseCharLevelInput,
 } from './item-level-conditions';
+import {
+  PRICE_CURRENCIES,
+  PRICE_MAX_INPUT,
+  type PriceCurrency,
+} from './price-conditions';
 
 // ─── ToggleChip ────────────────────────────────────────────────────────────
 
@@ -191,6 +201,66 @@ export const ItemParamsControl: React.FC<ItemParamsControlProps> = ({
         ariaLabel={t('item_params.char_level_aria')}
       />
       <span className="text-[10px] text-dim" aria-hidden="true">1–{CHAR_LEVEL_MAX}</span>
+    </label>
+  </>
+);
+
+// ─── PriceControl ───────────────────────────────────────────────────────────
+
+export interface PriceControlProps {
+  /** Currently selected note currencies (empty = no price condition). */
+  currencies: Set<PriceCurrency>;
+  /** Max price bound (null = unset). */
+  maxPrice: number | null;
+  toggleCurrency: (c: PriceCurrency) => void;
+  setMaxPrice: (v: number | null) => void;
+}
+
+/** Chip label per currency (short — fits the pill width). */
+const PRICE_CHIP_LABELS: Record<PriceCurrency, string> = {
+  exalted: 'Экз.',
+  chaos: 'Хаос',
+  divine: 'Бож.',
+};
+
+/**
+ * «Цена» group content (iter 191): trade-note currency chips + a ≤
+ * max-price field. Matches the game's «Примечание: ~b/o N exalted» block —
+ * the note is written in ENGLISH even in the RU client (user-verified
+ * in-game), so the chips' tooltips spell out the matched words.
+ *
+ * Interaction contract: zero chips selected (or no number) = no condition —
+ * the regex stays free of price groups; one chip + number = that currency
+ * only; 2–3 chips = any of them (OR group).
+ */
+export const PriceControl: React.FC<PriceControlProps> = ({
+  currencies,
+  maxPrice,
+  toggleCurrency,
+  setMaxPrice,
+}) => (
+  <>
+    {PRICE_CURRENCIES.map(c => (
+      <ToggleChip
+        key={c}
+        active={currencies.has(c)}
+        onClick={() => toggleCurrency(c)}
+        title={t('price.currency_tooltip')}
+      >
+        {PRICE_CHIP_LABELS[c]}
+      </ToggleChip>
+    ))}
+    <label className="flex items-center gap-1" title={t('price.max_tooltip')}>
+      <span className="text-[12px] text-dim whitespace-nowrap">{t('price.max_label')}</span>
+      <span className="text-dim text-[13px]" aria-hidden="true">&le;</span>
+      <PanelNumberInput
+        value={maxPrice}
+        onChange={(v) => setMaxPrice(v)}
+        min={1}
+        max={PRICE_MAX_INPUT}
+        placeholder="10"
+        ariaLabel={t('price.max_aria')}
+      />
     </label>
   </>
 );

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15T00:47:24.596Z",
+  "version": "2026-12-20T18:19:09.982Z",
   "category": "waystone",
   "source": "poe2db.tw",
   "tokens": [
@@ -3431,11 +3431,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_6flpgb.hrqdky",
+      "id": "waystone.mod_cucf4j.fvjyyy",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "Игроки получают уменьшение зарядов флакона на (20—24)%"
+        "ru": "Игроки получают уменьшение зарядов флакона на (24—20)%"
       },
       "rawTextTemplate": {
         "ru": "Игроки получают уменьшение зарядов флакона на ##%"
@@ -3457,8 +3457,8 @@
       "tags": [],
       "ranges": [
         [
-          20,
-          24
+          24,
+          20
         ]
       ],
       "values": [],
@@ -3470,11 +3470,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_o33ait.fei5wi",
+      "id": "waystone.mod_hockul.dibrai",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "Игроки получают уменьшение зарядов флакона на (25—29)%"
+        "ru": "Игроки получают уменьшение зарядов флакона на (29—25)%"
       },
       "rawTextTemplate": {
         "ru": "Игроки получают уменьшение зарядов флакона на ##%"
@@ -3496,8 +3496,8 @@
       "tags": [],
       "ranges": [
         [
-          25,
-          29
+          29,
+          25
         ]
       ],
       "values": [],
@@ -3509,11 +3509,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_n9nlno.33bfmp",
+      "id": "waystone.mod_f987ke.q3fd7",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "Игроки получают уменьшение зарядов флакона на (30—35)%"
+        "ru": "Игроки получают уменьшение зарядов флакона на (35—30)%"
       },
       "rawTextTemplate": {
         "ru": "Игроки получают уменьшение зарядов флакона на ##%"
@@ -3535,8 +3535,8 @@
       "tags": [],
       "ranges": [
         [
-          30,
-          35
+          35,
+          30
         ]
       ],
       "values": [],
@@ -3548,11 +3548,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_dsfj18.orfnh5",
+      "id": "waystone.mod_zee45y.vuiaqh",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "Скорость восстановления здоровья и энергетического щита игроков на (20—29)% меньше"
+        "ru": "Скорость восстановления здоровья и энергетического щита игроков на (29—20)% меньше"
       },
       "rawTextTemplate": {
         "ru": "Скорость восстановления здоровья и энергетического щита игроков на ##% меньше"
@@ -3574,8 +3574,8 @@
       "tags": [],
       "ranges": [
         [
-          20,
-          29
+          29,
+          20
         ]
       ],
       "values": [],
@@ -3590,11 +3590,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_hp5nbc.l6thl7",
+      "id": "waystone.mod_lckrjm.d6e3hx",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "Скорость восстановления здоровья и энергетического щита игроков на (30—35)% меньше"
+        "ru": "Скорость восстановления здоровья и энергетического щита игроков на (35—30)% меньше"
       },
       "rawTextTemplate": {
         "ru": "Скорость восстановления здоровья и энергетического щита игроков на ##% меньше"
@@ -3616,8 +3616,8 @@
       "tags": [],
       "ranges": [
         [
-          30,
-          35
+          35,
+          30
         ]
       ],
       "values": [],
@@ -3632,11 +3632,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_qfi1os.le5g95",
+      "id": "waystone.mod_86egje.9ktn9l",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "Скорость восстановления здоровья и энергетического щита игроков на (36—40)% меньше"
+        "ru": "Скорость восстановления здоровья и энергетического щита игроков на (40—36)% меньше"
       },
       "rawTextTemplate": {
         "ru": "Скорость восстановления здоровья и энергетического щита игроков на ##% меньше"
@@ -3658,8 +3658,8 @@
       "tags": [],
       "ranges": [
         [
-          36,
-          40
+          40,
+          36
         ]
       ],
       "values": [],
@@ -3674,11 +3674,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_m28f6y.3pfcd5",
+      "id": "waystone.mod_xsa8ae.vz1mj1",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "Игроки имеют на (15—20)% меньше скорости перезарядки умений"
+        "ru": "Игроки имеют на (20—15)% меньше скорости перезарядки умений"
       },
       "rawTextTemplate": {
         "ru": "Игроки имеют на ##% меньше скорости перезарядки умений"
@@ -3700,7 +3700,50 @@
       "tags": [],
       "ranges": [
         [
-          15,
+          20,
+          15
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        9,
+        26,
+        30,
+        42,
+        44,
+        55
+      ],
+      "level": 1
+    },
+    {
+      "id": "waystone.mod_lxm417.5ranw8",
+      "category": "waystone",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Игроки имеют на (25—20)% меньше скорости перезарядки умений"
+      },
+      "rawTextTemplate": {
+        "ru": "Игроки имеют на ##% меньше скорости перезарядки умений"
+      },
+      "regex": {
+        "ru": "перезарядки умений"
+      },
+      "familyKey": {
+        "ru": "Игроки имеют на #% меньше скорости перезарядки умений"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          25,
           20
         ]
       ],
@@ -3717,11 +3760,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_e7qzo5.gppbbi",
+      "id": "waystone.mod_e34oie.irkmul",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "Игроки имеют на (20—25)% меньше скорости перезарядки умений"
+        "ru": "Игроки имеют на (30—25)% меньше скорости перезарядки умений"
       },
       "rawTextTemplate": {
         "ru": "Игроки имеют на ##% меньше скорости перезарядки умений"
@@ -3743,51 +3786,8 @@
       "tags": [],
       "ranges": [
         [
-          20,
+          30,
           25
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        9,
-        26,
-        30,
-        42,
-        44,
-        55
-      ],
-      "level": 1
-    },
-    {
-      "id": "waystone.mod_2d2vey.9i1nbb",
-      "category": "waystone",
-      "origin": "normal",
-      "rawText": {
-        "ru": "Игроки имеют на (25—30)% меньше скорости перезарядки умений"
-      },
-      "rawTextTemplate": {
-        "ru": "Игроки имеют на ##% меньше скорости перезарядки умений"
-      },
-      "regex": {
-        "ru": "перезарядки умений"
-      },
-      "familyKey": {
-        "ru": "Игроки имеют на #% меньше скорости перезарядки умений"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [],
-      "ranges": [
-        [
-          25,
-          30
         ]
       ],
       "values": [],
@@ -3926,50 +3926,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_o5y5e2.i26cg7",
+      "id": "waystone.mod_qvcvcc.2zt6ax",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "На (20—30)% меньше эффекта проклятий на монстрах"
-      },
-      "rawTextTemplate": {
-        "ru": "На ##% меньше эффекта проклятий на монстрах"
-      },
-      "regex": {
-        "ru": "монстрах"
-      },
-      "familyKey": {
-        "ru": "На #% меньше эффекта проклятий на монстрах"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [],
-      "ranges": [
-        [
-          20,
-          30
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        13,
-        17
-      ],
-      "level": 1
-    },
-    {
-      "id": "waystone.mod_c387me.40f1ll",
-      "category": "waystone",
-      "origin": "normal",
-      "rawText": {
-        "ru": "На (30—40)% меньше эффекта проклятий на монстрах"
+        "ru": "На (30—20)% меньше эффекта проклятий на монстрах"
       },
       "rawTextTemplate": {
         "ru": "На ##% меньше эффекта проклятий на монстрах"
@@ -3992,7 +3953,7 @@
       "ranges": [
         [
           30,
-          40
+          20
         ]
       ],
       "values": [],
@@ -4004,11 +3965,11 @@
       "level": 1
     },
     {
-      "id": "waystone.mod_mophca.q30fnd",
+      "id": "waystone.mod_9dtho4.j2s7qv",
       "category": "waystone",
       "origin": "normal",
       "rawText": {
-        "ru": "На (40—50)% меньше эффекта проклятий на монстрах"
+        "ru": "На (40—30)% меньше эффекта проклятий на монстрах"
       },
       "rawTextTemplate": {
         "ru": "На ##% меньше эффекта проклятий на монстрах"
@@ -4031,7 +3992,46 @@
       "ranges": [
         [
           40,
-          50
+          30
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        13,
+        17
+      ],
+      "level": 1
+    },
+    {
+      "id": "waystone.mod_pe47ak.tvqg6h",
+      "category": "waystone",
+      "origin": "normal",
+      "rawText": {
+        "ru": "На (50—40)% меньше эффекта проклятий на монстрах"
+      },
+      "rawTextTemplate": {
+        "ru": "На ##% меньше эффекта проклятий на монстрах"
+      },
+      "regex": {
+        "ru": "монстрах"
+      },
+      "familyKey": {
+        "ru": "На #% меньше эффекта проклятий на монстрах"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          50,
+          40
         ]
       ],
       "values": [],
@@ -4527,11 +4527,11 @@
       "weight": 17,
       "count": 4
     },
-    "waystone.mod_6flpgb.hrqdky:waystone.mod_n9nlno.33bfmp:waystone.mod_o33ait.fei5wi": {
+    "waystone.mod_cucf4j.fvjyyy:waystone.mod_f987ke.q3fd7:waystone.mod_hockul.dibrai": {
       "ids": [
-        "waystone.mod_6flpgb.hrqdky",
-        "waystone.mod_n9nlno.33bfmp",
-        "waystone.mod_o33ait.fei5wi"
+        "waystone.mod_cucf4j.fvjyyy",
+        "waystone.mod_f987ke.q3fd7",
+        "waystone.mod_hockul.dibrai"
       ],
       "regex": {
         "ru": "зарядо"
@@ -4539,11 +4539,11 @@
       "weight": 6,
       "count": 3
     },
-    "waystone.mod_dsfj18.orfnh5:waystone.mod_hp5nbc.l6thl7:waystone.mod_qfi1os.le5g95": {
+    "waystone.mod_86egje.9ktn9l:waystone.mod_lckrjm.d6e3hx:waystone.mod_zee45y.vuiaqh": {
       "ids": [
-        "waystone.mod_dsfj18.orfnh5",
-        "waystone.mod_hp5nbc.l6thl7",
-        "waystone.mod_qfi1os.le5g95"
+        "waystone.mod_86egje.9ktn9l",
+        "waystone.mod_lckrjm.d6e3hx",
+        "waystone.mod_zee45y.vuiaqh"
       ],
       "regex": {
         "ru": "восстановления здо"
@@ -4551,11 +4551,11 @@
       "weight": 18,
       "count": 3
     },
-    "waystone.mod_2d2vey.9i1nbb:waystone.mod_e7qzo5.gppbbi:waystone.mod_m28f6y.3pfcd5": {
+    "waystone.mod_e34oie.irkmul:waystone.mod_lxm417.5ranw8:waystone.mod_xsa8ae.vz1mj1": {
       "ids": [
-        "waystone.mod_2d2vey.9i1nbb",
-        "waystone.mod_e7qzo5.gppbbi",
-        "waystone.mod_m28f6y.3pfcd5"
+        "waystone.mod_e34oie.irkmul",
+        "waystone.mod_lxm417.5ranw8",
+        "waystone.mod_xsa8ae.vz1mj1"
       ],
       "regex": {
         "ru": "умени"
@@ -4575,11 +4575,11 @@
       "weight": 5,
       "count": 3
     },
-    "waystone.mod_c387me.40f1ll:waystone.mod_mophca.q30fnd:waystone.mod_o5y5e2.i26cg7": {
+    "waystone.mod_9dtho4.j2s7qv:waystone.mod_pe47ak.tvqg6h:waystone.mod_qvcvcc.2zt6ax": {
       "ids": [
-        "waystone.mod_c387me.40f1ll",
-        "waystone.mod_mophca.q30fnd",
-        "waystone.mod_o5y5e2.i26cg7"
+        "waystone.mod_9dtho4.j2s7qv",
+        "waystone.mod_pe47ak.tvqg6h",
+        "waystone.mod_qvcvcc.2zt6ax"
       ],
       "regex": {
         "ru": "монстра"
@@ -4805,13 +4805,13 @@
       "weight": 30,
       "count": 12
     },
-    "waystone.mod_c387me.40f1ll:waystone.mod_mophca.q30fnd:waystone.mod_o2lima.isuz7l:waystone.mod_o5y5e2.i26cg7:waystone.mod_pmwgig.9dehzp:waystone.mod_v6fsrm.wqtvq9:waystone.mod_vb57mm.mlqbj3": {
+    "waystone.mod_9dtho4.j2s7qv:waystone.mod_o2lima.isuz7l:waystone.mod_pe47ak.tvqg6h:waystone.mod_pmwgig.9dehzp:waystone.mod_qvcvcc.2zt6ax:waystone.mod_v6fsrm.wqtvq9:waystone.mod_vb57mm.mlqbj3": {
       "ids": [
-        "waystone.mod_c387me.40f1ll",
-        "waystone.mod_mophca.q30fnd",
+        "waystone.mod_9dtho4.j2s7qv",
         "waystone.mod_o2lima.isuz7l",
-        "waystone.mod_o5y5e2.i26cg7",
+        "waystone.mod_pe47ak.tvqg6h",
         "waystone.mod_pmwgig.9dehzp",
+        "waystone.mod_qvcvcc.2zt6ax",
         "waystone.mod_v6fsrm.wqtvq9",
         "waystone.mod_vb57mm.mlqbj3"
       ],
@@ -4832,14 +4832,14 @@
       "weight": 19,
       "count": 2
     },
-    "waystone.mod_2d2vey.9i1nbb:waystone.mod_2ht2hu.3pn6w5:waystone.mod_e7qzo5.gppbbi:waystone.mod_kp15r6.mjh0rp:waystone.mod_m28f6y.3pfcd5:waystone.mod_nx4wv2.d4k3tx": {
+    "waystone.mod_2ht2hu.3pn6w5:waystone.mod_e34oie.irkmul:waystone.mod_kp15r6.mjh0rp:waystone.mod_lxm417.5ranw8:waystone.mod_nx4wv2.d4k3tx:waystone.mod_xsa8ae.vz1mj1": {
       "ids": [
-        "waystone.mod_2d2vey.9i1nbb",
         "waystone.mod_2ht2hu.3pn6w5",
-        "waystone.mod_e7qzo5.gppbbi",
+        "waystone.mod_e34oie.irkmul",
         "waystone.mod_kp15r6.mjh0rp",
-        "waystone.mod_m28f6y.3pfcd5",
-        "waystone.mod_nx4wv2.d4k3tx"
+        "waystone.mod_lxm417.5ranw8",
+        "waystone.mod_nx4wv2.d4k3tx",
+        "waystone.mod_xsa8ae.vz1mj1"
       ],
       "regex": {
         "ru": "п.*орога состоя.*ний|п.*ерезарядки уме.*ний"
@@ -4914,5 +4914,5 @@
       "count": 2
     }
   },
-  "sourceHash": "cbe3b3d2d6687cdc"
+  "sourceHash": "5344eb4725040000"
 }

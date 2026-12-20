@@ -51,7 +51,9 @@ import { classifyJewelType, type JewelTypeCategory, JEWEL_TYPE_LABELS } from '@s
 import { groupTokensByFamily } from '@shared/family-grouper';
 import type { GameToken } from '@shared/types';
 // iter 189: shared panel primitives — unified chip toggles.
-import { ToggleChip } from '@ui/components/panel-controls';
+import { ToggleChip, PriceControl } from '@ui/components/panel-controls';
+// iter 191: «Цена» block — trade-note price filter (currency + ≤ max).
+import { usePriceFilter } from '@ui/hooks/usePriceFilter';
 
 /** Jewel type filter options for the control panel */
 const JEWEL_TYPE_OPTIONS: { id: JewelTypeCategory | 'all'; labelKey: string; colorClass: string }[] = [
@@ -104,6 +106,9 @@ export function JewelPage() {
   // the previous `react-hooks/set-state-in-effect` lint error.
   const useStore = useFilterStore('jewel');
 
+  // iter 191: «Цена» block — trade-note price filter (shared hook).
+  const priceFilter = usePriceFilter(useStore);
+
   const [jewelTypeFilter, setJewelTypeFilter] = useState<JewelTypeCategory | 'all'>(() => {
     const v = useStore.getState().getExtraState('jewelTypeFilter');
     if (typeof v === 'string' && v) return v as JewelTypeCategory | 'all';
@@ -141,6 +146,8 @@ export function JewelPage() {
     // iter 152 (KI#42): use stable module-level constant — see comment above.
     mergeCategories: JEWEL_MERGE_CATEGORIES,
     filterStore: useStore,
+    // iter 191: trade-note price condition («Цена» block).
+    extraAstNodes: priceFilter.nodes,
   });
 
   // One-way write-back: local state → filterStore extraState (for URL sync + profile persistence).
@@ -306,6 +313,8 @@ export function JewelPage() {
                     </ToggleChip>
                   ))}</>
                 }
+                // iter 191: «Цена» group — trade-note price filter.
+                priceControls={<PriceControl {...priceFilter} />}
               />
             }
             basket={
