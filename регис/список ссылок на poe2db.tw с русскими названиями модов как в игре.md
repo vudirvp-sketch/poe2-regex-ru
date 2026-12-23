@@ -16,6 +16,21 @@ https://poe2db.tw/ru/Jewels#JewelMods
 + "очерненные" моды тут https://poe2db.tw/ru/Jewels#JewelsDesecratedMods
 + "оскверненные" моды тут https://poe2db.tw/ru/Jewels#JewelCorruptMods
 
+Самоцветы — индивидуальные страницы ModCalc (iter 193, для jewelType/liquid/corruption_upgrade):
+https://poe2db.tw/ru/Ruby#ModifiersCalc
+https://poe2db.tw/ru/Emerald#ModifiersCalc
+https://poe2db.tw/ru/Sapphire#ModifiersCalc
+https://poe2db.tw/ru/Diamond#ModifiersCalc
+
+Утерянные самоцветы (Time-Lost, iter 193):
+https://poe2db.tw/ru/Time-Lost_Ruby#ModifiersCalc
+https://poe2db.tw/ru/Time-Lost_Emerald#ModifiersCalc
+https://poe2db.tw/ru/Time-Lost_Sapphire#ModifiersCalc
+https://poe2db.tw/ru/Time-Lost_Diamond#ModifiersCalc
+
+Жидкие эмоции (Liquid Emotions — крафт самоцветов):
+https://poe2db.tw/ru/Liquid_Emotions
+
 Пояса моды:
 https://poe2db.tw/ru/Belts#ModifiersCalc
 

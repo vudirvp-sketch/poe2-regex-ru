@@ -21,11 +21,16 @@ export const LocaleSchema = z.literal('ru'); // Future: z.union([z.literal('ru')
 
 export const AffixTypeSchema = z.enum(['prefix', 'suffix', 'implicit']);
 
-export const ModOriginSchema = z.enum(['normal', 'desecrated', 'corrupted', 'essence', 'breachborn']);
+// iter 193: + 'bloodmark' | 'corruption_upgrade' | 'liquid' (1.0 Conquerors of Wraeclast sources)
+export const ModOriginSchema = z.enum([
+  'normal', 'desecrated', 'corrupted', 'essence', 'breachborn',
+  'bloodmark', 'corruption_upgrade', 'liquid',
+]);
 
 export const SearchLogicSchema = z.enum(['and', 'or']);
 
-export const JewelTypeSchema = z.enum(['ruby', 'emerald', 'sapphire', 'shared']);
+// iter 193: + 'diamond' (UI-filter-only value — see types.ts JewelType)
+export const JewelTypeSchema = z.enum(['ruby', 'emerald', 'sapphire', 'shared', 'diamond']);
 
 export const PriorityTierSchema = z.enum(['S', 'A', 'B', 'C']);
 

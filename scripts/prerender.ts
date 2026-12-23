@@ -62,6 +62,14 @@ const routes: RouteMeta[] = [
     noscriptIntro: 'Фильтрация самоцветов Path of Exile 2. Рубин, изумруд, сапфир — выберите свойства и скопируйте поисковую строку.',
   },
   {
+    // iter 193: Утерянные самоцветы (Time-Lost, 1.0) — радиусные самоцветы
+    // с пулом «пассивные умения в радиусе также дают…» + Жидкие эмоции.
+    path: '/time-lost-jewel',
+    title: 'Утерянные самоцветы PoE2 — Генератор регексов | PoE2 Regex',
+    description: 'Генератор поисковых строк для утерянных самоцветов (Time-Lost) Path of Exile 2: рубин, изумруд, сапфир, алмаз. Улучшение радиуса, усиление пассивных умений в радиусе, Жидкие эмоции, Сфера жертвоприношения.',
+    noscriptIntro: 'Фильтрация утерянных самоцветов Path of Exile 2. Выберите моды радиуса и усиления пассивных умений — генератор создаст поисковую строку для игры.',
+  },
+  {
     // iter 178: SEO entry for /timeless-jewel. Atlas-tree search uses
     // OR-only regex — separate from /jewel (which uses item-semantic
     // regex with AND/NOT). See docs/ATLAS_JEWEL_PLAN.md.
@@ -110,6 +118,7 @@ const navLinks = [
   { path: '/relic', label: 'Реликвии' },
   { path: '/jewel', label: 'Самоцветы' },
   { path: '/timeless-jewel', label: 'Вневременные самоцветы' },
+  { path: '/time-lost-jewel', label: 'Утерянные самоцветы' },
   { path: '/vendor', label: 'Торговец' },
   { path: '/belt', label: 'Пояса' },
   { path: '/ring', label: 'Кольца' },

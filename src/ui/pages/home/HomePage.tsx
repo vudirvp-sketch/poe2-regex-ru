@@ -13,6 +13,8 @@ const categories = [
   { path: '/tablet', labelKey: 'tablet.title', icon: 'tablet', jsonId: 'tablet' },
   { path: '/relic', labelKey: 'relic.title', icon: 'relic', jsonId: 'relic' },
   { path: '/jewel', labelKey: 'jewel.title', icon: 'jewel', jsonId: 'jewel', mergeIds: ['jewel-desecrated', 'jewel-corrupted'] },
+  // iter 193: Утерянные самоцветы (Time-Lost) — самодостаточный JSON.
+  { path: '/time-lost-jewel', labelKey: 'jewel_tl.title', icon: 'jewel', jsonId: 'jewel-time-lost' },
   { path: '/vendor', labelKey: 'vendor.title', icon: 'vendor', jsonId: 'vendor', vendorCount: true },
   { path: '/belt', labelKey: 'belt.title', icon: 'belt', jsonId: 'belt' },
   { path: '/ring', labelKey: 'ring.title', icon: 'ring', jsonId: 'ring' },

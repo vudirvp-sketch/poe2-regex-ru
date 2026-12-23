@@ -17,6 +17,10 @@
  *     "breach_tree": [ModObject, ...],
  *     "breach_minion": [ModObject, ...],
  *     "breach_caster": [ModObject, ...],
+ *     "breach_otherworldly": [ModObject, ...],   // iter 193 (1.0): reworked breach pool
+ *     "bloodmark": [ModObject, ...],             // iter 193 (1.0): Кровавые метки
+ *     "corruption_upgrade": [ModObject, ...],    // iter 193 (1.0): Orb of Sacrifice
+ *     "liquid": [ModObject, ...],                // iter 193 (1.0): Жидкие эмоции (jewels)
  *     "essence": [ModObject, ...],
  *     "perfect_essence": [ModObject, ...],
  *     ... (many more empty arrays)
@@ -25,7 +29,7 @@
  * Per-ModObject:
  *   Name: string (gender template or plain text)
  *   Level: string
- *   ModGenerationTypeID: "1" = Prefix, "2" = Suffix, "5" = Corrupted
+ *   ModGenerationTypeID: "1" = Prefix, "2" = Suffix, "5" = Corrupted, "3" = Corruption upgrade
  *   ModFamilyList: string[] (grouping key)
  *   DropChance: number | string
  *   str: string (HTML description with mod-value spans)
@@ -84,7 +88,22 @@ interface ModsViewData {
   [key: string]: any;
 }
 
-/** Map of JSON category key to ModOrigin */
+/**
+ * Map of JSON category key to ModOrigin.
+ *
+ * iter 193 (1.0 «Conquerors of Wraeclast» poe2db state, verified 2026-12-24):
+ *  - `breach_otherworldly` replaces `breach_tree` on amulets (the old key is
+ *    gone from the Amulets page config; belts/rings keep breach_minion/breach_caster
+ *    alongside the new key). Mapped to the existing 'breachborn' origin — it is
+ *    the same «Разлом» section, reworked.
+ *  - `bloodmark`          → new origin 'bloodmark' («Кровавые метки»).
+ *  - `corruption_upgrade` → new origin 'corruption_upgrade' («Сфера
+ *    жертвоприношения Камасы» / Orb of Sacrifice; ModGenerationTypeID=3).
+ *  - `liquid`             → new origin 'liquid' («Жидкие эмоции», jewel crafting;
+ *    present on jewel ModCalc pages).
+ * `rotmother` (Rotmother's Ducat) exists in page configs but is empty on all
+ * currently parsed pages — deliberately NOT mapped until it carries data.
+ */
 const CATEGORY_ORIGIN_MAP: Record<string, ModOrigin> = {
   normal: 'normal',
   corrupted: 'corrupted',
@@ -92,8 +111,12 @@ const CATEGORY_ORIGIN_MAP: Record<string, ModOrigin> = {
   breach_tree: 'breachborn',
   breach_minion: 'breachborn',
   breach_caster: 'breachborn',
+  breach_otherworldly: 'breachborn',
   essence: 'essence',
   perfect_essence: 'essence',
+  bloodmark: 'bloodmark',
+  corruption_upgrade: 'corruption_upgrade',
+  liquid: 'liquid',
 };
 
 /** Categories that contain mod data (skip empty arrays) */
@@ -104,8 +127,12 @@ const MOD_CATEGORIES = [
   'breach_tree',
   'breach_minion',
   'breach_caster',
+  'breach_otherworldly',
   'essence',
   'perfect_essence',
+  'bloodmark',
+  'corruption_upgrade',
+  'liquid',
 ];
 
 /**
@@ -213,12 +240,35 @@ function extractTagsFromModNo(modNo: string[]): string[] {
 
 /**
  * Parse affix type from ModGenerationTypeID.
- * "1" = Prefix, "2" = Suffix, "5" = Corrupted
+ * "1" = Prefix, "2" = Suffix, "5" = Corrupted, "3" = Corruption upgrade
+ * (Orb of Sacrifice). Types 3/5 are neither prefix nor suffix — stored as
+ * 'suffix' like corrupted mods (origin carries the real semantics).
  */
 function parseGenTypeId(id: string): 'prefix' | 'suffix' {
   if (id === '1') return 'prefix';
-  // id === '2' -> suffix, id === '5' -> corrupted (stored as suffix with origin='corrupted')
+  // id === '2' -> suffix, id === '5' -> corrupted (suffix + origin='corrupted'),
+  // id === '3' -> corruption upgrade (suffix + origin='corruption_upgrade')
   return 'suffix';
+}
+
+/**
+ * Deduplicate mod groups across pages/categories (iter 193 fix).
+ *
+ * The key MUST include `group.origin`: before iter 193 the key was
+ * `genGroup:tierHtml` only, so an essence group whose family+tiers matched a
+ * normal group (e.g. «Сущность изобилия» vs the normal item-rarity family on
+ * Amulets/Rings) was silently dropped — likewise breach_caster vs normal
+ * (mana regen, Rings) and desecrated vs corrupted (+gem levels, Amulets).
+ * 16 live mods were being lost on every refresh.
+ */
+export function deduplicateGroups(groups: RawModGroupData[]): RawModGroupData[] {
+  const seen = new Set<string>();
+  return groups.filter(group => {
+    const key = `${group.origin}:${group.genGroup}:${group.tiers.map(t => t.descriptionHtml).join('|')}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 /**

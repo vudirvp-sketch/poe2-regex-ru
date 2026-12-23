@@ -517,30 +517,38 @@ describe('iter 127 — KI#12 audit: no tier-hardcoded regex in any generated/*.j
 describe('iter 127 — KI#12 i18n-overrides.json: 7 override entries present', () => {
   const OVERRIDES_JSON = path.resolve(__dirname, '../../scripts/etl/i18n-overrides.json');
 
-  const EXPECTED_OVERRIDES: Record<string, string> = {
-    'relic.sanctummonstersreduceddamage1': 'монстры наносят уменьшенный на ',
-    'relic.sanctummonsterspeed1': 'корость атаки, сотворения чар и',
-    'relic.sanctummonsterspeed2': 'корость атаки, сотворения чар и',
-    'relic.sanctumrevealextraroomeachfloor2': 'на карте испытаний раскрывается',
-    'relic.sanctumrevealextraroomeachfloorlarge2': 'на карте испытаний раскрывается',
-    'relic.sanctumguardsreduceddamage1': 'кие монстры наносят уменьшенный',
-    'relic.sanctumbossreduceddamage1': 'урон',
-  };
-
-  it('all 7 override entries exist with correct regex', async () => {
+  // iter 193 (1.0 «Conquerors of Wraeclast»): the seven sanctum relic mods
+  // («Монстры наносят уменьшенный на N% урон», «На карте испытаний
+  // раскрывается дополнительных комнат: N»…) disappeared from poe2db's
+  // Urn/Seal Relic pages entirely — the overrides keyed to their ids were
+  // dead no-ops and were removed from i18n-overrides.json (58 dead keys
+  // dropped). KI#12's tier-agnostic-regex PRINCIPLE still applies to every
+  // surviving override: the file must contain ONLY keys that resolve to real
+  // tokens (no dead id-keys) and explicit regexes must not embed roll values.
+  it('no dead id-key overrides: every <token.id> key resolves to a live token', async () => {
     const data = JSON.parse(await fs.readFile(OVERRIDES_JSON, 'utf-8'));
-    for (const [tid, expectedRegex] of Object.entries(EXPECTED_OVERRIDES)) {
-      expect(data.overrides[tid], `Override ${tid} must exist`).toBeDefined();
-      expect(data.overrides[tid].regex, `Override ${tid} regex`).toBe(expectedRegex);
+    const idKeys = Object.keys(data.overrides).filter(k => !k.includes('||'));
+    // Collect all token ids across generated category files
+    const generatedDir = path.resolve(process.cwd(), 'public', 'generated');
+    const allIds = new Set<string>();
+    for (const file of await fs.readdir(generatedDir)) {
+      if (!file.endsWith('.json')) continue;
+      const cat = JSON.parse(await fs.readFile(path.join(generatedDir, file), 'utf-8'));
+      for (const t of cat.tokens ?? []) allIds.add(t.id);
     }
+    const dead = idKeys.filter(k => !allIds.has(k) && !k.startsWith('waystone.'));
+    // waystone.implicit.* ids are synthetic (implicit tokens, not parsed rows)
+    expect(dead, `dead id-key overrides:\n  ${dead.join('\n  ')}`).toEqual([]);
   });
 
-  it('override entries include source comment with iter 127 reference', async () => {
+  it('explicit override regexes do not embed roll values (KI#12 principle)', async () => {
     const data = JSON.parse(await fs.readFile(OVERRIDES_JSON, 'utf-8'));
-    for (const tid of Object.keys(EXPECTED_OVERRIDES)) {
-      const source: string = data.overrides[tid].source ?? '';
-      expect(source, `Override ${tid} source must mention iter 127`).toContain('iter 127');
-      expect(source, `Override ${tid} source must mention KI#12`).toContain('KI#12');
+    for (const [key, entry] of Object.entries(data.overrides)) {
+      const regex: string = (entry as { regex?: string }).regex ?? '';
+      if (!regex) continue;
+      // A tier-agnostic regex must not contain concrete roll numbers
+      expect(regex, `Override ${key} regex must be roll-agnostic`).not.toMatch(/\d—\d/);
+      expect(regex, `Override ${key} regex must not be a bare number`).not.toMatch(/^\d/);
     }
   });
 });

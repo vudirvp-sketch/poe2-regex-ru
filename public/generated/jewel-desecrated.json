@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T17:52:42.612Z",
+  "version": "2026-12-23T21:38:21.734Z",
   "category": "jewel-desecrated",
   "source": "poe2db.tw",
   "tokens": [
@@ -51,7 +51,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -201,7 +201,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -252,7 +252,7 @@
         24
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "defence-stats"
     },
     {
@@ -303,7 +303,7 @@
         27
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -355,7 +355,7 @@
         38
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -406,7 +406,7 @@
         27
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -457,7 +457,7 @@
         27
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -507,7 +507,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -557,7 +557,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -607,7 +607,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -658,7 +658,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -710,7 +710,7 @@
         24
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "defence-stats"
     },
     {
@@ -763,7 +763,7 @@
         38
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -814,7 +814,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -912,7 +912,7 @@
         50
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -974,7 +974,7 @@
           "хаосом"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions"
     },
     {
@@ -1036,7 +1036,7 @@
           "хаосом"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions"
     },
     {
@@ -1098,7 +1098,7 @@
           "хаосом"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions"
     },
     {
@@ -1149,7 +1149,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "damage-type"
     },
     {
@@ -1200,7 +1200,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "penetration"
     },
     {
@@ -1554,7 +1554,7 @@
         52
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "ailments"
     },
     {
@@ -1604,7 +1604,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -1655,7 +1655,7 @@
         28
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "ailments"
     },
     {
@@ -1706,7 +1706,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -1757,7 +1757,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "penetration"
     },
     {
@@ -1808,7 +1808,7 @@
         25
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "minions"
     },
     {
@@ -1859,7 +1859,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "minions"
     },
     {
@@ -2070,7 +2070,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -2121,7 +2121,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "penetration"
     },
     {
@@ -2173,7 +2173,7 @@
         35
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -2225,7 +2225,7 @@
         23
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -2282,7 +2282,7 @@
           "компаньонов"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "minions"
     },
     {
@@ -2689,5 +2689,5 @@
       "count": 4
     }
   },
-  "sourceHash": "f455ca73097f4da3"
+  "sourceHash": "36d9508d400177ed"
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T17:52:43.988Z",
+  "version": "2026-12-23T21:38:25.985Z",
   "category": "belt",
   "source": "poe2db.tw",
   "tokens": [
@@ -8227,7 +8227,7 @@
         "ru": "+# к уровню всех камней умений приспешников"
       },
       "regex": {
-        "ru": "приспешников"
+        "ru": "умений приспешников"
       },
       "familyKey": {
         "ru": "+# к уровню всех камней умений приспешников"
@@ -8269,7 +8269,7 @@
         "ru": "+# к уровню всех камней умений приспешников"
       },
       "regex": {
-        "ru": "приспешников"
+        "ru": "умений приспешников"
       },
       "familyKey": {
         "ru": "+# к уровню всех камней умений приспешников"
@@ -10724,6 +10724,699 @@
       "functionalCategory": "other"
     },
     {
+      "id": "belt.breach_otherworldly_0_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "Приспешники имеют +(50—100)% к превосходящему шансу выпустить дополнительный снаряд"
+      },
+      "rawTextTemplate": {
+        "ru": "Приспешники имеют +##% к превосходящему шансу выпустить дополнительный снаряд"
+      },
+      "regex": {
+        "ru": "снаряд"
+      },
+      "familyKey": {
+        "ru": "Приспешники имеют +#% к превосходящему шансу выпустить дополнительный снаряд"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "minion"
+      ],
+      "ranges": [
+        [
+          50,
+          100
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        5,
+        14,
+        33,
+        42,
+        70
+      ],
+      "level": 1,
+      "functionalCategory": "minions"
+    },
+    {
+      "id": "belt.breach_otherworldly_1_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(21—35)% повышение частоты получения печатей запечатанными умениями"
+      },
+      "rawTextTemplate": {
+        "ru": "##% повышение частоты получения печатей запечатанными умениями"
+      },
+      "regex": {
+        "ru": "запечатанными умениями"
+      },
+      "familyKey": {
+        "ru": "#% повышение частоты получения печатей запечатанными умениями"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          21,
+          35
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        32,
+        38,
+        42,
+        48,
+        61
+      ],
+      "level": 1,
+      "functionalCategory": "meta-skills"
+    },
+    {
+      "id": "belt.breach_otherworldly_2_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(41—59)% увеличение урона от огня, если за последние 8 секунд вы подбирали насыщение огнем"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение урона от огня, если за последние 8 секунд вы подбирали насыщение огнем"
+      },
+      "regex": {
+        "ru": "огнем"
+      },
+      "familyKey": {
+        "ru": "#% увеличение урона от огня, если за последние 8 секунд вы подбирали насыщение огнем"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "elemental",
+        "fire"
+      ],
+      "ranges": [
+        [
+          41,
+          59
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        47,
+        56,
+        80,
+        88
+      ],
+      "level": 1,
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "belt.breach_otherworldly_3_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(41—59)% увеличение урона от молнии, если за последние 8 секунд вы подбирали насыщение молнией"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение урона от молнии, если за последние 8 секунд вы подбирали насыщение молнией"
+      },
+      "regex": {
+        "ru": "молнией"
+      },
+      "familyKey": {
+        "ru": "#% увеличение урона от молнии, если за последние 8 секунд вы подбирали насыщение молнией"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "elemental",
+        "lightning"
+      ],
+      "ranges": [
+        [
+          41,
+          59
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        49,
+        58,
+        82
+      ],
+      "level": 1,
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "belt.breach_otherworldly_4_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(41—59)% увеличение урона от холода, если за последние 8 секунд вы подбирали насыщение холодом"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение урона от холода, если за последние 8 секунд вы подбирали насыщение холодом"
+      },
+      "regex": {
+        "ru": "холодом"
+      },
+      "familyKey": {
+        "ru": "#% увеличение урона от холода, если за последние 8 секунд вы подбирали насыщение холодом"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "elemental",
+        "cold"
+      ],
+      "ranges": [
+        [
+          41,
+          59
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        49,
+        58,
+        82
+      ],
+      "level": 1,
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "belt.breach_otherworldly_5_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(20—39)% усиление положительных эффектов Архонта на вас"
+      },
+      "rawTextTemplate": {
+        "ru": "##% усиление положительных эффектов Архонта на вас"
+      },
+      "regex": {
+        "ru": "Архонта на вас"
+      },
+      "familyKey": {
+        "ru": "#% усиление положительных эффектов Архонта на вас"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [],
+      "ranges": [
+        [
+          20,
+          39
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        13,
+        25
+      ],
+      "level": 1,
+      "functionalCategory": "meta-skills"
+    },
+    {
+      "id": "belt.breach_otherworldly_6_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "Умения с (40—50)% шансом могут не удалить стихийные насыщения, но все равно считаться поглотившими их, если вы теряли положительный эффект архонта за последние 6 секунд"
+      },
+      "rawTextTemplate": {
+        "ru": "Умения с ##% шансом могут не удалить стихийные насыщения, но все равно считаться поглотившими их, если вы теряли положительный эффект архонта за последние 6 секунд"
+      },
+      "regex": {
+        "ru": "6 секунд"
+      },
+      "familyKey": {
+        "ru": "Умения с #% шансом могут не удалить стихийные насыщения, но все равно считаться поглотившими их, если вы теряли положительный эффект архонта за последние 6 секунд"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "fire",
+        "cold",
+        "lightning"
+      ],
+      "ranges": [
+        [
+          40,
+          50
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        2,
+        32,
+        57,
+        68,
+        112,
+        125,
+        154,
+        163
+      ],
+      "level": 1,
+      "functionalCategory": "damage-type"
+    },
+    {
+      "id": "belt.breach_otherworldly_7_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(30—40)% увеличение силы накладываемых вашими чарами стихийных состояний"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение силы накладываемых вашими чарами стихийных состояний"
+      },
+      "regex": {
+        "ru": "состояний"
+      },
+      "familyKey": {
+        "ru": "#% увеличение силы накладываемых вашими чарами стихийных состояний"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "fire",
+        "cold",
+        "lightning",
+        "caster"
+      ],
+      "ranges": [
+        [
+          30,
+          40
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15
+      ],
+      "level": 1,
+      "functionalCategory": "ailments"
+    },
+    {
+      "id": "belt.breach_otherworldly_8_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(40—50)% увеличение длительности эффекта Архонта"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение длительности эффекта Архонта"
+      },
+      "regex": {
+        "ru": "эффекта Архонта"
+      },
+      "familyKey": {
+        "ru": "#% увеличение длительности эффекта Архонта"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          40,
+          50
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        24
+      ],
+      "level": 1,
+      "functionalCategory": "meta-skills"
+    },
+    {
+      "id": "belt.breach_otherworldly_9_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(35—50)% шанс получить Архонта бессмертия, когда вы создаете подношение"
+      },
+      "rawTextTemplate": {
+        "ru": "##% шанс получить Архонта бессмертия, когда вы создаете подношение"
+      },
+      "regex": {
+        "ru": "подношение"
+      },
+      "familyKey": {
+        "ru": "#% шанс получить Архонта бессмертия, когда вы создаете подношение"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "minion"
+      ],
+      "ranges": [
+        [
+          35,
+          50
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        32,
+        36,
+        57,
+        59,
+        67
+      ],
+      "level": 1,
+      "functionalCategory": "minions"
+    },
+    {
+      "id": "belt.breach_otherworldly_10_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(7—12)% увеличение урона приспешников за каждое отдельное умение-приказ, используемое за последние 15 секунд"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение урона приспешников за каждое отдельное умение-приказ, используемое за последние 15 секунд"
+      },
+      "regex": {
+        "ru": "15 секунд"
+      },
+      "familyKey": {
+        "ru": "#% увеличение урона приспешников за каждое отдельное умение-приказ, используемое за последние 15 секунд"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "damage",
+        "minion"
+      ],
+      "ranges": [
+        [
+          7,
+          12
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        30,
+        51,
+        60,
+        93,
+        103
+      ],
+      "level": 1,
+      "functionalCategory": "minions"
+    },
+    {
+      "id": "belt.breach_otherworldly_11_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "Ваши приспешники становятся гигантскими, если они недавно возродились"
+      },
+      "rawTextTemplate": {
+        "ru": "Ваши приспешники становятся гигантскими, если они недавно возродились"
+      },
+      "regex": {
+        "ru": "вятся"
+      },
+      "familyKey": {
+        "ru": "Ваши приспешники становятся гигантскими, если они недавно возродились"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "minion"
+      ],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        10,
+        51
+      ],
+      "level": 1,
+      "functionalCategory": "minions"
+    },
+    {
+      "id": "belt.breach_otherworldly_12_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "5% от урона от ударов берется из здоровья ваших призраков вместо вашего"
+      },
+      "rawTextTemplate": {
+        "ru": "#% от урона от ударов берется из здоровья ваших призраков вместо вашего"
+      },
+      "regex": {
+        "ru": "вашего"
+      },
+      "familyKey": {
+        "ru": "#% от урона от ударов берется из здоровья ваших призраков вместо вашего"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "minion"
+      ],
+      "ranges": [],
+      "values": [
+        5
+      ],
+      "hasYofication": true,
+      "yoficationPositions": [
+        23,
+        25,
+        60,
+        68
+      ],
+      "level": 1,
+      "functionalCategory": "minions"
+    },
+    {
+      "id": "belt.breach_otherworldly_13_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(7—10)% увеличение эффективности удержания ресурсов умениями приспешников"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение эффективности удержания ресурсов умениями приспешников"
+      },
+      "regex": {
+        "ru": "умениями приспешников"
+      },
+      "familyKey": {
+        "ru": "#% увеличение эффективности удержания ресурсов умениями приспешников"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          7,
+          10
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        35,
+        44,
+        54,
+        66
+      ],
+      "level": 1,
+      "functionalCategory": "minions"
+    },
+    {
+      "id": "belt.breach_otherworldly_14_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "Удары приспешников наносят урон по площади"
+      },
+      "rawTextTemplate": {
+        "ru": "Удары приспешников наносят урон по площади"
+      },
+      "regex": {
+        "ru": "удары"
+      },
+      "familyKey": {
+        "ru": "Удары приспешников наносят урон по площади"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        11
+      ],
+      "level": 1,
+      "functionalCategory": "minions"
+    },
+    {
+      "id": "belt.breach_otherworldly_15_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "(35—49)% увеличение времени существования приспешников"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение времени существования приспешников"
+      },
+      "regex": {
+        "ru": "существования приспешников"
+      },
+      "familyKey": {
+        "ru": "#% увеличение времени существования приспешников"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "minion"
+      ],
+      "ranges": [
+        [
+          35,
+          49
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        22,
+        24,
+        31,
+        47
+      ],
+      "level": 1,
+      "functionalCategory": "minions"
+    },
+    {
       "id": "belt.essence_0_essence",
       "category": "belt",
       "origin": "essence",
@@ -12171,12 +12864,820 @@
       ],
       "level": 65,
       "functionalCategory": "resistances"
+    },
+    {
+      "id": "belt.bloodmark_0_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "Дарует умение: Спасение от огня"
+      },
+      "rawTextTemplate": {
+        "ru": "Дарует умение: Спасение от огня"
+      },
+      "regex": {
+        "ru": "спасение от огня"
+      },
+      "familyKey": {
+        "ru": "Дарует умение: Спасение от огня"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 65,
+      "functionalCategory": "other",
+      "manualOverride": true
+    },
+    {
+      "id": "belt.bloodmark_1_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "Дарует умение: Спасение от холода"
+      },
+      "rawTextTemplate": {
+        "ru": "Дарует умение: Спасение от холода"
+      },
+      "regex": {
+        "ru": "спасение от холода"
+      },
+      "familyKey": {
+        "ru": "Дарует умение: Спасение от холода"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 65,
+      "functionalCategory": "other",
+      "manualOverride": true
+    },
+    {
+      "id": "belt.bloodmark_2_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "Дарует умение: Спасение от молний"
+      },
+      "rawTextTemplate": {
+        "ru": "Дарует умение: Спасение от молний"
+      },
+      "regex": {
+        "ru": "спасение от молни"
+      },
+      "familyKey": {
+        "ru": "Дарует умение: Спасение от молний"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 65,
+      "functionalCategory": "other",
+      "manualOverride": true
+    },
+    {
+      "id": "belt.bloodmark_3_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "(15—20)% усиление бонусов, полученных от левого надетого кольца"
+      },
+      "rawTextTemplate": {
+        "ru": "##% усиление бонусов, полученных от левого надетого кольца"
+      },
+      "regex": {
+        "ru": "левого надетого кольца"
+      },
+      "familyKey": {
+        "ru": "#% усиление бонусов, полученных от левого надетого кольца"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [
+        [
+          15,
+          20
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        13,
+        32,
+        42,
+        51
+      ],
+      "level": 65,
+      "functionalCategory": "other"
+    },
+    {
+      "id": "belt.bloodmark_4_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "(15—20)% усиление бонусов, полученных от правого надетого кольца"
+      },
+      "rawTextTemplate": {
+        "ru": "##% усиление бонусов, полученных от правого надетого кольца"
+      },
+      "regex": {
+        "ru": "правого надетого кольца"
+      },
+      "familyKey": {
+        "ru": "#% усиление бонусов, полученных от правого надетого кольца"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [
+        [
+          15,
+          20
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        13,
+        32,
+        52
+      ],
+      "level": 65,
+      "functionalCategory": "other"
+    },
+    {
+      "id": "belt.bloodmark_5_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "Наследие волшебника"
+      },
+      "rawTextTemplate": {
+        "ru": "Наследие волшебника"
+      },
+      "regex": {
+        "ru": "наследие волшебника"
+      },
+      "familyKey": {
+        "ru": "Наследие волшебника"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 65,
+      "functionalCategory": "other",
+      "manualOverride": true
+    },
+    {
+      "id": "belt.bloodmark_6_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "Наводит Кровавую новую при использовании фляги здоровья"
+      },
+      "rawTextTemplate": {
+        "ru": "Наводит Кровавую новую при использовании фляги здоровья"
+      },
+      "regex": {
+        "ru": "кровавую новую"
+      },
+      "familyKey": {
+        "ru": "Наводит Кровавую новую при использовании фляги здоровья"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 65,
+      "functionalCategory": "other",
+      "manualOverride": true
+    },
+    {
+      "id": "belt.bloodmark_7_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "+1 ячейки для оберегов"
+      },
+      "rawTextTemplate": {
+        "ru": "+# ячейки для оберегов"
+      },
+      "regex": {
+        "ru": "для оберегов"
+      },
+      "familyKey": {
+        "ru": "+# ячейки для оберегов"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "charm",
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [],
+      "values": [
+        1
+      ],
+      "hasYofication": true,
+      "yoficationPositions": [
+        5,
+        16,
+        18
+      ],
+      "level": 65,
+      "functionalCategory": "defence-stats"
+    },
+    {
+      "id": "belt.corruption_upgrade_0_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(50—75)% к сопротивлению холоду"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к сопротивлению холоду"
+      },
+      "regex": {
+        "ru": "сопротивлению холоду"
+      },
+      "familyKey": {
+        "ru": "+#% к сопротивлению холоду"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "cold",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          50,
+          75
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        21
+      ],
+      "level": 1,
+      "functionalCategory": "resistances"
+    },
+    {
+      "id": "belt.corruption_upgrade_1_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(35—50) к ловкости"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к ловкости"
+      },
+      "regex": {
+        "ru": "к ловкости"
+      },
+      "familyKey": {
+        "ru": "+# к ловкости"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "attribute"
+      ],
+      "ranges": [
+        [
+          35,
+          50
+        ]
+      ],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 1,
+      "regexExclude": {
+        "ru": [
+          " интел"
+        ]
+      },
+      "functionalCategory": "attributes"
+    },
+    {
+      "id": "belt.corruption_upgrade_2_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(50—75)% к сопротивлению огню"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к сопротивлению огню"
+      },
+      "regex": {
+        "ru": "к сопротивлению огню"
+      },
+      "familyKey": {
+        "ru": "+#% к сопротивлению огню"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "fire",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          50,
+          75
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        21
+      ],
+      "level": 1,
+      "functionalCategory": "resistances"
+    },
+    {
+      "id": "belt.corruption_upgrade_3_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "(40—60)% увеличение максимума энергетического щита"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение максимума энергетического щита"
+      },
+      "regex": {
+        "ru": "максимума энергетического щита"
+      },
+      "familyKey": {
+        "ru": "#% увеличение максимума энергетического щита"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "energy_shield"
+      ],
+      "ranges": [
+        [
+          40,
+          60
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        32,
+        39
+      ],
+      "level": 1,
+      "functionalCategory": "resources"
+    },
+    {
+      "id": "belt.corruption_upgrade_4_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "(40—60)% увеличение уклонения"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение уклонения"
+      },
+      "regex": {
+        "ru": "уклонения"
+      },
+      "familyKey": {
+        "ru": "#% увеличение уклонения"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "evasion"
+      ],
+      "ranges": [
+        [
+          40,
+          60
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        25
+      ],
+      "level": 1,
+      "functionalCategory": "defence-stats"
+    },
+    {
+      "id": "belt.corruption_upgrade_5_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(120—160) к максимуму здоровья"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к максимуму здоровья"
+      },
+      "regex": {
+        "ru": "максимуму здоровья"
+      },
+      "familyKey": {
+        "ru": "+# к максимуму здоровья"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "life"
+      ],
+      "ranges": [
+        [
+          120,
+          160
+        ]
+      ],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 1,
+      "functionalCategory": "resources"
+    },
+    {
+      "id": "belt.corruption_upgrade_6_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "(40—60)% повышение брони"
+      },
+      "rawTextTemplate": {
+        "ru": "##% повышение брони"
+      },
+      "regex": {
+        "ru": "повышение брони"
+      },
+      "familyKey": {
+        "ru": "#% повышение брони"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "armour"
+      ],
+      "ranges": [
+        [
+          40,
+          60
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14
+      ],
+      "level": 1,
+      "functionalCategory": "defence-stats"
+    },
+    {
+      "id": "belt.corruption_upgrade_7_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(35—50) к интеллекту"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к интеллекту"
+      },
+      "regex": {
+        "ru": "к интеллекту"
+      },
+      "familyKey": {
+        "ru": "+# к интеллекту"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "attribute"
+      ],
+      "ranges": [
+        [
+          35,
+          50
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        17
+      ],
+      "level": 1,
+      "functionalCategory": "attributes"
+    },
+    {
+      "id": "belt.corruption_upgrade_8_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(50—75)% к сопротивлению молнии"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к сопротивлению молнии"
+      },
+      "regex": {
+        "ru": "сопротивлению молнии"
+      },
+      "familyKey": {
+        "ru": "+#% к сопротивлению молнии"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "lightning",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          50,
+          75
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        21
+      ],
+      "level": 1,
+      "functionalCategory": "resistances"
+    },
+    {
+      "id": "belt.corruption_upgrade_9_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+2 к максимуму зарядов выносливости"
+      },
+      "rawTextTemplate": {
+        "ru": "+# к максимуму зарядов выносливости"
+      },
+      "regex": {
+        "ru": "выносливости"
+      },
+      "familyKey": {
+        "ru": "+# к максимуму зарядов выносливости"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [],
+      "values": [
+        2
+      ],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 1,
+      "functionalCategory": "other"
+    },
+    {
+      "id": "belt.corruption_upgrade_10_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(4—5)% к максимальному сопротивлению огню"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к максимальному сопротивлению огню"
+      },
+      "regex": {
+        "ru": "максимальному сопротивлению огню"
+      },
+      "familyKey": {
+        "ru": "+#% к максимальному сопротивлению огню"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "fire",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          4,
+          5
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        33
+      ],
+      "level": 1,
+      "functionalCategory": "resistances"
+    },
+    {
+      "id": "belt.corruption_upgrade_11_corruption_upgrade",
+      "category": "belt",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(35—50) к силе"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к силе"
+      },
+      "regex": {
+        "ru": "к силе"
+      },
+      "familyKey": {
+        "ru": "+# к силе"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "attribute"
+      ],
+      "ranges": [
+        [
+          35,
+          50
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14
+      ],
+      "level": 1,
+      "regexExclude": {
+        "ru": [
+          "к силе и",
+          "ловкости"
+        ]
+      },
+      "functionalCategory": "attributes"
     }
   ],
   "optimizationTable": {
-    "belt.corrupted_9_corrupted:belt.normal_0:belt.normal_1:belt.normal_2:belt.normal_3:belt.normal_4:belt.normal_5:belt.normal_6:belt.normal_7:belt.normal_8": {
+    "belt.corrupted_9_corrupted:belt.corruption_upgrade_11_corruption_upgrade:belt.normal_0:belt.normal_1:belt.normal_2:belt.normal_3:belt.normal_4:belt.normal_5:belt.normal_6:belt.normal_7:belt.normal_8": {
       "ids": [
         "belt.corrupted_9_corrupted",
+        "belt.corruption_upgrade_11_corruption_upgrade",
         "belt.normal_0",
         "belt.normal_1",
         "belt.normal_2",
@@ -12191,7 +13692,7 @@
         "ru": "к силе"
       },
       "weight": 6,
-      "count": 10,
+      "count": 11,
       "regexExclude": {
         "ru": [
           "к силе и",
@@ -12199,9 +13700,10 @@
         ]
       }
     },
-    "belt.corrupted_4_corrupted:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_9": {
+    "belt.corrupted_4_corrupted:belt.corruption_upgrade_2_corruption_upgrade:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_9": {
       "ids": [
         "belt.corrupted_4_corrupted",
+        "belt.corruption_upgrade_2_corruption_upgrade",
         "belt.essence_18_essence",
         "belt.essence_19_essence",
         "belt.essence_20_essence",
@@ -12218,11 +13720,12 @@
         "ru": "к сопротивлению огн"
       },
       "weight": 19,
-      "count": 12
+      "count": 13
     },
-    "belt.corrupted_5_corrupted:belt.essence_21_essence:belt.essence_22_essence:belt.essence_23_essence:belt.normal_17:belt.normal_18:belt.normal_19:belt.normal_20:belt.normal_21:belt.normal_22:belt.normal_23:belt.normal_24": {
+    "belt.corrupted_5_corrupted:belt.corruption_upgrade_0_corruption_upgrade:belt.essence_21_essence:belt.essence_22_essence:belt.essence_23_essence:belt.normal_17:belt.normal_18:belt.normal_19:belt.normal_20:belt.normal_21:belt.normal_22:belt.normal_23:belt.normal_24": {
       "ids": [
         "belt.corrupted_5_corrupted",
+        "belt.corruption_upgrade_0_corruption_upgrade",
         "belt.essence_21_essence",
         "belt.essence_22_essence",
         "belt.essence_23_essence",
@@ -12239,11 +13742,12 @@
         "ru": "сопротивлению хол"
       },
       "weight": 17,
-      "count": 12
+      "count": 13
     },
-    "belt.corrupted_6_corrupted:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32": {
+    "belt.corrupted_6_corrupted:belt.corruption_upgrade_8_corruption_upgrade:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32": {
       "ids": [
         "belt.corrupted_6_corrupted",
+        "belt.corruption_upgrade_8_corruption_upgrade",
         "belt.essence_24_essence",
         "belt.essence_25_essence",
         "belt.essence_26_essence",
@@ -12260,7 +13764,7 @@
         "ru": "сопротивлению мол"
       },
       "weight": 17,
-      "count": 12
+      "count": 13
     },
     "belt.essence_14_essence:belt.essence_2_essence:belt.essence_8_essence:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
       "ids": [
@@ -12280,9 +13784,10 @@
       "weight": 17,
       "count": 9
     },
-    "belt.corrupted_0_corrupted:belt.essence_0_essence:belt.essence_12_essence:belt.essence_6_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48": {
+    "belt.corrupted_0_corrupted:belt.corruption_upgrade_5_corruption_upgrade:belt.essence_0_essence:belt.essence_12_essence:belt.essence_6_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48": {
       "ids": [
         "belt.corrupted_0_corrupted",
+        "belt.corruption_upgrade_5_corruption_upgrade",
         "belt.essence_0_essence",
         "belt.essence_12_essence",
         "belt.essence_6_essence",
@@ -12301,7 +13806,7 @@
         "ru": "максимуму здо"
       },
       "weight": 13,
-      "count": 14
+      "count": 15
     },
     "belt.essence_13_essence:belt.essence_1_essence:belt.essence_7_essence:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
       "ids": [
@@ -12358,9 +13863,9 @@
         "belt.perfect_essence_0_essence"
       ],
       "regex": {
-        "ru": "огл"
+        "ru": "оглу"
       },
-      "weight": 3,
+      "weight": 4,
       "count": 11
     },
     "belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
@@ -12515,6 +14020,88 @@
       "weight": 24,
       "count": 6
     },
+    "belt.corrupted_1_corrupted:belt.corruption_upgrade_6_corruption_upgrade": {
+      "ids": [
+        "belt.corrupted_1_corrupted",
+        "belt.corruption_upgrade_6_corruption_upgrade"
+      ],
+      "regex": {
+        "ru": "повышение бро"
+      },
+      "weight": 13,
+      "count": 2
+    },
+    "belt.corrupted_2_corrupted:belt.corruption_upgrade_4_corruption_upgrade": {
+      "ids": [
+        "belt.corrupted_2_corrupted",
+        "belt.corruption_upgrade_4_corruption_upgrade"
+      ],
+      "regex": {
+        "ru": "укл"
+      },
+      "weight": 3,
+      "count": 2
+    },
+    "belt.corrupted_3_corrupted:belt.corruption_upgrade_3_corruption_upgrade": {
+      "ids": [
+        "belt.corrupted_3_corrupted",
+        "belt.corruption_upgrade_3_corruption_upgrade"
+      ],
+      "regex": {
+        "ru": "максимума энергетического щит"
+      },
+      "weight": 29,
+      "count": 2
+    },
+    "belt.corrupted_7_corrupted:belt.corruption_upgrade_10_corruption_upgrade": {
+      "ids": [
+        "belt.corrupted_7_corrupted",
+        "belt.corruption_upgrade_10_corruption_upgrade"
+      ],
+      "regex": {
+        "ru": "максимальному сопротивлению огн"
+      },
+      "weight": 31,
+      "count": 2
+    },
+    "belt.corrupted_8_corrupted:belt.corruption_upgrade_9_corruption_upgrade": {
+      "ids": [
+        "belt.corrupted_8_corrupted",
+        "belt.corruption_upgrade_9_corruption_upgrade"
+      ],
+      "regex": {
+        "ru": "вын"
+      },
+      "weight": 3,
+      "count": 2
+    },
+    "belt.corrupted_10_corrupted:belt.corruption_upgrade_1_corruption_upgrade": {
+      "ids": [
+        "belt.corrupted_10_corrupted",
+        "belt.corruption_upgrade_1_corruption_upgrade"
+      ],
+      "regex": {
+        "ru": "к ловкости"
+      },
+      "weight": 10,
+      "count": 2,
+      "regexExclude": {
+        "ru": [
+          " интел"
+        ]
+      }
+    },
+    "belt.corrupted_11_corrupted:belt.corruption_upgrade_7_corruption_upgrade": {
+      "ids": [
+        "belt.corrupted_11_corrupted",
+        "belt.corruption_upgrade_7_corruption_upgrade"
+      ],
+      "regex": {
+        "ru": "к инт"
+      },
+      "weight": 5,
+      "count": 2
+    },
     "belt.desecrated_19_desecrated:belt.desecrated_5_desecrated": {
       "ids": [
         "belt.desecrated_19_desecrated",
@@ -12593,9 +14180,9 @@
         "belt.breach_minion_19_breachborn"
       ],
       "regex": {
-        "ru": "умения"
+        "ru": "умениями-"
       },
-      "weight": 6,
+      "weight": 9,
       "count": 6
     },
     "belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn": {
@@ -12604,9 +14191,9 @@
         "belt.breach_minion_21_breachborn"
       ],
       "regex": {
-        "ru": "приспешнико"
+        "ru": "умений при"
       },
-      "weight": 11,
+      "weight": 10,
       "count": 2
     },
     "belt.breach_minion_22_breachborn:belt.breach_minion_23_breachborn:belt.breach_minion_24_breachborn:belt.breach_minion_25_breachborn:belt.breach_minion_26_breachborn:belt.breach_minion_27_breachborn": {
@@ -12633,9 +14220,9 @@
         "belt.breach_minion_32_breachborn"
       ],
       "regex": {
-        "ru": "подн"
+        "ru": "подношений"
       },
-      "weight": 4,
+      "weight": 10,
       "count": 5
     },
     "belt.breach_minion_33_breachborn:belt.breach_minion_34_breachborn:belt.breach_minion_35_breachborn:belt.breach_minion_36_breachborn:belt.breach_minion_37_breachborn": {
@@ -12769,7 +14356,7 @@
       "weight": 3,
       "count": 2
     },
-    "belt.breach_caster_22_breachborn:belt.breach_caster_23_breachborn:belt.breach_caster_24_breachborn:belt.breach_caster_25_breachborn:belt.breach_minion_4_breachborn:belt.breach_minion_5_breachborn:belt.breach_minion_6_breachborn:belt.breach_minion_7_breachborn:belt.breach_minion_8_breachborn:belt.breach_minion_9_breachborn:belt.corrupted_0_corrupted:belt.desecrated_18_desecrated:belt.desecrated_1_desecrated:belt.essence_0_essence:belt.essence_12_essence:belt.essence_6_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48:belt.perfect_essence_4_essence": {
+    "belt.breach_caster_22_breachborn:belt.breach_caster_23_breachborn:belt.breach_caster_24_breachborn:belt.breach_caster_25_breachborn:belt.breach_minion_4_breachborn:belt.breach_minion_5_breachborn:belt.breach_minion_6_breachborn:belt.breach_minion_7_breachborn:belt.breach_minion_8_breachborn:belt.breach_minion_9_breachborn:belt.corrupted_0_corrupted:belt.corruption_upgrade_5_corruption_upgrade:belt.desecrated_18_desecrated:belt.desecrated_1_desecrated:belt.essence_0_essence:belt.essence_12_essence:belt.essence_6_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48:belt.perfect_essence_4_essence": {
       "ids": [
         "belt.breach_caster_22_breachborn",
         "belt.breach_caster_23_breachborn",
@@ -12782,6 +14369,7 @@
         "belt.breach_minion_8_breachborn",
         "belt.breach_minion_9_breachborn",
         "belt.corrupted_0_corrupted",
+        "belt.corruption_upgrade_5_corruption_upgrade",
         "belt.desecrated_18_desecrated",
         "belt.desecrated_1_desecrated",
         "belt.essence_0_essence",
@@ -12803,7 +14391,7 @@
         "ru": "максимуму.*здоровья|100 максимума.*здоровья|флакона.*здоровья|увеличение максимума.*здоровья|вместо.*здоровья|виде.*здоровья"
       },
       "weight": 124,
-      "count": 27
+      "count": 28
     },
     "belt.breach_caster_16_breachborn:belt.breach_caster_17_breachborn:belt.breach_caster_18_breachborn:belt.breach_caster_19_breachborn:belt.breach_caster_20_breachborn:belt.breach_caster_21_breachborn:belt.breach_caster_31_breachborn:belt.breach_caster_32_breachborn:belt.breach_caster_33_breachborn:belt.breach_caster_34_breachborn:belt.normal_100:belt.normal_101:belt.normal_102:belt.normal_103:belt.normal_104:belt.normal_105:belt.normal_116:belt.normal_117:belt.normal_118:belt.normal_119:belt.normal_120:belt.normal_121:belt.normal_122:belt.normal_123:belt.normal_124:belt.normal_125:belt.normal_126:belt.normal_127:belt.normal_94:belt.normal_95:belt.normal_96:belt.normal_97:belt.normal_98:belt.normal_99": {
       "ids": [
@@ -12848,10 +14436,12 @@
       "weight": 156,
       "count": 34
     },
-    "belt.corrupted_5_corrupted:belt.corrupted_6_corrupted:belt.essence_14_essence:belt.essence_21_essence:belt.essence_22_essence:belt.essence_23_essence:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.essence_2_essence:belt.essence_8_essence:belt.normal_17:belt.normal_18:belt.normal_19:belt.normal_20:belt.normal_21:belt.normal_22:belt.normal_23:belt.normal_24:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38:belt.perfect_essence_7_essence": {
+    "belt.corrupted_5_corrupted:belt.corrupted_6_corrupted:belt.corruption_upgrade_0_corruption_upgrade:belt.corruption_upgrade_8_corruption_upgrade:belt.essence_14_essence:belt.essence_21_essence:belt.essence_22_essence:belt.essence_23_essence:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.essence_2_essence:belt.essence_8_essence:belt.normal_17:belt.normal_18:belt.normal_19:belt.normal_20:belt.normal_21:belt.normal_22:belt.normal_23:belt.normal_24:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38:belt.perfect_essence_7_essence": {
       "ids": [
         "belt.corrupted_5_corrupted",
         "belt.corrupted_6_corrupted",
+        "belt.corruption_upgrade_0_corruption_upgrade",
+        "belt.corruption_upgrade_8_corruption_upgrade",
         "belt.essence_14_essence",
         "belt.essence_21_essence",
         "belt.essence_22_essence",
@@ -12889,11 +14479,12 @@
         "ru": "сопротивлени.*ю.*холоду|сопротивлени.*ю.*молнии|сопротивлени.*ю.*хаосу|сопротивлени.*й"
       },
       "weight": 86,
-      "count": 34
+      "count": 36
     },
-    "belt.corrupted_11_corrupted:belt.desecrated_11_desecrated:belt.desecrated_9_desecrated:belt.essence_10_essence:belt.essence_11_essence:belt.essence_15_essence:belt.essence_16_essence:belt.essence_17_essence:belt.essence_3_essence:belt.essence_4_essence:belt.essence_5_essence:belt.essence_9_essence": {
+    "belt.corrupted_11_corrupted:belt.corruption_upgrade_7_corruption_upgrade:belt.desecrated_11_desecrated:belt.desecrated_9_desecrated:belt.essence_10_essence:belt.essence_11_essence:belt.essence_15_essence:belt.essence_16_essence:belt.essence_17_essence:belt.essence_3_essence:belt.essence_4_essence:belt.essence_5_essence:belt.essence_9_essence": {
       "ids": [
         "belt.corrupted_11_corrupted",
+        "belt.corruption_upgrade_7_corruption_upgrade",
         "belt.desecrated_11_desecrated",
         "belt.desecrated_9_desecrated",
         "belt.essence_10_essence",
@@ -12910,9 +14501,9 @@
         "ru": "к.*интеллекту|силе и.*интеллекту|ловкости и.*интеллекту|или.*интеллекту"
       },
       "weight": 71,
-      "count": 12
+      "count": 13
     },
-    "belt.breach_caster_0_breachborn:belt.breach_caster_1_breachborn:belt.breach_caster_2_breachborn:belt.breach_caster_3_breachborn:belt.breach_caster_4_breachborn:belt.breach_caster_5_breachborn:belt.breach_caster_6_breachborn:belt.breach_caster_7_breachborn:belt.breach_caster_8_breachborn:belt.breach_caster_9_breachborn:belt.corrupted_0_corrupted:belt.corrupted_3_corrupted:belt.corrupted_7_corrupted:belt.essence_0_essence:belt.essence_12_essence:belt.essence_13_essence:belt.essence_1_essence:belt.essence_6_essence:belt.essence_7_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
+    "belt.breach_caster_0_breachborn:belt.breach_caster_1_breachborn:belt.breach_caster_2_breachborn:belt.breach_caster_3_breachborn:belt.breach_caster_4_breachborn:belt.breach_caster_5_breachborn:belt.breach_caster_6_breachborn:belt.breach_caster_7_breachborn:belt.breach_caster_8_breachborn:belt.breach_caster_9_breachborn:belt.corrupted_0_corrupted:belt.corrupted_3_corrupted:belt.corrupted_7_corrupted:belt.corruption_upgrade_10_corruption_upgrade:belt.corruption_upgrade_3_corruption_upgrade:belt.corruption_upgrade_5_corruption_upgrade:belt.essence_0_essence:belt.essence_12_essence:belt.essence_13_essence:belt.essence_1_essence:belt.essence_6_essence:belt.essence_7_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
       "ids": [
         "belt.breach_caster_0_breachborn",
         "belt.breach_caster_1_breachborn",
@@ -12927,6 +14518,9 @@
         "belt.corrupted_0_corrupted",
         "belt.corrupted_3_corrupted",
         "belt.corrupted_7_corrupted",
+        "belt.corruption_upgrade_10_corruption_upgrade",
+        "belt.corruption_upgrade_3_corruption_upgrade",
+        "belt.corruption_upgrade_5_corruption_upgrade",
         "belt.essence_0_essence",
         "belt.essence_12_essence",
         "belt.essence_13_essence",
@@ -12957,9 +14551,9 @@
         "ru": "максим.*ум.*у.*здоровья|максим.*ум.*у.*маны|максим.*ум.*у.*энергетического щита|максим.*ум.*а энергетического щита|максим.*альному сопротивлению огню"
       },
       "weight": 149,
-      "count": 38
+      "count": 41
     },
-    "belt.breach_caster_0_breachborn:belt.breach_caster_1_breachborn:belt.breach_caster_2_breachborn:belt.breach_caster_3_breachborn:belt.breach_caster_4_breachborn:belt.breach_caster_5_breachborn:belt.breach_caster_6_breachborn:belt.breach_caster_7_breachborn:belt.breach_caster_8_breachborn:belt.breach_caster_9_breachborn:belt.corrupted_3_corrupted": {
+    "belt.breach_caster_0_breachborn:belt.breach_caster_1_breachborn:belt.breach_caster_2_breachborn:belt.breach_caster_3_breachborn:belt.breach_caster_4_breachborn:belt.breach_caster_5_breachborn:belt.breach_caster_6_breachborn:belt.breach_caster_7_breachborn:belt.breach_caster_8_breachborn:belt.breach_caster_9_breachborn:belt.corrupted_3_corrupted:belt.corruption_upgrade_3_corruption_upgrade": {
       "ids": [
         "belt.breach_caster_0_breachborn",
         "belt.breach_caster_1_breachborn",
@@ -12971,34 +14565,38 @@
         "belt.breach_caster_7_breachborn",
         "belt.breach_caster_8_breachborn",
         "belt.breach_caster_9_breachborn",
-        "belt.corrupted_3_corrupted"
+        "belt.corrupted_3_corrupted",
+        "belt.corruption_upgrade_3_corruption_upgrade"
       ],
       "regex": {
         "ru": "максимум.*а.*энергетического щита|максимум.*у.*энергетического щита"
       },
       "weight": 67,
-      "count": 11
+      "count": 12
     },
-    "belt.normal_128:belt.normal_129:belt.normal_130:belt.normal_131:belt.normal_132:belt.normal_133:belt.normal_134:belt.normal_135:belt.normal_136:belt.normal_137:belt.normal_138:belt.normal_139": {
+    "belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn:belt.breach_otherworldly_13_breachborn:belt.breach_otherworldly_15_breachborn": {
       "ids": [
-        "belt.normal_128",
-        "belt.normal_129",
-        "belt.normal_130",
-        "belt.normal_131",
-        "belt.normal_132",
-        "belt.normal_133",
-        "belt.normal_134",
-        "belt.normal_135",
-        "belt.normal_136",
-        "belt.normal_137",
-        "belt.normal_138",
-        "belt.normal_139"
+        "belt.breach_minion_20_breachborn",
+        "belt.breach_minion_21_breachborn",
+        "belt.breach_otherworldly_13_breachborn",
+        "belt.breach_otherworldly_15_breachborn"
       ],
       "regex": {
-        "ru": "получа.*емых зарядов оберегов|использу.*емых зарядов оберегов"
+        "ru": "умени.*й.*приспешников|умени.*ями.*приспешников|существования.*приспешников"
       },
-      "weight": 61,
-      "count": 12
+      "weight": 75,
+      "count": 4
+    },
+    "belt.bloodmark_3_bloodmark:belt.bloodmark_4_bloodmark": {
+      "ids": [
+        "belt.bloodmark_3_bloodmark",
+        "belt.bloodmark_4_bloodmark"
+      ],
+      "regex": {
+        "ru": "ле.*вого надетого кольца|пра.*вого надетого кольца"
+      },
+      "weight": 50,
+      "count": 2
     },
     "belt.normal_116:belt.normal_117:belt.normal_118:belt.normal_119:belt.normal_120:belt.normal_121:belt.normal_128:belt.normal_129:belt.normal_130:belt.normal_131:belt.normal_132:belt.normal_133": {
       "ids": [
@@ -13021,10 +14619,12 @@
       "weight": 56,
       "count": 12
     },
-    "belt.corrupted_4_corrupted:belt.corrupted_7_corrupted:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_9": {
+    "belt.corrupted_4_corrupted:belt.corrupted_7_corrupted:belt.corruption_upgrade_10_corruption_upgrade:belt.corruption_upgrade_2_corruption_upgrade:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_9": {
       "ids": [
         "belt.corrupted_4_corrupted",
         "belt.corrupted_7_corrupted",
+        "belt.corruption_upgrade_10_corruption_upgrade",
+        "belt.corruption_upgrade_2_corruption_upgrade",
         "belt.essence_18_essence",
         "belt.essence_19_essence",
         "belt.essence_20_essence",
@@ -13041,7 +14641,28 @@
         "ru": "к.*сопротивлению огню|максимальному.*сопротивлению огню"
       },
       "weight": 55,
-      "count": 13
+      "count": 15
+    },
+    "belt.breach_caster_16_breachborn:belt.breach_caster_17_breachborn:belt.breach_caster_18_breachborn:belt.breach_caster_19_breachborn:belt.breach_caster_20_breachborn:belt.breach_caster_21_breachborn:belt.breach_otherworldly_8_breachborn:belt.normal_106:belt.normal_107:belt.normal_108:belt.normal_109:belt.normal_110": {
+      "ids": [
+        "belt.breach_caster_16_breachborn",
+        "belt.breach_caster_17_breachborn",
+        "belt.breach_caster_18_breachborn",
+        "belt.breach_caster_19_breachborn",
+        "belt.breach_caster_20_breachborn",
+        "belt.breach_caster_21_breachborn",
+        "belt.breach_otherworldly_8_breachborn",
+        "belt.normal_106",
+        "belt.normal_107",
+        "belt.normal_108",
+        "belt.normal_109",
+        "belt.normal_110"
+      ],
+      "regex": {
+        "ru": "эффекта.*оберег.*а|эффекта.*флакон.*а|эффекта.*Архонт.*а"
+      },
+      "weight": 56,
+      "count": 12
     },
     "belt.desecrated_10_desecrated:belt.desecrated_14_desecrated:belt.desecrated_6_desecrated:belt.essence_14_essence:belt.essence_2_essence:belt.essence_8_essence:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
       "ids": [
@@ -13064,6 +14685,28 @@
       "weight": 66,
       "count": 12
     },
+    "belt.bloodmark_7_bloodmark:belt.normal_128:belt.normal_129:belt.normal_130:belt.normal_131:belt.normal_132:belt.normal_133:belt.normal_134:belt.normal_135:belt.normal_136:belt.normal_137:belt.normal_138:belt.normal_139": {
+      "ids": [
+        "belt.bloodmark_7_bloodmark",
+        "belt.normal_128",
+        "belt.normal_129",
+        "belt.normal_130",
+        "belt.normal_131",
+        "belt.normal_132",
+        "belt.normal_133",
+        "belt.normal_134",
+        "belt.normal_135",
+        "belt.normal_136",
+        "belt.normal_137",
+        "belt.normal_138",
+        "belt.normal_139"
+      ],
+      "regex": {
+        "ru": "получаемых зарядов.*оберегов|используемых зарядов.*оберегов|для.*оберегов"
+      },
+      "weight": 73,
+      "count": 13
+    },
     "belt.desecrated_10_desecrated:belt.desecrated_14_desecrated:belt.desecrated_6_desecrated": {
       "ids": [
         "belt.desecrated_10_desecrated",
@@ -13074,18 +14717,6 @@
         "ru": "огню.*и хаосу|холоду.*и хаосу|молнии.*и хаосу"
       },
       "weight": 45,
-      "count": 3
-    },
-    "belt.desecrated_12_desecrated:belt.desecrated_16_desecrated:belt.desecrated_7_desecrated": {
-      "ids": [
-        "belt.desecrated_12_desecrated",
-        "belt.desecrated_16_desecrated",
-        "belt.desecrated_7_desecrated"
-      ],
-      "regex": {
-        "ru": "поджога.*на вас|кровотечения.*на вас|отравления.*на вас"
-      },
-      "weight": 55,
       "count": 3
     },
     "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated:belt.perfect_essence_5_essence": {
@@ -13104,6 +14735,24 @@
       },
       "weight": 50,
       "count": 8
+    },
+    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn:belt.breach_otherworldly_13_breachborn": {
+      "ids": [
+        "belt.breach_minion_14_breachborn",
+        "belt.breach_minion_15_breachborn",
+        "belt.breach_minion_16_breachborn",
+        "belt.breach_minion_17_breachborn",
+        "belt.breach_minion_18_breachborn",
+        "belt.breach_minion_19_breachborn",
+        "belt.breach_minion_20_breachborn",
+        "belt.breach_minion_21_breachborn",
+        "belt.breach_otherworldly_13_breachborn"
+      ],
+      "regex": {
+        "ru": "умени.*ями.*-приказами|умени.*ями.* приспешников|умени.*й приспешников"
+      },
+      "weight": 70,
+      "count": 9
     },
     "belt.desecrated_12_desecrated:belt.desecrated_16_desecrated": {
       "ids": [
@@ -13151,25 +14800,20 @@
       "weight": 40,
       "count": 15
     },
-    "belt.breach_caster_16_breachborn:belt.breach_caster_17_breachborn:belt.breach_caster_18_breachborn:belt.breach_caster_19_breachborn:belt.breach_caster_20_breachborn:belt.breach_caster_21_breachborn:belt.normal_106:belt.normal_107:belt.normal_108:belt.normal_109:belt.normal_110": {
+    "belt.breach_minion_28_breachborn:belt.breach_minion_29_breachborn:belt.breach_minion_30_breachborn:belt.breach_minion_31_breachborn:belt.breach_minion_32_breachborn:belt.breach_otherworldly_9_breachborn": {
       "ids": [
-        "belt.breach_caster_16_breachborn",
-        "belt.breach_caster_17_breachborn",
-        "belt.breach_caster_18_breachborn",
-        "belt.breach_caster_19_breachborn",
-        "belt.breach_caster_20_breachborn",
-        "belt.breach_caster_21_breachborn",
-        "belt.normal_106",
-        "belt.normal_107",
-        "belt.normal_108",
-        "belt.normal_109",
-        "belt.normal_110"
+        "belt.breach_minion_28_breachborn",
+        "belt.breach_minion_29_breachborn",
+        "belt.breach_minion_30_breachborn",
+        "belt.breach_minion_31_breachborn",
+        "belt.breach_minion_32_breachborn",
+        "belt.breach_otherworldly_9_breachborn"
       ],
       "regex": {
-        "ru": "эффекта.*оберег.*а|эффекта.*флакон.*а"
+        "ru": "подношени.*й|подношени.*е"
       },
-      "weight": 37,
-      "count": 11
+      "weight": 25,
+      "count": 6
     },
     "belt.desecrated_8_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
       "ids": [
@@ -13188,24 +14832,26 @@
       "weight": 33,
       "count": 8
     },
-    "belt.corrupted_10_corrupted:belt.desecrated_17_desecrated": {
+    "belt.corrupted_10_corrupted:belt.corruption_upgrade_1_corruption_upgrade:belt.desecrated_17_desecrated": {
       "ids": [
         "belt.corrupted_10_corrupted",
+        "belt.corruption_upgrade_1_corruption_upgrade",
         "belt.desecrated_17_desecrated"
       ],
       "regex": {
         "ru": "к.*ловкости|и.*ловкости"
       },
       "weight": 23,
-      "count": 2
+      "count": 3
     },
-    "belt.breach_minion_0_breachborn:belt.breach_minion_1_breachborn:belt.breach_minion_2_breachborn:belt.breach_minion_3_breachborn:belt.corrupted_2_corrupted:belt.normal_68:belt.normal_69:belt.normal_70:belt.normal_71:belt.normal_72:belt.normal_73:belt.normal_74:belt.normal_75:belt.normal_76:belt.normal_77:belt.perfect_essence_0_essence": {
+    "belt.breach_minion_0_breachborn:belt.breach_minion_1_breachborn:belt.breach_minion_2_breachborn:belt.breach_minion_3_breachborn:belt.corrupted_2_corrupted:belt.corruption_upgrade_4_corruption_upgrade:belt.normal_68:belt.normal_69:belt.normal_70:belt.normal_71:belt.normal_72:belt.normal_73:belt.normal_74:belt.normal_75:belt.normal_76:belt.normal_77:belt.perfect_essence_0_essence": {
       "ids": [
         "belt.breach_minion_0_breachborn",
         "belt.breach_minion_1_breachborn",
         "belt.breach_minion_2_breachborn",
         "belt.breach_minion_3_breachborn",
         "belt.corrupted_2_corrupted",
+        "belt.corruption_upgrade_4_corruption_upgrade",
         "belt.normal_68",
         "belt.normal_69",
         "belt.normal_70",
@@ -13222,7 +14868,7 @@
         "ru": "оглуш.*ения|уклон.*ения|передвиж.*ения"
       },
       "weight": 38,
-      "count": 16
+      "count": 17
     },
     "belt.normal_106:belt.normal_107:belt.normal_108:belt.normal_109:belt.normal_110:belt.perfect_essence_6_essence": {
       "ids": [
@@ -13239,17 +14885,30 @@
       "weight": 39,
       "count": 6
     },
-    "belt.corrupted_10_corrupted:belt.corrupted_8_corrupted:belt.desecrated_17_desecrated": {
+    "belt.corrupted_10_corrupted:belt.corrupted_8_corrupted:belt.corruption_upgrade_1_corruption_upgrade:belt.corruption_upgrade_9_corruption_upgrade:belt.desecrated_17_desecrated": {
       "ids": [
         "belt.corrupted_10_corrupted",
         "belt.corrupted_8_corrupted",
+        "belt.corruption_upgrade_1_corruption_upgrade",
+        "belt.corruption_upgrade_9_corruption_upgrade",
         "belt.desecrated_17_desecrated"
       ],
       "regex": {
         "ru": "вынослив.*ости|к ловк.*ости|и ловк.*ости"
       },
       "weight": 40,
-      "count": 3
+      "count": 5
+    },
+    "belt.breach_otherworldly_5_breachborn:belt.desecrated_7_desecrated": {
+      "ids": [
+        "belt.breach_otherworldly_5_breachborn",
+        "belt.desecrated_7_desecrated"
+      ],
+      "regex": {
+        "ru": "поджог.*а на вас|Архонт.*а на вас"
+      },
+      "weight": 33,
+      "count": 2
     },
     "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.desecrated_8_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
       "ids": [
@@ -13274,20 +14933,33 @@
       "weight": 56,
       "count": 14
     },
-    "belt.corrupted_1_corrupted:belt.desecrated_3_desecrated": {
+    "belt.corrupted_1_corrupted:belt.corruption_upgrade_6_corruption_upgrade:belt.desecrated_3_desecrated": {
       "ids": [
         "belt.corrupted_1_corrupted",
+        "belt.corruption_upgrade_6_corruption_upgrade",
         "belt.desecrated_3_desecrated"
       ],
       "regex": {
         "ru": "повышени.*е брони|вид.*е брони"
       },
       "weight": 30,
+      "count": 3
+    },
+    "belt.breach_otherworldly_10_breachborn:belt.breach_otherworldly_6_breachborn": {
+      "ids": [
+        "belt.breach_otherworldly_10_breachborn",
+        "belt.breach_otherworldly_6_breachborn"
+      ],
+      "regex": {
+        "ru": "6.*секунд|15.*секунд"
+      },
+      "weight": 20,
       "count": 2
     },
-    "belt.corrupted_6_corrupted:belt.desecrated_19_desecrated:belt.desecrated_5_desecrated:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32:belt.perfect_essence_1_essence": {
+    "belt.corrupted_6_corrupted:belt.corruption_upgrade_8_corruption_upgrade:belt.desecrated_19_desecrated:belt.desecrated_5_desecrated:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32:belt.perfect_essence_1_essence": {
       "ids": [
         "belt.corrupted_6_corrupted",
+        "belt.corruption_upgrade_8_corruption_upgrade",
         "belt.desecrated_19_desecrated",
         "belt.desecrated_5_desecrated",
         "belt.essence_24_essence",
@@ -13307,7 +14979,23 @@
         "ru": "сопротивлению мол.*нии|их использова.*нии|не.*нии"
       },
       "weight": 49,
-      "count": 15
+      "count": 16
+    },
+    "belt.breach_minion_28_breachborn:belt.breach_minion_29_breachborn:belt.breach_minion_30_breachborn:belt.breach_minion_31_breachborn:belt.breach_minion_32_breachborn:belt.breach_otherworldly_7_breachborn:belt.perfect_essence_7_essence": {
+      "ids": [
+        "belt.breach_minion_28_breachborn",
+        "belt.breach_minion_29_breachborn",
+        "belt.breach_minion_30_breachborn",
+        "belt.breach_minion_31_breachborn",
+        "belt.breach_minion_32_breachborn",
+        "belt.breach_otherworldly_7_breachborn",
+        "belt.perfect_essence_7_essence"
+      ],
+      "regex": {
+        "ru": "состоя.*ний|подноше.*ний|сопротивле.*ний"
+      },
+      "weight": 40,
+      "count": 7
     },
     "belt.desecrated_3_desecrated:belt.perfect_essence_4_essence": {
       "ids": [
@@ -13316,6 +15004,28 @@
       ],
       "regex": {
         "ru": "виде.*брони|виде.*здоровья"
+      },
+      "weight": 26,
+      "count": 2
+    },
+    "belt.breach_otherworldly_4_breachborn:belt.desecrated_10_desecrated": {
+      "ids": [
+        "belt.breach_otherworldly_4_breachborn",
+        "belt.desecrated_10_desecrated"
+      ],
+      "regex": {
+        "ru": "холод.*у и хаосу|холод.*ом"
+      },
+      "weight": 26,
+      "count": 2
+    },
+    "belt.breach_otherworldly_3_breachborn:belt.desecrated_14_desecrated": {
+      "ids": [
+        "belt.breach_otherworldly_3_breachborn",
+        "belt.desecrated_14_desecrated"
+      ],
+      "regex": {
+        "ru": "молни.*и и хаосу|молни.*ей"
       },
       "weight": 26,
       "count": 2
@@ -13359,6 +15069,17 @@
       "weight": 13,
       "count": 2
     },
+    "belt.breach_otherworldly_14_breachborn:belt.desecrated_8_desecrated": {
+      "ids": [
+        "belt.breach_otherworldly_14_breachborn",
+        "belt.desecrated_8_desecrated"
+      ],
+      "regex": {
+        "ru": "удар.*а шипами|удар.*ы"
+      },
+      "weight": 22,
+      "count": 2
+    },
     "belt.breach_caster_35_breachborn:belt.breach_caster_36_breachborn:belt.breach_caster_37_breachborn:belt.breach_caster_38_breachborn:belt.breach_caster_39_breachborn:belt.breach_minion_0_breachborn:belt.breach_minion_1_breachborn:belt.breach_minion_2_breachborn:belt.breach_minion_3_breachborn": {
       "ids": [
         "belt.breach_caster_35_breachborn",
@@ -13392,10 +15113,12 @@
       "weight": 28,
       "count": 6
     },
-    "belt.corrupted_4_corrupted:belt.corrupted_9_corrupted:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_0:belt.normal_1:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_2:belt.normal_3:belt.normal_4:belt.normal_5:belt.normal_6:belt.normal_7:belt.normal_8:belt.normal_9": {
+    "belt.corrupted_4_corrupted:belt.corrupted_9_corrupted:belt.corruption_upgrade_11_corruption_upgrade:belt.corruption_upgrade_2_corruption_upgrade:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_0:belt.normal_1:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_2:belt.normal_3:belt.normal_4:belt.normal_5:belt.normal_6:belt.normal_7:belt.normal_8:belt.normal_9": {
       "ids": [
         "belt.corrupted_4_corrupted",
         "belt.corrupted_9_corrupted",
+        "belt.corruption_upgrade_11_corruption_upgrade",
+        "belt.corruption_upgrade_2_corruption_upgrade",
         "belt.essence_18_essence",
         "belt.essence_19_essence",
         "belt.essence_20_essence",
@@ -13421,7 +15144,7 @@
         "ru": "к с.*иле|к с.*опротивлению огню"
       },
       "weight": 31,
-      "count": 22
+      "count": 24
     },
     "belt.normal_111:belt.normal_112": {
       "ids": [
@@ -13445,21 +15168,40 @@
       "weight": 15,
       "count": 2
     },
-    "belt.breach_minion_28_breachborn:belt.breach_minion_29_breachborn:belt.breach_minion_30_breachborn:belt.breach_minion_31_breachborn:belt.breach_minion_32_breachborn:belt.desecrated_7_desecrated": {
+    "belt.breach_otherworldly_2_breachborn:belt.desecrated_6_desecrated": {
       "ids": [
-        "belt.breach_minion_28_breachborn",
-        "belt.breach_minion_29_breachborn",
-        "belt.breach_minion_30_breachborn",
-        "belt.breach_minion_31_breachborn",
-        "belt.breach_minion_32_breachborn",
-        "belt.desecrated_7_desecrated"
+        "belt.breach_otherworldly_2_breachborn",
+        "belt.desecrated_6_desecrated"
       ],
       "regex": {
-        "ru": "под.*жога на вас|под.*ношений"
+        "ru": "огн.*ю и хаосу|огн.*ем"
       },
-      "weight": 29,
-      "count": 6
+      "weight": 22,
+      "count": 2
+    },
+    "belt.bloodmark_0_bloodmark:belt.bloodmark_1_bloodmark:belt.bloodmark_2_bloodmark": {
+      "ids": [
+        "belt.bloodmark_0_bloodmark",
+        "belt.bloodmark_1_bloodmark",
+        "belt.bloodmark_2_bloodmark"
+      ],
+      "regex": {
+        "ru": "спасение от.*огня|спасение от.*холода|спасение от.*молни"
+      },
+      "weight": 56,
+      "count": 3
+    },
+    "belt.bloodmark_6_bloodmark:belt.desecrated_12_desecrated": {
+      "ids": [
+        "belt.bloodmark_6_bloodmark",
+        "belt.desecrated_12_desecrated"
+      ],
+      "regex": {
+        "ru": "кров.*отечения на вас|кров.*авую новую"
+      },
+      "weight": 38,
+      "count": 2
     }
   },
-  "sourceHash": "f455ca73097f4da3"
+  "sourceHash": "36d9508d400177ed"
 }

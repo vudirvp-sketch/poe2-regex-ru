@@ -61,6 +61,8 @@ const JEWEL_TYPE_OPTIONS: { id: JewelTypeCategory | 'all'; labelKey: string; col
   { id: 'ruby', labelKey: 'jewel.type_ruby', colorClass: JEWEL_TYPE_LABELS.ruby.colorClass },
   { id: 'emerald', labelKey: 'jewel.type_emerald', colorClass: JEWEL_TYPE_LABELS.emerald.colorClass },
   { id: 'sapphire', labelKey: 'jewel.type_sapphire', colorClass: JEWEL_TYPE_LABELS.sapphire.colorClass },
+  // iter 193: Алмаз — прокатывает объединение пулов Р+И+С (см. types.ts JewelType)
+  { id: 'diamond', labelKey: 'jewel.type_diamond', colorClass: JEWEL_TYPE_LABELS.diamond.colorClass },
 ];
 
 // iter 152 (KI#42): module-level constant for mergeCategories.
@@ -79,9 +81,12 @@ const JEWEL_MERGE_CATEGORIES = ['jewel-desecrated', 'jewel-corrupted'];
  * When jewelType is 'all', returns all tokens.
  * When a specific type is selected, returns tokens that are either
  * classified as that type OR as 'shared' (common to all types).
+ * iter 193: 'diamond' returns ALL tokens — Diamond jewels roll the union of
+ * the ruby/emerald/sapphire pools (verified poe2db 2026-12-24).
  */
 function filterTokensByJewelType(tokens: GameToken[], jewelType: JewelTypeCategory | 'all'): GameToken[] {
   if (jewelType === 'all') return tokens;
+  if (jewelType === 'diamond') return tokens;
 
   // Group tokens by family to classify, then filter
   const familyGroups = groupTokensByFamily(tokens);
@@ -100,17 +105,59 @@ function filterTokensByJewelType(tokens: GameToken[], jewelType: JewelTypeCatego
   });
 }
 
+/**
+ * Page config (iter 193): the same page component drives BOTH jewel tabs —
+ * the regular Self-Ocean… «Самоцветы» page and the new «Утерянные самоцветы»
+ * (Time-Lost) page. Time-Lost is a self-contained category file
+ * (jewel-time-lost.json: normal + очернённые + осквернённые +
+ * «Жертвоприношение» + «Жидкие эмоции»), so it merges nothing.
+ */
+interface JewelPageConfig {
+  categoryId: 'jewel' | 'jewel-time-lost';
+  titleKey: string;
+  icon: string;
+  mergeCategories: string[];
+  /** filter-store extraState key for the jewel type filter (URL-sync) */
+  typeFilterStateKey: string;
+}
+
+const JEWEL_PAGE_CONFIG: JewelPageConfig = {
+  categoryId: 'jewel',
+  titleKey: 'jewel.title',
+  icon: 'jewel.png',
+  mergeCategories: JEWEL_MERGE_CATEGORIES,
+  // iter 79 compatibility: keep the historical key for existing URLs/profiles
+  typeFilterStateKey: 'jewelTypeFilter',
+};
+
+const TIME_LOST_JEWEL_PAGE_CONFIG: JewelPageConfig = {
+  categoryId: 'jewel-time-lost',
+  titleKey: 'jewel_tl.title',
+  icon: 'jewel.png',
+  mergeCategories: [],
+  typeFilterStateKey: 'tlJewelTypeFilter',
+};
+
 export function JewelPage() {
+  return <JewelPageImpl config={JEWEL_PAGE_CONFIG} />;
+}
+
+/** iter 193: Утерянные самоцветы (Time-Lost) — радиусные самоцветы 1.0. */
+export function TimeLostJewelPage() {
+  return <JewelPageImpl config={TIME_LOST_JEWEL_PAGE_CONFIG} />;
+}
+
+function JewelPageImpl({ config }: { config: JewelPageConfig }) {
   // iter 79 (Bug #8 Phase 2): call useFilterStore BEFORE local useState so we
   // can lazy-init jewelTypeFilter from the URL-restored extraState. Eliminates
   // the previous `react-hooks/set-state-in-effect` lint error.
-  const useStore = useFilterStore('jewel');
+  const useStore = useFilterStore(config.categoryId);
 
   // iter 191: «Цена» block — trade-note price filter (shared hook).
   const priceFilter = usePriceFilter(useStore);
 
   const [jewelTypeFilter, setJewelTypeFilter] = useState<JewelTypeCategory | 'all'>(() => {
-    const v = useStore.getState().getExtraState('jewelTypeFilter');
+    const v = useStore.getState().getExtraState(config.typeFilterStateKey);
     if (typeof v === 'string' && v) return v as JewelTypeCategory | 'all';
     return 'all';
   });
@@ -142,9 +189,10 @@ export function JewelPage() {
     // iter 159: MIXED-mode 3-state chip (want / opt / exclude)
     optionalIds, toggleOptional,
   } = useCategoryPage({
-    categoryId: 'jewel',
+    categoryId: config.categoryId,
     // iter 152 (KI#42): use stable module-level constant — see comment above.
-    mergeCategories: JEWEL_MERGE_CATEGORIES,
+    // iter 193: Time-Lost — self-contained file, merges nothing.
+    mergeCategories: config.mergeCategories,
     filterStore: useStore,
     // iter 191: trade-note price condition («Цена» block).
     extraAstNodes: priceFilter.nodes,
@@ -159,7 +207,7 @@ export function JewelPage() {
       syncReadyRef.current = true;
       return;
     }
-    useStore.getState().setExtraState('jewelTypeFilter', jewelTypeFilter);
+    useStore.getState().setExtraState(config.typeFilterStateKey, jewelTypeFilter);
   }, [jewelTypeFilter, useStore]);
 
   // Filter tokens by jewel type before passing to ModList
@@ -253,8 +301,8 @@ export function JewelPage() {
             header={
               <div className="flex items-center justify-between gap-2">
                 <h2 className="poe-panel-header--inline text-xl font-bold flex items-center gap-2" style={{ color: 'var(--poe-gold)' }}>
-                  <img src={`${import.meta.env.BASE_URL}icons/jewel.png`} alt="" width={24} height={24} className="object-contain" />
-                  {t('jewel.title')}
+                  <img src={`${import.meta.env.BASE_URL}icons/${config.icon}`} alt="" width={24} height={24} className="object-contain" />
+                  {t(config.titleKey)}
                 </h2>
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-dim">{filteredTokens.length}/{data.tokens.length} {t('mods_word')}</span>
@@ -432,7 +480,7 @@ export function JewelPage() {
               collapsedTokenIds={collapsedTokenIds}
               groupMode="jewel-functional"
               showOriginSubSections
-              category="jewel"
+              category={config.categoryId}
               sortMode={sortMode}
               collapsedGroups={collapsedGroups}
               expandedSubGroups={expandedSubGroups}

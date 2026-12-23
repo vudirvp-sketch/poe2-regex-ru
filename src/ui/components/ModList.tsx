@@ -158,7 +158,9 @@ interface OriginSection {
   subGroups: ModSubGroup[];
 }
 
-const ORIGIN_ORDER: ModOrigin[] = ['normal', 'desecrated', 'corrupted', 'essence', 'breachborn'];
+const ORIGIN_ORDER: ModOrigin[] = ['normal', 'desecrated', 'corrupted', 'essence', 'breachborn',
+  // iter 193 (1.0): новые источники — секции рендерятся через ORIGIN_SECTION_LABELS
+  'bloodmark', 'corruption_upgrade', 'liquid'];
 const JEWEL_TYPE_ORDER: JewelTypeCategory[] = ['ruby', 'emerald', 'sapphire', 'shared'];
 
 /**
@@ -873,7 +875,9 @@ export const ModList: React.FC<ModListProps> = ({
             <option value="all">{t('filter.all_origins')}</option>
             {availableOrigins.map((origin) => (
               <option key={origin} value={origin}>
-                {t('origin.' + origin)}
+                {/* iter 193: label from ORIGIN_SECTION_LABELS (single source of
+                    truth), i18n key as fallback */}
+                {ORIGIN_SECTION_LABELS[origin]?.label ?? t('origin.' + origin)}
               </option>
             ))}
           </select>

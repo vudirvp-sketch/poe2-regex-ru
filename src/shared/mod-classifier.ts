@@ -61,6 +61,11 @@ export const ORIGIN_SECTION_LABELS: Record<ModOrigin, CategoryLabel> = {
   corrupted:  { label: 'Осквернённые',  colorClass: 'text-accent-red',     bgClass: 'bg-section-red',     borderClass: 'border-sborder-red',     borderLClass: 'border-l-bl-red-soft',     iconPath: 'icons/осквернение.webp' },
   essence:    { label: 'Сущность',      colorClass: 'text-accent-amber',   bgClass: 'bg-section-amber',   borderClass: 'border-sborder-amber',   borderLClass: 'border-l-bl-amber-soft',   iconPath: 'icons/сущность.webp' },
   breachborn: { label: 'Разлом',        colorClass: 'text-accent-violet',  bgClass: 'bg-section-violet',  borderClass: 'border-sborder-violet',  borderLClass: 'border-l-bl-violet',  iconPath: 'icons/разлом.webp' },
+  // iter 193 (1.0 «Conquerors of Wraeclast»): новые источники модов.
+  // Собственных иконок пока нет — iconPath опционален, секции различаются цветом.
+  bloodmark:          { label: 'Кровавые метки',   colorClass: 'text-accent-red',     bgClass: 'bg-section-red',     borderClass: 'border-sborder-red',     borderLClass: 'border-l-bl-red-soft' },
+  corruption_upgrade: { label: 'Жертвоприношение', colorClass: 'text-accent-violet',  bgClass: 'bg-section-violet',  borderClass: 'border-sborder-violet',  borderLClass: 'border-l-bl-violet' },
+  liquid:             { label: 'Жидкие эмоции',    colorClass: 'text-accent-teal',    bgClass: 'bg-section-emerald', borderClass: 'border-sborder-emerald', borderLClass: 'border-l-bl-emerald' },
 };
 
 // ─── Tags-based classification (preferred) ───
@@ -765,6 +770,9 @@ export const JEWEL_TYPE_LABELS: Record<JewelTypeCategory, CategoryLabel> = {
   emerald:  { label: 'Изумруд',  colorClass: 'text-accent-teal',  bgClass: 'bg-section-emerald',  borderClass: 'border-sborder-emerald',  borderLClass: '' },
   sapphire: { label: 'Сапфир',   colorClass: 'text-accent-blue',   bgClass: 'bg-section-blue',   borderClass: 'border-cborder-blue',   borderLClass: '' },
   shared:   { label: 'Общие',    colorClass: 'text-muted',   bgClass: 'bg-panel/15',   borderClass: 'border-edge/15',   borderLClass: '' },
+  // iter 193: Алмазные самоцветы прокатывают ОБЪЕДИНЕНИЕ пулов рубин+изумруд+сапфир
+  // (проверено poe2db 2026-12-24) — значение нужно только для UI-фильтра.
+  diamond:  { label: 'Алмаз',    colorClass: 'text-accent-amber', bgClass: 'bg-section-amber', borderClass: 'border-sborder-amber', borderLClass: '' },
 };
 
 /**
@@ -1208,7 +1216,7 @@ export function classifyJewelType(group: FamilyGroup): JewelTypeCategory {
   if (group.members.length > 0 && group.members[0].jewelType) {
     // Use majority voting across all members
     const typeCounts: Record<JewelTypeCategory, number> = {
-      ruby: 0, emerald: 0, sapphire: 0, shared: 0,
+      ruby: 0, emerald: 0, sapphire: 0, shared: 0, diamond: 0,
     };
     for (const member of group.members) {
       if (member.jewelType) {

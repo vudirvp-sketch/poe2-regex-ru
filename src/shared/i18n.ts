@@ -142,6 +142,10 @@ const translations: Record<Locale, Record<string, string>> = {
     'origin.corrupted': 'Осквернённые',
     'origin.essence': 'Сущность',
     'origin.breachborn': 'Разлом',
+    // iter 193 (1.0 «Conquerors of Wraeclast»): новые источники модов
+    'origin.bloodmark': 'Кровавые метки',
+    'origin.corruption_upgrade': 'Жертвоприношение',
+    'origin.liquid': 'Жидкие эмоции',
     'summary.selected': 'Выбрано',
     'summary.include': 'Включить',
     // iter 161: noun for the optional-affix counter in MIXED mode.
@@ -231,7 +235,11 @@ const translations: Record<Locale, Record<string, string>> = {
     'jewel.type_ruby': 'Рубин',
     'jewel.type_emerald': 'Изумруд',
     'jewel.type_sapphire': 'Сапфир',
+    // iter 193: алмазные самоцветы (пул = объединение Р+И+С)
+    'jewel.type_diamond': 'Алмаз',
     'jewel.type_label': 'Тип самоцвета:',
+    // iter 193: Утерянные самоцветы (Time-Lost, 1.0)
+    'jewel_tl.title': 'Утерянные самоцветы',
     'jewel.hidden_mods': '{n} скрытых аффиксов влияют на regex, но не видны',
     'jewel.deselect_hidden': 'Снять скрытые',
 

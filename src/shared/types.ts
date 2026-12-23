@@ -1,7 +1,20 @@
 export type Locale = 'ru';  // Future: | 'en'
 // 'implicit' = item implicit properties (waystone implicits, tablet charges, etc.)
 export type AffixType = 'prefix' | 'suffix' | 'implicit';
-export type ModOrigin = 'normal' | 'desecrated' | 'corrupted' | 'essence' | 'breachborn';
+export type ModOrigin =
+  | 'normal'
+  | 'desecrated'
+  | 'corrupted'
+  | 'essence'
+  | 'breachborn'
+  // iter 193 (1.0 «Conquerors of Wraeclast»): new poe2db mod sources.
+  //  - 'bloodmark'          — Кровавые метки (amulet/ring/belt, `bloodmark` category)
+  //  - 'corruption_upgrade' — Сфера жертвоприношения Камасы / Orb of Sacrifice
+  //                           (`corruption_upgrade` category, ModGenerationTypeID=3)
+  //  - 'liquid'             — Жидкие эмоции (jewel crafting, `liquid` category)
+  | 'bloodmark'
+  | 'corruption_upgrade'
+  | 'liquid';
 /**
  * Search logic mode for category pages.
  *  - 'and'   : ALL selected mods must appear on the item (each in own quoted group).
@@ -15,7 +28,18 @@ export type ModOrigin = 'normal' | 'desecrated' | 'corrupted' | 'essence' | 'bre
  *              UI integration lands in iter 159.
  */
 export type SearchLogic = 'and' | 'or' | 'mixed';
-export type JewelType = 'ruby' | 'emerald' | 'sapphire' | 'shared';
+/**
+ * Jewel type classification.
+ *  - 'ruby' / 'emerald' / 'sapphire' — mod rolls only on that jewel base.
+ *  - 'shared'  — mod rolls on several (or all) of ruby/emerald/sapphire.
+ *  - 'diamond' — never assigned to tokens: Diamond jewels roll the UNION of
+ *                the ruby/emerald/sapphire pools (verified poe2db 2026-12-24:
+ *                Diamond's 158 mods = exact union of R+E+S). Exists as a UI
+ *                filter option only — selecting it shows all mods.
+ * Time-Lost jewels are a separate category (jewel-time-lost) and reuse the
+ * same type values for their own ruby/emerald/sapphire membership.
+ */
+export type JewelType = 'ruby' | 'emerald' | 'sapphire' | 'shared' | 'diamond';
 /** Priority tier based on affix popularity research (S=highest, C=lowest) */
 export type PriorityTier = 'S' | 'A' | 'B' | 'C';
 /**

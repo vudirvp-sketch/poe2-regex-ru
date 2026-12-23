@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T17:52:39.919Z",
+  "version": "2026-12-23T21:38:19.055Z",
   "category": "waystone",
   "source": "poe2db.tw",
   "tokens": [
@@ -4914,5 +4914,5 @@
       "count": 2
     }
   },
-  "sourceHash": "f455ca73097f4da3"
+  "sourceHash": "36d9508d400177ed"
 }

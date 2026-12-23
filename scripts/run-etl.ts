@@ -14,7 +14,7 @@
  */
 import { fetchPage, clearCache, getCacheInfo, computeSourceHashForUrls, classifySourceHash } from './etl/fetch-poe2db.js';
 import { parseTypeAPage } from './etl/parse-tables.js';
-import { parseTypeBPage, getModCategoryStats } from './etl/parse-modifiers-calc.js';
+import { parseTypeBPage, deduplicateGroups, type RawModGroupData } from './etl/parse-modifiers-calc.js';
 import { normalizeTypeA, normalizeTypeB, extractTextAndRanges, filterImplicitSetBonuses, getImplicitTokensForCategory } from './etl/normalize.js';
 import { computeAllRegexes } from './etl/compute-regex.js';
 import { computeOptimizations } from './etl/compute-optimizations.js';
@@ -33,7 +33,7 @@ const OUTPUT_DIR = path.resolve(process.cwd(), 'public', 'generated');
 interface CategoryConfig {
   name: string;
   urls: string[];
-  type: 'A' | 'B' | 'relic';
+  type: 'A' | 'B' | 'relic' | 'jewel-modcalc';
   tabIds?: string[];
   tabOrigins?: Record<string, ModOrigin>;
   origin?: ModOrigin;
@@ -86,6 +86,25 @@ const categories: CategoryConfig[] = [
     origin: 'corrupted',
   },
   {
+    // iter 193: Time-Lost jewels (Утерянные рубин/изумруд/сапфир/алмаз) —
+    // a separate item class with its own mod pool (radius upgrades and
+    // «…пассивные умения в радиусе также дают: X»). Built from the four
+    // Time-Lost ModCalc pages: normal + desecrated + corrupted +
+    // corruption_upgrade + liquid-only pools, all in one self-contained
+    // category file. (URLs also listed in JEWEL_MODCALC_URLS below for the
+    // sourceHash contract — inlined here because `categories` is declared
+    // earlier in the file.)
+    name: 'jewel-time-lost',
+    urls: [
+      'https://poe2db.tw/ru/Time-Lost_Ruby#ModifiersCalc',
+      'https://poe2db.tw/ru/Time-Lost_Emerald#ModifiersCalc',
+      'https://poe2db.tw/ru/Time-Lost_Sapphire#ModifiersCalc',
+      'https://poe2db.tw/ru/Time-Lost_Diamond#ModifiersCalc',
+    ],
+    type: 'jewel-modcalc',
+    origin: 'normal',
+  },
+  {
     name: 'relic',
     urls: ['https://poe2db.tw/ru/Urn_Relic', 'https://poe2db.tw/ru/Seal_Relic'],
     type: 'relic',
@@ -111,19 +130,36 @@ const categories: CategoryConfig[] = [
 ];
 
 /**
- * Canonical list of ALL ETL source pages (iter 184).
+ * Canonical list of ALL ETL source pages (iter 184; iter 193 extension).
  *
  * This single list defines the GLOBAL sourceHash contract (see
  * fetch-poe2db.ts → computeSourceHashForUrls): category pages + the jewel
- * ModCalc pages fetched by buildJewelTypeMap(). Kept in one place so the
- * hash computation (end of runEtl) and the staleness check (checkStale)
- * always agree on what "the source" is.
+ * ModCalc pages fetched by buildJewelTypeMap() / buildJewelModCalcData().
+ * Kept in one place so the hash computation (end of runEtl) and the
+ * staleness check (checkStale) always agree on what "the source" is.
+ *
+ * iter 193: added Diamond + the four Time-Lost pages. Diamond is needed for
+ * jewelType verification (its pool = exact union of Ruby+Emerald+Sapphire);
+ * Time-Lost pages are the source for the new jewel-time-lost category and
+ * the liquid pools.
  */
 const JEWEL_MODCALC_URLS = [
   'https://poe2db.tw/ru/Ruby#ModifiersCalc',
   'https://poe2db.tw/ru/Emerald#ModifiersCalc',
   'https://poe2db.tw/ru/Sapphire#ModifiersCalc',
+  // iter 193 (1.0): Diamond + Time-Lost base pages
+  'https://poe2db.tw/ru/Diamond#ModifiersCalc',
+  'https://poe2db.tw/ru/Time-Lost_Ruby#ModifiersCalc',
+  'https://poe2db.tw/ru/Time-Lost_Emerald#ModifiersCalc',
+  'https://poe2db.tw/ru/Time-Lost_Sapphire#ModifiersCalc',
+  'https://poe2db.tw/ru/Time-Lost_Diamond#ModifiersCalc',
 ];
+
+/** Regular (non-Time-Lost) jewel ModCalc pages — jewelType membership pool. */
+const JEWEL_MODCALC_REGULAR_URLS = JEWEL_MODCALC_URLS.slice(0, 4);
+
+/** Time-Lost jewel ModCalc pages — jewel-time-lost category sources. */
+const JEWEL_MODCALC_TIME_LOST_URLS = JEWEL_MODCALC_URLS.slice(4);
 
 const SOURCE_URLS: string[] = (() => {
   const urls = new Set<string>();
@@ -237,6 +273,20 @@ function applyI18nOverrides() {
 
   console.log(`\n=== Applying i18n overrides (${overrideIds.size} tokens) ===`);
 
+  /**
+   * iter 193: resolve an override for a token. Two key forms are supported:
+   *   1. `<token.id>`            — legacy form; breaks when poe2db churns
+   *                                positional ids (normal_5 → normal_6).
+   *   2. `<category>||<template>` — stable form keyed by the poe2db template
+   *                                text (rawTextTemplate, falling back to
+   *                                rawText). Survives id churn; prefer this
+   *                                form for new overrides.
+   */
+  const resolveOverride = (token: GameToken, category: string) =>
+    overrides[token.id]
+    ?? overrides[`${category}||${token.rawTextTemplate.ru}`]
+    ?? overrides[`${category}||${token.rawText.ru}`];
+
   // Process each generated JSON file
   const jsonFiles = fs.readdirSync(OUTPUT_DIR).filter(f => f.endsWith('.json'));
   let totalPatched = 0;
@@ -252,10 +302,14 @@ function applyI18nOverrides() {
     // completed and generated data stayed stale.
     if (!Array.isArray(data.tokens)) continue;
 
-    // First pass: apply rawText/rawTextTemplate overrides to all tokens
+    // First pass: apply rawText/rawTextTemplate overrides to all tokens.
+    // iter 193: resolved (token, override) pairs are COLLECTED — the second
+    // pass must NOT re-resolve: template-key lookups (`category||template`)
+    // match the ORIGINAL poe2db text, which the first pass has just replaced.
     let patched = 0;
+    const applied: { token: GameToken; override: typeof overrides[string] }[] = [];
     for (const token of data.tokens) {
-      const override = overrides[token.id];
+      const override = resolveOverride(token, data.category);
       if (!override) continue;
 
       token.rawText.ru = override.rawText;
@@ -274,6 +328,7 @@ function applyI18nOverrides() {
         token.functionalCategory = classifyModFunctionalBlock(token.tags, override.rawText);
       }
 
+      applied.push({ token, override });
       patched++;
     }
 
@@ -301,10 +356,7 @@ function applyI18nOverrides() {
     }
 
     let totalPatchedInFile = 0;
-    for (const token of data.tokens) {
-      const override = overrides[token.id];
-      if (!override) continue;
-
+    for (const { token, override } of applied) {
       const template = token.rawTextTemplate.ru;
       const hasPlaceholder = template.includes('#');
 
@@ -434,135 +486,285 @@ function findShortestUniqueSubstring(target: string, exclusionSubs: Set<string>,
   return target;
 }
 
+// (pre-193 normalizeRawTextForMatching removed together with the modCode-based
+//  jewel classification — jewelMatchKey() above replaces it)
+
+// ─── Jewel ModCalc helpers (iter 193) ──────────────────────────────────────
+
 /**
- * Normalize rawText for matching: strip numbers/ranges, normalize whitespace,
- * lowercase. Used to match Type A jewel mods with Type B ModCalc data
- * when modCode is not available in the Type A HTML.
+ * Robust matching key for jewel mod templates.
+ *
+ * The merged Jewels#JewelMods tab and the per-base ModCalc pages sometimes
+ * format the SAME mod differently: «(##)% … вами Истощения» vs «##% …
+ * вамиИстощения», «##» vs «#», stray spacing. The key collapses everything
+ * that is not a letter: placeholder runs → '#', parens/dashes dropped, ALL
+ * whitespace removed, lowercased.
  */
-function normalizeRawTextForMatching(text: string): string {
-  return text
-    // Replace numeric ranges like (5—10) or (5-10) with placeholder
-    .replace(/\([+-]?\d+(?:\.\d+)?\s*[—–-]\s*[+-]?\d+(?:\.\d+)?\)/g, '##')
-    // Replace standalone numbers (with optional + or -)
-    .replace(/([+-]?\d+(?:\.\d+)?)/g, '#')
-    // Normalize whitespace
-    .replace(/\s+/g, ' ')
-    .trim()
+function jewelMatchKey(template: string): string {
+  return template
+    .replace(/[#]+/g, '#')
+    .replace(/[()[\]{}—–]/g, '')
+    .replace(/\s+/g, '')
     .toLowerCase();
 }
 
+/** A single jewel ModCalc page: URL + which jewel base it describes. */
+interface JewelModCalcPage {
+  url: string;
+  type: 'ruby' | 'emerald' | 'sapphire' | 'diamond'
+      | 'time_lost_ruby' | 'time_lost_emerald' | 'time_lost_sapphire' | 'time_lost_diamond';
+}
+
+const JEWEL_MODCALC_PAGE_DEFS: JewelModCalcPage[] = [
+  { url: 'https://poe2db.tw/ru/Ruby#ModifiersCalc', type: 'ruby' },
+  { url: 'https://poe2db.tw/ru/Emerald#ModifiersCalc', type: 'emerald' },
+  { url: 'https://poe2db.tw/ru/Sapphire#ModifiersCalc', type: 'sapphire' },
+  { url: 'https://poe2db.tw/ru/Diamond#ModifiersCalc', type: 'diamond' },
+  { url: 'https://poe2db.tw/ru/Time-Lost_Ruby#ModifiersCalc', type: 'time_lost_ruby' },
+  { url: 'https://poe2db.tw/ru/Time-Lost_Emerald#ModifiersCalc', type: 'time_lost_emerald' },
+  { url: 'https://poe2db.tw/ru/Time-Lost_Sapphire#ModifiersCalc', type: 'time_lost_sapphire' },
+  { url: 'https://poe2db.tw/ru/Time-Lost_Diamond#ModifiersCalc', type: 'time_lost_diamond' },
+];
+
+/** Fetch + parse one ModCalc page (fetchPage → shared 24h cache). */
+async function fetchJewelModCalcGroups(url: string): Promise<RawModGroupData[]> {
+  const html = await fetchPage(url);
+  return parseTypeBPage(html);
+}
+
 /**
- * Build a jewelTypeMap by fetching the poe2db ModCalc pages for Ruby/Emerald/Sapphire.
- *
- * Each ModCalc page is a Type B page containing JSON with all mods for that jewel type.
- * We extract modCode from each mod and map it to the corresponding jewel type.
- * Mods appearing on multiple pages get 'shared' type.
- *
- * STRATEGY: Type A jewel tables (JewelMods tab) do NOT contain modCode in their HTML.
- * So we use a two-pass approach:
- *   1. Parse ModCalc pages → build modCode→JewelType map
- *   2. Parse ModCalc tiers' rawText → build normalizedText→modCode map
- *   3. For each jewel mod, try matching by modCode first, then by normalizedText
- *
- * Returns: Record<modId, JewelType> — maps token IDs to their jewel type.
+ * Build the template→jewel-base membership map from the given pages' NATURAL
+ * (`normal`) pools. Diamond pages are skipped: their pool is the exact union
+ * of R+E+S (verified poe2db 2026-12-24) and would mark everything 'shared'.
  */
-async function buildJewelTypeMap(
-  allJewelMods: NormalizedMod[]
-): Promise<Record<string, JewelType>> {
-  console.log('\n=== Building jewel type map from ModCalc pages ===');
-
-  const modCalcPages: { url: string; type: JewelType }[] = [
-    { url: 'https://poe2db.tw/ru/Ruby#ModifiersCalc', type: 'ruby' },
-    { url: 'https://poe2db.tw/ru/Emerald#ModifiersCalc', type: 'emerald' },
-    { url: 'https://poe2db.tw/ru/Sapphire#ModifiersCalc', type: 'sapphire' },
-  ];
-
-  // Collect modCode sets per jewel type from ModCalc pages
-  const modCodeToTypes = new Map<string, Set<JewelType>>();
-  // Also build normalizedText→modCode map for matching without modCode
-  const normalizedTextToModCode = new Map<string, string>();
-
-  for (const page of modCalcPages) {
+async function buildTemplateMembership(
+  pages: JewelModCalcPage[]
+): Promise<Map<string, Set<'ruby' | 'emerald' | 'sapphire'>>> {
+  const membership = new Map<string, Set<'ruby' | 'emerald' | 'sapphire'>>();
+  for (const page of pages) {
+    if (page.type === 'diamond' || page.type === 'time_lost_diamond') continue;
+    let groups: RawModGroupData[];
     try {
-      const html = await fetchPage(page.url);
-      const groups = parseTypeBPage(html);
+      groups = await fetchJewelModCalcGroups(page.url);
+    } catch (err) {
+      console.warn(`  WARNING: Failed to fetch ${page.url}:`, (err as Error).message);
+      continue;
+    }
+    const base = page.type.replace('time_lost_', '') as 'ruby' | 'emerald' | 'sapphire';
+    for (const group of groups) {
+      if (group.origin !== 'normal') continue;
+      for (const tier of group.tiers) {
+        for (const seg of extractTextAndRanges(tier.descriptionHtml)) {
+          const key = jewelMatchKey(seg.rawTextTemplate);
+          if (!key) continue;
+          const set = membership.get(key) || new Set();
+          set.add(base);
+          membership.set(key, set);
+        }
+      }
+    }
+  }
+  return membership;
+}
 
-      for (const group of groups) {
-        for (const tier of group.tiers) {
-          if (tier.modCode) {
-            const types = modCodeToTypes.get(tier.modCode) || new Set();
-            types.add(page.type);
-            modCodeToTypes.set(tier.modCode, types);
+/** Classify mods against a membership map (single type or 'shared'). */
+function classifyByMembership(
+  mods: NormalizedMod[],
+  membership: Map<string, Set<'ruby' | 'emerald' | 'sapphire'>>,
+): { map: Record<string, JewelType>; typed: number; shared: number } {
+  const map: Record<string, JewelType> = {};
+  let typed = 0;
+  let shared = 0;
+  for (const mod of mods) {
+    const types = membership.get(jewelMatchKey(mod.rawTextTemplate.ru));
+    if (types && types.size === 1) {
+      map[mod.id] = types.values().next().value!;
+      typed++;
+    } else {
+      // No match (corrupted/desecrated/liquid/legacy mods) → shared;
+      // the runtime keyword heuristic (classifyJewelType Strategy 2) refines it.
+      map[mod.id] = 'shared';
+      shared++;
+    }
+  }
+  return { map, typed, shared };
+}
 
-            // Also map normalized description text → modCode
-            // This allows matching Type A jewel mods (which lack modCode) by their text
-            // extractTextAndRanges now returns an array of segments; use the first segment
-            // for text→modCode mapping (all segments share the same modCode)
-            const segments = extractTextAndRanges(tier.descriptionHtml);
-            for (const seg of segments) {
-              const normalizedKey = normalizeRawTextForMatching(seg.rawTextTemplate);
-              if (normalizedKey && !normalizedTextToModCode.has(normalizedKey)) {
-                normalizedTextToModCode.set(normalizedKey, tier.modCode);
-              }
-            }
+/**
+ * Build jewelType maps for ALL jewel-family tokens (iter 193 rewrite).
+ *
+ * The pre-193 implementation matched tokens to ModCalc pages by modCode —
+ * but poe2db now serves ENCRYPTED hover links
+ * (https://cdn.poe2db.tw/cache2/…), so extractCodeFromHover() returns
+ * undefined and modCode degrades to positional garbage (`normal_5`), which
+ * collides across pages and classified 193/204 jewel tokens as 'shared'.
+ * The new implementation matches by TEXT membership in the Ruby/Emerald/
+ * Sapphire natural pools (regular) and the Time-Lost equivalents (TL).
+ */
+async function buildJewelTypeMaps(
+  allJewelMods: NormalizedMod[]
+): Promise<{ regularTypeMap: Record<string, JewelType>; timeLostTypeMap: Record<string, JewelType> }> {
+  console.log('\n=== Building jewel type maps (iter 193: text-membership) ===');
+
+  const regularMembership = await buildTemplateMembership(JEWEL_MODCALC_PAGE_DEFS.slice(0, 4));
+  const timeLostMembership = await buildTemplateMembership(JEWEL_MODCALC_PAGE_DEFS.slice(4));
+  console.log(`  membership keys: regular ${regularMembership.size}, time-lost ${timeLostMembership.size}`);
+
+  const regular = classifyByMembership(allJewelMods, regularMembership);
+  const timeLost = classifyByMembership(allJewelMods, timeLostMembership);
+  console.log(`  regular:    ${regular.typed} typed / ${regular.shared} shared of ${allJewelMods.length} jewel-family tokens`);
+  console.log(`  time-lost: ${timeLost.typed} typed / ${timeLost.shared} shared`);
+
+  return { regularTypeMap: regular.map, timeLostTypeMap: timeLost.map };
+}
+
+/**
+ * Normalize ModCalc groups into tokens with CONTENT-HASH ids
+ * (`<category>.mod_<hash>`). Positional modCode (`normal_5`) is stripped —
+ * it is unstable across poe2db refreshes and collides between pages; the
+ * hash id is unique per (rawText, origin).
+ */
+function normalizeGroupsWithHashIds(groups: RawModGroupData[], category: string): NormalizedMod[] {
+  const stripped = groups.map(g => ({
+    ...g,
+    genGroup: '',
+    tiers: g.tiers.map(t => ({ ...t, modCode: '' })),
+  }));
+  return stripped.flatMap(g => g.tiers.flatMap(t => normalizeTypeB(t, g, category)));
+}
+
+/**
+ * iter 193: extend the `jewel` category with 1.0 content from the regular
+ * ModCalc pages (Ruby/Emerald/Sapphire/Diamond):
+ *   1. RELABEL merged-tab tokens that are actually Liquid Emotions mods —
+ *      their text matches a liquid-pool template that is NOT in any natural
+ *      pool (origin 'normal' → 'liquid'; 12 such tokens on the 2026-12-24
+ *      poe2db state).
+ *   2. APPEND the remaining liquid-only templates as new 'liquid' tokens
+ *      (31 templates were missing from the merged tab entirely).
+ *   3. APPEND Orb-of-Sacrifice mods as 'corruption_upgrade' tokens (7).
+ */
+async function extendJewelCategoryWithModCalc(normalized: NormalizedMod[]): Promise<NormalizedMod[]> {
+  console.log('  iter 193: jewel ModCalc extension (liquid + Orb of Sacrifice)…');
+
+  const loaded: RawModGroupData[][] = [];
+  for (const page of JEWEL_MODCALC_PAGE_DEFS.slice(0, 4)) {
+    try {
+      loaded.push(await fetchJewelModCalcGroups(page.url));
+    } catch (err) {
+      console.warn(`  WARNING: failed ${page.url}:`, (err as Error).message);
+    }
+  }
+  const pick = (origin: ModOrigin): RawModGroupData[] =>
+    loaded.flatMap(groups => groups.filter(g => g.origin === origin));
+  const keysOf = (groups: RawModGroupData[]): Set<string> => {
+    const keys = new Set<string>();
+    for (const g of groups) {
+      for (const t of g.tiers) {
+        for (const seg of extractTextAndRanges(t.descriptionHtml)) {
+          keys.add(jewelMatchKey(seg.rawTextTemplate));
+        }
+      }
+    }
+    return keys;
+  };
+
+  const naturalKeys = keysOf(pick('normal'));
+  const liquidKeys = keysOf(pick('liquid'));
+  const liquidOnlyKeys = new Set([...liquidKeys].filter(k => !naturalKeys.has(k)));
+
+  // 0. REMOVE merged-tab strays that are Time-Lost-only templates. The merged
+  // Jewels#JewelMods tab mixes in a few TL-liquid mods («Значимые пассивные
+  // умения в радиусе также дают: +##% к сопротивлению X», 4 tokens on the
+  // 2026-12-24 state) — they cannot roll on regular jewels and are covered by
+  // jewel-time-lost.json. Keeping them also creates suffix collisions with
+  // the new Orb-of-Sacrifice tokens (degraded regexes).
+  const regularAllKeys = new Set([...naturalKeys, ...liquidKeys]);
+  const tlExclusiveKeys = new Set<string>();
+  for (const page of JEWEL_MODCALC_PAGE_DEFS.slice(4)) {
+    try {
+      const groups = await fetchJewelModCalcGroups(page.url);
+      for (const g of groups) {
+        if (g.origin !== 'normal' && g.origin !== 'liquid') continue;
+        for (const t of g.tiers) {
+          for (const seg of extractTextAndRanges(t.descriptionHtml)) {
+            const k = jewelMatchKey(seg.rawTextTemplate);
+            if (!regularAllKeys.has(k)) tlExclusiveKeys.add(k);
           }
         }
       }
-
-      const stats = getModCategoryStats(html);
-      const totalMods = Object.values(stats).reduce((a, b) => a + b, 0);
-      console.log(`  ${page.type}: found ${totalMods} mods from ModCalc, ${normalizedTextToModCode.size} text mappings`);
     } catch (err) {
-      console.warn(`  WARNING: Failed to fetch ${page.url}:`, (err as Error).message);
+      console.warn(`  WARNING: failed ${page.url}:`, (err as Error).message);
+    }
+  }
+  const beforeRemoval = normalized.length;
+  normalized = normalized.filter(mod =>
+    !(mod.origin === 'normal' && tlExclusiveKeys.has(jewelMatchKey(mod.rawTextTemplate.ru)))
+  );
+  if (beforeRemoval !== normalized.length) {
+    console.log(`    removed ${beforeRemoval - normalized.length} Time-Lost-only strays (covered by jewel-time-lost.json)`);
+  }
+
+  // 1. Relabel merged-tab normal tokens that are liquid-only mods
+  let relabeled = 0;
+  for (const mod of normalized) {
+    if (mod.origin !== 'normal') continue;
+    if (liquidOnlyKeys.has(jewelMatchKey(mod.rawTextTemplate.ru))) {
+      mod.origin = 'liquid';
+      relabeled++;
     }
   }
 
-  // Build the modCode→JewelType map (shared if modCode appears on multiple types)
-  const modCodeToJewelType = new Map<string, JewelType>();
-  for (const [modCode, types] of modCodeToTypes) {
-    if (types.size > 1) {
-      modCodeToJewelType.set(modCode, 'shared');
-    } else {
-      modCodeToJewelType.set(modCode, types.values().next().value!);
-    }
-  }
+  // 2. Append missing liquid-only tokens (content-hash ids, category 'jewel')
+  const existingLiquidKeys = new Set(
+    normalized.filter(m => m.origin === 'liquid').map(m => jewelMatchKey(m.rawTextTemplate.ru))
+  );
+  const missingLiquidKeys = new Set([...liquidOnlyKeys].filter(k => !existingLiquidKeys.has(k)));
+  const liquidGroups = pick('liquid')
+    .map(g => ({
+      ...g,
+      tiers: g.tiers.filter(t =>
+        extractTextAndRanges(t.descriptionHtml).some(s => missingLiquidKeys.has(jewelMatchKey(s.rawTextTemplate)))),
+    }))
+    .filter(g => g.tiers.length > 0);
+  const appendedLiquid = normalizeGroupsWithHashIds(liquidGroups, 'jewel');
 
-  // Map token IDs to jewel types
-  const jewelTypeMap: Record<string, JewelType> = {};
-  let matchedByCode = 0;
-  let matchedByText = 0;
-  let shared = 0;
+  // 3. Append corruption_upgrade (Orb of Sacrifice) tokens
+  const appendedUpgrades = normalizeGroupsWithHashIds(pick('corruption_upgrade'), 'jewel');
 
-  for (const mod of allJewelMods) {
-    // Try matching by modCode first (if available)
-    const modCode = mod.modCode;
-    if (modCode && modCodeToJewelType.has(modCode)) {
-      const jType = modCodeToJewelType.get(modCode)!;
-      jewelTypeMap[mod.id] = jType;
-      matchedByCode++;
-      if (jType === 'shared') shared++;
-      continue;
-    }
-
-    // Fallback: match by normalized rawTextTemplate against ModCalc data
-    const normalizedKey = normalizeRawTextForMatching(mod.rawTextTemplate.ru);
-    const matchedModCode = normalizedTextToModCode.get(normalizedKey);
-    if (matchedModCode && modCodeToJewelType.has(matchedModCode)) {
-      const jType = modCodeToJewelType.get(matchedModCode)!;
-      jewelTypeMap[mod.id] = jType;
-      matchedByText++;
-      if (jType === 'shared') shared++;
-      continue;
-    }
-
-    // No match → shared (will be classified by heuristic at runtime)
-    jewelTypeMap[mod.id] = 'shared';
-    shared++;
-  }
-
-  console.log(`  Jewel type map: ${matchedByCode} by modCode, ${matchedByText} by text, ${shared} shared/unmatched out of ${allJewelMods.length} total`);
-  return jewelTypeMap;
+  const result = deduplicateMods([...normalized, ...appendedLiquid, ...appendedUpgrades]);
+  console.log(`    liquid: relabeled ${relabeled}, appended ${appendedLiquid.length}; corruption_upgrade: appended ${appendedUpgrades.length}`);
+  return result;
 }
+
+/**
+ * iter 193: jewel-corrupted — append corrupted templates present in the
+ * ModCalc corrupted pools but missing from the merged-tab output (1 template
+ * on the 2026-12-24 state: «Вы не можете получить эффект Скованности»).
+ */
+async function extendJewelCorruptedWithModCalc(normalized: NormalizedMod[]): Promise<NormalizedMod[]> {
+  const existingKeys = new Set(normalized.map(m => jewelMatchKey(m.rawTextTemplate.ru)));
+  const corruptedGroups: RawModGroupData[] = [];
+  for (const page of JEWEL_MODCALC_PAGE_DEFS) {
+    try {
+      const groups = await fetchJewelModCalcGroups(page.url);
+      for (const g of groups) {
+        if (g.origin !== 'corrupted') continue;
+        const tiers = g.tiers.filter(t =>
+          extractTextAndRanges(t.descriptionHtml).some(s => !existingKeys.has(jewelMatchKey(s.rawTextTemplate))));
+        if (tiers.length > 0) corruptedGroups.push({ ...g, tiers });
+      }
+    } catch (err) {
+      console.warn(`  WARNING: failed ${page.url}:`, (err as Error).message);
+    }
+  }
+  if (corruptedGroups.length === 0) return normalized;
+  const appended = normalizeGroupsWithHashIds(corruptedGroups, 'jewel-corrupted');
+  console.log(`  iter 193: jewel-corrupted appended ${appended.length} ModCalc-only corrupted tokens`);
+  return deduplicateMods([...normalized, ...appended]);
+}
+
+// (pre-193 modCode-based classification removed — see buildJewelTypeMaps above)
 
 /**
  * Check staleness of all cached source pages vs generated JSON files.
@@ -588,10 +790,10 @@ function checkStale(): boolean {
       allUrls.add(url);
     }
   }
-  // Jewel ModCalc pages
-  allUrls.add('https://poe2db.tw/ru/Ruby#ModifiersCalc');
-  allUrls.add('https://poe2db.tw/ru/Emerald#ModifiersCalc');
-  allUrls.add('https://poe2db.tw/ru/Sapphire#ModifiersCalc');
+  // Jewel ModCalc pages (iter 193: + Diamond + Time-Lost)
+  for (const url of JEWEL_MODCALC_URLS) {
+    allUrls.add(url);
+  }
 
   let staleCount = 0;
   let missingCount = 0;
@@ -718,22 +920,46 @@ async function runEtl() {
         normalized = rawMods.flatMap(mod =>
           normalizeTypeA(mod, cat.name, mod.origin || 'normal')
         );
-      } else {
+      } else if (cat.type === 'B') {
         // Type B: parse JSON from ModsView
         const allGroups = rawHtmls.flatMap(html => parseTypeBPage(html));
 
-        // Deduplicate groups across multiple pages (e.g., Belt/Ring/Amulet may share)
-        const seenGroups = new Set<string>();
-        const uniqueGroups = allGroups.filter(group => {
-          const key = `${group.genGroup}:${group.tiers.map(t => t.descriptionHtml).join('|')}`;
-          if (seenGroups.has(key)) return false;
-          seenGroups.add(key);
-          return true;
-        });
+        // Deduplicate groups across multiple pages (e.g., Belt/Ring/Amulet may
+        // share). iter 193 FIX (data-loss bug): the key includes group.origin —
+        // see deduplicateGroups() in parse-modifiers-calc.ts.
+        const uniqueGroups = deduplicateGroups(allGroups);
 
         normalized = uniqueGroups.flatMap(group =>
           group.tiers.flatMap(tier => normalizeTypeB(tier, group, cat.name))
         );
+      } else if (cat.type === 'jewel-modcalc') {
+        // iter 193: Time-Lost jewels — built from the TL ModCalc pages'
+        // normal / desecrated / corrupted / corruption_upgrade / liquid pools.
+        // Liquid keeps only templates that are NOT part of the TL natural
+        // pool (liquid-only crafting mods) to avoid duplicating natural texts.
+        const allGroups = rawHtmls.flatMap(html => parseTypeBPage(html));
+        const wantedOrigins: ModOrigin[] = ['normal', 'desecrated', 'corrupted', 'corruption_upgrade', 'liquid'];
+        const groups = allGroups.filter(g => wantedOrigins.includes(g.origin));
+
+        const naturalKeys = new Set<string>();
+        for (const g of groups) {
+          if (g.origin !== 'normal') continue;
+          for (const t of g.tiers) {
+            for (const seg of extractTextAndRanges(t.descriptionHtml)) {
+              naturalKeys.add(jewelMatchKey(seg.rawTextTemplate));
+            }
+          }
+        }
+        const filteredGroups = groups.map(g => {
+          if (g.origin !== 'liquid') return g;
+          const tiers = g.tiers.filter(t =>
+            extractTextAndRanges(t.descriptionHtml).some(s => !naturalKeys.has(jewelMatchKey(s.rawTextTemplate))));
+          return { ...g, tiers };
+        }).filter(g => g.tiers.length > 0);
+
+        // Content-hash ids (positional modCode stripped — unstable + collides
+        // between the 4 TL pages). deduplicateMods collapses cross-page dups.
+        normalized = normalizeGroupsWithHashIds(filteredGroups, cat.name);
       }
 
       // Filter out empty/invalid mods (no rawText, or only whitespace)
@@ -753,6 +979,15 @@ async function runEtl() {
       normalized = deduplicateMods(normalized);
       if (beforeDedup !== normalized.length) {
         console.log(`  Deduplicated: ${beforeDedup} -> ${normalized.length} mods (removed ${beforeDedup - normalized.length} duplicates)`);
+      }
+
+      // iter 193: jewel-family extensions from the ModCalc pages. Runs BEFORE
+      // the implicit filter / jewelType collection / regex computation so the
+      // appended tokens flow through the rest of the pipeline unchanged.
+      if (cat.name === 'jewel') {
+        normalized = await extendJewelCategoryWithModCalc(normalized);
+      } else if (cat.name === 'jewel-corrupted') {
+        normalized = await extendJewelCorruptedWithModCalc(normalized);
       }
 
       console.log(`  Parsed ${normalized.length} valid mods`);
@@ -784,7 +1019,10 @@ async function runEtl() {
       }
 
       // Collect jewel mods for type mapping
-      if (cat.name === 'jewel' || cat.name === 'jewel-desecrated' || cat.name === 'jewel-corrupted') {
+      // iter 193: jewel-time-lost included — its tokens get jewelType from the
+      // Time-Lost membership map (see buildJewelTypeMaps).
+      if (cat.name === 'jewel' || cat.name === 'jewel-desecrated' || cat.name === 'jewel-corrupted'
+          || cat.name === 'jewel-time-lost') {
         allJewelMods.push(...normalized);
       }
 
@@ -841,12 +1079,20 @@ async function runEtl() {
 
   // Step 6: Build jewel type map and functional category map, patch JSON files
   if (allJewelMods.length > 0) {
-    jewelTypeMap = await buildJewelTypeMap(allJewelMods);
+    // iter 193: buildJewelTypeMap → buildJewelTypeMaps (text-membership;
+    // jewel-time-lost.json gets its own Time-Lost membership classification)
+    const { regularTypeMap, timeLostTypeMap } = await buildJewelTypeMaps(allJewelMods);
+    jewelTypeMap = regularTypeMap;
     functionalCategoryMap = await buildFunctionalCategoryMap(allJewelMods, allJewelleryMods);
 
     // Patch jewel JSON files with jewelType + functionalCategory
-    const jewelFiles = ['jewel.json', 'jewel-desecrated.json', 'jewel-corrupted.json'];
-    for (const jsonFile of jewelFiles) {
+    const jewelFiles: { file: string; typeMap: Record<string, JewelType> }[] = [
+      { file: 'jewel.json', typeMap: regularTypeMap },
+      { file: 'jewel-desecrated.json', typeMap: regularTypeMap },
+      { file: 'jewel-corrupted.json', typeMap: regularTypeMap },
+      { file: 'jewel-time-lost.json', typeMap: timeLostTypeMap },
+    ];
+    for (const { file: jsonFile, typeMap } of jewelFiles) {
       const filePath = path.join(OUTPUT_DIR, jsonFile);
       if (!fs.existsSync(filePath)) continue;
 
@@ -854,7 +1100,7 @@ async function runEtl() {
       let patchedJewelType = 0;
       let patchedFuncCat = 0;
       for (const token of data.tokens) {
-        const jType = jewelTypeMap[token.id];
+        const jType = typeMap[token.id];
         if (jType) {
           token.jewelType = jType;
           patchedJewelType++;
@@ -1405,6 +1651,10 @@ function repairCrossFamilyFP(): void {
               for (let start = 0; start <= firstText.length - len; start++) {
                 const candidate = firstText.substring(start, start + len).trim();
                 if (candidate.length < 3 || candidate.includes('(') || candidate.includes(')')) continue;
+                // iter 193: skip mid-word garbage like «ю о» — a context must be
+                // a contiguous letter run WITHOUT inner spaces/digits (checked
+                // by the iter-112 letter-count guard in cross-validation tests).
+                if (candidate.includes(' ') || /\d/.test(candidate)) continue;
                 // Must start and end with a letter
                 if (!/[a-zA-Zа-яА-ЯёЁ]/.test(candidate[0]) || !/[a-zA-Zа-яА-ЯёЁ]/.test(candidate[candidate.length - 1])) continue;
 

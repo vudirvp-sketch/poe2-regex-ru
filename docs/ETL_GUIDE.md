@@ -1,6 +1,35 @@
 # PoE2 Regex Architect — ETL Guide
 
-> **Version:** 18.0 | **Date:** 2026-12-23
+> **Version:** 19.0 | **Date:** 2026-12-24
+>
+> v19 — iter 193 (1.0 «Conquerors of Wraeclast» affix actualization):
+> - **New poe2db ModView categories parsed** — `bloodmark` (Кровавые метки),
+>   `breach_otherworldly` (reworked Разлом pool), `corruption_upgrade` (Сфера
+>   жертвоприношения Камасы / Orb of Sacrifice, `ModGenerationTypeID=3`),
+>   `liquid` (Жидкие эмоции) → new `ModOrigin` values, new UI sections.
+>   Amulet/ring/belt gained +30/+42/+36 mods.
+> - **Data-loss bug fixed**: the Type-B group dedup key omitted `origin`, so
+>   essence «Сущность изобилия» (3+3 tiers), desecrated «+к уровню всех
+>   камней умений» and breachborn «регенерация маны» (6) were silently
+>   dropped — 16 mods returned. Extracted as `deduplicateGroups()`.
+> - **New category `jewel-time-lost`** (199 tokens) — Time-Lost jewels
+>   (Утерянные рубин/изумруд/сапфир/алмаз) built from the four TL ModCalc
+>   pages (normal + desecrated + corrupted + corruption_upgrade +
+>   liquid-only), `/time-lost-jewel` route.
+> - **jewelType classification rewritten** (`buildJewelTypeMaps`): poe2db's
+>   hover links are now encrypted, so modCode matching degraded to positional
+>   garbage (193/204 tokens were 'shared'). Now classified by TEXT membership
+>   in the Ruby/Emerald/Sapphire pools (regular) and TLR/TLE/TLS (TL);
+>   Diamond = exact union of R+E+S (filter option 'Алмаз' shows all).
+> - **jewel.json extension**: +7 Orb-of-Sacrifice tokens, 8 merged-tab tokens
+>   relabeled `liquid`, 4 Time-Lost-only strays removed (covered by
+>   jewel-time-lost.json); jewel-corrupted +1 («Вы не можете получить эффект
+>   Скованности»).
+> - **i18n-overrides.json**: 58 dead id-keys removed (breachborn/tablet/relic
+>   ids that no longer exist — the sanctum relic mods vanished from poe2db);
+>   stable `<category>||<template>` key form added (applyI18nOverrides
+>   resolves pairs ONCE — re-resolving after text replacement never matched);
+>   10 bloodmark/jewel translations added (explicit regexes, ё-safe).
 >
 > v18 — iter 192: `generateTabletImplicitTokens()` now emits the FULL 8-tablet
 > set from poe2db's «Плитки Предмет» tab (was 4 of 8 — Breach / Expedition /

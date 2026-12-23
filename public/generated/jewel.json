@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T17:52:42.501Z",
+  "version": "2026-12-23T21:38:21.677Z",
   "category": "jewel",
   "source": "poe2db.tw",
   "tokens": [
@@ -50,7 +50,7 @@
         29
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "other"
     },
     {
@@ -206,7 +206,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -254,7 +254,7 @@
         24
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -506,7 +506,7 @@
         30
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -553,7 +553,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -603,7 +603,7 @@
         40
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "damage-type"
     },
     {
@@ -653,7 +653,7 @@
         19
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -703,7 +703,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -755,7 +755,7 @@
         50
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "defence-stats"
     },
     {
@@ -805,7 +805,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -856,7 +856,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -907,7 +907,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "penetration"
     },
     {
@@ -957,7 +957,7 @@
         36
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -1060,7 +1060,7 @@
         32
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -1111,7 +1111,7 @@
         28
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "area-duration"
     },
     {
@@ -1161,7 +1161,7 @@
         13
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "buff-skills"
     },
     {
@@ -1211,7 +1211,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -1261,7 +1261,7 @@
         54
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -1365,7 +1365,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -1416,7 +1416,7 @@
         39
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -1469,7 +1469,7 @@
         47
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "defence-stats"
     },
     {
@@ -1572,7 +1572,7 @@
         25
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "defence-stats"
     },
     {
@@ -1623,7 +1623,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -1674,7 +1674,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "penetration"
     },
     {
@@ -1776,7 +1776,7 @@
         29
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "defence-stats"
     },
     {
@@ -1826,7 +1826,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "damage-type"
     },
     {
@@ -1929,7 +1929,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "damage-type"
     },
     {
@@ -1980,7 +1980,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "penetration"
     },
     {
@@ -2030,7 +2030,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -2079,7 +2079,7 @@
         38
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "buff-skills"
     },
     {
@@ -2126,7 +2126,7 @@
         23
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "rage-charges"
     },
     {
@@ -2182,7 +2182,7 @@
           " атак"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -2294,7 +2294,7 @@
           "песчаных"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "minions",
       "regexPrefixContext": {
         "ru": "имеют"
@@ -2363,7 +2363,7 @@
           "хаосом"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions",
       "regexPrefixContext": {
         "ru": "имеют"
@@ -2425,7 +2425,7 @@
           "теней"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "minions"
     },
     {
@@ -2476,7 +2476,7 @@
         45
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions"
     },
     {
@@ -2527,7 +2527,7 @@
         36
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -2571,7 +2571,7 @@
         50
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -2620,7 +2620,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "damage-type"
     },
     {
@@ -2669,7 +2669,7 @@
         12
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "offence-speed"
     },
     {
@@ -2719,7 +2719,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -2768,7 +2768,7 @@
         44
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "other"
     },
     {
@@ -2818,7 +2818,7 @@
         48
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -2912,7 +2912,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -2962,7 +2962,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -3016,7 +3016,7 @@
         52
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "ailments"
     },
     {
@@ -3067,7 +3067,7 @@
         26
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -3116,7 +3116,7 @@
         15
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -3166,7 +3166,7 @@
         29
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -3216,7 +3216,7 @@
         32
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "resources"
     },
     {
@@ -3266,7 +3266,7 @@
         33
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -3316,7 +3316,7 @@
         33
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "damage-type"
     },
     {
@@ -3457,7 +3457,7 @@
         15
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
@@ -3507,7 +3507,7 @@
         28
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "ailments"
     },
     {
@@ -3561,7 +3561,7 @@
         93
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "damage-type"
     },
     {
@@ -3615,7 +3615,7 @@
         67
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "damage-type"
     },
     {
@@ -3664,7 +3664,7 @@
         15
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -3714,7 +3714,7 @@
         25
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "minions"
     },
     {
@@ -3764,7 +3764,7 @@
         15
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "minions"
     },
     {
@@ -3913,7 +3913,7 @@
         38
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "area-duration"
     },
     {
@@ -4167,13 +4167,13 @@
         40
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "damage-type"
     },
     {
       "id": "jewel.mod_kqgvve",
       "category": "jewel",
-      "origin": "normal",
+      "origin": "liquid",
       "rawText": {
         "ru": "(40—60)% усиление эффекта свойств-суффиксов"
       },
@@ -4262,7 +4262,7 @@
     {
       "id": "jewel.mod_jebkzx",
       "category": "jewel",
-      "origin": "normal",
+      "origin": "liquid",
       "rawText": {
         "ru": "+1 допустимых свойств-суффиксов"
       },
@@ -4485,7 +4485,7 @@
         15
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -4527,7 +4527,7 @@
         39
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -4672,7 +4672,7 @@
           "боевыми"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "offence-speed"
     },
     {
@@ -4762,7 +4762,7 @@
         39
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "ailments"
     },
     {
@@ -4898,7 +4898,7 @@
           "умения"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "offence-speed"
     },
     {
@@ -4939,7 +4939,7 @@
         78
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "other"
     },
     {
@@ -4984,7 +4984,7 @@
         44
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "defence-stats"
     },
     {
@@ -5029,7 +5029,7 @@
         53
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "defence-stats"
     },
     {
@@ -5075,7 +5075,7 @@
         39
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "ailments"
     },
     {
@@ -5118,7 +5118,7 @@
         40
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "skill-levels"
     },
     {
@@ -5311,7 +5311,7 @@
         47
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "offence-speed"
     },
     {
@@ -5395,7 +5395,7 @@
         11
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "buff-skills"
     },
     {
@@ -5439,7 +5439,7 @@
         24
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "area-duration"
     },
     {
@@ -5565,7 +5565,7 @@
         50
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -5751,7 +5751,7 @@
         53
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -5795,7 +5795,7 @@
         56
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "meta-skills"
     },
     {
@@ -5939,7 +5939,7 @@
           "маны"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "flasks"
     },
     {
@@ -5980,7 +5980,7 @@
         22
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "flasks"
     },
     {
@@ -6022,7 +6022,7 @@
         72
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "other"
     },
     {
@@ -6072,7 +6072,7 @@
           "боевыми"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "ailments"
     },
     {
@@ -6116,7 +6116,7 @@
         15
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "ailments"
     },
     {
@@ -6248,7 +6248,7 @@
         14
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "other"
     },
     {
@@ -6293,7 +6293,7 @@
         34
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "resources"
     },
     {
@@ -6336,7 +6336,7 @@
         29
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "flasks"
     },
     {
@@ -6377,7 +6377,7 @@
         25
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "flasks"
     },
     {
@@ -6421,7 +6421,7 @@
         35
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "resources"
     },
     {
@@ -6461,7 +6461,7 @@
       "hasYofication": false,
       "yoficationPositions": [],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -6504,7 +6504,7 @@
         43
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -6549,7 +6549,7 @@
         31
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "resources"
     },
     {
@@ -6600,7 +6600,7 @@
         50
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "weapon-specific"
     },
     {
@@ -6643,7 +6643,7 @@
         29
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "flasks"
     },
     {
@@ -6684,7 +6684,7 @@
         25
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "flasks"
     },
     {
@@ -6728,7 +6728,7 @@
         35
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "resources"
     },
     {
@@ -6768,7 +6768,7 @@
       "hasYofication": false,
       "yoficationPositions": [],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -6813,7 +6813,7 @@
         32
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -6862,7 +6862,7 @@
       "regexExclude": {
         "ru": []
       },
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "offence-speed",
       "regexPrefixContext": {
         "ru": "имеют"
@@ -6913,7 +6913,7 @@
       "regexExclude": {
         "ru": []
       },
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "skill-levels",
       "regexPrefixContext": {
         "ru": "имеют"
@@ -6957,7 +6957,7 @@
         29
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resistances"
     },
     {
@@ -6998,7 +6998,7 @@
         29
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "resistances"
     },
     {
@@ -7039,7 +7039,7 @@
         29
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "resistances"
     },
     {
@@ -7087,7 +7087,7 @@
         58
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions"
     },
     {
@@ -7101,7 +7101,7 @@
         "ru": "Приспешники имеют +##% к сопротивлению хаосу"
       },
       "regex": {
-        "ru": "к сопротивлению хаосу"
+        "ru": "приспешники имеют +"
       },
       "familyKey": {
         "ru": "Приспешники имеют +#% к сопротивлению хаосу"
@@ -7133,13 +7133,13 @@
         38
       ],
       "level": 1,
+      "jewelType": "sapphire",
+      "functionalCategory": "minions",
       "regexExclude": {
         "ru": [
-          "умения"
+          "всем стихиям"
         ]
-      },
-      "jewelType": "shared",
-      "functionalCategory": "minions"
+      }
     },
     {
       "id": "jewel.mod_nxbyyt",
@@ -7240,7 +7240,7 @@
         53
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions"
     },
     {
@@ -7288,7 +7288,7 @@
         70
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "minions"
     },
     {
@@ -7338,7 +7338,7 @@
         44
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions"
     },
     {
@@ -7435,7 +7435,7 @@
         34
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "offence-speed"
     },
     {
@@ -7480,7 +7480,7 @@
         46
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "minions"
     },
     {
@@ -7488,16 +7488,16 @@
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "+(12—18)% Surpassing chance to Pierce a target"
+        "ru": "+(12—18)% превосходящий шанс пробить цель"
       },
       "rawTextTemplate": {
-        "ru": "+##% Surpassing chance to Pierce a target"
+        "ru": "+##% превосходящий шанс пробить цель"
       },
       "regex": {
-        "ru": "target"
+        "ru": "пробить цель"
       },
       "familyKey": {
-        "ru": "+#% Surpassing chance to Pierce a target"
+        "ru": "+#% превосходящий шанс пробить цель"
       },
       "regexPrefix": {
         "ru": ""
@@ -7518,8 +7518,9 @@
       "hasYofication": false,
       "yoficationPositions": [],
       "level": 1,
-      "jewelType": "shared",
-      "functionalCategory": "other"
+      "jewelType": "emerald",
+      "functionalCategory": "other",
+      "manualOverride": true
     },
     {
       "id": "jewel.mod_mpyyb1",
@@ -7560,7 +7561,7 @@
         53
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -7647,7 +7648,7 @@
         22
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -7777,7 +7778,7 @@
         47
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "rage-charges"
     },
     {
@@ -7818,7 +7819,7 @@
         33
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "rage-charges"
     },
     {
@@ -7948,7 +7949,7 @@
         43
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "other"
     },
     {
@@ -8126,7 +8127,7 @@
           "булавами"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "other"
     },
     {
@@ -8173,7 +8174,7 @@
           "при"
         ]
       },
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "defence-stats"
     },
     {
@@ -8216,7 +8217,7 @@
         73
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -8260,7 +8261,7 @@
         57
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "sapphire",
       "functionalCategory": "resources"
     },
     {
@@ -8304,7 +8305,7 @@
         66
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "defence-stats"
     },
     {
@@ -8391,7 +8392,7 @@
         41
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "offence-speed"
     },
     {
@@ -8434,7 +8435,7 @@
         50
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "buff-skills"
     },
     {
@@ -8479,7 +8480,7 @@
         50
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "offence-speed"
     },
     {
@@ -8608,7 +8609,7 @@
         24
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "ailments"
     },
     {
@@ -8732,7 +8733,7 @@
         60
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "rage-charges"
     },
     {
@@ -8774,7 +8775,7 @@
         35
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "area-duration"
     },
     {
@@ -8817,7 +8818,7 @@
         51
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "other"
     },
     {
@@ -8909,7 +8910,7 @@
         42
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "resources"
     },
     {
@@ -8951,7 +8952,7 @@
         34
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "other"
     },
     {
@@ -8992,7 +8993,7 @@
         17
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "other"
     },
     {
@@ -9130,13 +9131,13 @@
         58
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "ruby",
       "functionalCategory": "damage-type"
     },
     {
       "id": "jewel.mod_h7jszs",
       "category": "jewel",
-      "origin": "normal",
+      "origin": "liquid",
       "rawText": {
         "ru": "(40—60)% усиление эффекта свойств-префиксов"
       },
@@ -9175,197 +9176,9 @@
       "functionalCategory": "other"
     },
     {
-      "id": "jewel.mod_s6f4m2",
-      "category": "jewel",
-      "origin": "normal",
-      "rawText": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +(5—7)% к сопротивлению огню"
-      },
-      "rawTextTemplate": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +##% к сопротивлению огню"
-      },
-      "regex": {
-        "ru": "к сопротивлению огню"
-      },
-      "familyKey": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +#% к сопротивлению огню"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "fire",
-        "resistance"
-      ],
-      "ranges": [
-        [
-          5,
-          7
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        21,
-        34,
-        67
-      ],
-      "level": 1,
-      "jewelType": "shared",
-      "functionalCategory": "resistances"
-    },
-    {
-      "id": "jewel.mod_kcoue9",
-      "category": "jewel",
-      "origin": "normal",
-      "rawText": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +(5—7)% к сопротивлению холоду"
-      },
-      "rawTextTemplate": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +##% к сопротивлению холоду"
-      },
-      "regex": {
-        "ru": "к сопротивлению холоду"
-      },
-      "familyKey": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +#% к сопротивлению холоду"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "cold",
-        "resistance"
-      ],
-      "ranges": [
-        [
-          5,
-          7
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        21,
-        34,
-        67
-      ],
-      "level": 1,
-      "jewelType": "shared",
-      "functionalCategory": "resistances"
-    },
-    {
-      "id": "jewel.mod_e6wevs",
-      "category": "jewel",
-      "origin": "normal",
-      "rawText": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +(5—7)% к сопротивлению молнии"
-      },
-      "rawTextTemplate": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +##% к сопротивлению молнии"
-      },
-      "regex": {
-        "ru": "к сопротивлению молнии"
-      },
-      "familyKey": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +#% к сопротивлению молнии"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "elemental",
-        "lightning",
-        "resistance"
-      ],
-      "ranges": [
-        [
-          5,
-          7
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        21,
-        34,
-        67
-      ],
-      "level": 1,
-      "jewelType": "shared",
-      "functionalCategory": "resistances"
-    },
-    {
-      "id": "jewel.mod_uxgq8o",
-      "category": "jewel",
-      "origin": "normal",
-      "rawText": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +(4—5)% к сопротивлению хаосу"
-      },
-      "rawTextTemplate": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +##% к сопротивлению хаосу"
-      },
-      "regex": {
-        "ru": "к сопротивлению хаосу"
-      },
-      "familyKey": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +#% к сопротивлению хаосу"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "chaos",
-        "resistance"
-      ],
-      "ranges": [
-        [
-          4,
-          5
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        21,
-        34,
-        67
-      ],
-      "level": 1,
-      "regexExclude": {
-        "ru": [
-          "Приспеш"
-        ]
-      },
-      "jewelType": "shared",
-      "functionalCategory": "resistances"
-    },
-    {
       "id": "jewel.mod_d5o3e6",
       "category": "jewel",
-      "origin": "normal",
+      "origin": "liquid",
       "rawText": {
         "ru": "+1% к максимальному сопротивлению хаосу"
       },
@@ -9405,7 +9218,7 @@
     {
       "id": "jewel.mod_mx8nvj",
       "category": "jewel",
-      "origin": "normal",
+      "origin": "liquid",
       "rawText": {
         "ru": "+1 допустимых свойств-префиксов"
       },
@@ -9442,7 +9255,7 @@
     {
       "id": "jewel.mod_gag3b",
       "category": "jewel",
-      "origin": "normal",
+      "origin": "liquid",
       "rawText": {
         "ru": "Изнуряет врагов при нанесении удара, пока у вас размещены изумруд и сапфир"
       },
@@ -9480,7 +9293,7 @@
     {
       "id": "jewel.mod_drjokh",
       "category": "jewel",
-      "origin": "normal",
+      "origin": "liquid",
       "rawText": {
         "ru": "Ослепляет врагов при нанесении удара, пока у вас размещены рубин и сапфир"
       },
@@ -9519,7 +9332,7 @@
     {
       "id": "jewel.mod_239rj9",
       "category": "jewel",
-      "origin": "normal",
+      "origin": "liquid",
       "rawText": {
         "ru": "Накладывает восприимчивость к стихиям при нанесении удара, пока у вас размещены рубин и изумруд"
       },
@@ -9600,6 +9413,311 @@
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "offence-speed"
+    },
+    {
+      "id": "jewel.mod_t2oywe",
+      "category": "jewel",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(10—13)% к сопротивлению хаосу"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к сопротивлению хаосу"
+      },
+      "regex": {
+        "ru": "к сопротивлению хаосу"
+      },
+      "familyKey": {
+        "ru": "+#% к сопротивлению хаосу"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "chaos",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          10,
+          13
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        21
+      ],
+      "level": 1,
+      "regexExclude": {
+        "ru": [
+          "Приспеш"
+        ]
+      },
+      "jewelType": "shared",
+      "functionalCategory": "resistances"
+    },
+    {
+      "id": "jewel.mod_7m2fjh",
+      "category": "jewel",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(15—20)% к сопротивлению холоду"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к сопротивлению холоду"
+      },
+      "regex": {
+        "ru": "к сопротивлению холоду"
+      },
+      "familyKey": {
+        "ru": "+#% к сопротивлению холоду"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "cold",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          15,
+          20
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        21
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "resistances"
+    },
+    {
+      "id": "jewel.mod_ut495m",
+      "category": "jewel",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(14—16) к ловкости"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к ловкости"
+      },
+      "regex": {
+        "ru": "ловкости"
+      },
+      "familyKey": {
+        "ru": "+# к ловкости"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "attribute"
+      ],
+      "ranges": [
+        [
+          14,
+          16
+        ]
+      ],
+      "values": [],
+      "hasYofication": false,
+      "yoficationPositions": [],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "attributes"
+    },
+    {
+      "id": "jewel.mod_fpudu6",
+      "category": "jewel",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(15—20)% к сопротивлению огню"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к сопротивлению огню"
+      },
+      "regex": {
+        "ru": "к сопротивлению огню"
+      },
+      "familyKey": {
+        "ru": "+#% к сопротивлению огню"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "fire",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          15,
+          20
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        21
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "resistances"
+    },
+    {
+      "id": "jewel.mod_gplozk",
+      "category": "jewel",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(14—16) к интеллекту"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к интеллекту"
+      },
+      "regex": {
+        "ru": "интеллекту"
+      },
+      "familyKey": {
+        "ru": "+# к интеллекту"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "attribute"
+      ],
+      "ranges": [
+        [
+          14,
+          16
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        17
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "attributes"
+    },
+    {
+      "id": "jewel.mod_co0n78",
+      "category": "jewel",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(15—20)% к сопротивлению молнии"
+      },
+      "rawTextTemplate": {
+        "ru": "+##% к сопротивлению молнии"
+      },
+      "regex": {
+        "ru": "к сопротивлению молнии"
+      },
+      "familyKey": {
+        "ru": "+#% к сопротивлению молнии"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "elemental",
+        "lightning",
+        "resistance"
+      ],
+      "ranges": [
+        [
+          15,
+          20
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        21
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "resistances"
+    },
+    {
+      "id": "jewel.mod_vabga5",
+      "category": "jewel",
+      "origin": "corruption_upgrade",
+      "rawText": {
+        "ru": "+(14—16) к силе"
+      },
+      "rawTextTemplate": {
+        "ru": "+## к силе"
+      },
+      "regex": {
+        "ru": "к силе"
+      },
+      "familyKey": {
+        "ru": "+# к силе"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "attribute"
+      ],
+      "ranges": [
+        [
+          14,
+          16
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "attributes"
     }
   ],
   "optimizationTable": {
@@ -9705,6 +9823,20 @@
       "weight": 137,
       "count": 7
     },
+    "jewel.mod_7m2fjh:jewel.mod_co0n78:jewel.mod_fpudu6:jewel.mod_t2oywe:jewel.mod_vabga5": {
+      "ids": [
+        "jewel.mod_7m2fjh",
+        "jewel.mod_co0n78",
+        "jewel.mod_fpudu6",
+        "jewel.mod_t2oywe",
+        "jewel.mod_vabga5"
+      ],
+      "regex": {
+        "ru": "к с.*опротивлению.*хаосу|к с.*опротивлению.*холоду|к с.*опротивлению.*огню|к с.*опротивлению.*молнии|к с.*иле"
+      },
+      "weight": 109,
+      "count": 5
+    },
     "jewel.mod_4ghgvs:jewel.mod_4n57ro:jewel.mod_6guazq:jewel.mod_h7jszs:jewel.mod_hycktw:jewel.mod_kqgvve": {
       "ids": [
         "jewel.mod_4ghgvs",
@@ -9719,20 +9851,6 @@
       },
       "weight": 138,
       "count": 6
-    },
-    "jewel.mod_e6wevs:jewel.mod_ejjit5:jewel.mod_kcoue9:jewel.mod_s6f4m2:jewel.mod_uxgq8o": {
-      "ids": [
-        "jewel.mod_e6wevs",
-        "jewel.mod_ejjit5",
-        "jewel.mod_kcoue9",
-        "jewel.mod_s6f4m2",
-        "jewel.mod_uxgq8o"
-      ],
-      "regex": {
-        "ru": "к сопротивлению.*хаосу|к сопротивлению.*огню|к сопротивлению.*холоду|к сопротивлению.*молнии"
-      },
-      "weight": 92,
-      "count": 5
     },
     "jewel.mod_oyqdz9:jewel.mod_sx2rlh:jewel.mod_u9outk": {
       "ids": [
@@ -9921,10 +10039,10 @@
       "weight": 72,
       "count": 4
     },
-    "jewel.mod_1pd5b3:jewel.mod_e6wevs:jewel.mod_of3hi9:jewel.mod_txrt2f": {
+    "jewel.mod_1pd5b3:jewel.mod_co0n78:jewel.mod_of3hi9:jewel.mod_txrt2f": {
       "ids": [
         "jewel.mod_1pd5b3",
-        "jewel.mod_e6wevs",
+        "jewel.mod_co0n78",
         "jewel.mod_of3hi9",
         "jewel.mod_txrt2f"
       ],
@@ -9956,10 +10074,10 @@
       "weight": 58,
       "count": 2
     },
-    "jewel.mod_a4hrrs:jewel.mod_kcoue9": {
+    "jewel.mod_7m2fjh:jewel.mod_a4hrrs": {
       "ids": [
-        "jewel.mod_a4hrrs",
-        "jewel.mod_kcoue9"
+        "jewel.mod_7m2fjh",
+        "jewel.mod_a4hrrs"
       ],
       "regex": {
         "ru": "максимальному.*сопротивлению холоду|к.*сопротивлению холоду"
@@ -9967,9 +10085,9 @@
       "weight": 59,
       "count": 2
     },
-    "jewel.mod_e6wevs:jewel.mod_of3hi9": {
+    "jewel.mod_co0n78:jewel.mod_of3hi9": {
       "ids": [
-        "jewel.mod_e6wevs",
+        "jewel.mod_co0n78",
         "jewel.mod_of3hi9"
       ],
       "regex": {
@@ -10014,18 +10132,6 @@
       "weight": 84,
       "count": 3
     },
-    "jewel.mod_d5o3e6:jewel.mod_ejjit5:jewel.mod_uxgq8o": {
-      "ids": [
-        "jewel.mod_d5o3e6",
-        "jewel.mod_ejjit5",
-        "jewel.mod_uxgq8o"
-      ],
-      "regex": {
-        "ru": "к.*сопротивлению хаосу|максимальному.*сопротивлению хаосу"
-      },
-      "weight": 57,
-      "count": 3
-    },
     "jewel.mod_js2r60:jewel.mod_q1rgo7:jewel.mod_u20dbe": {
       "ids": [
         "jewel.mod_js2r60",
@@ -10038,10 +10144,21 @@
       "weight": 93,
       "count": 3
     },
-    "jewel.mod_28ty77:jewel.mod_s6f4m2": {
+    "jewel.mod_d5o3e6:jewel.mod_t2oywe": {
+      "ids": [
+        "jewel.mod_d5o3e6",
+        "jewel.mod_t2oywe"
+      ],
+      "regex": {
+        "ru": "максимальному.*сопротивлению хаосу|к.*сопротивлению хаосу"
+      },
+      "weight": 57,
+      "count": 2
+    },
+    "jewel.mod_28ty77:jewel.mod_fpudu6": {
       "ids": [
         "jewel.mod_28ty77",
-        "jewel.mod_s6f4m2"
+        "jewel.mod_fpudu6"
       ],
       "regex": {
         "ru": "максимальному.*сопротивлению огню|к.*сопротивлению огню"
@@ -10182,10 +10299,10 @@
       "weight": 55,
       "count": 2
     },
-    "jewel.mod_1pd5b3:jewel.mod_e6wevs:jewel.mod_nu3ok4:jewel.mod_of3hi9:jewel.mod_txrt2f:jewel.mod_z81xg6": {
+    "jewel.mod_1pd5b3:jewel.mod_co0n78:jewel.mod_nu3ok4:jewel.mod_of3hi9:jewel.mod_txrt2f:jewel.mod_z81xg6": {
       "ids": [
         "jewel.mod_1pd5b3",
-        "jewel.mod_e6wevs",
+        "jewel.mod_co0n78",
         "jewel.mod_nu3ok4",
         "jewel.mod_of3hi9",
         "jewel.mod_txrt2f",
@@ -10269,10 +10386,10 @@
       "weight": 44,
       "count": 3
     },
-    "jewel.mod_a4hrrs:jewel.mod_kcoue9:jewel.mod_wu83yy": {
+    "jewel.mod_7m2fjh:jewel.mod_a4hrrs:jewel.mod_wu83yy": {
       "ids": [
+        "jewel.mod_7m2fjh",
         "jewel.mod_a4hrrs",
-        "jewel.mod_kcoue9",
         "jewel.mod_wu83yy"
       ],
       "regex": {
@@ -10442,11 +10559,11 @@
       "weight": 36,
       "count": 2
     },
-    "jewel.mod_28ty77:jewel.mod_ime0db:jewel.mod_s6f4m2": {
+    "jewel.mod_28ty77:jewel.mod_fpudu6:jewel.mod_ime0db": {
       "ids": [
         "jewel.mod_28ty77",
-        "jewel.mod_ime0db",
-        "jewel.mod_s6f4m2"
+        "jewel.mod_fpudu6",
+        "jewel.mod_ime0db"
       ],
       "regex": {
         "ru": "сопротивления.*огню|максимальному сопротивлению.*огню|к сопротивлению.*огню"
@@ -10521,6 +10638,19 @@
       },
       "weight": 61,
       "count": 2
+    },
+    "jewel.mod_4phdi1:jewel.mod_ejjit5:jewel.mod_mpyyb1:jewel.mod_sgp7so": {
+      "ids": [
+        "jewel.mod_4phdi1",
+        "jewel.mod_ejjit5",
+        "jewel.mod_mpyyb1",
+        "jewel.mod_sgp7so"
+      ],
+      "regex": {
+        "ru": "при.*сутствия|при.*спешники имеют +|при.*гвождения|при.*менения боевых кличей"
+      },
+      "weight": 77,
+      "count": 4
     },
     "jewel.mod_26n6rw:jewel.mod_jur70t": {
       "ids": [
@@ -10612,6 +10742,19 @@
       "weight": 37,
       "count": 2
     },
+    "jewel.mod_6erxt3:jewel.mod_l8yso7:jewel.mod_ut495m:jewel.mod_ynqitf": {
+      "ids": [
+        "jewel.mod_6erxt3",
+        "jewel.mod_l8yso7",
+        "jewel.mod_ut495m",
+        "jewel.mod_ynqitf"
+      ],
+      "regex": {
+        "ru": "Горюче.*сти|глобальной метко.*сти|максимуму свирепо.*сти|ловко.*сти"
+      },
+      "weight": 67,
+      "count": 4
+    },
     "jewel.mod_42zf8v:jewel.mod_yk5x17": {
       "ids": [
         "jewel.mod_42zf8v",
@@ -10644,6 +10787,18 @@
         "ru": "уда.*рами|урона топо.*рами|атаки топо.*рами"
       },
       "weight": 43,
+      "count": 3
+    },
+    "jewel.mod_l8yso7:jewel.mod_ut495m:jewel.mod_ynqitf": {
+      "ids": [
+        "jewel.mod_l8yso7",
+        "jewel.mod_ut495m",
+        "jewel.mod_ynqitf"
+      ],
+      "regex": {
+        "ru": "максимуму свиреп.*ости|глобальной метк.*ости|ловк.*ости"
+      },
+      "weight": 55,
       "count": 3
     },
     "jewel.mod_7grb6r:jewel.mod_yolq7z": {
@@ -10758,18 +10913,6 @@
       "weight": 31,
       "count": 2
     },
-    "jewel.mod_4phdi1:jewel.mod_mpyyb1:jewel.mod_sgp7so": {
-      "ids": [
-        "jewel.mod_4phdi1",
-        "jewel.mod_mpyyb1",
-        "jewel.mod_sgp7so"
-      ],
-      "regex": {
-        "ru": "при.*сутствия|при.*гвождения|при.*менения боевых кличей"
-      },
-      "weight": 55,
-      "count": 3
-    },
     "jewel.mod_41dzfu:jewel.mod_hdajxa": {
       "ids": [
         "jewel.mod_41dzfu",
@@ -10803,18 +10946,6 @@
       "weight": 31,
       "count": 2
     },
-    "jewel.mod_6erxt3:jewel.mod_l8yso7:jewel.mod_ynqitf": {
-      "ids": [
-        "jewel.mod_6erxt3",
-        "jewel.mod_l8yso7",
-        "jewel.mod_ynqitf"
-      ],
-      "regex": {
-        "ru": "Горюче.*сти|глобальной метко.*сти|максимуму свирепо.*сти"
-      },
-      "weight": 56,
-      "count": 3
-    },
     "jewel.mod_g1lz6b:jewel.mod_hiky8x:jewel.mod_ug6m83": {
       "ids": [
         "jewel.mod_g1lz6b",
@@ -10847,6 +10978,17 @@
         "ru": "маны.*от флаконов|маны.*при убийстве"
       },
       "weight": 36,
+      "count": 2
+    },
+    "jewel.mod_l8yso7:jewel.mod_ut495m": {
+      "ids": [
+        "jewel.mod_l8yso7",
+        "jewel.mod_ut495m"
+      ],
+      "regex": {
+        "ru": "глобальной мет.*кости|лов.*кости"
+      },
+      "weight": 32,
       "count": 2
     },
     "jewel.mod_1pakh0:jewel.mod_4mxucf:jewel.mod_4phdi1": {
@@ -10927,17 +11069,6 @@
       "weight": 16,
       "count": 2
     },
-    "jewel.mod_l8yso7:jewel.mod_ynqitf": {
-      "ids": [
-        "jewel.mod_l8yso7",
-        "jewel.mod_ynqitf"
-      ],
-      "regex": {
-        "ru": "глобальной метк.*ости|максимуму свиреп.*ости"
-      },
-      "weight": 44,
-      "count": 2
-    },
     "jewel.mod_9r7uie:jewel.mod_yolq7z": {
       "ids": [
         "jewel.mod_9r7uie",
@@ -11009,7 +11140,19 @@
       },
       "weight": 213,
       "count": 8
+    },
+    "jewel.mod_kvckge:jewel.mod_m3fh58:jewel.mod_s0untv": {
+      "ids": [
+        "jewel.mod_kvckge",
+        "jewel.mod_m3fh58",
+        "jewel.mod_s0untv"
+      ],
+      "regex": {
+        "ru": "про.*кола|про.*клятия|про.*бить цель"
+      },
+      "weight": 36,
+      "count": 3
     }
   },
-  "sourceHash": "f455ca73097f4da3"
+  "sourceHash": "36d9508d400177ed"
 }

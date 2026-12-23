@@ -134,9 +134,20 @@ describe('ETL vs регис cross-validation', () => {
   });
 
   describe('Jewel cross-validation', () => {
-    it('jewel token count matches expected range (180-210 normal)', () => {
+    it('jewel token count matches expected range (195-220)', () => {
       const data = loadCategoryData('jewel.json');
-      expect(data.tokens.length).toBeGreaterThanOrEqual(180);
+      // iter 193: 204 (merged tab) + 7 Orb-of-Sacrifice (corruption_upgrade) −
+      // 4 Time-Lost-only strays (moved to jewel-time-lost.json) = 207.
+      expect(data.tokens.length).toBeGreaterThanOrEqual(195);
+      expect(data.tokens.length).toBeLessThanOrEqual(220);
+    });
+
+    it('jewel-time-lost token count matches expected range (185-210)', () => {
+      const data = loadCategoryData('jewel-time-lost.json');
+      // iter 193: new category — Time-Lost jewels (радиусные самоцветы 1.0):
+      // 159 normal + 12 очернённых + 11 осквернённых + 7 «Жертвоприношение» +
+      // 10 «Жидкие эмоции» = 199.
+      expect(data.tokens.length).toBeGreaterThanOrEqual(185);
       expect(data.tokens.length).toBeLessThanOrEqual(210);
     });
   });
@@ -189,6 +200,7 @@ describe('ETL vs регис cross-validation', () => {
       const files = [
         'waystone.json', 'waystone-desecrated.json', 'tablet.json',
         'relic.json', 'jewel.json', 'jewel-desecrated.json', 'jewel-corrupted.json',
+        'jewel-time-lost.json',
         'belt.json', 'ring.json', 'amulet.json',
       ];
       const suspicious: string[] = [];

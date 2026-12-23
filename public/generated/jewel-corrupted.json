@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T17:52:42.656Z",
+  "version": "2026-12-23T21:38:21.852Z",
   "category": "jewel-corrupted",
   "source": "poe2db.tw",
   "tokens": [
@@ -413,6 +413,43 @@
       "level": 1,
       "jewelType": "shared",
       "functionalCategory": "other"
+    },
+    {
+      "id": "jewel-corrupted.mod_vs8q6n",
+      "category": "jewel-corrupted",
+      "origin": "corrupted",
+      "rawText": {
+        "ru": "Вы не можете получить эффект Скованности"
+      },
+      "rawTextTemplate": {
+        "ru": "Вы не можете получить эффект Скованности"
+      },
+      "regex": {
+        "ru": "олучить"
+      },
+      "familyKey": {
+        "ru": "Вы не можете получить эффект Скованности"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        4,
+        9,
+        11
+      ],
+      "level": 1,
+      "jewelType": "shared",
+      "functionalCategory": "other"
     }
   ],
   "optimizationTable": {
@@ -428,7 +465,18 @@
       },
       "weight": 84,
       "count": 4
+    },
+    "jewel-corrupted.mod_ac18xa:jewel-corrupted.mod_vs8q6n": {
+      "ids": [
+        "jewel-corrupted.mod_ac18xa",
+        "jewel-corrupted.mod_vs8q6n"
+      ],
+      "regex": {
+        "ru": "алож.*ить|олуч.*ить"
+      },
+      "weight": 19,
+      "count": 2
     }
   },
-  "sourceHash": "f455ca73097f4da3"
+  "sourceHash": "36d9508d400177ed"
 }

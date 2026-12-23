@@ -1,6 +1,6 @@
 {
-  "_comment": "Manual Russian translations for tokens where poe2db.tw has no Russian text. Applied after ETL.",
-  "_updated": "2026-12-03",
+  "_comment": "Manual Russian translations for tokens where poe2db.tw has no Russian text. Applied after ETL by applyI18nOverrides() in run-etl.ts.\niter 193 key forms: (1) legacy `<token.id>` — works, but breaks when poe2db churns POSITIONAL ids (bloodmark_6, essence_27…); content-hash ids (mod_xxx) are stable. (2) preferred `<category>||<rawTextTemplate>` — survives id churn. 58 dead legacy keys (breachborn/tablet/relic ids that no longer exist) removed in iter 193.",
+  "_updated": "2026-12-24",
   "overrides": {
     "tablet.mod_4w397c": {
       "rawText": "Карта обладает 1 дополнительным случайным свойством",
@@ -8,235 +8,10 @@
       "regex": "случайн",
       "source": "iter 184 (Issue A brief): in-game RU client screenshot (user, 2026-12-03) — roll=1 shows SINGULAR «свойством»; poe2db.tw still lists plural «свойствами» (plural = roll=2 form). Game inflects by roll, so explicit regex «случайн» matches BOTH forms (случайным/случайными); recomputed-from-singular «свойством» would miss roll=2 items. Stem «случайн» is unique within tablet category (no other token contains it). iter 187 (2026-12-12): poe2db 1.0 rewording changed the token id (mod_phqqax → mod_4w397c, plural «дополнительными случайными свойствами»); key remapped, singular rawText + «случайн» regex kept (both grammatical forms verified in-game)."
     },
-    "amulet.genesistreeadditionalmaximumseals_breachborn": {
-      "rawText": "Запечатанные умения имеют +1 к максимуму зарядов печати",
-      "rawTextTemplate": "Запечатанные умения имеют +1 к максимуму зарядов печати",
-      "source": "регис/Амулеты моды.md"
-    },
-    "tablet.mod_lqwqxg": {
-      "rawText": "1 дополнительная группа монстров вокруг Маяков Ваал на карте",
-      "rawTextTemplate": "# дополнительная группа монстров вокруг Маяков Ваал на карте",
-      "source": "регис/Плитки предтеч моды.md"
-    },
-    "tablet.mod_al1nsy": {
-      "rawText": "Нестабильные Разломы на карте порождают дополнительного редкого монстра при стабилизации",
-      "rawTextTemplate": "Нестабильные Разломы на карте порождают дополнительного редкого монстра при стабилизации",
-      "source": "регис/Плитки предтеч моды.md — fix Бездны→Разломы (Breach, not Abyss)"
-    },
-    "amulet.genesistreefirespellbasecriticalchance_breachborn": {
-      "rawText": "+(4—5)% к шансу критического удара чар огня",
-      "rawTextTemplate": "+(##)% к шансу критического удара чар огня",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.minionimmobilisationbuildup1_breachborn": {
-      "rawText": "Приспешники имеют (20—25)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.minionimmobilisationbuildup2_breachborn": {
-      "rawText": "Приспешники имеют (26—31)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.minionimmobilisationbuildup3_breachborn": {
-      "rawText": "Приспешники имеют (32—37)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.minionimmobilisationbuildup4_breachborn": {
-      "rawText": "Приспешники имеют (38—43)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.minionimmobilisationbuildup5_breachborn": {
-      "rawText": "Приспешники имеют (44—49)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.minionimmobilisationbuildup6_breachborn": {
-      "rawText": "Приспешники имеют (50—55)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.spelldamageduringmanaflaskeffect1_breachborn": {
-      "rawText": "(20—25)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.spelldamageduringmanaflaskeffect2_breachborn": {
-      "rawText": "(26—31)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.spelldamageduringmanaflaskeffect3_breachborn": {
-      "rawText": "(32—37)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.spelldamageduringmanaflaskeffect4_breachborn": {
-      "rawText": "(38—43)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.spelldamageduringmanaflaskeffect5_breachborn": {
-      "rawText": "(44—49)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.spelldamageduringmanaflaskeffect6_breachborn": {
-      "rawText": "(50—55)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.castspeedduringmanaflaskeffect1_breachborn": {
-      "rawText": "(8—10)% увеличение скорости сотворения чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение скорости сотворения чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.castspeedduringmanaflaskeffect2_breachborn": {
-      "rawText": "(11—13)% увеличение скорости сотворения чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение скорости сотворения чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.castspeedduringmanaflaskeffect3_breachborn": {
-      "rawText": "(14—16)% увеличение скорости сотворения чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение скорости сотворения чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "amulet.castspeedduringmanaflaskeffect4_breachborn": {
-      "rawText": "(17—19)% увеличение скорости сотворения чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение скорости сотворения чар во время действия любого флакона",
-      "source": "регис/Амулеты моды.md"
-    },
-    "belt.genesistreebeltsealgainfrequency_breachborn": {
-      "rawText": "Запечатанные умения имеют (21—35)% увеличение частоты получения зарядов печати",
-      "rawTextTemplate": "Запечатанные умения имеют (##)% увеличение частоты получения зарядов печати",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.breach_tree_2_breachborn": {
-      "rawText": "(41—59)% увеличение урона от огня, если вы подобрали Огненное насыщение за последние 8 секунд",
-      "rawTextTemplate": "(##)% увеличение урона от огня, если вы подобрали Огненное насыщение за последние 8 секунд",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.genesistreebeltlightningdamageiflightninginfusioncollectedlast8seconds_breachborn": {
-      "rawText": "(41—59)% увеличение урона от молнии, если вы подобрали Молниевое насыщение за последние 8 секунд",
-      "rawTextTemplate": "(##)% увеличение урона от молнии, если вы подобрали Молниевое насыщение за последние 8 секунд",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.genesistreebeltcolddamageifcoldinfusioncollectedlast8seconds_breachborn": {
-      "rawText": "(41—59)% увеличение урона от холода, если вы подобрали Холодное насыщение за последние 8 секунд",
-      "rawTextTemplate": "(##)% увеличение урона от холода, если вы подобрали Холодное насыщение за последние 8 секунд",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.genesistreebeltspellelementalailmentmagnitude_breachborn": {
-      "rawText": "(30—40)% увеличение величины элементальных недугов, накладываемых вашими чарами",
-      "rawTextTemplate": "(##)% увеличение величины элементальных недугов, накладываемых вашими чарами",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.genesistreebeltarchonundeathonofferinguse_breachborn": {
-      "rawText": "(35—50)% шанс получить Архонта Нежити при создании подношения",
-      "rawTextTemplate": "(##)% шанс получить Архонта Нежити при создании подношения",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.genesistreebeltminiondamageperdifferentcommandskillusedlast15seconds_breachborn": {
-      "rawText": "(7—12)% увеличение урона приспешников за каждое использованное различное умение-приказ за последние 15 секунд",
-      "rawTextTemplate": "(##)% увеличение урона приспешников за каждое использованное различное умение-приказ за последние 15 секунд",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.minionimmobilisationbuildup1_breachborn": {
-      "rawText": "Приспешники имеют (20—25)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.minionimmobilisationbuildup2_breachborn": {
-      "rawText": "Приспешники имеют (26—31)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.minionimmobilisationbuildup3_breachborn": {
-      "rawText": "Приспешники имеют (32—37)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.minionimmobilisationbuildup4_breachborn": {
-      "rawText": "Приспешники имеют (38—43)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.minionimmobilisationbuildup5_breachborn": {
-      "rawText": "Приспешники имеют (44—49)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.minionimmobilisationbuildup6_breachborn": {
-      "rawText": "Приспешники имеют (50—55)% увеличение накопления обездвиживания",
-      "rawTextTemplate": "Приспешники имеют (##)% увеличение накопления обездвиживания",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.spelldamageduringmanaflaskeffect1_breachborn": {
-      "rawText": "(20—25)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.spelldamageduringmanaflaskeffect2_breachborn": {
-      "rawText": "(26—31)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.spelldamageduringmanaflaskeffect3_breachborn": {
-      "rawText": "(32—37)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.spelldamageduringmanaflaskeffect4_breachborn": {
-      "rawText": "(38—43)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.spelldamageduringmanaflaskeffect5_breachborn": {
-      "rawText": "(44—49)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.spelldamageduringmanaflaskeffect6_breachborn": {
-      "rawText": "(50—55)% увеличение урона чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение урона чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.castspeedduringmanaflaskeffect1_breachborn": {
-      "rawText": "(8—10)% увеличение скорости сотворения чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение скорости сотворения чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.castspeedduringmanaflaskeffect2_breachborn": {
-      "rawText": "(11—13)% увеличение скорости сотворения чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение скорости сотворения чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.castspeedduringmanaflaskeffect3_breachborn": {
-      "rawText": "(14—16)% увеличение скорости сотворения чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение скорости сотворения чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "belt.castspeedduringmanaflaskeffect4_breachborn": {
-      "rawText": "(17—19)% увеличение скорости сотворения чар во время действия любого флакона",
-      "rawTextTemplate": "(##)% увеличение скорости сотворения чар во время действия любого флакона",
-      "source": "регис/Пояса моды.md"
-    },
-    "ring.genesistreeringminionpuppetmaster_breachborn": {
-      "rawText": "(40—50)% превосходящий шанс получить заряд Кукловода при использовании умения-приказа",
-      "rawTextTemplate": "(##)% превосходящий шанс получить заряд Кукловода при использовании умения-приказа",
-      "source": "регис/Кольца моды.md"
-    },
     "jewel-desecrated.mod_3yl2ru": {
       "rawText": "(10—20)% увеличение силы накладываемого вами Истощения Бездны",
       "rawTextTemplate": "(##)% увеличение силы накладываемого вами Истощения Бездны",
       "source": "poe2db.tw typo fix: вамиИстощения → вами Истощения"
-    },
-    "tablet.mod_2pzo3q": {
-      "rawText": "Туман Делириума на карте порождает на (12—26)% больше осколков зеркал",
-      "rawTextTemplate": "Туман Делириума на карте порождает на (##)% больше осколков зеркал",
-      "source": "регис/Плитки предтеч моды.md"
     },
     "tablet.mod_ldczbk": {
       "rawText": "Обновленные награды в алтарях Ритуала на карте с (3—6)% шансом могут не стоить дани",
@@ -253,36 +28,6 @@
       "rawTextTemplate": "В два раза выше шанс получения наград в провалах Бездны на карте",
       "regex": "в два раза",
       "source": "регис/Плитки предтеч моды.md — fix typo получнения→получения, explicit regex (MIN_REGEX_LEN)"
-    },
-    "tablet.mod_jkqo0p": {
-      "rawText": "(30—60)% увеличение шанса, что сундуки Маяков Ваал на карте окажутся редкими",
-      "rawTextTemplate": "(##)% увеличение шанса, что сундуки Маяков Ваал на карте окажутся редкими",
-      "source": "регис/Плитки предтеч моды.md"
-    },
-    "tablet.mod_df7zhf": {
-      "rawText": "(10—25)% шанс добавить на карту уникального монстра Маяка Ваал",
-      "rawTextTemplate": "(##)% шанс добавить на карту уникального монстра Маяка Ваал",
-      "source": "регис/Плитки предтеч моды.md"
-    },
-    "tablet.mod_v2ddkt": {
-      "rawText": "(5—10)% шанс получить дополнительный кристалл с Маяков Ваал на карте",
-      "rawTextTemplate": "(##)% шанс получить дополнительный кристалл с Маяков Ваал на карте",
-      "source": "регис/Плитки предтеч моды.md"
-    },
-    "tablet.mod_h8udqa": {
-      "rawText": "(25—50)% увеличение шанса, что Маяки Ваал призовут дополнительных монстров на карте",
-      "rawTextTemplate": "(##)% увеличение шанса, что Маяки Ваал призовут дополнительных монстров на карте",
-      "source": "регис/Плитки предтеч моды.md"
-    },
-    "tablet.mod_i7llgb": {
-      "rawText": "(30—60)% шанс появления дополнительных групп монстров вокруг Маяков Ваал на карте",
-      "rawTextTemplate": "(##)% шанс появления дополнительных групп монстров вокруг Маяков Ваал на карте",
-      "source": "регис/Плитки предтеч моды.md"
-    },
-    "tablet.mod_q7wgu2": {
-      "rawText": "(10—30)% увеличение размера групп монстров вокруг Маяков Ваал на карте",
-      "rawTextTemplate": "(##)% увеличение размера групп монстров вокруг Маяков Ваал на карте",
-      "source": "регис/Плитки предтеч моды.md"
     },
     "tablet.mod_by2ufv": {
       "rawText": "(8—12)% увеличение эффективности монстров Бездны за каждый закрытый провал, вплоть до 100%",
@@ -314,55 +59,6 @@
       "regex": "едкость монстров",
       "source": "iter 128 KI#13 fix — same as waystone.implicit.monster_rarity (desecrated variant)"
     },
-    "relic.sanctummonstersreduceddamage1": {
-      "rawText": "Монстры наносят уменьшенный на 6% урон",
-      "rawTextTemplate": "Монстры наносят уменьшенный на #% урон",
-      "regex": "монстры наносят уменьшенный на ",
-      "source": "iter 127 KI#12 fix — single-# template produced tier-hardcoded regex 'на 6%' (FN for tiers 2-3). Override to tier-agnostic regex matching ## siblings (reduceddamage2/3)."
-    },
-    "relic.sanctummonsterspeed1": {
-      "rawText": "Скорость атаки, сотворения чар и передвижения монстров снижена на 4%",
-      "rawTextTemplate": "Скорость атаки, сотворения чар и передвижения монстров снижена на #%",
-      "regex": "корость атаки, сотворения чар и",
-      "source": "iter 127 KI#12 fix — single-# template produced tier-hardcoded regex 'на 4%' (FN for tiers 2-3). Override to tier-agnostic regex matching ## sibling (monsterspeed3)."
-    },
-    "relic.sanctummonsterspeed2": {
-      "rawText": "Скорость атаки, сотворения чар и передвижения монстров снижена на 5%",
-      "rawTextTemplate": "Скорость атаки, сотворения чар и передвижения монстров снижена на #%",
-      "regex": "корость атаки, сотворения чар и",
-      "source": "iter 127 KI#12 fix — single-# template produced tier-hardcoded regex 'а на 5' (FN for tiers 1,3). Override to tier-agnostic regex matching ## sibling (monsterspeed3)."
-    },
-    "relic.sanctumrevealextraroomeachfloor2": {
-      "rawText": "На карте испытаний раскрывается дополнительных комнат: 2",
-      "rawTextTemplate": "На карте испытаний раскрывается дополнительных комнат: #",
-      "regex": "на карте испытаний раскрывается",
-      "source": "iter 127 KI#12 fix — single-# template produced tier-hardcoded regex 'ат: 2' (FN for other tiers). Override to tier-agnostic regex + exclude (matching ## sibling revealextraroomeachfloorlarge1).",
-      "regexExclude": [
-        "дополнительная"
-      ]
-    },
-    "relic.sanctumrevealextraroomeachfloorlarge2": {
-      "rawText": "На карте испытаний раскрывается дополнительных комнат: 4",
-      "rawTextTemplate": "На карте испытаний раскрывается дополнительных комнат: #",
-      "regex": "на карте испытаний раскрывается",
-      "source": "iter 127 KI#12 fix — single-# template produced tier-hardcoded regex 'ат: 4' (FN for other tiers). Override to tier-agnostic regex + exclude (matching ## sibling revealextraroomeachfloorlarge1).",
-      "regexExclude": [
-        "дополнительная"
-      ]
-    },
-    "relic.sanctumguardsreduceddamage1": {
-      "rawText": "Редкие монстры наносят уменьшенный на 5% урон",
-      "rawTextTemplate": "Редкие монстры наносят уменьшенный на #% урон",
-      "regex": "кие монстры наносят уменьшенный",
-      "source": "iter 127 KI#12 fix — single-# template produced tier-hardcoded regex 'ры наносят уменьшенный на 5' (FN for tiers 2-3). Override to tier-agnostic regex matching ## siblings (guardsreduceddamage2/3)."
-    },
-    "relic.sanctumbossreduceddamage1": {
-      "rawText": "Боссы наносят уменьшенный на 5% урон",
-      "rawTextTemplate": "Боссы наносят уменьшенный на #% урон",
-      "regex": "урон",
-      "source": "iter 127 KI#12 fix — single-# template produced tier-hardcoded regex 'сы наносят уменьшенный на 5' (FN for tiers 2-3). Override to tier-agnostic regex 'урон' + prefixContext 'Боссы наносят' (matching ## siblings bossreduceddamage2/3).",
-      "regexPrefixContext": "Боссы наносят"
-    },
     "tablet.mod_anfk4w": {
       "rawText": "На карте можно встретить дополнительных духов азмири: 1",
       "rawTextTemplate": "На карте можно встретить дополнительных духов азмири: #",
@@ -386,6 +82,90 @@
       "rawTextTemplate": "На карте можно встретить дополнительных алтарей: #",
       "regex": " можно встретить дополнительных а",
       "source": "iter 177 KI#53 fix — single-# template produced tier-hardcoded regex 'алтарей: 1' (FN for ## sibling tier). Override to tier-agnostic regex matching ## sibling mod_kcgzmd. iter 187 (2026-12-12): legacy dot-suffixed key never matched the flat token id — remapped to the live id mod_m895q4."
+    },
+    "amulet||Grants Skill: Unleash": {
+      "rawText": "Дарует умение: Высвобождение",
+      "rawTextTemplate": "Дарует умение: Высвобождение",
+      "source": "iter 193: poe2db не перевёл мод «Кровавых меток» 1.0. Название умения — poe2db.tw/ru/Unleash («Высвобождение»); формат «Дарует умение: X» — по внутриигровым скриншотам (поиск «Дарует умение: Парирование» и др.). Требует сверки в игре. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "высвобождение"
+    },
+    "amulet||Grants Skill: Impurity": {
+      "rawText": "Дарует умение: Спасение от хаоса",
+      "rawTextTemplate": "Дарует умение: Спасение от хаоса",
+      "source": "iter 193: poe2db.tw/ru/Impurity («Спасение от хаоса»). Требует сверки в игре. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "спасение от хаоса"
+    },
+    "amulet||Grants Skill: Spellslinger": {
+      "rawText": "Дарует умение: Чароплёт",
+      "rawTextTemplate": "Дарует умение: Чароплёт",
+      "source": "iter 193: poe2db.tw/ru/Spellslinger («Чароплёт»). Явный regex «чаропл» (manualOverride): ё-безопасный фрагмент, покрывает е/ё варианты; авто-подбор давал FP «даруе» на других «Дарует…» модах. Требует сверки в игре.",
+      "regex": "чаропл"
+    },
+    "amulet||Grants Skill: Sigil of Power": {
+      "rawText": "Дарует умение: Печать силы",
+      "rawTextTemplate": "Дарует умение: Печать силы",
+      "source": "iter 193: poe2db.tw/ru/Sigil_of_Power («Печать силы»). Требует сверки в игре. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "печать силы"
+    },
+    "belt||Grants Skill: Purity of Fire": {
+      "rawText": "Дарует умение: Спасение от огня",
+      "rawTextTemplate": "Дарует умение: Спасение от огня",
+      "source": "iter 193: poe2db.tw/ru/Purity_of_Fire («Спасение от огня»). Требует сверки в игре. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "спасение от огня"
+    },
+    "belt||Grants Skill: Purity of Ice": {
+      "rawText": "Дарует умение: Спасение от холода",
+      "rawTextTemplate": "Дарует умение: Спасение от холода",
+      "source": "iter 193: poe2db.tw/ru/Purity_of_Ice («Спасение от холода»). Требует сверки в игре. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "спасение от холода"
+    },
+    "belt||Grants Skill: Purity of Lightning": {
+      "rawText": "Дарует умение: Спасение от молний",
+      "rawTextTemplate": "Дарует умение: Спасение от молний",
+      "source": "iter 193: poe2db.tw/ru/Purity_of_Lightning («Спасение от молний»). Требует сверки в игре. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "спасение от молни"
+    },
+    "belt||Trigger Blood Nova when you use a Life Flask": {
+      "rawText": "Наводит Кровавую новую при использовании фляги здоровья",
+      "rawTextTemplate": "Наводит Кровавую новую при использовании фляги здоровья",
+      "source": "iter 193: poe2db не перевёл (RU-название Blood Nova на poe2db отсутствует — «Кровавая нова» по аналогии). ТРЕБУЕТ СВЕРКИ В ИГРЕ. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "кровавую новую"
+    },
+    "belt||Наследие - Mage's Legacy": {
+      "rawText": "Наследие волшебника",
+      "rawTextTemplate": "Наследие волшебника",
+      "source": "iter 193: poe2db дал половинчатый перевод «Наследие - Mage's Legacy»; ключевое слово — poe2db.tw/ru/Mages_Legacy («Наследие волшебника»). Требует сверки в игре. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "наследие волшебника"
+    },
+    "jewel||+##% Surpassing chance to Pierce a target": {
+      "rawText": "+(12—18)% превосходящий шанс пробить цель",
+      "rawTextTemplate": "+##% превосходящий шанс пробить цель",
+      "source": "iter 193: существовавший с merge-таба poe2db непереведённый мод; терминология «превосходящий шанс» — по аналогу «##% к превосходящему шансу извлечь дополнительный Прокол». Требует сверки в игре. Явный regex (manualOverride) — авто-подбор давал FP «даруе» на других «Дарует…» модах.",
+      "regex": "пробить цель"
+    },
+    "jewel-time-lost||Значимые пассивные умения в радиусе также дают: +##% к сопротивлению огню": {
+      "rawText": "Значимые пассивные умения в радиусе также дают: +(5—7)% к сопротивлению огню",
+      "rawTextTemplate": "Значимые пассивные умения в радиусе также дают: +##% к сопротивлению огню",
+      "regex": "к сопротивлению огню",
+      "source": "iter 193: явный regex для liquid-мода «Значимые пассивные…также дают» — суффикс «к сопротивлению X» коллидирует с Orb-of-Sacrifice модами; repairCrossFamilyFP добавит контекст «дают» (AND-семантика), что отсекает cu-моды."
+    },
+    "jewel-time-lost||Значимые пассивные умения в радиусе также дают: +##% к сопротивлению молнии": {
+      "rawText": "Значимые пассивные умения в радиусе также дают: +(5—7)% к сопротивлению молнии",
+      "rawTextTemplate": "Значимые пассивные умения в радиусе также дают: +##% к сопротивлению молнии",
+      "regex": "к сопротивлению молнии",
+      "source": "iter 193: явный regex для liquid-мода «Значимые пассивные…также дают» — суффикс «к сопротивлению X» коллидирует с Orb-of-Sacrifice модами; repairCrossFamilyFP добавит контекст «дают» (AND-семантика), что отсекает cu-моды."
+    },
+    "jewel-time-lost||Значимые пассивные умения в радиусе также дают: +##% к сопротивлению холоду": {
+      "rawText": "Значимые пассивные умения в радиусе также дают: +(5—7)% к сопротивлению холоду",
+      "rawTextTemplate": "Значимые пассивные умения в радиусе также дают: +##% к сопротивлению холоду",
+      "regex": "к сопротивлению холоду",
+      "source": "iter 193: явный regex для liquid-мода «Значимые пассивные…также дают» — суффикс «к сопротивлению X» коллидирует с Orb-of-Sacrifice модами; repairCrossFamilyFP добавит контекст «дают» (AND-семантика), что отсекает cu-моды."
+    },
+    "jewel-time-lost||Значимые пассивные умения в радиусе также дают: +##% к сопротивлению хаосу": {
+      "rawText": "Значимые пассивные умения в радиусе также дают: +(4—5)% к сопротивлению хаосу",
+      "rawTextTemplate": "Значимые пассивные умения в радиусе также дают: +##% к сопротивлению хаосу",
+      "regex": "к сопротивлению хаосу",
+      "source": "iter 193: явный regex для liquid-мода «Значимые пассивные…также дают» — суффикс «к сопротивлению X» коллидирует с Orb-of-Sacrifice модами; repairCrossFamilyFP добавит контекст «дают» (AND-семантика), что отсекает cu-моды."
     }
   }
 }

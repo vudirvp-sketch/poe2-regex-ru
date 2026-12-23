@@ -23,6 +23,9 @@ export const navItems: readonly NavItem[] = [
   // regular /jewel; visually confusing). Uses
   // public/icons/timeless-jewel.png (128x128 RGBA, user-provided).
   { path: '/timeless-jewel', label: 'timeless_jewel.title', icon: 'timeless-jewel' },
+  // iter 193: Утерянные самоцветы (Time-Lost, 1.0) — радиусные самоцветы,
+  // отдельный пул модов. Иконки своей нет — используется базовая «jewel».
+  { path: '/time-lost-jewel', label: 'jewel_tl.title', icon: 'jewel' },
   { path: '/vendor', label: 'vendor.title', icon: 'vendor' },
   { path: '/belt', label: 'belt.title', icon: 'belt' },
   { path: '/ring', label: 'ring.title', icon: 'ring' },

@@ -42,6 +42,10 @@ const JewelPage = lazy(() =>
 const TimelessJewelPage = lazy(() =>
   import('./ui/pages/timeless-jewel/TimelessJewelPage').then((m) => ({ default: m.TimelessJewelPage })),
 )
+// iter 193: Утерянные самоцветы (Time-Lost) — конфигурация JewelPageImpl.
+const TimeLostJewelPage = lazy(() =>
+  import('./ui/pages/jewel/JewelPage').then((m) => ({ default: m.TimeLostJewelPage })),
+)
 // iter 184: public changelog page (brief §6).
 const UpdatesPage = lazy(() =>
   import('./ui/pages/updates/UpdatesPage').then((m) => ({ default: m.UpdatesPage })),
@@ -114,6 +118,14 @@ export default function App() {
           element={
             <Suspense fallback={<PageFallback />}>
               <TimelessJewelPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/time-lost-jewel"
+          element={
+            <Suspense fallback={<PageFallback />}>
+              <TimeLostJewelPage />
             </Suspense>
           }
         />
