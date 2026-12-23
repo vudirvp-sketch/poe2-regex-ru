@@ -600,6 +600,24 @@ export function generateWaystoneImplicitTokens(category: string, origin: ModOrig
 
 /**
  * Generate implicit tokens for tablet category.
+ *
+ * iter 192: full 8-tablet set from poe2db.tw/ru/Tablet#ПлиткиПредмет.
+ * Previously only 4 of 8 tablet kinds were present (Ritual, Infected,
+ * Abyss, Temple) — Breach, Expedition, Delirium and Overseer tablets were
+ * missing entirely, and `tablet.implicit.breach` was misused for the
+ * Infected tablet («Добавляет Заражение на карту»). That id is now
+ * `tablet.implicit.irradiated` (Irradiated_Tablet) so `breach` can name the
+ * real Breach tablet («Добавляет Потусторонний Разлом на карту»).
+ *
+ * Tablet kinds (poe2db href → id suffix):
+ * - Breach_Tablet       → breach        «Плитка Разлома»
+ * - Expedition_Tablet   → expedition    «Плитка Экспедиции»
+ * - Delirium_Tablet     → delirium      «Плитка Делириума»
+ * - Ritual_Tablet       → ritual_altars «Плитка Ритуала»
+ * - Irradiated_Tablet   → irradiated    «Заражённая плитка»
+ * - Overseer_Tablet     → overseer      «Плитка Смотрителя»
+ * - Abyss_Tablet        → abyss         «Плитка Бездны»
+ * - Temple_Tablet       → vaal          «Плитка Храма»
  */
 export function generateTabletImplicitTokens(): NormalizedMod[] {
   return [
@@ -619,6 +637,51 @@ export function generateTabletImplicitTokens(): NormalizedMod[] {
       level: 1,
     },
     {
+      id: 'tablet.implicit.breach',
+      category: 'tablet',
+      origin: 'normal',
+      rawText: { ru: 'Добавляет Потусторонний Разлом на карту' },
+      rawTextTemplate: { ru: 'Добавляет Потусторонний Разлом на карту' },
+      genderForms: { ru: {} },
+      affix: 'implicit',
+      tags: [],
+      ranges: [],
+      values: [],
+      hasYofication: true,
+      yoficationPositions: [4],
+      level: 1,
+    },
+    {
+      id: 'tablet.implicit.expedition',
+      category: 'tablet',
+      origin: 'normal',
+      rawText: { ru: 'Добавляет калгууранскую экспедицию на карту' },
+      rawTextTemplate: { ru: 'Добавляет калгууранскую экспедицию на карту' },
+      genderForms: { ru: {} },
+      affix: 'implicit',
+      tags: [],
+      ranges: [],
+      values: [],
+      hasYofication: true,
+      yoficationPositions: [4],
+      level: 1,
+    },
+    {
+      id: 'tablet.implicit.delirium',
+      category: 'tablet',
+      origin: 'normal',
+      rawText: { ru: 'Добавляет Зеркало Делириума на карту' },
+      rawTextTemplate: { ru: 'Добавляет Зеркало Делириума на карту' },
+      genderForms: { ru: {} },
+      affix: 'implicit',
+      tags: [],
+      ranges: [],
+      values: [],
+      hasYofication: true,
+      yoficationPositions: [4],
+      level: 1,
+    },
+    {
       id: 'tablet.implicit.ritual_altars',
       category: 'tablet',
       origin: 'normal',
@@ -634,11 +697,28 @@ export function generateTabletImplicitTokens(): NormalizedMod[] {
       level: 1,
     },
     {
-      id: 'tablet.implicit.breach',
+      // iter 192: renamed from `tablet.implicit.breach` — that id wrongly
+      // named the Infected tablet; `breach` now names the real Breach tablet.
+      id: 'tablet.implicit.irradiated',
       category: 'tablet',
       origin: 'normal',
       rawText: { ru: 'Добавляет Заражение на карту' },
       rawTextTemplate: { ru: 'Добавляет Заражение на карту' },
+      genderForms: { ru: {} },
+      affix: 'implicit',
+      tags: [],
+      ranges: [],
+      values: [],
+      hasYofication: true,
+      yoficationPositions: [4],
+      level: 1,
+    },
+    {
+      id: 'tablet.implicit.overseer',
+      category: 'tablet',
+      origin: 'normal',
+      rawText: { ru: 'Усиливает босса карты на карте' },
+      rawTextTemplate: { ru: 'Усиливает босса карты на карте' },
       genderForms: { ru: {} },
       affix: 'implicit',
       tags: [],

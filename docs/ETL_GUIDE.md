@@ -1,6 +1,16 @@
 # PoE2 Regex Architect — ETL Guide
 
-> **Version:** 17.0 | **Date:** 2026-12-12
+> **Version:** 18.0 | **Date:** 2026-12-23
+>
+> v18 — iter 192: `generateTabletImplicitTokens()` now emits the FULL 8-tablet
+> set from poe2db's «Плитки Предмет» tab (was 4 of 8 — Breach / Expedition /
+> Delirium / Overseer tablets were missing); the id `tablet.implicit.breach`,
+> which wrongly named the Infected tablet, was renamed to
+> `tablet.implicit.irradiated` (`breach` now names the real Breach tablet —
+> «Добавляет Потусторонний Разлом на карту»); tablet.json 94 → 98 tokens.
+> Full ETL re-run over the 2026-12-23 poe2db state (amulet/belt/ring essence
+> internal_id churn comes from poe2db, not from this change — verified by a
+> control ETL run on unmodified code).
 >
 > v17 — poe2db 1.0 refresh (iter 187): source pages re-fetched for patch 1.0;
 > tablet BTS key fixed to `#%`-form (the pre-1.0 key never matched → the BTS

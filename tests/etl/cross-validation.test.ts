@@ -122,11 +122,14 @@ describe('ETL vs регис cross-validation', () => {
       expect(coverage).toBeGreaterThan(0.75);
     });
 
-    it('tablet token count matches expected range (80-95)', () => {
+    it('tablet token count matches expected range (80-105)', () => {
       const data = loadCategoryData('tablet.json');
-      // After removing 3 implicit-set bonus tokens and adding 5 implicit tokens
+      // After removing 3 implicit-set bonus tokens and adding implicit tokens.
+      // iter 192: range raised 80-95 → 80-105 — the implicit set grew from 5
+      // to 9 tokens (full 8 tablet kinds + charges, was 4 kinds + charges),
+      // 94 → 98 tokens.
       expect(data.tokens.length).toBeGreaterThanOrEqual(80);
-      expect(data.tokens.length).toBeLessThanOrEqual(95);
+      expect(data.tokens.length).toBeLessThanOrEqual(105);
     });
   });
 

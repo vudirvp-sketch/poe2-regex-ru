@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-21T14:27:08.382Z",
+  "version": "2026-12-23T17:52:45.663Z",
   "category": "amulet",
   "source": "poe2db.tw",
   "tokens": [
@@ -10865,7 +10865,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "amulet.increasedlife2_essence",
+      "id": "amulet.essence_0_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -10904,7 +10904,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.increasedlife6_essence",
+      "id": "amulet.essence_6_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -10943,7 +10943,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.increasedlife7_essence",
+      "id": "amulet.essence_12_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -10982,7 +10982,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.increasedmana3_essence",
+      "id": "amulet.essence_1_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11021,7 +11021,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.increasedmana7_essence",
+      "id": "amulet.essence_7_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11060,7 +11060,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.increasedmana8_essence",
+      "id": "amulet.essence_13_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11099,7 +11099,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.chaosresist1_essence",
+      "id": "amulet.essence_2_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11141,7 +11141,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.chaosresist2_essence",
+      "id": "amulet.essence_8_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11183,7 +11183,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.chaosresist4_essence",
+      "id": "amulet.essence_14_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11225,7 +11225,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.strength2_essence",
+      "id": "amulet.essence_3_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11268,7 +11268,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.strength4_essence",
+      "id": "amulet.essence_9_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11311,7 +11311,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.strength6_essence",
+      "id": "amulet.essence_15_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11354,7 +11354,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.dexterity2_essence",
+      "id": "amulet.essence_4_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11397,7 +11397,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.dexterity4_essence",
+      "id": "amulet.essence_10_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11440,7 +11440,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.dexterity6_essence",
+      "id": "amulet.essence_16_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11483,7 +11483,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.intelligence2_essence",
+      "id": "amulet.essence_5_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11526,7 +11526,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.intelligence4_essence",
+      "id": "amulet.essence_11_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11569,7 +11569,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.intelligence6_essence",
+      "id": "amulet.essence_17_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11612,7 +11612,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.fireresist2_essence",
+      "id": "amulet.essence_18_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11655,7 +11655,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.fireresist4_essence",
+      "id": "amulet.essence_19_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11698,7 +11698,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.fireresist6_essence",
+      "id": "amulet.essence_20_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11741,7 +11741,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.coldresist2_essence",
+      "id": "amulet.essence_21_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11784,7 +11784,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.coldresist4_essence",
+      "id": "amulet.essence_22_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11827,7 +11827,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.coldresist6_essence",
+      "id": "amulet.essence_23_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11870,7 +11870,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.lightningresist2_essence",
+      "id": "amulet.essence_24_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11913,7 +11913,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.lightningresist4_essence",
+      "id": "amulet.essence_25_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11956,7 +11956,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.lightningresist6_essence",
+      "id": "amulet.essence_26_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -11999,7 +11999,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "amulet.essenceglobaldefences1_essence",
+      "id": "amulet.perfect_essence_0_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12041,7 +12041,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "amulet.essencepercentstrength1_essence",
+      "id": "amulet.perfect_essence_1_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12084,7 +12084,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.essencepercentdexterity1_essence",
+      "id": "amulet.perfect_essence_2_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12127,7 +12127,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.essencepercentintelligence1_essence",
+      "id": "amulet.perfect_essence_3_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12170,7 +12170,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "amulet.damagetakengainedaslife4_essence",
+      "id": "amulet.perfect_essence_4_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12212,7 +12212,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "amulet.essenceabyssprefix_essence",
+      "id": "amulet.perfect_essence_5_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12247,7 +12247,7 @@
       "functionalCategory": "breach"
     },
     {
-      "id": "amulet.essenceabysssuffix_essence",
+      "id": "amulet.perfect_essence_6_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12282,7 +12282,7 @@
       "functionalCategory": "breach"
     },
     {
-      "id": "amulet.essencebreach_essence",
+      "id": "amulet.perfect_essence_7_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12318,7 +12318,7 @@
       "functionalCategory": "skill-levels"
     },
     {
-      "id": "amulet.alloymaximumrunicwardpercent1_essence",
+      "id": "amulet.perfect_essence_8_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12358,7 +12358,7 @@
       "functionalCategory": "runes-barrier"
     },
     {
-      "id": "amulet.alloyeffectofresistancemods1_essence",
+      "id": "amulet.perfect_essence_9_essence",
       "category": "amulet",
       "origin": "essence",
       "rawText": {
@@ -12484,11 +12484,11 @@
       "weight": 8,
       "count": 9
     },
-    "amulet.fireresist2_essence:amulet.fireresist4_essence:amulet.fireresist6_essence:amulet.normal_33:amulet.normal_34:amulet.normal_35:amulet.normal_36:amulet.normal_37:amulet.normal_38:amulet.normal_39:amulet.normal_40": {
+    "amulet.essence_18_essence:amulet.essence_19_essence:amulet.essence_20_essence:amulet.normal_33:amulet.normal_34:amulet.normal_35:amulet.normal_36:amulet.normal_37:amulet.normal_38:amulet.normal_39:amulet.normal_40": {
       "ids": [
-        "amulet.fireresist2_essence",
-        "amulet.fireresist4_essence",
-        "amulet.fireresist6_essence",
+        "amulet.essence_18_essence",
+        "amulet.essence_19_essence",
+        "amulet.essence_20_essence",
         "amulet.normal_33",
         "amulet.normal_34",
         "amulet.normal_35",
@@ -12504,11 +12504,11 @@
       "weight": 17,
       "count": 11
     },
-    "amulet.coldresist2_essence:amulet.coldresist4_essence:amulet.coldresist6_essence:amulet.normal_41:amulet.normal_42:amulet.normal_43:amulet.normal_44:amulet.normal_45:amulet.normal_46:amulet.normal_47:amulet.normal_48": {
+    "amulet.essence_21_essence:amulet.essence_22_essence:amulet.essence_23_essence:amulet.normal_41:amulet.normal_42:amulet.normal_43:amulet.normal_44:amulet.normal_45:amulet.normal_46:amulet.normal_47:amulet.normal_48": {
       "ids": [
-        "amulet.coldresist2_essence",
-        "amulet.coldresist4_essence",
-        "amulet.coldresist6_essence",
+        "amulet.essence_21_essence",
+        "amulet.essence_22_essence",
+        "amulet.essence_23_essence",
         "amulet.normal_41",
         "amulet.normal_42",
         "amulet.normal_43",
@@ -12524,11 +12524,11 @@
       "weight": 17,
       "count": 11
     },
-    "amulet.lightningresist2_essence:amulet.lightningresist4_essence:amulet.lightningresist6_essence:amulet.normal_49:amulet.normal_50:amulet.normal_51:amulet.normal_52:amulet.normal_53:amulet.normal_54:amulet.normal_55:amulet.normal_56": {
+    "amulet.essence_24_essence:amulet.essence_25_essence:amulet.essence_26_essence:amulet.normal_49:amulet.normal_50:amulet.normal_51:amulet.normal_52:amulet.normal_53:amulet.normal_54:amulet.normal_55:amulet.normal_56": {
       "ids": [
-        "amulet.lightningresist2_essence",
-        "amulet.lightningresist4_essence",
-        "amulet.lightningresist6_essence",
+        "amulet.essence_24_essence",
+        "amulet.essence_25_essence",
+        "amulet.essence_26_essence",
         "amulet.normal_49",
         "amulet.normal_50",
         "amulet.normal_51",
@@ -12560,11 +12560,11 @@
       "weight": 22,
       "count": 7
     },
-    "amulet.chaosresist1_essence:amulet.chaosresist2_essence:amulet.chaosresist4_essence:amulet.normal_63:amulet.normal_64:amulet.normal_65:amulet.normal_66:amulet.normal_67:amulet.normal_68": {
+    "amulet.essence_14_essence:amulet.essence_2_essence:amulet.essence_8_essence:amulet.normal_63:amulet.normal_64:amulet.normal_65:amulet.normal_66:amulet.normal_67:amulet.normal_68": {
       "ids": [
-        "amulet.chaosresist1_essence",
-        "amulet.chaosresist2_essence",
-        "amulet.chaosresist4_essence",
+        "amulet.essence_14_essence",
+        "amulet.essence_2_essence",
+        "amulet.essence_8_essence",
         "amulet.normal_63",
         "amulet.normal_64",
         "amulet.normal_65",
@@ -12578,11 +12578,11 @@
       "weight": 17,
       "count": 9
     },
-    "amulet.increasedlife2_essence:amulet.increasedlife6_essence:amulet.increasedlife7_essence:amulet.normal_69:amulet.normal_70:amulet.normal_71:amulet.normal_72:amulet.normal_73:amulet.normal_74:amulet.normal_75:amulet.normal_76:amulet.normal_77": {
+    "amulet.essence_0_essence:amulet.essence_12_essence:amulet.essence_6_essence:amulet.normal_69:amulet.normal_70:amulet.normal_71:amulet.normal_72:amulet.normal_73:amulet.normal_74:amulet.normal_75:amulet.normal_76:amulet.normal_77": {
       "ids": [
-        "amulet.increasedlife2_essence",
-        "amulet.increasedlife6_essence",
-        "amulet.increasedlife7_essence",
+        "amulet.essence_0_essence",
+        "amulet.essence_12_essence",
+        "amulet.essence_6_essence",
         "amulet.normal_69",
         "amulet.normal_70",
         "amulet.normal_71",
@@ -12611,11 +12611,11 @@
       "weight": 13,
       "count": 3
     },
-    "amulet.increasedmana3_essence:amulet.increasedmana7_essence:amulet.increasedmana8_essence:amulet.normal_81:amulet.normal_82:amulet.normal_83:amulet.normal_84:amulet.normal_85:amulet.normal_86:amulet.normal_87:amulet.normal_88:amulet.normal_89:amulet.normal_90:amulet.normal_91:amulet.normal_92:amulet.normal_93": {
+    "amulet.essence_13_essence:amulet.essence_1_essence:amulet.essence_7_essence:amulet.normal_81:amulet.normal_82:amulet.normal_83:amulet.normal_84:amulet.normal_85:amulet.normal_86:amulet.normal_87:amulet.normal_88:amulet.normal_89:amulet.normal_90:amulet.normal_91:amulet.normal_92:amulet.normal_93": {
       "ids": [
-        "amulet.increasedmana3_essence",
-        "amulet.increasedmana7_essence",
-        "amulet.increasedmana8_essence",
+        "amulet.essence_13_essence",
+        "amulet.essence_1_essence",
+        "amulet.essence_7_essence",
         "amulet.normal_81",
         "amulet.normal_82",
         "amulet.normal_83",
@@ -12891,14 +12891,14 @@
       "weight": 3,
       "count": 5
     },
-    "amulet.damagetakengainedaslife4_essence:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194": {
+    "amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194:amulet.perfect_essence_4_essence": {
       "ids": [
-        "amulet.damagetakengainedaslife4_essence",
         "amulet.normal_190",
         "amulet.normal_191",
         "amulet.normal_192",
         "amulet.normal_193",
-        "amulet.normal_194"
+        "amulet.normal_194",
+        "amulet.perfect_essence_4_essence"
       ],
       "regex": {
         "ru": "восполняется в виде здо"
@@ -12955,10 +12955,10 @@
       "weight": 14,
       "count": 6
     },
-    "amulet.desecrated_0_desecrated:amulet.essenceglobaldefences1_essence": {
+    "amulet.desecrated_0_desecrated:amulet.perfect_essence_0_essence": {
       "ids": [
         "amulet.desecrated_0_desecrated",
-        "amulet.essenceglobaldefences1_essence"
+        "amulet.perfect_essence_0_essence"
       ],
       "regex": {
         "ru": "и энергетического щит"
@@ -12966,17 +12966,17 @@
       "weight": 21,
       "count": 2
     },
-    "amulet.dexterity2_essence:amulet.dexterity4_essence:amulet.dexterity6_essence:amulet.intelligence2_essence:amulet.intelligence4_essence:amulet.intelligence6_essence:amulet.strength2_essence:amulet.strength4_essence:amulet.strength6_essence": {
+    "amulet.essence_10_essence:amulet.essence_11_essence:amulet.essence_15_essence:amulet.essence_16_essence:amulet.essence_17_essence:amulet.essence_3_essence:amulet.essence_4_essence:amulet.essence_5_essence:amulet.essence_9_essence": {
       "ids": [
-        "amulet.dexterity2_essence",
-        "amulet.dexterity4_essence",
-        "amulet.dexterity6_essence",
-        "amulet.intelligence2_essence",
-        "amulet.intelligence4_essence",
-        "amulet.intelligence6_essence",
-        "amulet.strength2_essence",
-        "amulet.strength4_essence",
-        "amulet.strength6_essence"
+        "amulet.essence_10_essence",
+        "amulet.essence_11_essence",
+        "amulet.essence_15_essence",
+        "amulet.essence_16_essence",
+        "amulet.essence_17_essence",
+        "amulet.essence_3_essence",
+        "amulet.essence_4_essence",
+        "amulet.essence_5_essence",
+        "amulet.essence_9_essence"
       ],
       "regex": {
         "ru": "или интеллекту"
@@ -12984,11 +12984,11 @@
       "weight": 14,
       "count": 9
     },
-    "amulet.essencepercentdexterity1_essence:amulet.essencepercentintelligence1_essence:amulet.essencepercentstrength1_essence": {
+    "amulet.perfect_essence_1_essence:amulet.perfect_essence_2_essence:amulet.perfect_essence_3_essence": {
       "ids": [
-        "amulet.essencepercentdexterity1_essence",
-        "amulet.essencepercentintelligence1_essence",
-        "amulet.essencepercentstrength1_essence"
+        "amulet.perfect_essence_1_essence",
+        "amulet.perfect_essence_2_essence",
+        "amulet.perfect_essence_3_essence"
       ],
       "regex": {
         "ru": "интеллекта"
@@ -12996,10 +12996,10 @@
       "weight": 10,
       "count": 3
     },
-    "amulet.essenceabyssprefix_essence:amulet.essenceabysssuffix_essence": {
+    "amulet.perfect_essence_5_essence:amulet.perfect_essence_6_essence": {
       "ids": [
-        "amulet.essenceabyssprefix_essence",
-        "amulet.essenceabysssuffix_essence"
+        "amulet.perfect_essence_5_essence",
+        "amulet.perfect_essence_6_essence"
       ],
       "regex": {
         "ru": "без"
@@ -13007,22 +13007,22 @@
       "weight": 3,
       "count": 2
     },
-    "amulet.chaosresist1_essence:amulet.chaosresist2_essence:amulet.chaosresist4_essence:amulet.coldresist2_essence:amulet.coldresist4_essence:amulet.coldresist6_essence:amulet.corrupted_2_corrupted:amulet.corrupted_3_corrupted:amulet.fireresist2_essence:amulet.fireresist4_essence:amulet.fireresist6_essence:amulet.lightningresist2_essence:amulet.lightningresist4_essence:amulet.lightningresist6_essence:amulet.normal_33:amulet.normal_34:amulet.normal_35:amulet.normal_36:amulet.normal_37:amulet.normal_38:amulet.normal_39:amulet.normal_40:amulet.normal_41:amulet.normal_42:amulet.normal_43:amulet.normal_44:amulet.normal_45:amulet.normal_46:amulet.normal_47:amulet.normal_48:amulet.normal_49:amulet.normal_50:amulet.normal_51:amulet.normal_52:amulet.normal_53:amulet.normal_54:amulet.normal_55:amulet.normal_56:amulet.normal_57:amulet.normal_58:amulet.normal_59:amulet.normal_60:amulet.normal_61:amulet.normal_62:amulet.normal_63:amulet.normal_64:amulet.normal_65:amulet.normal_66:amulet.normal_67:amulet.normal_68": {
+    "amulet.corrupted_2_corrupted:amulet.corrupted_3_corrupted:amulet.essence_14_essence:amulet.essence_18_essence:amulet.essence_19_essence:amulet.essence_20_essence:amulet.essence_21_essence:amulet.essence_22_essence:amulet.essence_23_essence:amulet.essence_24_essence:amulet.essence_25_essence:amulet.essence_26_essence:amulet.essence_2_essence:amulet.essence_8_essence:amulet.normal_33:amulet.normal_34:amulet.normal_35:amulet.normal_36:amulet.normal_37:amulet.normal_38:amulet.normal_39:amulet.normal_40:amulet.normal_41:amulet.normal_42:amulet.normal_43:amulet.normal_44:amulet.normal_45:amulet.normal_46:amulet.normal_47:amulet.normal_48:amulet.normal_49:amulet.normal_50:amulet.normal_51:amulet.normal_52:amulet.normal_53:amulet.normal_54:amulet.normal_55:amulet.normal_56:amulet.normal_57:amulet.normal_58:amulet.normal_59:amulet.normal_60:amulet.normal_61:amulet.normal_62:amulet.normal_63:amulet.normal_64:amulet.normal_65:amulet.normal_66:amulet.normal_67:amulet.normal_68": {
       "ids": [
-        "amulet.chaosresist1_essence",
-        "amulet.chaosresist2_essence",
-        "amulet.chaosresist4_essence",
-        "amulet.coldresist2_essence",
-        "amulet.coldresist4_essence",
-        "amulet.coldresist6_essence",
         "amulet.corrupted_2_corrupted",
         "amulet.corrupted_3_corrupted",
-        "amulet.fireresist2_essence",
-        "amulet.fireresist4_essence",
-        "amulet.fireresist6_essence",
-        "amulet.lightningresist2_essence",
-        "amulet.lightningresist4_essence",
-        "amulet.lightningresist6_essence",
+        "amulet.essence_14_essence",
+        "amulet.essence_18_essence",
+        "amulet.essence_19_essence",
+        "amulet.essence_20_essence",
+        "amulet.essence_21_essence",
+        "amulet.essence_22_essence",
+        "amulet.essence_23_essence",
+        "amulet.essence_24_essence",
+        "amulet.essence_25_essence",
+        "amulet.essence_26_essence",
+        "amulet.essence_2_essence",
+        "amulet.essence_8_essence",
         "amulet.normal_33",
         "amulet.normal_34",
         "amulet.normal_35",
@@ -13066,15 +13066,14 @@
       "weight": 151,
       "count": 50
     },
-    "amulet.corrupted_0_corrupted:amulet.damagetakengainedaslife4_essence:amulet.desecrated_19_desecrated:amulet.desecrated_29_desecrated:amulet.increasedlife2_essence:amulet.increasedlife6_essence:amulet.increasedlife7_essence:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194:amulet.normal_69:amulet.normal_70:amulet.normal_71:amulet.normal_72:amulet.normal_73:amulet.normal_74:amulet.normal_75:amulet.normal_76:amulet.normal_77:amulet.normal_78:amulet.normal_79:amulet.normal_80": {
+    "amulet.corrupted_0_corrupted:amulet.desecrated_19_desecrated:amulet.desecrated_29_desecrated:amulet.essence_0_essence:amulet.essence_12_essence:amulet.essence_6_essence:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194:amulet.normal_69:amulet.normal_70:amulet.normal_71:amulet.normal_72:amulet.normal_73:amulet.normal_74:amulet.normal_75:amulet.normal_76:amulet.normal_77:amulet.normal_78:amulet.normal_79:amulet.normal_80:amulet.perfect_essence_4_essence": {
       "ids": [
         "amulet.corrupted_0_corrupted",
-        "amulet.damagetakengainedaslife4_essence",
         "amulet.desecrated_19_desecrated",
         "amulet.desecrated_29_desecrated",
-        "amulet.increasedlife2_essence",
-        "amulet.increasedlife6_essence",
-        "amulet.increasedlife7_essence",
+        "amulet.essence_0_essence",
+        "amulet.essence_12_essence",
+        "amulet.essence_6_essence",
         "amulet.normal_190",
         "amulet.normal_191",
         "amulet.normal_192",
@@ -13091,7 +13090,8 @@
         "amulet.normal_77",
         "amulet.normal_78",
         "amulet.normal_79",
-        "amulet.normal_80"
+        "amulet.normal_80",
+        "amulet.perfect_essence_4_essence"
       ],
       "regex": {
         "ru": "максимум.*у.*здоровья|максимум.*а.*здоровья|восполняется в виде.*здоровья|похищается в виде.*здоровья|вместо.*здоровья|количестве.*здоровья"
@@ -13099,15 +13099,14 @@
       "weight": 139,
       "count": 24
     },
-    "amulet.essencebreach_essence:amulet.increasedlife2_essence:amulet.increasedlife6_essence:amulet.increasedlife7_essence:amulet.increasedmana3_essence:amulet.increasedmana7_essence:amulet.increasedmana8_essence:amulet.normal_100:amulet.normal_101:amulet.normal_102:amulet.normal_103:amulet.normal_104:amulet.normal_105:amulet.normal_106:amulet.normal_121:amulet.normal_122:amulet.normal_123:amulet.normal_124:amulet.normal_125:amulet.normal_126:amulet.normal_127:amulet.normal_69:amulet.normal_70:amulet.normal_71:amulet.normal_72:amulet.normal_73:amulet.normal_74:amulet.normal_75:amulet.normal_76:amulet.normal_77:amulet.normal_78:amulet.normal_79:amulet.normal_80:amulet.normal_81:amulet.normal_82:amulet.normal_83:amulet.normal_84:amulet.normal_85:amulet.normal_86:amulet.normal_87:amulet.normal_88:amulet.normal_89:amulet.normal_90:amulet.normal_91:amulet.normal_92:amulet.normal_93:amulet.normal_94:amulet.normal_95:amulet.normal_96:amulet.normal_97:amulet.normal_98:amulet.normal_99": {
+    "amulet.essence_0_essence:amulet.essence_12_essence:amulet.essence_13_essence:amulet.essence_1_essence:amulet.essence_6_essence:amulet.essence_7_essence:amulet.normal_100:amulet.normal_101:amulet.normal_102:amulet.normal_103:amulet.normal_104:amulet.normal_105:amulet.normal_106:amulet.normal_121:amulet.normal_122:amulet.normal_123:amulet.normal_124:amulet.normal_125:amulet.normal_126:amulet.normal_127:amulet.normal_69:amulet.normal_70:amulet.normal_71:amulet.normal_72:amulet.normal_73:amulet.normal_74:amulet.normal_75:amulet.normal_76:amulet.normal_77:amulet.normal_78:amulet.normal_79:amulet.normal_80:amulet.normal_81:amulet.normal_82:amulet.normal_83:amulet.normal_84:amulet.normal_85:amulet.normal_86:amulet.normal_87:amulet.normal_88:amulet.normal_89:amulet.normal_90:amulet.normal_91:amulet.normal_92:amulet.normal_93:amulet.normal_94:amulet.normal_95:amulet.normal_96:amulet.normal_97:amulet.normal_98:amulet.normal_99:amulet.perfect_essence_7_essence": {
       "ids": [
-        "amulet.essencebreach_essence",
-        "amulet.increasedlife2_essence",
-        "amulet.increasedlife6_essence",
-        "amulet.increasedlife7_essence",
-        "amulet.increasedmana3_essence",
-        "amulet.increasedmana7_essence",
-        "amulet.increasedmana8_essence",
+        "amulet.essence_0_essence",
+        "amulet.essence_12_essence",
+        "amulet.essence_13_essence",
+        "amulet.essence_1_essence",
+        "amulet.essence_6_essence",
+        "amulet.essence_7_essence",
         "amulet.normal_100",
         "amulet.normal_101",
         "amulet.normal_102",
@@ -13152,7 +13151,8 @@
         "amulet.normal_96",
         "amulet.normal_97",
         "amulet.normal_98",
-        "amulet.normal_99"
+        "amulet.normal_99",
+        "amulet.perfect_essence_7_essence"
       ],
       "regex": {
         "ru": "максим.*ум.*у.*здоровья|максим.*ум.*у.*маны|максим.*ум.*у.*энергетического щита|максим.*ум.*а.*здоровья|максим.*ум.*а.*маны|максим.*ум.*а.*энергетического щита|максим.*альному качеству"
@@ -13160,10 +13160,9 @@
       "weight": 184,
       "count": 52
     },
-    "amulet.desecrated_0_desecrated:amulet.essenceglobaldefences1_essence:amulet.normal_100:amulet.normal_101:amulet.normal_102:amulet.normal_103:amulet.normal_104:amulet.normal_105:amulet.normal_106:amulet.normal_121:amulet.normal_122:amulet.normal_123:amulet.normal_124:amulet.normal_125:amulet.normal_126:amulet.normal_127:amulet.normal_97:amulet.normal_98:amulet.normal_99": {
+    "amulet.desecrated_0_desecrated:amulet.normal_100:amulet.normal_101:amulet.normal_102:amulet.normal_103:amulet.normal_104:amulet.normal_105:amulet.normal_106:amulet.normal_121:amulet.normal_122:amulet.normal_123:amulet.normal_124:amulet.normal_125:amulet.normal_126:amulet.normal_127:amulet.normal_97:amulet.normal_98:amulet.normal_99:amulet.perfect_essence_0_essence": {
       "ids": [
         "amulet.desecrated_0_desecrated",
-        "amulet.essenceglobaldefences1_essence",
         "amulet.normal_100",
         "amulet.normal_101",
         "amulet.normal_102",
@@ -13180,7 +13179,8 @@
         "amulet.normal_127",
         "amulet.normal_97",
         "amulet.normal_98",
-        "amulet.normal_99"
+        "amulet.normal_99",
+        "amulet.perfect_essence_0_essence"
       ],
       "regex": {
         "ru": "максимум.*у.*энергетического щита|максимум.*а.*энергетического щита|и.*энергетического щита"
@@ -13215,17 +13215,20 @@
       "weight": 126,
       "count": 6
     },
-    "amulet.corrupted_8_corrupted:amulet.desecrated_11_desecrated:amulet.desecrated_14_desecrated:amulet.dexterity2_essence:amulet.dexterity4_essence:amulet.dexterity6_essence:amulet.intelligence2_essence:amulet.intelligence4_essence:amulet.intelligence6_essence:amulet.normal_16:amulet.normal_17:amulet.normal_18:amulet.normal_19:amulet.normal_20:amulet.normal_21:amulet.normal_22:amulet.normal_23:amulet.strength2_essence:amulet.strength4_essence:amulet.strength6_essence": {
+    "amulet.corrupted_8_corrupted:amulet.desecrated_11_desecrated:amulet.desecrated_14_desecrated:amulet.essence_10_essence:amulet.essence_11_essence:amulet.essence_15_essence:amulet.essence_16_essence:amulet.essence_17_essence:amulet.essence_3_essence:amulet.essence_4_essence:amulet.essence_5_essence:amulet.essence_9_essence:amulet.normal_16:amulet.normal_17:amulet.normal_18:amulet.normal_19:amulet.normal_20:amulet.normal_21:amulet.normal_22:amulet.normal_23": {
       "ids": [
         "amulet.corrupted_8_corrupted",
         "amulet.desecrated_11_desecrated",
         "amulet.desecrated_14_desecrated",
-        "amulet.dexterity2_essence",
-        "amulet.dexterity4_essence",
-        "amulet.dexterity6_essence",
-        "amulet.intelligence2_essence",
-        "amulet.intelligence4_essence",
-        "amulet.intelligence6_essence",
+        "amulet.essence_10_essence",
+        "amulet.essence_11_essence",
+        "amulet.essence_15_essence",
+        "amulet.essence_16_essence",
+        "amulet.essence_17_essence",
+        "amulet.essence_3_essence",
+        "amulet.essence_4_essence",
+        "amulet.essence_5_essence",
+        "amulet.essence_9_essence",
         "amulet.normal_16",
         "amulet.normal_17",
         "amulet.normal_18",
@@ -13233,10 +13236,7 @@
         "amulet.normal_20",
         "amulet.normal_21",
         "amulet.normal_22",
-        "amulet.normal_23",
-        "amulet.strength2_essence",
-        "amulet.strength4_essence",
-        "amulet.strength6_essence"
+        "amulet.normal_23"
       ],
       "regex": {
         "ru": "к.*интеллекту|силе и.*интеллекту|ловкости и.*интеллекту|или.*интеллекту"
@@ -13244,12 +13244,12 @@
       "weight": 71,
       "count": 20
     },
-    "amulet.corrupted_1_corrupted:amulet.increasedmana3_essence:amulet.increasedmana7_essence:amulet.increasedmana8_essence:amulet.normal_153:amulet.normal_154:amulet.normal_155:amulet.normal_156:amulet.normal_157:amulet.normal_158:amulet.normal_195:amulet.normal_196:amulet.normal_197:amulet.normal_198:amulet.normal_199:amulet.normal_81:amulet.normal_82:amulet.normal_83:amulet.normal_84:amulet.normal_85:amulet.normal_86:amulet.normal_87:amulet.normal_88:amulet.normal_89:amulet.normal_90:amulet.normal_91:amulet.normal_92:amulet.normal_93:amulet.normal_94:amulet.normal_95:amulet.normal_96": {
+    "amulet.corrupted_1_corrupted:amulet.essence_13_essence:amulet.essence_1_essence:amulet.essence_7_essence:amulet.normal_153:amulet.normal_154:amulet.normal_155:amulet.normal_156:amulet.normal_157:amulet.normal_158:amulet.normal_195:amulet.normal_196:amulet.normal_197:amulet.normal_198:amulet.normal_199:amulet.normal_81:amulet.normal_82:amulet.normal_83:amulet.normal_84:amulet.normal_85:amulet.normal_86:amulet.normal_87:amulet.normal_88:amulet.normal_89:amulet.normal_90:amulet.normal_91:amulet.normal_92:amulet.normal_93:amulet.normal_94:amulet.normal_95:amulet.normal_96": {
       "ids": [
         "amulet.corrupted_1_corrupted",
-        "amulet.increasedmana3_essence",
-        "amulet.increasedmana7_essence",
-        "amulet.increasedmana8_essence",
+        "amulet.essence_13_essence",
+        "amulet.essence_1_essence",
+        "amulet.essence_7_essence",
         "amulet.normal_153",
         "amulet.normal_154",
         "amulet.normal_155",
@@ -13301,15 +13301,15 @@
       "weight": 59,
       "count": 8
     },
-    "amulet.alloyeffectofresistancemods1_essence:amulet.corrupted_5_corrupted:amulet.desecrated_15_desecrated:amulet.desecrated_20_desecrated:amulet.desecrated_23_desecrated:amulet.desecrated_28_desecrated:amulet.desecrated_8_desecrated": {
+    "amulet.corrupted_5_corrupted:amulet.desecrated_15_desecrated:amulet.desecrated_20_desecrated:amulet.desecrated_23_desecrated:amulet.desecrated_28_desecrated:amulet.desecrated_8_desecrated:amulet.perfect_essence_9_essence": {
       "ids": [
-        "amulet.alloyeffectofresistancemods1_essence",
         "amulet.corrupted_5_corrupted",
         "amulet.desecrated_15_desecrated",
         "amulet.desecrated_20_desecrated",
         "amulet.desecrated_23_desecrated",
         "amulet.desecrated_28_desecrated",
-        "amulet.desecrated_8_desecrated"
+        "amulet.desecrated_8_desecrated",
+        "amulet.perfect_essence_9_essence"
       ],
       "regex": {
         "ru": "свойств сопротивл.*ений|к уровню всех камней ум.*ений|и камней ум.*ений|перезарядки ум.*ений|качеству всех ум.*ений|скорости ум.*ений|использовании ум.*ений"
@@ -13317,9 +13317,8 @@
       "weight": 156,
       "count": 7
     },
-    "amulet.damagetakengainedaslife4_essence:amulet.desecrated_16_desecrated:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194:amulet.normal_195:amulet.normal_196:amulet.normal_197:amulet.normal_198:amulet.normal_199": {
+    "amulet.desecrated_16_desecrated:amulet.normal_190:amulet.normal_191:amulet.normal_192:amulet.normal_193:amulet.normal_194:amulet.normal_195:amulet.normal_196:amulet.normal_197:amulet.normal_198:amulet.normal_199:amulet.perfect_essence_4_essence": {
       "ids": [
-        "amulet.damagetakengainedaslife4_essence",
         "amulet.desecrated_16_desecrated",
         "amulet.normal_190",
         "amulet.normal_191",
@@ -13330,7 +13329,8 @@
         "amulet.normal_196",
         "amulet.normal_197",
         "amulet.normal_198",
-        "amulet.normal_199"
+        "amulet.normal_199",
+        "amulet.perfect_essence_4_essence"
       ],
       "regex": {
         "ru": "восп.*олняется в виде.*здоровья|восп.*олняется в виде.*маны|восп.*риимчивости"
@@ -13349,14 +13349,14 @@
       "weight": 51,
       "count": 2
     },
-    "amulet.chaosresist1_essence:amulet.chaosresist2_essence:amulet.chaosresist4_essence:amulet.desecrated_10_desecrated:amulet.desecrated_13_desecrated:amulet.desecrated_21_desecrated:amulet.normal_63:amulet.normal_64:amulet.normal_65:amulet.normal_66:amulet.normal_67:amulet.normal_68": {
+    "amulet.desecrated_10_desecrated:amulet.desecrated_13_desecrated:amulet.desecrated_21_desecrated:amulet.essence_14_essence:amulet.essence_2_essence:amulet.essence_8_essence:amulet.normal_63:amulet.normal_64:amulet.normal_65:amulet.normal_66:amulet.normal_67:amulet.normal_68": {
       "ids": [
-        "amulet.chaosresist1_essence",
-        "amulet.chaosresist2_essence",
-        "amulet.chaosresist4_essence",
         "amulet.desecrated_10_desecrated",
         "amulet.desecrated_13_desecrated",
         "amulet.desecrated_21_desecrated",
+        "amulet.essence_14_essence",
+        "amulet.essence_2_essence",
+        "amulet.essence_8_essence",
         "amulet.normal_63",
         "amulet.normal_64",
         "amulet.normal_65",
@@ -13701,5 +13701,5 @@
       "count": 4
     }
   },
-  "sourceHash": "9c700981bdeae51f"
+  "sourceHash": "f455ca73097f4da3"
 }

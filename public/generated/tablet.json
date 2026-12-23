@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-21T14:27:01.625Z",
+  "version": "2026-12-23T17:52:41.489Z",
   "category": "tablet",
   "source": "poe2db.tw",
   "tokens": [
@@ -3629,6 +3629,105 @@
       "level": 1
     },
     {
+      "id": "tablet.implicit.breach",
+      "category": "tablet",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Добавляет Потусторонний Разлом на карту"
+      },
+      "rawTextTemplate": {
+        "ru": "Добавляет Потусторонний Разлом на карту"
+      },
+      "regex": {
+        "ru": "усторонний"
+      },
+      "familyKey": {
+        "ru": "Добавляет Потусторонний Разлом на карту"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "implicit",
+      "tags": [],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        4
+      ],
+      "level": 1
+    },
+    {
+      "id": "tablet.implicit.expedition",
+      "category": "tablet",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Добавляет калгууранскую экспедицию на карту"
+      },
+      "rawTextTemplate": {
+        "ru": "Добавляет калгууранскую экспедицию на карту"
+      },
+      "regex": {
+        "ru": "гууранскую"
+      },
+      "familyKey": {
+        "ru": "Добавляет калгууранскую экспедицию на карту"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "implicit",
+      "tags": [],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        4
+      ],
+      "level": 1
+    },
+    {
+      "id": "tablet.implicit.delirium",
+      "category": "tablet",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Добавляет Зеркало Делириума на карту"
+      },
+      "rawTextTemplate": {
+        "ru": "Добавляет Зеркало Делириума на карту"
+      },
+      "regex": {
+        "ru": "ет зеркало"
+      },
+      "familyKey": {
+        "ru": "Добавляет Зеркало Делириума на карту"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "implicit",
+      "tags": [],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        4
+      ],
+      "level": 1
+    },
+    {
       "id": "tablet.implicit.ritual_altars",
       "category": "tablet",
       "origin": "normal",
@@ -3663,7 +3762,7 @@
       "level": 1
     },
     {
-      "id": "tablet.implicit.breach",
+      "id": "tablet.implicit.irradiated",
       "category": "tablet",
       "origin": "normal",
       "rawText": {
@@ -3677,6 +3776,39 @@
       },
       "familyKey": {
         "ru": "Добавляет Заражение на карту"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "implicit",
+      "tags": [],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        4
+      ],
+      "level": 1
+    },
+    {
+      "id": "tablet.implicit.overseer",
+      "category": "tablet",
+      "origin": "normal",
+      "rawText": {
+        "ru": "Усиливает босса карты на карте"
+      },
+      "rawTextTemplate": {
+        "ru": "Усиливает босса карты на карте"
+      },
+      "regex": {
+        "ru": "вает босса"
+      },
+      "familyKey": {
+        "ru": "Усиливает босса карты на карте"
       },
       "regexPrefix": {
         "ru": ""
@@ -4259,5 +4391,5 @@
       "count": 3
     }
   },
-  "sourceHash": "9c700981bdeae51f"
+  "sourceHash": "f455ca73097f4da3"
 }

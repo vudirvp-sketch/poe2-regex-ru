@@ -405,23 +405,47 @@ export function classifyWaystoneSubBlock(group: FamilyGroup): WaystoneSubBlock {
 
 // ─── Tablet type classification ───
 
-/** Tablet type categories based on which content the mod affects */
-export type TabletTypeCategory = 'ritual' | 'breach' | 'delirium' | 'vaal' | 'expedition' | 'generic';
+/**
+ * Tablet type categories based on which content the mod affects.
+ *
+ * iter 192: `breach`'s label renamed «Бездна» → «Разлом» — in the RU client
+ * Breach = «Разлом» and Abyss = «Бездна»; the old label confused the two.
+ * Added two new types: `abyss` (Бездна — провалы/Глубины Бездны mods) and
+ * `irradiated` (Заражение — the Infected tablet implicit). The Breach
+ * keyword regex now matches «Разлом» (incl. the «Потусторонний Разлом»
+ * implicit); the old бездн/провал keywords moved to the new `abyss` type.
+ * The Overseer tablet («Усиливает босса карты») classifies as generic —
+ * it has no dedicated mod tree, only its implicit line.
+ */
+export type TabletTypeCategory = 'ritual' | 'breach' | 'delirium' | 'vaal' | 'expedition' | 'abyss' | 'irradiated' | 'generic';
 
 export const TABLET_TYPE_LABELS: Record<TabletTypeCategory, CategoryLabel> = {
   ritual:     { label: 'Ритуал',      colorClass: 'text-accent-red',    bgClass: 'bg-section-red',    borderClass: 'border-sborder-red',    borderLClass: '' },
-  breach:     { label: 'Бездна',      colorClass: 'text-accent-purple', bgClass: 'bg-section-violet', borderClass: 'border-sborder-violet', borderLClass: '' },
+  breach:     { label: 'Разлом',      colorClass: 'text-accent-purple', bgClass: 'bg-section-violet', borderClass: 'border-sborder-violet', borderLClass: '' },
   delirium:   { label: 'Делириум',    colorClass: 'text-accent-blue',   bgClass: 'bg-section-blue',   borderClass: 'border-cborder-blue',   borderLClass: '' },
   vaal:       { label: 'Ваал',        colorClass: 'text-accent-orange', bgClass: 'bg-section-amber', borderClass: 'border-sborder-amber', borderLClass: '' },
   expedition: { label: 'Экспедиция',  colorClass: 'text-accent-teal',  bgClass: 'bg-section-emerald',  borderClass: 'border-sborder-emerald',  borderLClass: '' },
+  abyss:      { label: 'Бездна',      colorClass: 'text-accent-cyan',   bgClass: 'bg-section-blue',   borderClass: 'border-cborder-blue',   borderLClass: '' },
+  irradiated: { label: 'Заражение',   colorClass: 'text-accent-yellow', bgClass: 'bg-section-yellow', borderClass: 'border-sborder-amber',  borderLClass: '' },
   generic:    { label: 'Общие',       colorClass: 'text-muted',   bgClass: 'bg-panel/15',   borderClass: 'border-edge/15',   borderLClass: '' },
 };
 
 /** Keywords indicating a Ritual tablet mod */
 const RITUAL_KEYWORDS = /(?:ритуал|алтар|дани|жертв)/i;
 
-/** Keywords indicating a Breach tablet mod */
-const BREACH_KEYWORDS = /(?:бездн|бездн.|провал|нестабильн.*бездн)/i;
+/**
+ * Keywords indicating a Breach tablet mod.
+ * iter 192: Breach = «Разлом» in the RU client (the «Потусторонний Разлом»
+ * implicit + «…в Разломах на карте» suffix mods). Was бездн/провал — those
+ * are Abyss keywords and moved to ABYSS_KEYWORDS.
+ */
+const BREACH_KEYWORDS = /(?:разлом)/i;
+
+/** iter 192: Keywords indicating an Abyss tablet mod («Бездна», «провалы», «Глубины Бездны»). */
+const ABYSS_KEYWORDS = /(?:бездн|провал)/i;
+
+/** iter 192: Keywords indicating the Infected tablet implicit («Добавляет Заражение на карту»). */
+const IRRADIATED_KEYWORDS = /(?:заражени)/i;
 
 /** Keywords indicating a Delirium tablet mod */
 const DELIRIUM_KEYWORDS = /(?:делириум|делириума|делириумом|зеркал|симулякр)/i;
@@ -442,7 +466,11 @@ export function classifyTabletType(group: FamilyGroup): TabletTypeCategory {
     const text = group.displayText;
     if (RITUAL_KEYWORDS.test(text)) return 'ritual';
     if (BREACH_KEYWORDS.test(text)) return 'breach';
+    if (DELIRIUM_KEYWORDS.test(text)) return 'delirium';
     if (VAAL_KEYWORDS.test(text)) return 'vaal';
+    if (EXPEDITION_KEYWORDS.test(text)) return 'expedition';
+    if (ABYSS_KEYWORDS.test(text)) return 'abyss';
+    if (IRRADIATED_KEYWORDS.test(text)) return 'irradiated';
     return 'generic';
   }
 
@@ -454,6 +482,8 @@ export function classifyTabletType(group: FamilyGroup): TabletTypeCategory {
   if (BREACH_KEYWORDS.test(text)) return 'breach';
   if (DELIRIUM_KEYWORDS.test(text)) return 'delirium';
   if (VAAL_KEYWORDS.test(text)) return 'vaal';
+  if (ABYSS_KEYWORDS.test(text)) return 'abyss';
+  if (IRRADIATED_KEYWORDS.test(text)) return 'irradiated';
 
   return 'generic';
 }
@@ -484,7 +514,7 @@ export type TabletSubBlock =
   | 'ritual-rewards'
   | 'ritual-monsters'
   | 'ritual-content'
-  // BREACH
+  // BREACH (Разлом)
   | 'breach-monsters'
   | 'breach-rewards'
   | 'breach-content'
@@ -500,6 +530,10 @@ export type TabletSubBlock =
   | 'expedition-rewards'
   | 'expedition-explosives'
   | 'expedition-monsters'
+  // ABYSS (iter 192)
+  | 'abyss-monsters'
+  | 'abyss-rewards'
+  | 'abyss-content'
   // GENERIC
   | 'generic-loot'
   | 'generic-monsters'
@@ -508,7 +542,7 @@ export type TabletSubBlock =
 
 /** Display config for each tablet sub-block.
  *  Color matches parent type (ritual=red, breach=violet, delirium=blue,
- *  vaal=amber, expedition=emerald, generic=muted) so the color still
+ *  vaal=amber, expedition=emerald, abyss=cyan, generic=muted) so the color still
  *  communicates the top-level type while the label communicates the
  *  gameplay mechanic. */
 export const TABLET_SUBBLOCK_LABELS: Record<TabletSubBlock, CategoryLabel> = {
@@ -516,10 +550,10 @@ export const TABLET_SUBBLOCK_LABELS: Record<TabletSubBlock, CategoryLabel> = {
   'ritual-rewards':    { label: 'Награды Ритуала',       colorClass: 'text-accent-red',    bgClass: 'bg-section-red',    borderClass: 'border-sborder-red',    borderLClass: '' },
   'ritual-monsters':   { label: 'Монстры Ритуала',       colorClass: 'text-accent-red',    bgClass: 'bg-section-red',    borderClass: 'border-sborder-red',    borderLClass: '' },
   'ritual-content':    { label: 'Алтари и круги',        colorClass: 'text-accent-red',    bgClass: 'bg-section-red',    borderClass: 'border-sborder-red',    borderLClass: '' },
-  // BREACH — violet (matches TABLET_TYPE_LABELS.breach)
-  'breach-monsters':   { label: 'Монстры Бездны',        colorClass: 'text-accent-purple', bgClass: 'bg-section-violet', borderClass: 'border-sborder-violet', borderLClass: '' },
-  'breach-rewards':    { label: 'Награды Бездны',        colorClass: 'text-accent-purple', bgClass: 'bg-section-violet', borderClass: 'border-sborder-violet', borderLClass: '' },
-  'breach-content':    { label: 'Количество Бездн',      colorClass: 'text-accent-purple', bgClass: 'bg-section-violet', borderClass: 'border-sborder-violet', borderLClass: '' },
+  // BREACH — violet (matches TABLET_TYPE_LABELS.breach; iter 192: label Разлом)
+  'breach-monsters':   { label: 'Монстры Разлома',       colorClass: 'text-accent-purple', bgClass: 'bg-section-violet', borderClass: 'border-sborder-violet', borderLClass: '' },
+  'breach-rewards':    { label: 'Награды Разлома',       colorClass: 'text-accent-purple', bgClass: 'bg-section-violet', borderClass: 'border-sborder-violet', borderLClass: '' },
+  'breach-content':    { label: 'Количество Разломов',   colorClass: 'text-accent-purple', bgClass: 'bg-section-violet', borderClass: 'border-sborder-violet', borderLClass: '' },
   // DELIRIUM — blue (matches TABLET_TYPE_LABELS.delirium)
   'delirium-mist':     { label: 'Туман',                 colorClass: 'text-accent-blue',   bgClass: 'bg-section-blue',   borderClass: 'border-cborder-blue',   borderLClass: '' },
   'delirium-rewards':  { label: 'Награды Делириума',     colorClass: 'text-accent-blue',   bgClass: 'bg-section-blue',   borderClass: 'border-cborder-blue',   borderLClass: '' },
@@ -532,6 +566,10 @@ export const TABLET_SUBBLOCK_LABELS: Record<TabletSubBlock, CategoryLabel> = {
   'expedition-rewards':    { label: 'Реликты и артефакты', colorClass: 'text-accent-teal', bgClass: 'bg-section-emerald', borderClass: 'border-sborder-emerald', borderLClass: '' },
   'expedition-explosives': { label: 'Взрывчатка',          colorClass: 'text-accent-teal', bgClass: 'bg-section-emerald', borderClass: 'border-sborder-emerald', borderLClass: '' },
   'expedition-monsters':   { label: 'Рунические монстры',  colorClass: 'text-accent-teal', bgClass: 'bg-section-emerald', borderClass: 'border-sborder-emerald', borderLClass: '' },
+  // ABYSS — cyan (iter 192: matches TABLET_TYPE_LABELS.abyss)
+  'abyss-monsters':    { label: 'Монстры Бездны',        colorClass: 'text-accent-cyan',   bgClass: 'bg-section-blue',   borderClass: 'border-cborder-blue',   borderLClass: '' },
+  'abyss-rewards':     { label: 'Награды Бездны',        colorClass: 'text-accent-cyan',   bgClass: 'bg-section-blue',   borderClass: 'border-cborder-blue',   borderLClass: '' },
+  'abyss-content':     { label: 'Количество Бездн',      colorClass: 'text-accent-cyan',   bgClass: 'bg-section-blue',   borderClass: 'border-cborder-blue',   borderLClass: '' },
   // GENERIC — muted (matches TABLET_TYPE_LABELS.generic)
   'generic-loot':     { label: 'Добыча',           colorClass: 'text-muted',  bgClass: 'bg-panel/15',  borderClass: 'border-edge/15',  borderLClass: '' },
   'generic-monsters': { label: 'Монстры',          colorClass: 'text-muted',  bgClass: 'bg-panel/15',  borderClass: 'border-edge/15',  borderLClass: '' },
@@ -547,7 +585,7 @@ const TABLET_SUBBLOCK_ORDER: TabletSubBlock[] = [
   'ritual-rewards',
   'ritual-monsters',
   'ritual-content',
-  // BREACH — monsters first (primary Breach challenge), then rewards, then count
+  // BREACH (Разлом) — monsters first (primary Breach challenge), then rewards, then count
   'breach-monsters',
   'breach-rewards',
   'breach-content',
@@ -563,6 +601,10 @@ const TABLET_SUBBLOCK_ORDER: TabletSubBlock[] = [
   'expedition-rewards',
   'expedition-explosives',
   'expedition-monsters',
+  // ABYSS (iter 192) — monsters first, then rewards, then depths count
+  'abyss-monsters',
+  'abyss-rewards',
+  'abyss-content',
   // GENERIC — loot first, then monsters, then extra encounters, then player buffs
   'generic-loot',
   'generic-monsters',
@@ -580,12 +622,23 @@ const RITUAL_MONSTERS_PATTERNS = /(?:возрожден|принесен.*жер
 /** RITUAL — rewards: tribute cost, reward refresh, omens. */
 const RITUAL_REWARDS_PATTERNS = /(?:дан|наград|предзнаменов)/i;
 
-// ─── BREACH sub-block patterns ───
+// ─── BREACH (Разлом) sub-block patterns ───
+// iter 192: these now match Разлом mods («в Разломах на карте», «Нестабильные
+// Разломы», «Дары Чрева», «Кровь Улья» — Breach hand/blood mechanics).
 // Check order: monsters → rewards → fallback content.
-/** BREACH — monsters: Breach monster power/count/properties/difficulty. */
-const BREACH_MONSTERS_PATTERNS = /(?:монстр.*Бездн|Бездн.*монстр)/i;
-/** BREACH — rewards: occult currency, breach rewards. */
-const BREACH_REWARDS_PATTERNS = /(?:очерняющ|наград.*провал|провал.*наград)/i;
+/** BREACH — monsters: Breach monster power/count/density, стабилизация. */
+const BREACH_MONSTERS_PATTERNS = /(?:монстр.*[Рр]азлом|[Рр]азлом.*монстр|стабилизац|плотност.*[Рр]азлом|эффективности редких монстров [Рр]азлома)/i;
+/** BREACH — rewards: Дары Чрева / Кровь Улья / boss chance. */
+const BREACH_REWARDS_PATTERNS = /(?:чрев|уль[ья]|босса в [Рр]азломах)/i;
+
+// ─── ABYSS (Бездна) sub-block patterns (iter 192) ───
+// Moved from the old BREACH_*_PATTERNS: провал/Бездны keyword family belongs
+// to Abyss («Бездна»), not Breach («Разлом»).
+// Check order: monsters → rewards → fallback content (depths count).
+/** ABYSS — monsters: Abyss monster power/count/properties/difficulty. */
+const ABYSS_MONSTERS_PATTERNS = /(?:монстр.*Бездн|Бездн.*монстр)/i;
+/** ABYSS — rewards: occult currency, провал rewards. */
+const ABYSS_REWARDS_PATTERNS = /(?:очерняющ|наград.*провал|провал.*наград)/i;
 
 // ─── DELIRIUM sub-block patterns ───
 // Check order: rewards → mist → fallback monsters.
@@ -623,8 +676,10 @@ const GENERIC_LOOT_PATTERNS = /(?:золот|путев|предмет)/i;
 /** GENERIC — player: XP gain mods. */
 const GENERIC_PLAYER_PATTERNS = /(?:опыт)/i;
 /** GENERIC — encounters: extra in-map content (Essences, exiles, chests, spirits,
- *  Разломы, properties, Заражение, charges). Specific phrases to avoid false-match
- *  on monster density mods. */
+ *  properties, charges; iter 192: «Добавляет Заражение» and «Нестабильные
+ *  Разломы» now classify to their own types — IRRADIATED / BREACH — before
+ *  this pattern is reached, kept here as defensive fallback). Specific
+ *  phrases to avoid false-match on monster density mods. */
 const GENERIC_ENCOUNTERS_PATTERNS = /(?:На карте можно встретить|шансом можно встретить|Добавляет Заражение|Нестабильные Разломы|случайным свойством|Осталось зарядов)/i;
 
 /**
@@ -634,10 +689,12 @@ const GENERIC_ENCOUNTERS_PATTERNS = /(?:На карте можно встрет�
  * type, then applies sub-block patterns within that type. Each type has its
  * own fallback sub-block if no specific pattern matches:
  *  - ritual      → ritual-content (altars/circles count)
- *  - breach      → breach-content (Breach count)
+ *  - breach      → breach-content (Разлом count)
  *  - delirium    → delirium-monsters (monster group size)
- *  - vaal        → vaal-content (beacons count)
+ *  - vaal        → vaal-content (beacon count)
  *  - expedition  → expedition-monsters (runic monsters)
+ *  - abyss       → abyss-content (Abyss/depths count) — iter 192
+ *  - irradiated  → generic-encounters (single implicit line, no sub-tree) — iter 192
  *  - generic     → generic-monsters (monster stats)
  *
  * The fallback is intentionally broad — it's better to put an unfamiliar mod
@@ -677,6 +734,18 @@ export function classifyTabletSubBlock(group: FamilyGroup): TabletSubBlock {
     if (EXPEDITION_EXPLOSIVES_PATTERNS.test(text)) return 'expedition-explosives';
     return 'expedition-monsters';
   }
+
+  // iter 192: Abyss (Бездна) sub-blocks — провал/Бездны mods that used to be
+  // mislabeled as Breach (they were labeled «Бездна» under the breach id).
+  if (type === 'abyss') {
+    if (ABYSS_MONSTERS_PATTERNS.test(text)) return 'abyss-monsters';
+    if (ABYSS_REWARDS_PATTERNS.test(text)) return 'abyss-rewards';
+    return 'abyss-content';
+  }
+
+  // iter 192: Infected tablet (Заражение) — a single implicit line with no
+  // dedicated mod tree; group it with other extra-encounter implicits.
+  if (type === 'irradiated') return 'generic-encounters';
 
   // type === 'generic'
   if (GENERIC_LOOT_PATTERNS.test(text)) return 'generic-loot';
@@ -2253,7 +2322,8 @@ export function classifyGroups(
 
   if (mode === 'tablet-type') {
     const classified = new Map<TabletTypeCategory, FamilyGroup[]>();
-    const order: TabletTypeCategory[] = ['ritual', 'breach', 'delirium', 'vaal', 'expedition', 'generic'];
+    // iter 192: abyss + irradiated appended before generic.
+    const order: TabletTypeCategory[] = ['ritual', 'breach', 'delirium', 'vaal', 'expedition', 'abyss', 'irradiated', 'generic'];
 
     for (const group of groups) {
       const category = classifyTabletType(group);

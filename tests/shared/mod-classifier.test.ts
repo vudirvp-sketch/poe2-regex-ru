@@ -674,9 +674,31 @@ describe('classifyTabletType', () => {
     expect(classifyTabletType(group)).toBe('ritual');
   });
 
-  it('classifies breach keywords', () => {
-    const group = makeGroup('(5—15)% увеличение урона в Бездне');
-    expect(classifyTabletType(group)).toBe('breach');
+  // iter 192: Breach = «Разлом» in the RU client; «Бездна» is Abyss now.
+  it('classifies breach (Разлом) keywords', () => {
+    expect(classifyTabletType(makeGroup('(5—15)% увеличение размера групп монстров в Разломах на карте'))).toBe('breach');
+    expect(classifyTabletType(makeGroup('(5—20)% увеличение эффективности редких монстров Разлома на карте'))).toBe('breach');
+    expect(classifyTabletType(makeGroup('Добавляет Потусторонний Разлом на карту', { affix: 'implicit' }))).toBe('breach');
+  });
+
+  // iter 192: Abyss (Бездна) split out of the old breach bucket.
+  it('classifies abyss (Бездна) keywords', () => {
+    expect(classifyTabletType(makeGroup('(5—15)% увеличение урона в Бездне'))).toBe('abyss');
+    expect(classifyTabletType(makeGroup('Бездны на карте с увеличенным на (10—20)% шансом могут привести к Глубинам Бездны'))).toBe('abyss');
+    expect(classifyTabletType(makeGroup('Добавляет Бездны на карту', { affix: 'implicit' }))).toBe('abyss');
+  });
+
+  // iter 192: Infected tablet implicit (Заражение).
+  it('classifies irradiated (Заражение) keywords', () => {
+    expect(classifyTabletType(makeGroup('Добавляет Заражение на карту', { affix: 'implicit' }))).toBe('irradiated');
+  });
+
+  // iter 192: implicit branch now covers delirium / expedition / vaal too.
+  it('classifies implicit tablet kind lines (delirium / expedition / vaal / overseer)', () => {
+    expect(classifyTabletType(makeGroup('Добавляет Зеркало Делириума на карту', { affix: 'implicit' }))).toBe('delirium');
+    expect(classifyTabletType(makeGroup('Добавляет калгууранскую экспедицию на карту', { affix: 'implicit' }))).toBe('expedition');
+    expect(classifyTabletType(makeGroup('Добавляет маяки ваал на карту', { affix: 'implicit' }))).toBe('vaal');
+    expect(classifyTabletType(makeGroup('Усиливает босса карты на карте', { affix: 'implicit' }))).toBe('generic');
   });
 
   it('classifies delirium keywords', () => {
@@ -727,26 +749,50 @@ describe('classifyTabletSubBlock', () => {
     expect(classifyTabletSubBlock(makeGroup('На карте с увеличенным на (70—100)% шансом можно встретить ритуальный круг'))).toBe('ritual-content');
   });
 
-  // ─── BREACH sub-blocks ───
+  // ─── BREACH (Разлом) sub-blocks — iter 192 ───
 
-  it('breach-monsters: monster power/count/properties', () => {
-    expect(classifyTabletSubBlock(makeGroup('(8—12)% увеличение эффективности монстров Бездны за каждый закрытый провал, вплоть до 100%'))).toBe('breach-monsters');
-    expect(classifyTabletSubBlock(makeGroup('Бездны на карте порождают увеличенное на (20—30)% количество монстров'))).toBe('breach-monsters');
-    expect(classifyTabletSubBlock(makeGroup('Из Бездн на карте появляется дополнительных редких монстров: (1—2)'))).toBe('breach-monsters');
-    expect(classifyTabletSubBlock(makeGroup('Монстры Бездны на ваших картах с увеличенным на (20—30)% шансом могут обладать свойствами Бездны'))).toBe('breach-monsters');
-    expect(classifyTabletSubBlock(makeGroup('Сложность монстров Бездны на карте и награды с них увеличиваются за каждый закрытый провал'))).toBe('breach-monsters');
+  it('breach-monsters: Разлом monster power/count/density', () => {
+    expect(classifyTabletSubBlock(makeGroup('(5—15)% увеличение размера групп монстров в Разломах на карте'))).toBe('breach-monsters');
+    expect(classifyTabletSubBlock(makeGroup('(5—20)% увеличение эффективности редких монстров Разлома на карте'))).toBe('breach-monsters');
+    expect(classifyTabletSubBlock(makeGroup('Нестабильные Разломы на карте порождают (1—2) дополнительных редких монстров при стабилизации'))).toBe('breach-monsters');
   });
 
-  it('breach-rewards: occult currency / breach rewards', () => {
-    expect(classifyTabletSubBlock(makeGroup('(20—30)% увеличение шанса получения очерняющей валюты из Бездн на карте'))).toBe('breach-rewards');
-    expect(classifyTabletSubBlock(makeGroup('В два раза выше шанс получения наград в провалах Бездны на карте'))).toBe('breach-rewards');
+  it('breach-rewards: Дары Чрева / Кровь Улья / boss chance', () => {
+    expect(classifyTabletSubBlock(makeGroup('(30—60)% увеличение количества предметов из Даров Чрева в Разломах на карте'))).toBe('breach-rewards');
+    expect(classifyTabletSubBlock(makeGroup('(30—60)% увеличение количества предметов из Крови Улья в Разломах на карте'))).toBe('breach-rewards');
+    expect(classifyTabletSubBlock(makeGroup('(20—50)% увеличение шанса появления босса в Разломах на карте'))).toBe('breach-rewards');
   });
 
-  it('breach-content: breach count / depths (fallback)', () => {
-    expect(classifyTabletSubBlock(makeGroup('Добавляет Бездны на карту', { affix: 'implicit' }))).toBe('breach-content');
-    expect(classifyTabletSubBlock(makeGroup('На карте можно встретить дополнительную Бездну'))).toBe('breach-content');
-    expect(classifyTabletSubBlock(makeGroup('На карте с (20—40)% шансом можно встретить четыре дополнительные Бездны'))).toBe('breach-content');
-    expect(classifyTabletSubBlock(makeGroup('Бездны на карте с увеличенным на (10—20)% шансом могут привести к Глубинам Бездны'))).toBe('breach-content');
+  it('breach-content: Потусторонний Разлом implicit (fallback)', () => {
+    expect(classifyTabletSubBlock(makeGroup('Добавляет Потусторонний Разлом на карту', { affix: 'implicit' }))).toBe('breach-content');
+  });
+
+  // ─── ABYSS (Бездна) sub-blocks — iter 192 (moved from old breach bucket) ───
+
+  it('abyss-monsters: monster power/count/properties', () => {
+    expect(classifyTabletSubBlock(makeGroup('(8—12)% увеличение эффективности монстров Бездны за каждый закрытый провал, вплоть до 100%'))).toBe('abyss-monsters');
+    expect(classifyTabletSubBlock(makeGroup('Бездны на карте порождают увеличенное на (20—30)% количество монстров'))).toBe('abyss-monsters');
+    expect(classifyTabletSubBlock(makeGroup('Из Бездн на карте появляется дополнительных редких монстров: (1—2)'))).toBe('abyss-monsters');
+    expect(classifyTabletSubBlock(makeGroup('Монстры Бездны на ваших картах с увеличенным на (20—30)% шансом могут обладать свойствами Бездны'))).toBe('abyss-monsters');
+    expect(classifyTabletSubBlock(makeGroup('Сложность монстров Бездны на карте и награды с них увеличиваются за каждый закрытый провал'))).toBe('abyss-monsters');
+  });
+
+  it('abyss-rewards: occult currency / провал rewards', () => {
+    expect(classifyTabletSubBlock(makeGroup('(20—30)% увеличение шанса получения очерняющей валюты из Бездн на карте'))).toBe('abyss-rewards');
+    expect(classifyTabletSubBlock(makeGroup('В два раза выше шанс получения наград в провалах Бездны на карте'))).toBe('abyss-rewards');
+  });
+
+  it('abyss-content: abyss count / depths (fallback)', () => {
+    expect(classifyTabletSubBlock(makeGroup('Добавляет Бездны на карту', { affix: 'implicit' }))).toBe('abyss-content');
+    expect(classifyTabletSubBlock(makeGroup('На карте можно встретить дополнительную Бездну'))).toBe('abyss-content');
+    expect(classifyTabletSubBlock(makeGroup('На карте с (20—40)% шансом можно встретить четыре дополнительные Бездны'))).toBe('abyss-content');
+    expect(classifyTabletSubBlock(makeGroup('Бездны на карте с увеличенным на (10—20)% шансом могут привести к Глубинам Бездны'))).toBe('abyss-content');
+  });
+
+  // ─── IRRADIATED (Заражение) — iter 192 ───
+
+  it('irradiated: Заражение implicit groups into generic-encounters', () => {
+    expect(classifyTabletSubBlock(makeGroup('Добавляет Заражение на карту', { affix: 'implicit' }))).toBe('generic-encounters');
   });
 
   // ─── DELIRIUM sub-blocks ───
@@ -829,7 +875,7 @@ describe('classifyTabletSubBlock', () => {
     expect(classifyTabletSubBlock(makeGroup('Боссы карт даруют на (40—80)% больше опыта'))).toBe('generic-player');
   });
 
-  it('generic-encounters: extra Сущности / exiles / chests / spirits / properties / Заражение / Разломы / charges', () => {
+  it('generic-encounters: extra Сущности / exiles / chests / spirits / properties / charges', () => {
     expect(classifyTabletSubBlock(makeGroup('Добавляет Заражение на карту', { affix: 'implicit' }))).toBe('generic-encounters');
     expect(classifyTabletSubBlock(makeGroup('Карта обладает (1—2) дополнительным случайным свойством'))).toBe('generic-encounters');
     expect(classifyTabletSubBlock(makeGroup('На карте можно встретить дополнительного духа азмири'))).toBe('generic-encounters');
@@ -838,7 +884,6 @@ describe('classifyTabletSubBlock', () => {
     expect(classifyTabletSubBlock(makeGroup('На карте можно встретить дополнительных бродячих изгнанников: 1'))).toBe('generic-encounters');
     expect(classifyTabletSubBlock(makeGroup('На карте с увеличенным на (70—100)% шансом можно встретить бродячих изгнанников'))).toBe('generic-encounters');
     expect(classifyTabletSubBlock(makeGroup('На карте с увеличенным на (70—100)% шансом можно встретить ларцы'))).toBe('generic-encounters');
-    expect(classifyTabletSubBlock(makeGroup('Нестабильные Разломы на карте порождают дополнительного редкого монстра при стабилизации'))).toBe('generic-encounters');
     expect(classifyTabletSubBlock(makeGroup('Осталось зарядов - #', { affix: 'implicit' }))).toBe('generic-encounters');
   });
 
@@ -847,22 +892,33 @@ describe('classifyTabletSubBlock', () => {
     expect(classifyTabletSubBlock(makeGroup('(15—20)% увеличение редкости монстров на карте'))).toBe('generic-monsters');
     expect(classifyTabletSubBlock(makeGroup('(25—35)% увеличение количества редких монстров на карте'))).toBe('generic-monsters');
     expect(classifyTabletSubBlock(makeGroup('(30—40)% увеличение количества волшебных монстров на карте'))).toBe('generic-monsters');
-    expect(classifyTabletSubBlock(makeGroup('(5—15)% увеличение плотности монстров в Разломах на карте'))).toBe('generic-monsters');
     expect(classifyTabletSubBlock(makeGroup('(5—7)% увеличение размера групп монстров на карте'))).toBe('generic-monsters');
     expect(classifyTabletSubBlock(makeGroup('% уменьшение размера групп монстров на карте'))).toBe('generic-monsters');
     expect(classifyTabletSubBlock(makeGroup('Редкие монстры на карте имеют (50—80)% к превосходящему шансу обладать дополнительным свойством'))).toBe('generic-monsters');
     expect(classifyTabletSubBlock(makeGroup('Уникальные монстры имеют дополнительных свойств: 1'))).toBe('generic-monsters');
   });
 
+  // iter 192: «плотности монстров в Разломах» now classifies as breach-monsters
+  // (BREACH_MONSTERS_PATTERNS matches плотност.*Разлом), was generic-monsters.
+  it('breach-monsters: Разлом density mod (moved from generic-monsters)', () => {
+    expect(classifyTabletSubBlock(makeGroup('(5—15)% увеличение плотности монстров в Разломах на карте'))).toBe('breach-monsters');
+  });
+
+  // iter 192: «Нестабильные Разломы» mods classify as breach (was generic-encounters).
+  it('breach: Нестабильные Разломы mod no longer lands in generic-encounters', () => {
+    expect(classifyTabletSubBlock(makeGroup('Нестабильные Разломы на карте порождают дополнительного редкого монстра при стабилизации'))).toBe('breach-monsters');
+  });
+
   // ─── Label coverage sanity check ───
 
-  it('TABLET_SUBBLOCK_LABELS: all 19 sub-blocks have non-empty labels', () => {
+  it('TABLET_SUBBLOCK_LABELS: all 22 sub-blocks have non-empty labels', () => {
     const subBlocks: TabletSubBlock[] = [
       'ritual-rewards', 'ritual-monsters', 'ritual-content',
       'breach-monsters', 'breach-rewards', 'breach-content',
       'delirium-mist', 'delirium-rewards', 'delirium-monsters',
       'vaal-monsters', 'vaal-rewards', 'vaal-content',
       'expedition-rewards', 'expedition-explosives', 'expedition-monsters',
+      'abyss-monsters', 'abyss-rewards', 'abyss-content',
       'generic-loot', 'generic-monsters', 'generic-encounters', 'generic-player',
     ];
     for (const sb of subBlocks) {
@@ -3426,14 +3482,16 @@ describe('classifyGroups applies alphabetical within-block sort (iter 99)', () =
   it('tablet-type-subblocks: produces composite-key sub-blocks (iter 105)', () => {
     // Mix of ritual-rewards + breach-monsters — verify both sub-blocks appear
     // with composite keys, in canonical order (ritual before breach).
+    // iter 192: Бездны mod now classifies abyss-monsters (was breach-monsters),
+    // so a genuine Разлом mod is used for the breach bucket.
     const groups: FamilyGroup[] = [
       makeGroup('(20—30)% уменьшение количества дани, требуемой для откладывания наград в алтарях Ритуала на карте'), // ritual-rewards
-      makeGroup('(8—12)% увеличение эффективности монстров Бездны за каждый закрытый провал, вплоть до 100%'),         // breach-monsters
+      makeGroup('(5—15)% увеличение размера групп монстров в Разломах на карте'),                                        // breach-monsters
     ];
     const result = classifyGroups(groups, 'tablet-type-subblocks');
     expect(result.map(sg => sg.key)).toEqual(['ritual-rewards', 'breach-monsters']);
     expect(result[0].label).toBe('Награды Ритуала');
-    expect(result[1].label).toBe('Монстры Бездны');
+    expect(result[1].label).toBe('Монстры Разлома');
   });
 
   it('tablet-type-subblocks: empty sub-blocks are skipped (iter 105)', () => {
@@ -3464,15 +3522,16 @@ describe('classifyGroups applies alphabetical within-block sort (iter 99)', () =
   it('tablet-type-subblocks: sub-blocks render in canonical order (iter 105)', () => {
     // One mod per sub-block across multiple types — verify result is in
     // TABLET_SUBBLOCK_ORDER (ritual-rewards → ritual-monsters → ritual-content →
-    // breach-monsters → ... → generic-player).
+    // breach-monsters → ... → abyss-* → generic-*).
     const groups: FamilyGroup[] = [
       makeGroup('(12—18)% увеличение количества получаемого опыта на карте'), // generic-player
       makeGroup('(25—35)% увеличение количества находимого на карте золота'), // generic-loot
       makeGroup('Добавляет маяки ваал на карту', { affix: 'implicit' }),     // vaal-content
-      makeGroup('Добавляет Бездны на карту', { affix: 'implicit' }),         // breach-content
+      makeGroup('Добавляет Бездны на карту', { affix: 'implicit' }),         // abyss-content (iter 192)
       makeGroup('На карте можно встретить дополнительный алтарь'),           // ritual-content
-      makeGroup('Монстры, возрожденные у алтарей Ритуала на карте, с увеличенным на (35—70)% шансом могут стать волшебными'), // ritual-monsters
+      makeGroup('Монстры, возрожденные у алтарях Ритуала на карте, с увеличенным на (35—70)% шансом могут стать волшебными'), // ritual-monsters
       makeGroup('(20—30)% уменьшение количества дани, требуемой для откладывания наград в алтарях Ритуала на карте'),       // ritual-rewards
+      makeGroup('Добавляет Потусторонний Разлом на карту', { affix: 'implicit' }), // breach-content (iter 192)
     ];
     const result = classifyGroups(groups, 'tablet-type-subblocks');
     expect(result.map(sg => sg.key)).toEqual([
@@ -3481,6 +3540,7 @@ describe('classifyGroups applies alphabetical within-block sort (iter 99)', () =
       'ritual-content',
       'breach-content',
       'vaal-content',
+      'abyss-content',
       'generic-loot',
       'generic-player',
     ]);
@@ -3490,8 +3550,9 @@ describe('classifyGroups applies alphabetical within-block sort (iter 99)', () =
     // Same invariant as tablet-type and affix-sentiment-subblocks: FamilyGroup
     // object references must be preserved (not cloned) so downstream React
     // memoization works.
+    // iter 192: Бездны mod → abyss-monsters; genuine Разлом mod used for breach.
     const g1 = makeGroup('(20—30)% уменьшение количества дани, требуемой для откладывания наград в алтарях Ритуала на карте'); // ritual-rewards
-    const g2 = makeGroup('(8—12)% увеличение эффективности монстров Бездны за каждый закрытый провал, вплоть до 100%');         // breach-monsters
+    const g2 = makeGroup('(5—15)% увеличение размера групп монстров в Разломах на карте');                                        // breach-monsters
     const result = classifyGroups([g1, g2], 'tablet-type-subblocks');
     const rewardsSg = result.find(sg => sg.key === 'ritual-rewards');
     const monstersSg = result.find(sg => sg.key === 'breach-monsters');

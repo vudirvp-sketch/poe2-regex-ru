@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-21T14:27:05.356Z",
+  "version": "2026-12-23T17:52:43.988Z",
   "category": "belt",
   "source": "poe2db.tw",
   "tokens": [
@@ -10724,7 +10724,7 @@
       "functionalCategory": "other"
     },
     {
-      "id": "belt.increasedlife3_essence",
+      "id": "belt.essence_0_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -10763,7 +10763,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.increasedlife7_essence",
+      "id": "belt.essence_6_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -10802,7 +10802,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.increasedlife8_essence",
+      "id": "belt.essence_12_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -10841,7 +10841,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.increasedmana3_essence",
+      "id": "belt.essence_1_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -10880,7 +10880,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.increasedmana6_essence",
+      "id": "belt.essence_7_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -10919,7 +10919,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.increasedmana7_essence",
+      "id": "belt.essence_13_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -10958,7 +10958,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.chaosresist1_essence",
+      "id": "belt.essence_2_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11000,7 +11000,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.chaosresist2_essence",
+      "id": "belt.essence_8_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11042,7 +11042,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.chaosresist4_essence",
+      "id": "belt.essence_14_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11084,7 +11084,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.strength2_essence",
+      "id": "belt.essence_3_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11127,7 +11127,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.strength4_essence",
+      "id": "belt.essence_9_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11170,7 +11170,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.strength6_essence",
+      "id": "belt.essence_15_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11213,7 +11213,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.dexterity2_essence",
+      "id": "belt.essence_4_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11256,7 +11256,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.dexterity4_essence",
+      "id": "belt.essence_10_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11299,7 +11299,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.dexterity6_essence",
+      "id": "belt.essence_16_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11342,7 +11342,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.intelligence2_essence",
+      "id": "belt.essence_5_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11385,7 +11385,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.intelligence4_essence",
+      "id": "belt.essence_11_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11428,7 +11428,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.intelligence6_essence",
+      "id": "belt.essence_17_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11471,7 +11471,7 @@
       "functionalCategory": "attributes"
     },
     {
-      "id": "belt.fireresist2_essence",
+      "id": "belt.essence_18_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11514,7 +11514,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.fireresist4_essence",
+      "id": "belt.essence_19_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11557,7 +11557,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.fireresist6_essence",
+      "id": "belt.essence_20_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11600,7 +11600,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.coldresist2_essence",
+      "id": "belt.essence_21_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11643,7 +11643,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.coldresist4_essence",
+      "id": "belt.essence_22_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11686,7 +11686,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.coldresist6_essence",
+      "id": "belt.essence_23_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11729,7 +11729,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.lightningresist2_essence",
+      "id": "belt.essence_24_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11772,7 +11772,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.lightningresist4_essence",
+      "id": "belt.essence_25_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11815,7 +11815,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.lightningresist6_essence",
+      "id": "belt.essence_26_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11858,7 +11858,7 @@
       "functionalCategory": "resistances"
     },
     {
-      "id": "belt.stunthreshold10_essence",
+      "id": "belt.perfect_essence_0_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11897,7 +11897,7 @@
       "functionalCategory": "defence-stats"
     },
     {
-      "id": "belt.essencecorruptfortwoenchantments1_essence",
+      "id": "belt.perfect_essence_1_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11933,7 +11933,7 @@
       "functionalCategory": "other"
     },
     {
-      "id": "belt.essenceabyssprefix_essence",
+      "id": "belt.perfect_essence_2_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -11968,7 +11968,7 @@
       "functionalCategory": "breach"
     },
     {
-      "id": "belt.essenceabysssuffix_essence",
+      "id": "belt.perfect_essence_3_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -12003,7 +12003,7 @@
       "functionalCategory": "breach"
     },
     {
-      "id": "belt.essencefirerecouplife1_essence",
+      "id": "belt.perfect_essence_4_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -12047,7 +12047,7 @@
       "functionalCategory": "resources"
     },
     {
-      "id": "belt.alloyrunicwardrechargerate1_essence",
+      "id": "belt.perfect_essence_5_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -12090,7 +12090,7 @@
       "functionalCategory": "runes-barrier"
     },
     {
-      "id": "belt.alloyrecoverrunicwardoncharmuse1_essence",
+      "id": "belt.perfect_essence_6_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -12131,7 +12131,7 @@
       "functionalCategory": "runes-barrier"
     },
     {
-      "id": "belt.alloyeffectofresistancemods1_essence",
+      "id": "belt.perfect_essence_7_essence",
       "category": "belt",
       "origin": "essence",
       "rawText": {
@@ -12199,12 +12199,12 @@
         ]
       }
     },
-    "belt.corrupted_4_corrupted:belt.fireresist2_essence:belt.fireresist4_essence:belt.fireresist6_essence:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_9": {
+    "belt.corrupted_4_corrupted:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_9": {
       "ids": [
         "belt.corrupted_4_corrupted",
-        "belt.fireresist2_essence",
-        "belt.fireresist4_essence",
-        "belt.fireresist6_essence",
+        "belt.essence_18_essence",
+        "belt.essence_19_essence",
+        "belt.essence_20_essence",
         "belt.normal_10",
         "belt.normal_11",
         "belt.normal_12",
@@ -12220,12 +12220,12 @@
       "weight": 19,
       "count": 12
     },
-    "belt.coldresist2_essence:belt.coldresist4_essence:belt.coldresist6_essence:belt.corrupted_5_corrupted:belt.normal_17:belt.normal_18:belt.normal_19:belt.normal_20:belt.normal_21:belt.normal_22:belt.normal_23:belt.normal_24": {
+    "belt.corrupted_5_corrupted:belt.essence_21_essence:belt.essence_22_essence:belt.essence_23_essence:belt.normal_17:belt.normal_18:belt.normal_19:belt.normal_20:belt.normal_21:belt.normal_22:belt.normal_23:belt.normal_24": {
       "ids": [
-        "belt.coldresist2_essence",
-        "belt.coldresist4_essence",
-        "belt.coldresist6_essence",
         "belt.corrupted_5_corrupted",
+        "belt.essence_21_essence",
+        "belt.essence_22_essence",
+        "belt.essence_23_essence",
         "belt.normal_17",
         "belt.normal_18",
         "belt.normal_19",
@@ -12241,12 +12241,12 @@
       "weight": 17,
       "count": 12
     },
-    "belt.corrupted_6_corrupted:belt.lightningresist2_essence:belt.lightningresist4_essence:belt.lightningresist6_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32": {
+    "belt.corrupted_6_corrupted:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32": {
       "ids": [
         "belt.corrupted_6_corrupted",
-        "belt.lightningresist2_essence",
-        "belt.lightningresist4_essence",
-        "belt.lightningresist6_essence",
+        "belt.essence_24_essence",
+        "belt.essence_25_essence",
+        "belt.essence_26_essence",
         "belt.normal_25",
         "belt.normal_26",
         "belt.normal_27",
@@ -12262,11 +12262,11 @@
       "weight": 17,
       "count": 12
     },
-    "belt.chaosresist1_essence:belt.chaosresist2_essence:belt.chaosresist4_essence:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
+    "belt.essence_14_essence:belt.essence_2_essence:belt.essence_8_essence:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
       "ids": [
-        "belt.chaosresist1_essence",
-        "belt.chaosresist2_essence",
-        "belt.chaosresist4_essence",
+        "belt.essence_14_essence",
+        "belt.essence_2_essence",
+        "belt.essence_8_essence",
         "belt.normal_33",
         "belt.normal_34",
         "belt.normal_35",
@@ -12280,12 +12280,12 @@
       "weight": 17,
       "count": 9
     },
-    "belt.corrupted_0_corrupted:belt.increasedlife3_essence:belt.increasedlife7_essence:belt.increasedlife8_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48": {
+    "belt.corrupted_0_corrupted:belt.essence_0_essence:belt.essence_12_essence:belt.essence_6_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48": {
       "ids": [
         "belt.corrupted_0_corrupted",
-        "belt.increasedlife3_essence",
-        "belt.increasedlife7_essence",
-        "belt.increasedlife8_essence",
+        "belt.essence_0_essence",
+        "belt.essence_12_essence",
+        "belt.essence_6_essence",
         "belt.normal_39",
         "belt.normal_40",
         "belt.normal_41",
@@ -12303,11 +12303,11 @@
       "weight": 13,
       "count": 14
     },
-    "belt.increasedmana3_essence:belt.increasedmana6_essence:belt.increasedmana7_essence:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
+    "belt.essence_13_essence:belt.essence_1_essence:belt.essence_7_essence:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
       "ids": [
-        "belt.increasedmana3_essence",
-        "belt.increasedmana6_essence",
-        "belt.increasedmana7_essence",
+        "belt.essence_13_essence",
+        "belt.essence_1_essence",
+        "belt.essence_7_essence",
         "belt.normal_49",
         "belt.normal_50",
         "belt.normal_51",
@@ -12343,7 +12343,7 @@
       "weight": 5,
       "count": 10
     },
-    "belt.normal_68:belt.normal_69:belt.normal_70:belt.normal_71:belt.normal_72:belt.normal_73:belt.normal_74:belt.normal_75:belt.normal_76:belt.normal_77:belt.stunthreshold10_essence": {
+    "belt.normal_68:belt.normal_69:belt.normal_70:belt.normal_71:belt.normal_72:belt.normal_73:belt.normal_74:belt.normal_75:belt.normal_76:belt.normal_77:belt.perfect_essence_0_essence": {
       "ids": [
         "belt.normal_68",
         "belt.normal_69",
@@ -12355,7 +12355,7 @@
         "belt.normal_75",
         "belt.normal_76",
         "belt.normal_77",
-        "belt.stunthreshold10_essence"
+        "belt.perfect_essence_0_essence"
       ],
       "regex": {
         "ru": "огл"
@@ -12740,17 +12740,17 @@
       "weight": 15,
       "count": 5
     },
-    "belt.dexterity2_essence:belt.dexterity4_essence:belt.dexterity6_essence:belt.intelligence2_essence:belt.intelligence4_essence:belt.intelligence6_essence:belt.strength2_essence:belt.strength4_essence:belt.strength6_essence": {
+    "belt.essence_10_essence:belt.essence_11_essence:belt.essence_15_essence:belt.essence_16_essence:belt.essence_17_essence:belt.essence_3_essence:belt.essence_4_essence:belt.essence_5_essence:belt.essence_9_essence": {
       "ids": [
-        "belt.dexterity2_essence",
-        "belt.dexterity4_essence",
-        "belt.dexterity6_essence",
-        "belt.intelligence2_essence",
-        "belt.intelligence4_essence",
-        "belt.intelligence6_essence",
-        "belt.strength2_essence",
-        "belt.strength4_essence",
-        "belt.strength6_essence"
+        "belt.essence_10_essence",
+        "belt.essence_11_essence",
+        "belt.essence_15_essence",
+        "belt.essence_16_essence",
+        "belt.essence_17_essence",
+        "belt.essence_3_essence",
+        "belt.essence_4_essence",
+        "belt.essence_5_essence",
+        "belt.essence_9_essence"
       ],
       "regex": {
         "ru": "или инт"
@@ -12758,10 +12758,10 @@
       "weight": 7,
       "count": 9
     },
-    "belt.essenceabyssprefix_essence:belt.essenceabysssuffix_essence": {
+    "belt.perfect_essence_2_essence:belt.perfect_essence_3_essence": {
       "ids": [
-        "belt.essenceabyssprefix_essence",
-        "belt.essenceabysssuffix_essence"
+        "belt.perfect_essence_2_essence",
+        "belt.perfect_essence_3_essence"
       ],
       "regex": {
         "ru": "без"
@@ -12769,7 +12769,7 @@
       "weight": 3,
       "count": 2
     },
-    "belt.breach_caster_22_breachborn:belt.breach_caster_23_breachborn:belt.breach_caster_24_breachborn:belt.breach_caster_25_breachborn:belt.breach_minion_4_breachborn:belt.breach_minion_5_breachborn:belt.breach_minion_6_breachborn:belt.breach_minion_7_breachborn:belt.breach_minion_8_breachborn:belt.breach_minion_9_breachborn:belt.corrupted_0_corrupted:belt.desecrated_18_desecrated:belt.desecrated_1_desecrated:belt.essencefirerecouplife1_essence:belt.increasedlife3_essence:belt.increasedlife7_essence:belt.increasedlife8_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48": {
+    "belt.breach_caster_22_breachborn:belt.breach_caster_23_breachborn:belt.breach_caster_24_breachborn:belt.breach_caster_25_breachborn:belt.breach_minion_4_breachborn:belt.breach_minion_5_breachborn:belt.breach_minion_6_breachborn:belt.breach_minion_7_breachborn:belt.breach_minion_8_breachborn:belt.breach_minion_9_breachborn:belt.corrupted_0_corrupted:belt.desecrated_18_desecrated:belt.desecrated_1_desecrated:belt.essence_0_essence:belt.essence_12_essence:belt.essence_6_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48:belt.perfect_essence_4_essence": {
       "ids": [
         "belt.breach_caster_22_breachborn",
         "belt.breach_caster_23_breachborn",
@@ -12784,10 +12784,9 @@
         "belt.corrupted_0_corrupted",
         "belt.desecrated_18_desecrated",
         "belt.desecrated_1_desecrated",
-        "belt.essencefirerecouplife1_essence",
-        "belt.increasedlife3_essence",
-        "belt.increasedlife7_essence",
-        "belt.increasedlife8_essence",
+        "belt.essence_0_essence",
+        "belt.essence_12_essence",
+        "belt.essence_6_essence",
         "belt.normal_39",
         "belt.normal_40",
         "belt.normal_41",
@@ -12797,7 +12796,8 @@
         "belt.normal_45",
         "belt.normal_46",
         "belt.normal_47",
-        "belt.normal_48"
+        "belt.normal_48",
+        "belt.perfect_essence_4_essence"
       ],
       "regex": {
         "ru": "максимуму.*здоровья|100 максимума.*здоровья|флакона.*здоровья|увеличение максимума.*здоровья|вместо.*здоровья|виде.*здоровья"
@@ -12848,20 +12848,19 @@
       "weight": 156,
       "count": 34
     },
-    "belt.alloyeffectofresistancemods1_essence:belt.chaosresist1_essence:belt.chaosresist2_essence:belt.chaosresist4_essence:belt.coldresist2_essence:belt.coldresist4_essence:belt.coldresist6_essence:belt.corrupted_5_corrupted:belt.corrupted_6_corrupted:belt.lightningresist2_essence:belt.lightningresist4_essence:belt.lightningresist6_essence:belt.normal_17:belt.normal_18:belt.normal_19:belt.normal_20:belt.normal_21:belt.normal_22:belt.normal_23:belt.normal_24:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
+    "belt.corrupted_5_corrupted:belt.corrupted_6_corrupted:belt.essence_14_essence:belt.essence_21_essence:belt.essence_22_essence:belt.essence_23_essence:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.essence_2_essence:belt.essence_8_essence:belt.normal_17:belt.normal_18:belt.normal_19:belt.normal_20:belt.normal_21:belt.normal_22:belt.normal_23:belt.normal_24:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38:belt.perfect_essence_7_essence": {
       "ids": [
-        "belt.alloyeffectofresistancemods1_essence",
-        "belt.chaosresist1_essence",
-        "belt.chaosresist2_essence",
-        "belt.chaosresist4_essence",
-        "belt.coldresist2_essence",
-        "belt.coldresist4_essence",
-        "belt.coldresist6_essence",
         "belt.corrupted_5_corrupted",
         "belt.corrupted_6_corrupted",
-        "belt.lightningresist2_essence",
-        "belt.lightningresist4_essence",
-        "belt.lightningresist6_essence",
+        "belt.essence_14_essence",
+        "belt.essence_21_essence",
+        "belt.essence_22_essence",
+        "belt.essence_23_essence",
+        "belt.essence_24_essence",
+        "belt.essence_25_essence",
+        "belt.essence_26_essence",
+        "belt.essence_2_essence",
+        "belt.essence_8_essence",
         "belt.normal_17",
         "belt.normal_18",
         "belt.normal_19",
@@ -12883,7 +12882,8 @@
         "belt.normal_35",
         "belt.normal_36",
         "belt.normal_37",
-        "belt.normal_38"
+        "belt.normal_38",
+        "belt.perfect_essence_7_essence"
       ],
       "regex": {
         "ru": "сопротивлени.*ю.*холоду|сопротивлени.*ю.*молнии|сопротивлени.*ю.*хаосу|сопротивлени.*й"
@@ -12891,20 +12891,20 @@
       "weight": 86,
       "count": 34
     },
-    "belt.corrupted_11_corrupted:belt.desecrated_11_desecrated:belt.desecrated_9_desecrated:belt.dexterity2_essence:belt.dexterity4_essence:belt.dexterity6_essence:belt.intelligence2_essence:belt.intelligence4_essence:belt.intelligence6_essence:belt.strength2_essence:belt.strength4_essence:belt.strength6_essence": {
+    "belt.corrupted_11_corrupted:belt.desecrated_11_desecrated:belt.desecrated_9_desecrated:belt.essence_10_essence:belt.essence_11_essence:belt.essence_15_essence:belt.essence_16_essence:belt.essence_17_essence:belt.essence_3_essence:belt.essence_4_essence:belt.essence_5_essence:belt.essence_9_essence": {
       "ids": [
         "belt.corrupted_11_corrupted",
         "belt.desecrated_11_desecrated",
         "belt.desecrated_9_desecrated",
-        "belt.dexterity2_essence",
-        "belt.dexterity4_essence",
-        "belt.dexterity6_essence",
-        "belt.intelligence2_essence",
-        "belt.intelligence4_essence",
-        "belt.intelligence6_essence",
-        "belt.strength2_essence",
-        "belt.strength4_essence",
-        "belt.strength6_essence"
+        "belt.essence_10_essence",
+        "belt.essence_11_essence",
+        "belt.essence_15_essence",
+        "belt.essence_16_essence",
+        "belt.essence_17_essence",
+        "belt.essence_3_essence",
+        "belt.essence_4_essence",
+        "belt.essence_5_essence",
+        "belt.essence_9_essence"
       ],
       "regex": {
         "ru": "к.*интеллекту|силе и.*интеллекту|ловкости и.*интеллекту|или.*интеллекту"
@@ -12912,7 +12912,7 @@
       "weight": 71,
       "count": 12
     },
-    "belt.breach_caster_0_breachborn:belt.breach_caster_1_breachborn:belt.breach_caster_2_breachborn:belt.breach_caster_3_breachborn:belt.breach_caster_4_breachborn:belt.breach_caster_5_breachborn:belt.breach_caster_6_breachborn:belt.breach_caster_7_breachborn:belt.breach_caster_8_breachborn:belt.breach_caster_9_breachborn:belt.corrupted_0_corrupted:belt.corrupted_3_corrupted:belt.corrupted_7_corrupted:belt.increasedlife3_essence:belt.increasedlife7_essence:belt.increasedlife8_essence:belt.increasedmana3_essence:belt.increasedmana6_essence:belt.increasedmana7_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
+    "belt.breach_caster_0_breachborn:belt.breach_caster_1_breachborn:belt.breach_caster_2_breachborn:belt.breach_caster_3_breachborn:belt.breach_caster_4_breachborn:belt.breach_caster_5_breachborn:belt.breach_caster_6_breachborn:belt.breach_caster_7_breachborn:belt.breach_caster_8_breachborn:belt.breach_caster_9_breachborn:belt.corrupted_0_corrupted:belt.corrupted_3_corrupted:belt.corrupted_7_corrupted:belt.essence_0_essence:belt.essence_12_essence:belt.essence_13_essence:belt.essence_1_essence:belt.essence_6_essence:belt.essence_7_essence:belt.normal_39:belt.normal_40:belt.normal_41:belt.normal_42:belt.normal_43:belt.normal_44:belt.normal_45:belt.normal_46:belt.normal_47:belt.normal_48:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
       "ids": [
         "belt.breach_caster_0_breachborn",
         "belt.breach_caster_1_breachborn",
@@ -12927,12 +12927,12 @@
         "belt.corrupted_0_corrupted",
         "belt.corrupted_3_corrupted",
         "belt.corrupted_7_corrupted",
-        "belt.increasedlife3_essence",
-        "belt.increasedlife7_essence",
-        "belt.increasedlife8_essence",
-        "belt.increasedmana3_essence",
-        "belt.increasedmana6_essence",
-        "belt.increasedmana7_essence",
+        "belt.essence_0_essence",
+        "belt.essence_12_essence",
+        "belt.essence_13_essence",
+        "belt.essence_1_essence",
+        "belt.essence_6_essence",
+        "belt.essence_7_essence",
         "belt.normal_39",
         "belt.normal_40",
         "belt.normal_41",
@@ -13021,13 +13021,13 @@
       "weight": 56,
       "count": 12
     },
-    "belt.corrupted_4_corrupted:belt.corrupted_7_corrupted:belt.fireresist2_essence:belt.fireresist4_essence:belt.fireresist6_essence:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_9": {
+    "belt.corrupted_4_corrupted:belt.corrupted_7_corrupted:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_9": {
       "ids": [
         "belt.corrupted_4_corrupted",
         "belt.corrupted_7_corrupted",
-        "belt.fireresist2_essence",
-        "belt.fireresist4_essence",
-        "belt.fireresist6_essence",
+        "belt.essence_18_essence",
+        "belt.essence_19_essence",
+        "belt.essence_20_essence",
         "belt.normal_10",
         "belt.normal_11",
         "belt.normal_12",
@@ -13043,14 +13043,14 @@
       "weight": 55,
       "count": 13
     },
-    "belt.chaosresist1_essence:belt.chaosresist2_essence:belt.chaosresist4_essence:belt.desecrated_10_desecrated:belt.desecrated_14_desecrated:belt.desecrated_6_desecrated:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
+    "belt.desecrated_10_desecrated:belt.desecrated_14_desecrated:belt.desecrated_6_desecrated:belt.essence_14_essence:belt.essence_2_essence:belt.essence_8_essence:belt.normal_33:belt.normal_34:belt.normal_35:belt.normal_36:belt.normal_37:belt.normal_38": {
       "ids": [
-        "belt.chaosresist1_essence",
-        "belt.chaosresist2_essence",
-        "belt.chaosresist4_essence",
         "belt.desecrated_10_desecrated",
         "belt.desecrated_14_desecrated",
         "belt.desecrated_6_desecrated",
+        "belt.essence_14_essence",
+        "belt.essence_2_essence",
+        "belt.essence_8_essence",
         "belt.normal_33",
         "belt.normal_34",
         "belt.normal_35",
@@ -13088,16 +13088,16 @@
       "weight": 55,
       "count": 3
     },
-    "belt.alloyrunicwardrechargerate1_essence:belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated": {
+    "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated:belt.perfect_essence_5_essence": {
       "ids": [
-        "belt.alloyrunicwardrechargerate1_essence",
         "belt.breach_caster_10_breachborn",
         "belt.breach_caster_11_breachborn",
         "belt.breach_caster_12_breachborn",
         "belt.breach_caster_13_breachborn",
         "belt.breach_caster_14_breachborn",
         "belt.breach_caster_15_breachborn",
-        "belt.desecrated_13_desecrated"
+        "belt.desecrated_13_desecrated",
+        "belt.perfect_essence_5_essence"
       ],
       "regex": {
         "ru": "регенерации.*маны|регенерации.*рунического барьера"
@@ -13116,10 +13116,10 @@
       "weight": 41,
       "count": 2
     },
-    "belt.alloyrecoverrunicwardoncharmuse1_essence:belt.desecrated_15_desecrated": {
+    "belt.desecrated_15_desecrated:belt.perfect_essence_6_essence": {
       "ids": [
-        "belt.alloyrecoverrunicwardoncharmuse1_essence",
-        "belt.desecrated_15_desecrated"
+        "belt.desecrated_15_desecrated",
+        "belt.perfect_essence_6_essence"
       ],
       "regex": {
         "ru": "использова.*ли оберег|использова.*нии оберега"
@@ -13199,7 +13199,7 @@
       "weight": 23,
       "count": 2
     },
-    "belt.breach_minion_0_breachborn:belt.breach_minion_1_breachborn:belt.breach_minion_2_breachborn:belt.breach_minion_3_breachborn:belt.corrupted_2_corrupted:belt.normal_68:belt.normal_69:belt.normal_70:belt.normal_71:belt.normal_72:belt.normal_73:belt.normal_74:belt.normal_75:belt.normal_76:belt.normal_77:belt.stunthreshold10_essence": {
+    "belt.breach_minion_0_breachborn:belt.breach_minion_1_breachborn:belt.breach_minion_2_breachborn:belt.breach_minion_3_breachborn:belt.corrupted_2_corrupted:belt.normal_68:belt.normal_69:belt.normal_70:belt.normal_71:belt.normal_72:belt.normal_73:belt.normal_74:belt.normal_75:belt.normal_76:belt.normal_77:belt.perfect_essence_0_essence": {
       "ids": [
         "belt.breach_minion_0_breachborn",
         "belt.breach_minion_1_breachborn",
@@ -13216,7 +13216,7 @@
         "belt.normal_75",
         "belt.normal_76",
         "belt.normal_77",
-        "belt.stunthreshold10_essence"
+        "belt.perfect_essence_0_essence"
       ],
       "regex": {
         "ru": "оглуш.*ения|уклон.*ения|передвиж.*ения"
@@ -13224,14 +13224,14 @@
       "weight": 38,
       "count": 16
     },
-    "belt.alloyrecoverrunicwardoncharmuse1_essence:belt.normal_106:belt.normal_107:belt.normal_108:belt.normal_109:belt.normal_110": {
+    "belt.normal_106:belt.normal_107:belt.normal_108:belt.normal_109:belt.normal_110:belt.perfect_essence_6_essence": {
       "ids": [
-        "belt.alloyrecoverrunicwardoncharmuse1_essence",
         "belt.normal_106",
         "belt.normal_107",
         "belt.normal_108",
         "belt.normal_109",
-        "belt.normal_110"
+        "belt.normal_110",
+        "belt.perfect_essence_6_essence"
       ],
       "regex": {
         "ru": "эффекта.*оберега|использовании.*оберега"
@@ -13285,15 +13285,14 @@
       "weight": 30,
       "count": 2
     },
-    "belt.corrupted_6_corrupted:belt.desecrated_19_desecrated:belt.desecrated_5_desecrated:belt.essencecorruptfortwoenchantments1_essence:belt.lightningresist2_essence:belt.lightningresist4_essence:belt.lightningresist6_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32": {
+    "belt.corrupted_6_corrupted:belt.desecrated_19_desecrated:belt.desecrated_5_desecrated:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32:belt.perfect_essence_1_essence": {
       "ids": [
         "belt.corrupted_6_corrupted",
         "belt.desecrated_19_desecrated",
         "belt.desecrated_5_desecrated",
-        "belt.essencecorruptfortwoenchantments1_essence",
-        "belt.lightningresist2_essence",
-        "belt.lightningresist4_essence",
-        "belt.lightningresist6_essence",
+        "belt.essence_24_essence",
+        "belt.essence_25_essence",
+        "belt.essence_26_essence",
         "belt.normal_25",
         "belt.normal_26",
         "belt.normal_27",
@@ -13301,7 +13300,8 @@
         "belt.normal_29",
         "belt.normal_30",
         "belt.normal_31",
-        "belt.normal_32"
+        "belt.normal_32",
+        "belt.perfect_essence_1_essence"
       ],
       "regex": {
         "ru": "сопротивлению мол.*нии|их использова.*нии|не.*нии"
@@ -13309,10 +13309,10 @@
       "weight": 49,
       "count": 15
     },
-    "belt.desecrated_3_desecrated:belt.essencefirerecouplife1_essence": {
+    "belt.desecrated_3_desecrated:belt.perfect_essence_4_essence": {
       "ids": [
         "belt.desecrated_3_desecrated",
-        "belt.essencefirerecouplife1_essence"
+        "belt.perfect_essence_4_essence"
       ],
       "regex": {
         "ru": "виде.*брони|виде.*здоровья"
@@ -13320,7 +13320,7 @@
       "weight": 26,
       "count": 2
     },
-    "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated:belt.increasedmana3_essence:belt.increasedmana6_essence:belt.increasedmana7_essence:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
+    "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated:belt.essence_13_essence:belt.essence_1_essence:belt.essence_7_essence:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
       "ids": [
         "belt.breach_caster_10_breachborn",
         "belt.breach_caster_11_breachborn",
@@ -13329,9 +13329,9 @@
         "belt.breach_caster_14_breachborn",
         "belt.breach_caster_15_breachborn",
         "belt.desecrated_13_desecrated",
-        "belt.increasedmana3_essence",
-        "belt.increasedmana6_essence",
-        "belt.increasedmana7_essence",
+        "belt.essence_13_essence",
+        "belt.essence_1_essence",
+        "belt.essence_7_essence",
         "belt.normal_49",
         "belt.normal_50",
         "belt.normal_51",
@@ -13377,14 +13377,14 @@
       "weight": 32,
       "count": 9
     },
-    "belt.alloyeffectofresistancemods1_essence:belt.breach_minion_28_breachborn:belt.breach_minion_29_breachborn:belt.breach_minion_30_breachborn:belt.breach_minion_31_breachborn:belt.breach_minion_32_breachborn": {
+    "belt.breach_minion_28_breachborn:belt.breach_minion_29_breachborn:belt.breach_minion_30_breachborn:belt.breach_minion_31_breachborn:belt.breach_minion_32_breachborn:belt.perfect_essence_7_essence": {
       "ids": [
-        "belt.alloyeffectofresistancemods1_essence",
         "belt.breach_minion_28_breachborn",
         "belt.breach_minion_29_breachborn",
         "belt.breach_minion_30_breachborn",
         "belt.breach_minion_31_breachborn",
-        "belt.breach_minion_32_breachborn"
+        "belt.breach_minion_32_breachborn",
+        "belt.perfect_essence_7_essence"
       ],
       "regex": {
         "ru": "поднош.*ений|сопротивл.*ений"
@@ -13392,13 +13392,13 @@
       "weight": 28,
       "count": 6
     },
-    "belt.corrupted_4_corrupted:belt.corrupted_9_corrupted:belt.fireresist2_essence:belt.fireresist4_essence:belt.fireresist6_essence:belt.normal_0:belt.normal_1:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_2:belt.normal_3:belt.normal_4:belt.normal_5:belt.normal_6:belt.normal_7:belt.normal_8:belt.normal_9": {
+    "belt.corrupted_4_corrupted:belt.corrupted_9_corrupted:belt.essence_18_essence:belt.essence_19_essence:belt.essence_20_essence:belt.normal_0:belt.normal_1:belt.normal_10:belt.normal_11:belt.normal_12:belt.normal_13:belt.normal_14:belt.normal_15:belt.normal_16:belt.normal_2:belt.normal_3:belt.normal_4:belt.normal_5:belt.normal_6:belt.normal_7:belt.normal_8:belt.normal_9": {
       "ids": [
         "belt.corrupted_4_corrupted",
         "belt.corrupted_9_corrupted",
-        "belt.fireresist2_essence",
-        "belt.fireresist4_essence",
-        "belt.fireresist6_essence",
+        "belt.essence_18_essence",
+        "belt.essence_19_essence",
+        "belt.essence_20_essence",
         "belt.normal_0",
         "belt.normal_1",
         "belt.normal_10",
@@ -13461,5 +13461,5 @@
       "count": 6
     }
   },
-  "sourceHash": "9c700981bdeae51f"
+  "sourceHash": "f455ca73097f4da3"
 }

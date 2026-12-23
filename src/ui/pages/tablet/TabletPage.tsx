@@ -7,13 +7,16 @@
  * RegexOutput in sticky bottom-bar via <MobileRegexBar>).
  *
  * Tablet-specific features:
- * - Type filter: Бездна / Делириум / Ритуал / Ваал (as extra AST nodes)
+ * - Type filter: full 8-type set (iter 192) — Ритуал / Разлом / Экспедиция /
+ *   Делириум / Ваал / Бездна / Заражение / Смотритель (as extra AST nodes,
+ *   each matching the tablet kind's implicit line)
  * - Rarity filter: Обычный / Волшебный / Редкий
  * - Uses remaining: numeric input → RANGE node
  *
- * Grouping: groupMode="tablet-type" classifies mods by their content type
- * (Ritual, Breach, Delirium, Vaal, Expedition, or Generic) within each
- * prefix/suffix column, using text-based heuristics.
+ * Grouping: groupMode="tablet-type-subblocks" classifies mods by their content
+ * type (Ritual, Breach/Разлом, Delirium, Vaal, Expedition, Abyss/Бездна,
+ * Irradiated, or Generic) within each prefix/suffix column, using text-based
+ * heuristics.
  */
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useCategoryPage, useFilterStore } from '@ui/hooks/useCategoryPage';
@@ -42,16 +45,35 @@ import { ToggleChip, PanelNumberInput, PriceControl } from '@ui/components/panel
 // iter 191: «Цена» block — trade-note price filter (currency + ≤ max).
 import { usePriceFilter } from '@ui/hooks/usePriceFilter';
 
+/**
+ * Tablet type chips (iter 192): full 8-type set from poe2db's «Плитки Предмет»
+ * tab + the user's in-game RU client captures. Each chip adds a literal AST
+ * node matching the tablet kind's implicit line:
+ * - Разлом     → «Добавляет Потусторонний Разлом на карту»
+ * - Экспедиция → «Добавляет калгууранскую экспедицию на карту»
+ * - Делириум   → «Добавляет Зеркало Делириума на карту»
+ * - Ритуал     → «Добавляет алтари Ритуала на карту»
+ * - Заражение  → «Добавляет Заражение на карту»
+ * - Бездна     → «Добавляет Бездны на карту»
+ * - Ваал       → «Добавляет маяки ваал на карту»
+ * - Смотритель → «Усиливает босса карты на карте»
+ * The regex fragment matches the implicit text only — e.g. «бездн» matches
+ * «Добавляет Бездны на карту» (type line), while «разлом» matches the
+ * Потусторонний Разлом implicit. Iter 192 fixes: `breach` chip was labeled
+ * «Бездна» (wrong — Breach is «Разлом», Abyss is «Бездна»); Заражение and
+ * Смотритель chips were missing; the «Экспедиция temporarily absent» note
+ * was stale — the user confirmed Expedition tablets drop in the RU client.
+ */
 const TABLET_TYPES = [
-  { id: 'breach', label: 'Бездна', regex: 'бездн', color: 'text-accent-purple' },
-  { id: 'delirium', label: 'Делириум', regex: 'делир', color: 'text-accent-blue' },
   { id: 'ritual', label: 'Ритуал', regex: 'ритуал', color: 'text-accent-red' },
-  { id: 'vaal', label: 'Ваал', regex: 'ваал', color: 'text-accent-orange' },
+  { id: 'breach', label: 'Разлом', regex: 'разлом', color: 'text-accent-purple' },
   { id: 'expedition', label: 'Экспедиция', regex: 'экспедици', color: 'text-accent-teal' },
+  { id: 'delirium', label: 'Делириум', regex: 'делир', color: 'text-accent-blue' },
+  { id: 'vaal', label: 'Ваал', regex: 'ваал', color: 'text-accent-orange' },
+  { id: 'abyss', label: 'Бездна', regex: 'бездн', color: 'text-accent-cyan' },
+  { id: 'irradiated', label: 'Заражение', regex: 'заражени', color: 'text-accent-yellow' },
+  { id: 'overseer', label: 'Смотритель', regex: 'усиливает босса', color: 'text-accent-yellow-dim' },
 ] as const;
-
-/** Note about expedition tablets — currently not in game, kept for future content */
-const EXPEDITION_NOTE = 'Экспедиционные плитки временно отсутствуют в игре (лига Руны Альдура). Кнопка оставлена для будущего контента.';
 
 const RARITY_OPTIONS = [
   { id: 'normal', label: 'Обычный', regex: 'обычн', color: 'text-bright' },
@@ -276,15 +298,14 @@ export function TabletPage() {
                   // differently-shaped chips (rounded, px-1.5) that made each
                   // tab's panel look subtly different.
                   <>
-                    {/* Tablet type buttons */}
+                    {/* Tablet type buttons — iter 192: full 8-type set,
+                     * matches each tablet kind's implicit line. */}
                     {TABLET_TYPES.map(typeDef => (
                       <ToggleChip
                         key={typeDef.id}
                         active={selectedTypes.has(typeDef.id)}
                         onClick={() => toggleType(typeDef.id)}
                         activeColorClass={typeDef.color}
-                        title={typeDef.id === 'expedition' ? EXPEDITION_NOTE : undefined}
-                        dimmed={typeDef.id === 'expedition'}
                       >
                         {typeDef.label}
                       </ToggleChip>
