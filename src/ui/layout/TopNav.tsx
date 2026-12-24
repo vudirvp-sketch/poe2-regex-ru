@@ -10,52 +10,26 @@ import { navItems } from './nav-items'
  *
  * iter 194 (KI#59): adaptive tab sizing + overflow menu. The nav grew from
  * 9 tabs (iter 173) to 12 (iter 193 added Вневременные/Утерянные самоцветы)
- * and stopped fitting on any screen below 2560px CSS px: at 1440px the row
- * needs 1757px, so «Кольца»/«Амулеты»/«Обновления» were reachable only via
- * invisible horizontal scrolling (the iter 173 fades cue scrollability but
- * tabs still aren't *visible* — user report). Two layers of adaptation:
+ * and stopped fitting on any screen below 2560px CSS px.
  *
- * 1) CSS modes (cheap, instant, no JS):
- *      Mode A (≥1600px CSS px): full tabs — icon + label, as before.
- *      Mode B (900–1599px): compact — labels hidden (`.topnav-tab-label`),
- *          row shrinks from 1757px to ~590px. Icons carry the category
- *          identity; every tab keeps `title` + `aria-label` with the full
- *          name, so hover and screen readers still announce it.
- *      Mode C (<900px): icons + tighter paddings/gaps; brand subtitle
- *          drops below 480px so the bar stops claiming space it needs.
+ * iter 195 (KI#59 user follow-up): «на WHD 27" при 100% масштаба в Zen
+ * браузере вкладки без слов, просто иконки => так и задумано? это какие же
+ * мониторы смогут видеть их полностью?» — the iter 194 Mode B hid ALL
+ * labels from 1080 to 2439 CSS px, which covered virtually every desktop
+ * (a 2560px monitor minus a browser sidebar lands at ~2100–2400px).
+ * Redesign per the user's own suggestion — wrap two-word labels as
+ * «слово над словом» (word-over-word):
  *
- * 2) JS overflow «Ещё» menu (classic priority+overflow nav pattern — MUI
- *    AppBar, antd, GitHub's own header use it): a hidden measuring row
- *    (`.topnav-measure`, all 12 tabs, visibility:hidden — the antd Overflow
- *    technique) provides every tab's real width at every breakpoint; JS
- *    computes how many fit before the «Ещё» trigger, the rest render in a
- *    dropdown. Properties:
+ *   ≥2000px CSS: full one-line labels (icon + label, as originally).
+ *   1280–1999px: TWO-LINE labels — icon on top, label below wrapped at
+ *      ~7.5ch («Вневременные / самоцветы»), max chip width ~90px. All 12
+ *      tabs with WORDS fit from ~1280px; the feedback hint is hidden
+ *      below 2000px to give the tabs room.
+ *   1024–1279px: icon-only chips (two-line row needs ~1000px + brand).
+ *   <1024px: icon-only + tight paddings; overflow into «Ещё» menu.
  *
- *   - Every item renders exactly ONCE for the user — inline or in the
- *     dropdown (the measure row is aria-hidden + visibility:hidden, so it
- *     is absent from the a11y tree, tab order and tests).
- *   - The ACTIVE tab always stays inline ("pin current"): when the active
- *     route would overflow, it swaps with the last visible inactive tab,
- *     so the user always sees where they are.
- *   - Dropdown a11y: `role="menu"` / `menuitem`, `aria-expanded` trigger,
- *     click-outside + Escape close, focus returns to the trigger, closes
- *     on navigation. Menu items are full rows (icon + label) — hidden
- *     categories keep the same visual weight as visible ones.
- *   - When the active route lives inside the menu, the «Ещё» trigger gets
- *     the `.nav-mode-active` gold styling so the active state never gets
- *     lost in the move.
- *   - Re-measures on: ResizeObserver (viewport/zoom/mode switches — the
- *     CSS mode change alters every tab width at once), window resize,
- *     and `document.fonts.ready` (Noto Sans swap changes label widths).
- *
- * The iter 173 scroll behaviour + edge fades remain as the last-resort
- * fallback (if a future tab influx overflows even the compacted row, the
- * fades still cue the scroll). After the 2026-12 compact pass the 12 tabs
- * fit inline down to ~640px; below that the overflow menu takes the rest.
- *
- * a11y: unchanged from iter 173 — `role="banner"`, `role="navigation"` +
- * `aria-label`, NavLink `aria-current="page"`, GitHub external link with
- * `target="_blank" rel="noopener noreferrer"`.
+ * The overflow «Ещё» menu (iter 194) stays as the safety net at every
+ * width — see the mode map in index.css `.topnav-tab--stack`.
  */
 export function TopNav() {
   // ── Inline/overflow split (iter 194, KI#59) ─────────────────────────────
@@ -240,6 +214,11 @@ export function TopNav() {
     />
   )
 
+  // iter 195: the tab chip class. `--stack` (CSS-driven via media queries
+  // in index.css) switches the chip to column layout with a wrapped
+  // two-line label between 1280–1999px; ≥2000px and <1280px it is inert.
+  const tabClass = 'topnav-tab topnav-tab--stack flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[14px] whitespace-nowrap'
+
   return (
     <header
       className="topnav poe-panel-header"
@@ -289,7 +268,7 @@ export function TopNav() {
               knows every tab's width at the current CSS mode. */}
           <div ref={measureRef} className="topnav-measure" aria-hidden="true">
             {navItems.map(item => (
-              <span key={item.path} className="topnav-tab flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[14px] whitespace-nowrap">
+              <span key={item.path} className={tabClass}>
                 {tabIcon(item.icon)}
                 <span className="topnav-tab-label">{t(item.label)}</span>
               </span>
@@ -308,7 +287,7 @@ export function TopNav() {
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `topnav-tab flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[14px] whitespace-nowrap transition-colors ${
+                  `${tabClass} transition-colors ${
                     isActive ? 'nav-mode-active' : 'hover:opacity-80'
                   }`
                 }
@@ -335,14 +314,13 @@ export function TopNav() {
           </nav>
         </div>
 
-        {/* Feedback hint — desktop only (lg+), doesn't push tabs.
-            iter 173: GitHub link added next to Discord hint per user
-            request («ссылку на гитхаб репозиторий оставить рядом с
-            дискордом»). Both items styled identically; GitHub is an
-            external link, opens in new tab with `noopener` to prevent
-            tab-nabbing. */}
+        {/* Feedback hint — iter 195: shown only ≥2000px (see the
+            `.topnav-feedback` media rules in index.css). On 1024–1999px its
+            ~330px would push the two-line tabs out of the row; the hints
+            stay available on GitHub/README. GitHub is an external link,
+            opens in new tab with `noopener` to prevent tab-nabbing. */}
         <div
-          className="topnav-feedback hidden lg:flex shrink-0 items-center gap-2 text-[12px] leading-snug"
+          className="topnav-feedback shrink-0 items-center gap-2 text-[12px] leading-snug"
           style={{ color: 'var(--poe-text)', opacity: 0.45 }}
         >
           <span>{t('nav.feedback')}</span>

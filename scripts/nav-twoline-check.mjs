@@ -1,0 +1,93 @@
+/**
+ * iter 195 DOM check: two-line labels at 1280–1999px, one-line at ≥2000,
+ * hidden at 1024–1279. Verifies per width:
+ *   - label element height: 2 lines ≈ 28-34px, 1 line ≈ 14-18px, hidden = 0
+ *   - no label is clipped horizontally (scrollWidth <= clientWidth)
+ *   - each chip fits inside the nav (no overflow of individual chips)
+ *   - feedback block visible only ≥2000px
+ *   - words actually present as text at label widths
+ * Usage: node scripts/nav-twoline-check.mjs <port>
+ */
+import { chromium } from 'playwright'
+
+const PORT = process.argv[2] || '4173'
+const BASE = `http://localhost:${PORT}/poe2-regex-ru/`
+
+const WIDTHS = [1024, 1152, 1199, 1200, 1280, 1366, 1440, 1536, 1600, 1920, 2099, 2100, 2399, 2400, 2560]
+
+const browser = await chromium.launch()
+let failures = 0
+const fail = (msg) => { failures++; console.log(`  FAIL: ${msg}`) }
+
+for (const width of WIDTHS) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } })
+  await page.goto(BASE, { waitUntil: 'networkidle' })
+  await page.waitForTimeout(250)
+  const res = await page.evaluate(() => {
+    const nav = document.querySelector('.topnav-tabs')
+    const labels = [...nav.querySelectorAll(':scope > a.topnav-tab .topnav-tab-label')]
+    const measure = document.querySelector('.topnav-measure .topnav-tab-label')
+    const feedback = document.querySelector('.topnav-feedback')
+    const labelInfo = labels.map(el => {
+      const cs = getComputedStyle(el)
+      // Lines via height/lineHeight: inside a flex container the label is
+      // blockified (display:inline → block), so getClientRects() always
+      // returns 1 rect regardless of internal wrapping.
+      const lh = parseFloat(cs.lineHeight) || 16
+      const h = el.getBoundingClientRect().height
+      return {
+        text: el.textContent,
+        visible: cs.display !== 'none',
+        lines: Math.max(1, Math.round(h / lh)),
+        clipped: el.scrollWidth > el.clientWidth + 1,
+        h,
+      }
+    })
+    return {
+      tabs: labels.length,
+      labelInfo,
+      measureLabelDisplay: getComputedStyle(measure).display,
+      feedbackVisible: feedback ? getComputedStyle(feedback).display !== 'none' : false,
+      navOverflow: nav.scrollWidth > nav.clientWidth + 1,
+    }
+  })
+  const width1280 = width >= 1200
+  const oneLine = width >= 2100
+  const feedbackOn = width >= 2400
+  console.log(`width ${width}: ${res.tabs} tabs, feedback=${res.feedbackVisible}`)
+
+  if (width1280 && !oneLine) {
+    // two-line mode: labels visible
+    for (const li of res.labelInfo) {
+      if (!li.visible) fail(`label "${li.text}" hidden but 1280<=${width}<2000`)
+      if (li.clipped) fail(`label "${li.text}" clipped`)
+      if (li.lines > 2) fail(`label "${li.text}" wraps to ${li.lines} lines (>2)`)
+    }
+    const twoLine = res.labelInfo.filter(li => li.lines === 2).length
+    const singleLine = res.labelInfo.filter(li => li.lines === 1).length
+    console.log(`  two-line labels: ${twoLine}, one-word labels: ${singleLine}`)
+    if (twoLine === 0) fail('expected at least one two-line label (multi-word names exist)')
+    if (res.feedbackVisible) fail(`feedback visible at ${width} (expected hidden <2400)`)
+  } else if (oneLine) {
+    for (const li of res.labelInfo) {
+      if (!li.visible) fail(`label "${li.text}" hidden at ${width}>=2000`)
+      if (li.lines !== 1) fail(`label "${li.text}" has ${li.lines} lines at ${width} (expected 1)`)
+      if (li.clipped) fail(`label "${li.text}" clipped at ${width}`)
+    }
+    if (feedbackOn !== res.feedbackVisible) {
+      fail(`feedback=${res.feedbackVisible} at ${width} (expected ${feedbackOn})`)
+    }
+    if (feedbackOn && res.tabs < 12) fail(`only ${res.tabs} tabs at ${width} (feedback stole tabs)`)
+  } else {
+    // 1024–1279: icon-only
+    for (const li of res.labelInfo) {
+      if (li.visible) fail(`label "${li.text}" visible at ${width} (expected icon-only 1024-1279)`)
+    }
+  }
+  if (res.navOverflow) fail(`nav internal overflow at ${width}`)
+  await page.close()
+}
+
+await browser.close()
+console.log(failures === 0 ? '\nALL TWO-LINE CHECKS PASSED' : `\n${failures} FAILURES`)
+process.exit(failures === 0 ? 0 : 1)

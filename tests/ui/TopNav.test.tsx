@@ -104,6 +104,40 @@ describe('TopNav — iter 194 (KI#59) adaptive navigation', () => {
     restore();
   });
 
+  it('iter 195: Утерянные самоцветы sit right after Самоцветы, before Вневременные', () => {
+    // User-requested order: jewel → time-lost-jewel → timeless-jewel.
+    const idxJewel = navItems.findIndex(i => i.path === '/jewel');
+    const idxTimeLost = navItems.findIndex(i => i.path === '/time-lost-jewel');
+    const idxTimeless = navItems.findIndex(i => i.path === '/timeless-jewel');
+    expect(idxTimeLost).toBe(idxJewel + 1);
+    expect(idxTimeless).toBe(idxTimeLost + 1);
+  });
+
+  it('iter 195: time-lost-jewel tab uses its dedicated icon, not the base jewel icon', () => {
+    // The nav renders <img src=".../icons/<icon>.png"> per item — the
+    // Time-Lost tab must point at the user-provided SpecialRubyJewel art.
+    const { restore } = renderNavAt('/time-lost-jewel', 2000, 100);
+    const tab = document.querySelector<HTMLAnchorElement>(
+      'nav.topnav-tabs > a.topnav-tab[href="/time-lost-jewel"]',
+    );
+    expect(tab).not.toBeNull();
+    const img = tab!.querySelector('img');
+    expect(img!.getAttribute('src')).toContain('icons/time-lost-jewel.png');
+    restore();
+  });
+
+  it('iter 195: every tab chip carries the --stack modifier (CSS two-line mode)', () => {
+    // The modifier is inert below 1200px and active 1200–2099px (word-over-
+    // word labels per the user's WQHD report) — see index.css `.topnav-tab--stack`.
+    const { restore } = renderNavAt('/', 2000, 100);
+    const tabs = document.querySelectorAll('nav.topnav-tabs > a.topnav-tab');
+    expect(tabs.length).toBeGreaterThan(0);
+    for (const tab of tabs) {
+      expect(tab.classList.contains('topnav-tab--stack')).toBe(true);
+    }
+    restore();
+  });
+
   it('every inline tab carries title and aria-label with the full label', () => {
     const { restore } = renderNavAt('/', 2000, 100);
     const tabs = document.querySelectorAll<HTMLAnchorElement>('nav.topnav-tabs > a.topnav-tab');

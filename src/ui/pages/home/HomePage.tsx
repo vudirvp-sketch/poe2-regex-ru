@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { t } from '@shared/i18n'
 import { loadCategoryData, loadMergedCategoryData } from '@data/loader'
+import { loadAtlasJewelData } from '@data/atlas-jewel-loader'
 import { VENDOR_PROPERTIES } from '@data/vendor-properties'
 import { SeoBlock } from './SeoBlock'
 
@@ -13,8 +14,12 @@ const categories = [
   { path: '/tablet', labelKey: 'tablet.title', icon: 'tablet', jsonId: 'tablet' },
   { path: '/relic', labelKey: 'relic.title', icon: 'relic', jsonId: 'relic' },
   { path: '/jewel', labelKey: 'jewel.title', icon: 'jewel', jsonId: 'jewel', mergeIds: ['jewel-desecrated', 'jewel-corrupted'] },
-  // iter 193: Утерянные самоцветы (Time-Lost) — самодостаточный JSON.
-  { path: '/time-lost-jewel', labelKey: 'jewel_tl.title', icon: 'jewel', jsonId: 'jewel-time-lost' },
+  // iter 195: user-requested order — Утерянные (Time-Lost) сразу после
+  // обычных самоцветов, затем Вневременные. Iter 193 added Time-Lost but
+  // skipped the home grid; iter 195 also fixes the missing Timeless card
+  // (was nav-only since iter 176) and the stale «8 категорий» badge.
+  { path: '/time-lost-jewel', labelKey: 'jewel_tl.title', icon: 'time-lost-jewel', jsonId: 'jewel-time-lost' },
+  { path: '/timeless-jewel', labelKey: 'timeless_jewel.title', icon: 'timeless-jewel', atlasCount: true },
   { path: '/vendor', labelKey: 'vendor.title', icon: 'vendor', jsonId: 'vendor', vendorCount: true },
   { path: '/belt', labelKey: 'belt.title', icon: 'belt', jsonId: 'belt' },
   { path: '/ring', labelKey: 'ring.title', icon: 'ring', jsonId: 'ring' },
@@ -37,19 +42,28 @@ export function HomePage() {
         try {
           if (cat.vendorCount) {
             // Vendor properties are in @data/vendor-properties, not from JSON
-            result[cat.jsonId] = VENDOR_PROPERTIES.length
+            result[cat.path] = VENDOR_PROPERTIES.length
+            return
+          }
+          // iter 195: Timeless jewels count ATLAS NODES (75), not tokens —
+          // loadAtlasJewelData sums both jewels' node lists.
+          if (cat.atlasCount) {
+            const data = await loadAtlasJewelData()
+            result[cat.path] = data.jewels.reduce((sum, j) => sum + j.nodes.length, 0)
             return
           }
           let data
-          if (cat.mergeIds) {
+          if (cat.mergeIds && cat.jsonId) {
             data = await loadMergedCategoryData([cat.jsonId, ...cat.mergeIds])
-          } else {
+          } else if (cat.jsonId) {
             data = await loadCategoryData(cat.jsonId)
+          } else {
+            return
           }
-          result[cat.jsonId] = data.tokens.length
+          result[cat.path] = data.tokens.length
         } catch {
           // If load fails, don't show count
-          result[cat.jsonId] = 0
+          result[cat.path] = 0
         }
       }))
       if (!cancelled) setCounts(result)
@@ -146,7 +160,7 @@ export function HomePage() {
       {/* Category cards — iter 57: tightened (gap-4→gap-3, p-4→p-3, icon 44→40, height 48→40, mb-2→mb-1.5) */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
         {categories.map(cat => {
-          const count = counts[cat.jsonId]
+          const count = counts[cat.path]
           const tagText = cat.vendorCount
             ? (count ? `${count}+ ${t('home.properties')}` : `... ${t('home.properties')}`)
             : (count ? `${formatCount(count)} ${t('home.mods')}` : '')

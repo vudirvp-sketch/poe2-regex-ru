@@ -130,10 +130,12 @@ const JEWEL_PAGE_CONFIG: JewelPageConfig = {
   typeFilterStateKey: 'jewelTypeFilter',
 };
 
+/** iter 193: Утерянные самоцветы (Time-Lost) — радиусные самоцветы 1.0.
+ *  iter 195: dedicated icon (user-provided SpecialRubyJewel art). */
 const TIME_LOST_JEWEL_PAGE_CONFIG: JewelPageConfig = {
   categoryId: 'jewel-time-lost',
   titleKey: 'jewel_tl.title',
-  icon: 'jewel.png',
+  icon: 'time-lost-jewel.png',
   mergeCategories: [],
   typeFilterStateKey: 'tlJewelTypeFilter',
 };

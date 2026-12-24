@@ -17,15 +17,19 @@ export const navItems: readonly NavItem[] = [
   { path: '/tablet', label: 'tablet.title', icon: 'tablet' },
   { path: '/relic', label: 'relic.title', icon: 'relic' },
   { path: '/jewel', label: 'jewel.title', icon: 'jewel' },
+  // iter 195: user-requested order — Утерянные самоцветы (Time-Lost, 1.0)
+  // sit RIGHT AFTER the regular jewels, BEFORE Timeless (was after).
+  // iter 195: dedicated icon 'time-lost-jewel' (was 'jewel' — same as
+  // regular /jewel; visually confusing). Uses
+  // public/icons/time-lost-jewel.png (128x128 RGBA, user-provided
+  // SpecialRubyJewel in-game art, trimmed + upsampled).
+  { path: '/time-lost-jewel', label: 'jewel_tl.title', icon: 'time-lost-jewel' },
   // iter 176: Timeless Jewels (Undying Hate + Heroic Tragedy) — separate
   // route because Atlas tree search uses OR-only regex semantics.
   // iter 178: dedicated icon 'timeless-jewel' (was 'jewel' — same as
   // regular /jewel; visually confusing). Uses
   // public/icons/timeless-jewel.png (128x128 RGBA, user-provided).
   { path: '/timeless-jewel', label: 'timeless_jewel.title', icon: 'timeless-jewel' },
-  // iter 193: Утерянные самоцветы (Time-Lost, 1.0) — радиусные самоцветы,
-  // отдельный пул модов. Иконки своей нет — используется базовая «jewel».
-  { path: '/time-lost-jewel', label: 'jewel_tl.title', icon: 'jewel' },
   { path: '/vendor', label: 'vendor.title', icon: 'vendor' },
   { path: '/belt', label: 'belt.title', icon: 'belt' },
   { path: '/ring', label: 'ring.title', icon: 'ring' },
