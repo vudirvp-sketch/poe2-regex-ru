@@ -20,12 +20,15 @@ import { navItems } from './nav-items'
  * Redesign per the user's own suggestion — wrap two-word labels as
  * «слово над словом» (word-over-word):
  *
- *   ≥2000px CSS: full one-line labels (icon + label, as originally).
- *   1280–1999px: TWO-LINE labels — icon on top, label below wrapped at
- *      ~7.5ch («Вневременные / самоцветы»), max chip width ~90px. All 12
- *      tabs with WORDS fit from ~1280px; the feedback hint is hidden
- *      below 2000px to give the tabs room.
- *   1024–1279px: icon-only chips (two-line row needs ~1000px + brand).
+ *   ≥2200px CSS: full one-line labels (icon + label, as originally).
+ *   1200–2199px: TWO-LINE labels — icon on top, label below wrapped at
+ *      ~13ch («Вневременные / самоцветы»). All 12 tabs with WORDS fit
+ *      from ~1280px; the feedback hint is hidden below 1700px to give
+ *      the tabs room. iter 196: every chip has a FIXED 50px height and
+ *      the label box always reserves two lines — one-word labels
+ *      («Пояса») no longer produce visibly shorter chips than two-word
+ *      ones («Путевые камни»); the «Ещё» trigger matches the height too.
+ *   1024–1199px: icon-only chips (two-line row needs ~1000px + brand).
  *   <1024px: icon-only + tight paddings; overflow into «Ещё» menu.
  *
  * The overflow «Ещё» menu (iter 194) stays as the safety net at every

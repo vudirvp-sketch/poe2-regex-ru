@@ -1,10 +1,10 @@
 # PoE2 Regex RU — Agent Navigation
 
 > **Entry document.** Read this first.
-> **Текущее состояние:** iter 195-fix — возврат контактов (компакт-блок шапки ≥1700px, SiteFooter на каждой странице, «Ещё»-меню; регрессия iter 195 закрыта). iter 195 — двухстрочные вкладки (подписи «слово над словом» 1200–2199px, полные ≥2200px, иконки 1024–1199px, плотный ряд + «Ещё» <1024px) + порядок jewel → time-lost → timeless + dedicated-иконка `time-lost-jewel.png` (SpecialRubyJewel, юзер-вложение) + карточка «Вневременные самоцветы» на главной (10 категорий) + чистка корня (удалены README-ITER180/ITER181-PATCH-README/fixes_iter193.patch/MANIFEST.txt). iter 194 — KI#58 (4 места синхронизации маршрутов) + KI#59 (overflow-меню «Ещё», measure-row, pin-current swap).
+> **Текущее состояние:** iter 196 — ровные вкладки (юзер-репорт «почему они "пляшут" и разного размера в высоту?»): в stack-режиме 1200–2199px каждый чип фиксированно 50px, лейбл-бокс всегда резервирует 2 строки (`min-height: 2.3em`), «Ещё»-триггер той же высоты; «Обновления» переписаны ёмко (12 записей, инвариант newest-first в тесте; найден баг сортировки дат — 12-23 между 12-24); чистка репо доведена до конца (README-ITER180/ITER181-PATCH/fixes_iter193.patch/MANIFEST.txt/package-lock.json + мёртвые ассеты 1.jpg/2.jpg/icons.svg/bg-forest*/title-bg-4x/early-access-button-underlay); 404.html синхронизирован с index.html; sitemap lastmod → 2026-12-24. iter 195-fix — возврат контактов (компакт-блок шапки ≥1700px, SiteFooter на каждой странице, «Ещё»-меню). iter 195 — двухстрочные вкладки + порядок jewel → time-lost → timeless + иконка time-lost-jewel.png + карточка вневременных на главной (10 категорий). iter 194 — KI#58 (4 места синхронизации маршрутов) + KI#59 (overflow-меню «Ещё», measure-row, pin-current swap).
 > **План категории:** `docs/ATLAS_JEWEL_PLAN.md` (решения пользователя зафиксированы).
 > **Активные KI:** KI#45 (`^` на 2+ ALT), KI#46 (250 char limit — auto-mitigation), KI#47 (cross-suppression excludes — low priority), KI#43 (deploy retry), KI#184-1 (фрагменты редкости — ждут in-game), KI#184-2 (WAYSTONE_MAX_TIER=16). KI#189-1 — RESOLVED (in-game, 2026-12-15).
-> **Базовые проверки:** `npx tsc -b`, `npx eslint .`, `npx vitest run` (2764 passed | 5 skipped), `npx vite build`, `tsx scripts/prerender-full.ts` (нужен `npx playwright install chromium`). Актуальный статус — в `STATUS.md`, история — в `worklog.md`.
+> **Базовые проверки:** `npx tsc -b`, `npx eslint .`, `npx vitest run` (2766 passed | 5 skipped), `npx vite build`, `tsx scripts/prerender-full.ts` (нужен `npx playwright install chromium`). DOM-чеки навбара (после `npx vite preview --port 4173`): `node scripts/nav-twoline-check.mjs 4173` (двухстрочность/фидбек/равная высота чипов), `node scripts/nav-verify.mjs 4173`, `node scripts/nav-behavior-check.mjs 4173`, `node scripts/nav-align-probe.mjs 4173` (iter 196: ровный ряд чипов + smoke 12 маршрутов). Актуальный статус — в `STATUS.md`, история — в `worklog.md`.
 
 ---
 
@@ -42,7 +42,7 @@
 | `public/icons/atlas-nodes/` | iter 178: 15 self-hosted `.webp` atlas-node icons (was remote `cdn.poe2db.tw`). ~50 KB total. Referenced from `public/generated/timeless-jewel.json` `iconUrl` field as relative paths `icons/atlas-nodes/X.webp`. | `AtlasNodeList.tsx` prepends `import.meta.env.BASE_URL` for relative paths. Parser `parse-timeless-jewel.ts` auto-downloads new icons via `localizeIconUrl()`. |
 | `public/atmosphere/` | PoE2-themed textures: `bg.webp` (body bg), `bg-2x.webp` (divider ornate), hero portraits (`hero-shaman.webp` left, `hero-iva.webp` right), `seo-atmosphere.webp` (SeoBlock backdrop, lg+ only). | All assets actively referenced from JSX or CSS |
 | `scripts/` | ETL pipeline (`scripts/etl/`) + prerender (`prerender.ts` / `prerender-full.ts`) + analysis. **НЕ добавлять новые verify-iter*-*.ts** — покрывать через `tests/` (vitest). **iter 184:** run-etl Step 11 штампует sourceHash ПОСЛЕ всех загрузок; все шаги, обходящие `public/generated/*.json`, обязаны guard `Array.isArray(data.tokens)` (timeless-jewel.json — схема `jewels`). | `pnpm etl` / `tsx scripts/prerender.ts` / `tsx scripts/prerender-full.ts` |
-| `tests/` | Vitest — core/, shared/, etl/, ui/, integration/ | `pnpm test` (2764 passing + 5 KI#53-skipped) |
+| `tests/` | Vitest — core/, shared/, etl/, ui/, integration/ | `pnpm test` (2766 passing + 5 KI#53-skipped) |
 | `docs/` | Architecture, ETL guide, data contracts, in-game tests, SEO plan, UI audits, redesign concepts | See §13 |
 | `регис/` | User-provided in-game test data (Russian source mod lists + test items) | Reference only — do not modify |
 
@@ -76,7 +76,7 @@ pnpm dev                  # Vite dev server
 pnpm build                # tsc -b + vite build + shell prerender (no Playwright)
 pnpm build:full           # tsc -b + vite build + shell prerender + Playwright prerender
 pnpm prerender:full       # Run Playwright prerender only (needs dist/)
-pnpm test                 # Vitest (all tests) — current: 2760 passing + 5 KI#53-skipped
+pnpm test                 # Vitest (all tests) — current: 2766 passing + 5 KI#53-skipped
 pnpm etl                  # Full ETL with optimizer
 pnpm etl:fresh            # ETL without cache (regenerate all)
 pnpm etl:check-stale      # Check source HTML staleness

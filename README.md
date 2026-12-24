@@ -33,7 +33,7 @@
 - **URL-share** — выборки кодируются в hash, ссылка делится одним кликом.
 - **Profile persistence** — сохранённые наборы аффиксов в localStorage, per-category.
 - **Избранное (pinned)** — быстрые «пресеты» часто используемых аффиксов.
-- **SEO + a11y** — prerendered HTML (11 routes), JSON-LD WebApplication schema, sitemap.xml, IndexNow, ARIA-роли, keyboard-nav, `prefers-reduced-motion`.
+- **SEO + a11y** — prerendered HTML (12 routes), JSON-LD WebApplication schema, sitemap.xml, IndexNow, ARIA-роли, keyboard-nav, `prefers-reduced-motion`.
 - **Чистый core** — regex-engine без единой npm-зависимости (pure TypeScript).
 
 ---
@@ -101,7 +101,7 @@ tests/           # Vitest — core/, shared/, etl/, ui/, integration/
 ```bash
 pnpm install
 pnpm dev          # Vite dev server
-pnpm test         # Vitest (2760 passing + 5 KI#53-skipped)
+pnpm test         # Vitest (2766 passing + 5 KI#53-skipped)
 pnpm build        # tsc -b + vite build + shell prerender (12 routes)
 pnpm build:full   # + Playwright full prerender (React content in #root)
 pnpm etl          # Full ETL with optimizer (poe2db.tw → generated JSON)
@@ -137,6 +137,8 @@ npx tsx scripts/etl/parse-timeless-jewel.ts
 | `docs/AFFIXES_GROUPING_ANALYSIS.md` | Анализ группировки/сортировки аффиксов |
 | `docs/MIXED_MODE_UI_TESTS.md` | Тест-план MIXED-режима (T1–T10) |
 | `регис/` | Пользовательские in-game данные (списки модов, тесты) |
+
+> Корень держим чистым: только `README.md`, `STATUS.md`, `AGENT_NAVIGATION.md`, `worklog.md` + конфиги. Архивы прошлых поставок (README-ITER180, ITER181-PATCH-README, fixes_iter193.patch, MANIFEST.txt), лишний `package-lock.json` (проект на pnpm) и неиспользуемые ассеты (`public/1.jpg`, `public/2.jpg`, `public/icons.svg`, `public/bg-forest*.webp`, `title-bg-4x.webp`, `early-access-button-underlay.webp`) удалены в iter 196 — не возвращать.
 
 ---
 

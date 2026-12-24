@@ -43,9 +43,18 @@ for (const width of WIDTHS) {
         h,
       }
     })
+    // iter 196: every tab chip (and the «Ещё» trigger) must share ONE
+    // height in stack mode — the user-reported «пляшущие» row was caused
+    // by one-word labels shrinking their chips. Compare outerHeight with
+    // a 1px tolerance for sub-pixel rounding at fractional zoom.
+    const chips = [...nav.querySelectorAll(':scope > .topnav-tab, :scope > .topnav-more-wrap .topnav-more-btn')]
+      .map(el => Math.round(el.getBoundingClientRect().height))
+      .filter(h => h > 0)
+    const chipHeights = [...new Set(chips)]
     return {
       tabs: labels.length,
       labelInfo,
+      chipHeights,
       measureLabelDisplay: getComputedStyle(measure).display,
       feedbackVisible: feedback ? getComputedStyle(feedback).display !== 'none' : false,
       feedbackPrefixVisible: (() => {
@@ -70,6 +79,12 @@ for (const width of WIDTHS) {
       if (!li.visible) fail(`label "${li.text}" hidden but 1280<=${width}<2000`)
       if (li.clipped) fail(`label "${li.text}" clipped`)
       if (li.lines > 2) fail(`label "${li.text}" wraps to ${li.lines} lines (>2)`)
+    }
+    // iter 196: all chips + «Ещё» trigger must be the SAME height (50px).
+    if (res.chipHeights.length > 1) {
+      fail(`unequal chip heights in stack mode at ${width}: [${res.chipHeights.join(', ')}]`)
+    } else {
+      console.log(`  chip height: ${res.chipHeights[0]}px (uniform)`)
     }
     const twoLine = res.labelInfo.filter(li => li.lines === 2).length
     const singleLine = res.labelInfo.filter(li => li.lines === 1).length

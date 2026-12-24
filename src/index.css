@@ -1390,15 +1390,31 @@ main {
   .topnav-tab--stack {
     flex-direction: column;
     gap: 2px;
-    /* Height budget (iter 195): bar is 52px mobile / 56px desktop; the chip
-       must stay ≤52px or it visibly overflows the bar (first attempt:
-       22px icon + 2px gap + 2×13.8px text lines + 2×4px padding = 61.6px
-       > 56px). 2px vertical padding + 16px icon + 2px gap + 27.6px text
-       = 49.6px ✅. */
+    /* iter 196 (user report: «вкладки пляшут и разного размера в высоту»):
+       FIXED chip height. Labels wrap word-over-word, so a one-word label
+       («Пояса») used to make its chip ~36px tall while a two-word label
+       («Путевые камни») made ~50px — with align-items:center on the nav
+       the chips formed an uneven, "dancing" row. Now every chip is exactly
+       50px (bar is 56px), the label box always reserves two lines
+       (min-height below), and short labels centre inside it.
+       Height budget: 2×2px padding + 16px icon + 2px gap + 2×13.8px text
+       = 49.6px ≤ 50px ✅ (first attempt: 22px icon + 2 lines = 61.6px > 56px). */
+    height: 50px;
+    justify-content: center;
     padding: 2px 0.625rem;
   }
   .topnav-tab--stack .topnav-tab-label {
-    display: inline;
+    /* Always reserve TWO text lines (2 × 1.15 lh × 12px = 27.6px) so a
+       one-word label keeps the same chip height as a two-word one; the
+       word itself centres vertically via the flex column below. `display:
+       flex` (not `inline`) is safe in stack mode: the gold ::after of
+       .nav-mode-active anchors to the CHIP (left:0/right:0), not to the
+       label — the base-class `display:inline` note only matters in
+       one-line modes, restored ≥2200px. */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 2.3em;
     max-width: 13ch;
     text-align: center;
     font-size: 12px;
@@ -1434,11 +1450,18 @@ main {
     flex-direction: row;
     gap: 0.375rem;
     padding: 0.375rem 0.625rem;
+    /* iter 196: undo the stack-mode fixed height — one-line chips size
+       to their content again (auto ~34px), as before iter 196. */
+    height: auto;
   }
   .topnav-tab--stack .topnav-tab-label {
     max-width: none;
     font-size: 14px;
     white-space: nowrap;
+    /* iter 196: undo the stack-mode two-line reserve + flex column —
+       back to the base inline label (one line, no min-height). */
+    display: inline;
+    min-height: 0;
   }
 }
 
@@ -1535,9 +1558,9 @@ main {
 }
 
 .topnav-tab-label {
-  /* iter 195 (KI#59-followup): default = one-line label. Between 1280 and
-     1999px the `.topnav-tab--stack` rules above re-style it as a centered
-     two-line (word-over-word) label; from 2000px it is back to one line.
+  /* iter 195 (KI#59-followup): default = one-line label. Between 1200 and
+     2199px the `.topnav-tab--stack` rules above re-style it as a centered
+     two-line (word-over-word) label; from 2200px it is back to one line.
      `display: inline` keeps the label in the flow so the ::after gold
      underline of .nav-mode-active spans the full chip width. */
   display: inline;
@@ -1591,6 +1614,16 @@ main {
   color: var(--poe-text);
   cursor: pointer;
   font: inherit;
+}
+/* iter 196: in two-line stack mode the «Ещё» trigger gets the SAME fixed
+   height as every tab chip (50px) — otherwise the trigger (one-line label,
+   auto height) makes the row's vertical centring visibly uneven next to
+   the fixed-height tabs. Outside stack mode this rule is inert (the class
+   is on every chip but the media query gates it). */
+@media (min-width: 1200px) and (max-width: 2199px) {
+  .topnav-more-btn {
+    height: 50px;
+  }
 }
 .topnav-more-count {
   min-width: 18px;

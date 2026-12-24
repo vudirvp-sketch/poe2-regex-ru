@@ -88,19 +88,38 @@ describe('UpdatesPage', () => {
   });
 });
 
-describe('UPDATES content module (iter 184 shipped changes)', () => {
-  it('contains an entry for each change shipped in this task', () => {
+describe('UPDATES content module (iter 196 rewrite — concise changelog)', () => {
+  it('entries are sorted newest-first (dates strictly non-increasing)', () => {
+    // iter 196: the old array had 2026-12-23 sandwiched between two
+    // 2026-12-24 entries — the page promised «новые сверху» but wasn't
+    // sorted. Guard the invariant, not the exact content.
+    for (let i = 1; i < UPDATES.length; i++) {
+      expect(UPDATES[i - 1].date >= UPDATES[i].date).toBe(true);
+    }
+  });
+
+  it('entries stay concise — description ≤ 300 chars (user-facing brief)', () => {
+    for (const entry of UPDATES) {
+      expect(entry.description.length).toBeLessThanOrEqual(300);
+    }
+  });
+
+  it('covers the key shipped changes users need to know about', () => {
     const allText = UPDATES.map(e => `${e.title} ${e.description}`).join('\n').toLowerCase();
-    // Issue B — waystone tier filter.
-    expect(allText).toContain('уровн');
-    // Issue C — waystone item-grade filter.
+    // Waystone tier/rarity filters (iter 184).
+    expect(allText).toContain('уровень');
     expect(allText).toContain('редкост');
-    // Issue A — tablet singular/plural wording fix.
-    expect(allText).toContain('случайн');
-    // Brief §5 — ETL crash fix (weekly data refresh).
+    // ETL refresh restored + source hash (iter 184).
     expect(allText).toContain('обновл');
-    // Brief §5 — sourceHash freshness tracking.
-    expect(allText).toContain('свежест');
+    expect(allText).toContain('хеш');
+    // Time-Lost jewels tab (iter 193/195).
+    expect(allText).toContain('утерянные самоцветы');
+    // Price block (iter 191).
+    expect(allText).toContain('цен');
+    // Tablet 8 types / Breach-Abyss split (iter 192).
+    expect(allText).toContain('плитк');
+    // Nav height alignment (iter 196).
+    expect(allText).toContain('высот');
   });
 
   it('every entry has date/type/title/description', () => {
