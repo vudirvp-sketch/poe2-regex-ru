@@ -314,16 +314,23 @@ export function TopNav() {
           </nav>
         </div>
 
-        {/* Feedback hint — iter 195: shown only ≥2000px (see the
-            `.topnav-feedback` media rules in index.css). On 1024–1999px its
-            ~330px would push the two-line tabs out of the row; the hints
-            stay available on GitHub/README. GitHub is an external link,
-            opens in new tab with `noopener` to prevent tab-nabbing. */}
+        {/* Feedback hint — iter 195-fix: back on ordinary desktops in a
+            COMPACT form (≥1700px, ~150px: «Discord: woonderdad · GitHub ↗»);
+            the full «Баги и идеи → …» prefix unlocks at ≥2400px — see the
+            `.topnav-feedback` media rules in index.css. Below 1700px the
+            pointer lives in the SiteFooter (every page, Layout) and in the
+            «Ещё» dropdown contacts row. GitHub is an external link, opens
+            in new tab with `noopener` to prevent tab-nabbing. */}
         <div
           className="topnav-feedback shrink-0 items-center gap-2 text-[12px] leading-snug"
           style={{ color: 'var(--poe-text)', opacity: 0.45 }}
         >
-          <span>{t('nav.feedback')}</span>
+          <span>
+            {/* `.topnav-feedback-hint-prefix` is hidden 1700–2399px (CSS) to
+                keep the block compact enough to never steal a tab. */}
+            <span className="topnav-feedback-hint-prefix">Баги и идеи → </span>
+            Discord: woonderdad
+          </span>
           <span style={{ opacity: 0.5 }}>·</span>
           <a
             href="https://github.com/vudirvp-sketch/poe2-regex-ru"
@@ -427,6 +434,26 @@ function TopNavMore({
               <span>{t(item.label)}</span>
             </NavLink>
           ))}
+
+          {/* iter 195-fix: contacts row at the bottom of the dropdown. On
+              screens <1700px the header feedback block is hidden (compact
+              tabs need the space); the SiteFooter (permanently pinned to
+              the bottom of the viewport by the Layout flex column) carries
+              the pointer everywhere, and this row keeps it one click away
+              inside the menu itself. Not a menuitem: these are
+              informational links, not navigable categories (they don't
+              participate in the menu's keyboard flow; each is a plain
+              external link). */}
+          <div className="topnav-more-contacts">
+            <span>Баги и идеи → Discord: <strong>woonderdad</strong></span>
+            <a
+              href="https://github.com/vudirvp-sketch/poe2-regex-ru"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('nav.github')} ↗
+            </a>
+          </div>
         </div>
       )}
     </div>

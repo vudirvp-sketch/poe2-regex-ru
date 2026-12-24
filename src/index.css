@@ -1372,7 +1372,7 @@ main {
      - two-line row ≈ 950–1050px for all 12 tabs
      - fits from ~1280px up (with brand, without feedback block)
    So: ≥1200px gets two-line labels (readable everywhere incl. WQHD with
-   browser sidebars), ≥2100px gets full one-line labels, 1024–1199px
+   browser sidebars), ≥2200px gets full one-line labels, 1024–1199px
    stays icon-only (compact chips; names still in tooltip + aria-label),
    <1024px keeps the tight paddings + «Ещё» overflow menu from iter 194.
    The tab height grows to ~52px in two-line mode (nav bar 56px desktop),
@@ -1417,15 +1417,19 @@ main {
     height: 16px !important;
   }
 }
-/* ≥2100px: back to full one-line labels (plenty of room — WQHD/4K without
+/* ≥2200px: back to full one-line labels (plenty of room — WQHD/4K without
    sidebar-heavy browsers). Why not 2000: at exactly 2000px the one-line row
    (1755px) fits the 1821px nav, but the first measure pass runs before the
    Noto Sans swap (fallback font is wider) → 11 tabs + «Ещё» trigger; after
    the fonts.ready re-measure the trigger (66px) keeps claiming its slot and
    the 12th tab never returns (hysteresis, observed in the iter 195 DOM
-   check: 12 tabs @1999 → 11 tabs @2000). At 2100px the slack is ~250px —
-   the full row + trigger reservation fit from the very first pass. */
-@media (min-width: 2100px) {
+   check: 12 tabs @1999 → 11 tabs @2000). Why not 2100 (iter 195-fix): with
+   the compact feedback block (~150px) riding along from 1700px, the budget
+   at 2100 is 2100 − 1755 − 135 − 150 − 32 ≈ 28px — the same first-pass
+   hysteresis swallowed the 12th tab (observed: 11 tabs @2100). At 2200px
+   the slack is ~130px — the full row + trigger reservation + compact
+   feedback fit from the very first pass. */
+@media (min-width: 2200px) {
   .topnav-tab--stack {
     flex-direction: row;
     gap: 0.375rem;
@@ -1438,21 +1442,87 @@ main {
   }
 }
 
-/* iter 195: the feedback block (Discord hint + GitHub link) only joins
-   from 2400px. Measured (iter 195 DOM check): the one-line row (~1754px)
-   + brand (~200px) + paddings ≈ 1990px; the ~330px feedback block fits
-   without stealing a tab only from ~2400px (at 2300 it still pushed one
-   tab into «Ещё» — 12→11, non-monotone). Below that the hints stay
-   available in README / GitHub. */
-@media (min-width: 2400px) {
+/* iter 195-fix: the header feedback block (Discord hint + GitHub link) is
+   back on ordinary desktops — but in a COMPACT form so it never steals a
+   tab. iter 195 initially hid it below 2400px (its full ~330px form was
+   pushing tabs into «Ещё»), which left no bug-report pointer at all on
+   1024–2399px — a user regression report. Fix:
+     ≥1700px: compact block — just «Discord: woonderdad · GitHub ↗» (~150px).
+       Budget: two-line row 1130px + brand 135px + block 150px + paddings
+       32px ≈ 1447px — fits 1700px with ~250px slack; the full text
+       (prefix «Баги и идеи → », ~110px extra) unlocks at ≥2400px.
+     <1700px: hidden in the header — the pointer lives in (a) the SiteFooter
+       rendered on every page below the content (Layout), and (b) the «Ещё»
+       dropdown footer (see .topnav-more-contacts in TopNav.tsx). */
+@media (min-width: 1700px) {
   .topnav-feedback {
     display: flex !important;
   }
+  /* compact: drop the «Баги и идеи → » prefix via a dedicated span */
+  .topnav-feedback .topnav-feedback-hint-prefix {
+    display: none;
+  }
 }
-@media (max-width: 2399px) {
+@media (max-width: 1699px) {
   .topnav-feedback {
     display: none !important;
   }
+}
+/* ≥2400px: full hint text restored («Баги и идеи → Discord: woonderdad»).
+   Budget at 2400px: one-line row 1755px + brand 135px + full block ~330px
+   + paddings 32px ≈ 2252px — fits with ~150px slack, no tab stolen. */
+@media (min-width: 2400px) {
+  .topnav-feedback .topnav-feedback-hint-prefix {
+    display: inline;
+  }
+}
+
+/* iter 195-fix: SiteFooter — slim contact line under the content on every
+   route (Layout renders it below <main>). One line, centered, muted; the
+   GitHub link reuses .topnav-feedback-link hover styling. */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--poe-text);
+  opacity: 0.55;
+  border-top: 1px solid var(--poe-border);
+  background: var(--poe-bg);
+}
+.site-footer-sep {
+  opacity: 0.5;
+  /* i18n strings meet the «·» without trailing spaces — a hair of margin
+     keeps the separators breathing on both sides. */
+  margin: 0 0.125rem;
+}
+
+/* iter 195-fix: contacts row inside the «Ещё» dropdown (narrow screens
+   where the header block is hidden — the SiteFooter stays pinned to the
+   viewport bottom, this row keeps the pointer one click away in-menu). */
+.topnav-more-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 8px 10px 6px;
+  border-top: 1px solid var(--poe-border);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--poe-text);
+  opacity: 0.75;
+}
+.topnav-more-contacts a {
+  color: var(--poe-gold);
+  text-decoration: none;
+}
+.topnav-more-contacts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Brand subtitle is dead weight below 480px — the logo + gold title

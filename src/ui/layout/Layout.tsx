@@ -1,13 +1,19 @@
 import { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import { TopNav } from './TopNav'
+import { SiteFooter } from '@ui/components/SiteFooter'
 
 /**
  * Layout — root application shell (iter 64, UI Phase 10).
  *
  * Structure:
- *   <TopNav />  — single horizontal bar at the top (brand + tabs + feedback)
- *   <main>      — scrollable content area, takes the rest of the viewport
+ *   <TopNav />      — single horizontal bar at the top (brand + tabs + feedback)
+ *   <main>          — scrollable content area, takes the rest of the viewport
+ *   <SiteFooter />  — slim contact line (iter 195-fix): Discord bug-report
+ *                     pointer + GitHub link on every page. The header feedback
+ *                     block is compact-only (≥1700px) after the two-line tabs
+ *                     took its space, so the footer keeps the pointer visible
+ *                     at every width on every route.
  *
  * Previously (iter ≤63): 3-piece chrome — vertical `Sidebar` (desktop only,
  * w-56 = 224px) + `Header` (page-title bar, h-12) + `MobileNavTabs` (mobile
@@ -46,6 +52,9 @@ export function Layout() {
       <main id="main-content" className="relative flex-1 overflow-auto p-3 md:p-6" tabIndex={-1}>
         <Outlet />
       </main>
+      {/* iter 195-fix: contact line on every route. flex-none (shrink-0) so
+          it never steals scroll from the content; single line, no shift. */}
+      <SiteFooter />
     </div>
   )
 }

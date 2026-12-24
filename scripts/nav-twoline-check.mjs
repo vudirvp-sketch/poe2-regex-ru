@@ -13,7 +13,7 @@ import { chromium } from 'playwright'
 const PORT = process.argv[2] || '4173'
 const BASE = `http://localhost:${PORT}/poe2-regex-ru/`
 
-const WIDTHS = [1024, 1152, 1199, 1200, 1280, 1366, 1440, 1536, 1600, 1920, 2099, 2100, 2399, 2400, 2560]
+const WIDTHS = [1024, 1152, 1199, 1200, 1280, 1366, 1440, 1536, 1600, 1699, 1700, 1920, 2199, 2200, 2399, 2400, 2560]
 
 const browser = await chromium.launch()
 let failures = 0
@@ -48,12 +48,20 @@ for (const width of WIDTHS) {
       labelInfo,
       measureLabelDisplay: getComputedStyle(measure).display,
       feedbackVisible: feedback ? getComputedStyle(feedback).display !== 'none' : false,
+      feedbackPrefixVisible: (() => {
+        const prefix = feedback?.querySelector('.topnav-feedback-hint-prefix')
+        return prefix ? getComputedStyle(prefix).display !== 'none' : false
+      })(),
       navOverflow: nav.scrollWidth > nav.clientWidth + 1,
     }
   })
   const width1280 = width >= 1200
-  const oneLine = width >= 2100
-  const feedbackOn = width >= 2400
+  const oneLine = width >= 2200
+  // iter 195-fix: header feedback block — compact form from 1700px, full
+  // text (prefix «Баги и идеи → ») from 2400px; below 1700 it is hidden in
+  // the header (SiteFooter + «Ещё» dropdown carry the pointer instead).
+  const feedbackOn = width >= 1700
+  const feedbackFull = width >= 2400
   console.log(`width ${width}: ${res.tabs} tabs, feedback=${res.feedbackVisible}`)
 
   if (width1280 && !oneLine) {
@@ -67,7 +75,18 @@ for (const width of WIDTHS) {
     const singleLine = res.labelInfo.filter(li => li.lines === 1).length
     console.log(`  two-line labels: ${twoLine}, one-word labels: ${singleLine}`)
     if (twoLine === 0) fail('expected at least one two-line label (multi-word names exist)')
-    if (res.feedbackVisible) fail(`feedback visible at ${width} (expected hidden <2400)`)
+    // iter 195-fix: compact feedback block may join from 1700px — but it
+    // must never push a tab out of the row while in two-line mode.
+    const expectedFeedback = width >= 1700
+    if (expectedFeedback !== res.feedbackVisible) {
+      fail(`feedback=${res.feedbackVisible} at ${width} (expected ${expectedFeedback})`)
+    }
+    if (res.feedbackVisible && res.tabs < 12) {
+      fail(`only ${res.tabs} tabs at ${width} (feedback stole tabs in two-line mode)`)
+    }
+    if (res.feedbackVisible) {
+      console.log(`  feedback: ${res.feedbackPrefixVisible ? 'full text' : 'compact (Discord: woonderdad · GitHub)'}`)
+    }
   } else if (oneLine) {
     for (const li of res.labelInfo) {
       if (!li.visible) fail(`label "${li.text}" hidden at ${width}>=2000`)
@@ -78,6 +97,14 @@ for (const width of WIDTHS) {
       fail(`feedback=${res.feedbackVisible} at ${width} (expected ${feedbackOn})`)
     }
     if (feedbackOn && res.tabs < 12) fail(`only ${res.tabs} tabs at ${width} (feedback stole tabs)`)
+    // iter 195-fix: compact block (no «Баги и идеи → » prefix) 1700–2399px,
+    // full text ≥2400px.
+    if (feedbackOn && feedbackFull !== res.feedbackPrefixVisible) {
+      fail(`feedback prefix=${res.feedbackPrefixVisible} at ${width} (expected ${feedbackFull})`)
+    }
+    if (feedbackOn && res.feedbackVisible) {
+      console.log(`  feedback: ${res.feedbackPrefixVisible ? 'full text' : 'compact (Discord: woonderdad · GitHub)'}`)
+    }
   } else {
     // 1024–1279: icon-only
     for (const li of res.labelInfo) {

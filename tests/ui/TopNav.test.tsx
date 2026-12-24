@@ -233,4 +233,31 @@ describe('TopNav — iter 194 (KI#59) adaptive navigation', () => {
     expect(screen.getByText(/Discord: woonderdad/)).toBeTruthy();
     restore();
   });
+
+  it('iter 195-fix: feedback hint prefix is a separate collapsible span', () => {
+    // The «Баги и идеи → » prefix lives in .topnav-feedback-hint-prefix so
+    // CSS can drop it in the compact block (1700–2399px) without touching
+    // the Discord handle itself.
+    const { restore } = renderNavAt('/', 2000, 100);
+    const prefix = document.querySelector('.topnav-feedback-hint-prefix');
+    expect(prefix).not.toBeNull();
+    expect(prefix!.textContent).toContain('Баги и идеи');
+    restore();
+  });
+
+  it('iter 195-fix: «Ещё» dropdown ends with a contacts row (Discord + GitHub)', () => {
+    // On narrow screens the header feedback block is hidden and the
+    // SiteFooter is below the fold — the dropdown carries the pointer.
+    const { restore } = renderNavAt('/', 700, 100); // 12×100px tabs > 700px → overflow menu
+    const moreBtn = screen.getByRole('button', { name: /^Ещё/ });
+    fireEvent.click(moreBtn);
+    const contacts = document.querySelector('.topnav-more-contacts');
+    expect(contacts).not.toBeNull();
+    expect(contacts!.textContent).toContain('woonderdad');
+    const gh = contacts!.querySelector('a');
+    expect(gh).not.toBeNull();
+    expect(gh!.getAttribute('href')).toBe('https://github.com/vudirvp-sketch/poe2-regex-ru');
+    expect(gh!.getAttribute('target')).toBe('_blank');
+    restore();
+  });
 });
