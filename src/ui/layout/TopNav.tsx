@@ -1,76 +1,203 @@
-import { NavLink, Link } from 'react-router-dom'
-import { useEffect, useRef, useState } from 'react'
+import { NavLink, Link, useLocation } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { t } from '@shared/i18n'
 import { navItems } from './nav-items'
 
 /**
  * TopNav — unified horizontal top navigation (iter 64, UI Phase 10).
+ * (History: iter 64 consolidated the 3-piece Sidebar/Header/MobileNavTabs
+ * chrome into this single bar; iter 173 added scroll-fade hints for KI#51.)
  *
- * Replaces the previous 3-component setup:
- *   - `Sidebar.tsx`   (desktop-only vertical nav, left column, w-56 = 224px)
- *   - `Header.tsx`    (page-title bar above the content area)
- *   - `MobileNavTabs.tsx` (mobile-only horizontal scrollable tabs)
+ * iter 194 (KI#59): adaptive tab sizing + overflow menu. The nav grew from
+ * 9 tabs (iter 173) to 12 (iter 193 added Вневременные/Утерянные самоцветы)
+ * and stopped fitting on any screen below 2560px CSS px: at 1440px the row
+ * needs 1757px, so «Кольца»/«Амулеты»/«Обновления» were reachable only via
+ * invisible horizontal scrolling (the iter 173 fades cue scrollability but
+ * tabs still aren't *visible* — user report). Two layers of adaptation:
  *
- * Why consolidate:
- *   - Frees ~224px of horizontal space on desktop for the affix list (ModList)
- *     and the right-column RegexOutput/StatusPanel. On 1280-1440px viewports
- *     this is a meaningful UX improvement.
- *   - Unifies nav pattern across breakpoints — one component, one CSS class
- *     family, one active-state language. Previously desktop had vertical
- *     border-l active state, mobile had horizontal scroll — now both share
- *     the horizontal border-b language.
- *   - Eliminates the per-route `<Header>` bar (48px). Page title is already
- *     rendered inside `CategoryLayout`'s `header` slot (icon + title + count)
- *     on every category page, and HomePage renders its own hero `<h1>`.
- *     The standalone `<Header>` was redundant chrome.
+ * 1) CSS modes (cheap, instant, no JS):
+ *      Mode A (≥1600px CSS px): full tabs — icon + label, as before.
+ *      Mode B (900–1599px): compact — labels hidden (`.topnav-tab-label`),
+ *          row shrinks from 1757px to ~590px. Icons carry the category
+ *          identity; every tab keeps `title` + `aria-label` with the full
+ *          name, so hover and screen readers still announce it.
+ *      Mode C (<900px): icons + tighter paddings/gaps; brand subtitle
+ *          drops below 480px so the bar stops claiming space it needs.
  *
- * Layout:
- *   - Single row, `flex items-center`, height 56px (md+) / 52px (< md).
- *   - Left:   logo (32-36px) + "PoE2 Regex" / "Русский клиент" stack.
- *             Brand text hidden on `< sm` to save space for tabs.
- *   - Center: horizontal tabs (icon + label), `flex-1` + `overflow-x-auto`.
- *             On md+ the 9 tabs fit naturally; on < md they scroll.
- *             Scrollbar hidden visually (touch + wheel + keyboard still work).
- *   - Right:  feedback hint (Discord + GitHub link), `hidden lg:block`.
- *             Compact on the right edge so it never pushes tabs off-screen.
+ * 2) JS overflow «Ещё» menu (classic priority+overflow nav pattern — MUI
+ *    AppBar, antd, GitHub's own header use it): a hidden measuring row
+ *    (`.topnav-measure`, all 12 tabs, visibility:hidden — the antd Overflow
+ *    technique) provides every tab's real width at every breakpoint; JS
+ *    computes how many fit before the «Ещё» trigger, the rest render in a
+ *    dropdown. Properties:
  *
- * Active state: `.nav-mode-active` class — `border-bottom: 3px` gold accent
- * via `::after` pseudo-element (overlaps the TopNav's bottom border), plus
- * a subtle gold-tinted gradient bg + brand-gold text. Echoes the Level-1
- * frame pattern (`.regex-output`) so the active route reads as a "mode"
- * rather than a generic highlighted link.
+ *   - Every item renders exactly ONCE for the user — inline or in the
+ *     dropdown (the measure row is aria-hidden + visibility:hidden, so it
+ *     is absent from the a11y tree, tab order and tests).
+ *   - The ACTIVE tab always stays inline ("pin current"): when the active
+ *     route would overflow, it swaps with the last visible inactive tab,
+ *     so the user always sees where they are.
+ *   - Dropdown a11y: `role="menu"` / `menuitem`, `aria-expanded` trigger,
+ *     click-outside + Escape close, focus returns to the trigger, closes
+ *     on navigation. Menu items are full rows (icon + label) — hidden
+ *     categories keep the same visual weight as visible ones.
+ *   - When the active route lives inside the menu, the «Ещё» trigger gets
+ *     the `.nav-mode-active` gold styling so the active state never gets
+ *     lost in the move.
+ *   - Re-measures on: ResizeObserver (viewport/zoom/mode switches — the
+ *     CSS mode change alters every tab width at once), window resize,
+ *     and `document.fonts.ready` (Noto Sans swap changes label widths).
  *
- * iter 173 (KI#51 fix): scroll-aware fade indicators on `.topnav-tabs-wrap`.
- * When viewport is too narrow for all 9 tabs to fit, `.topnav-tabs` scrolls
- * horizontally (existing behavior). Previously `scrollbar-width: none` hid
- * the scrollbar, so users had no cue that more tabs existed beyond the
- * visible area — categories like Rings/Amulets would silently disappear.
- * Now JS tracks `scrollLeft` / `clientWidth` / `scrollWidth` and toggles
- * `topnav-tabs-wrap--can-left` / `topnav-tabs-wrap--can-right` classes,
- * which drive `::before` (left fade) and `::after` (right fade) gradient
- * overlays. Fades use `var(--poe-bg)` so they read as "edge of viewport"
- * rather than as a separate UI element.
+ * The iter 173 scroll behaviour + edge fades remain as the last-resort
+ * fallback (if a future tab influx overflows even the compacted row, the
+ * fades still cue the scroll). After the 2026-12 compact pass the 12 tabs
+ * fit inline down to ~640px; below that the overflow menu takes the rest.
  *
- * a11y:
- *   - `role="banner"` on the header element.
- *   - `role="navigation"` + `aria-label` on the inner `<nav>`.
- *   - Each NavLink is a focusable anchor (keyboard reachable via Tab).
- *   - `aria-current="page"` is applied automatically by React Router's
- *     `<NavLink>` when active.
- *   - GitHub link: `target="_blank" rel="noopener noreferrer"` + descriptive
- *     `aria-label` so screen readers announce "GitHub repository (opens in
- *     new tab)".
+ * a11y: unchanged from iter 173 — `role="banner"`, `role="navigation"` +
+ * `aria-label`, NavLink `aria-current="page"`, GitHub external link with
+ * `target="_blank" rel="noopener noreferrer"`.
  */
 export function TopNav() {
-  // iter 173 (KI#51): scroll-position tracking for fade indicators.
-  // tabsRef is the actual scroll container (.topnav-tabs). We read
-  // scrollLeft + clientWidth + scrollWidth on mount, on scroll (passive),
-  // and on window resize — then toggle the `--can-left` / `--can-right`
-  // classes on the wrapper so CSS can fade the edge gradients in/out.
+  // ── Inline/overflow split (iter 194, KI#59) ─────────────────────────────
+  // `visibleCount` = how many navItems render inline; the rest go into the
+  // «Ещё» dropdown. Recomputed from the hidden measure row (all 12 tabs
+  // keep real widths there, so the count can grow back when the viewport
+  // widens — a shrink-only impl would trap tabs in the menu forever).
   const tabsRef = useRef<HTMLDivElement>(null)
+  const measureRef = useRef<HTMLDivElement>(null)
+  const [visibleCount, setVisibleCount] = useState(navItems.length)
+  const visibleCountRef = useRef(navItems.length)
+
+  // iter 173 (KI#51): scroll-position tracking for fade indicators.
   const [canLeft, setCanLeft] = useState(false)
   const [canRight, setCanRight] = useState(false)
 
+  // Dropdown open state lives in <TopNavMore> (below), which is keyed by
+  // pathname — navigating (from the menu, in-app links, browser Back)
+  // remounts it and the menu closes with zero effects. This is the
+  // React-idiomatic "reset state with a key" pattern; it also keeps the
+  // outside-click/Escape listeners fresh per route.
+  const location = useLocation()
+
+  // Active item index — drives both the "pin current" swap and the gold
+  // state on the «Ещё» trigger when the active route lives in the menu.
+  const activeIndex = navItems.findIndex(
+    item => (item.path === '/' ? location.pathname === '/' : location.pathname.startsWith(item.path)),
+  )
+
+  useEffect(() => { visibleCountRef.current = visibleCount }, [visibleCount])
+
+  // ── Measurement: which tabs fit inline? ────────────────────────────────
+  // useLayoutEffect: measures BEFORE paint so tabs never visibly jump
+  // between the inline row and the dropdown. Re-runs when the active tab
+  // changes (pin-current reservation) and when visibleCount changes (the
+  // «Ещё» trigger appearing changes the space available to inline tabs).
+  useLayoutEffect(() => {
+    const el = tabsRef.current
+    const measureEl = measureRef.current
+    if (!el || !measureEl) return
+
+    const measure = () => {
+      const tabs = Array.from(measureEl.querySelectorAll<HTMLElement>('.topnav-tab'))
+      if (tabs.length === 0) return
+
+      // Flex gap between nav children (varies by CSS mode: 2/4/6px).
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+
+      // Right boundary available to inline tabs, in content space:
+      //  - «Ещё» trigger present → its left edge minus the flex gap.
+      //    (getBoundingClientRect comparison — offsetLeft would be relative
+      //    to the positioned .topnav-more-wrap, not the nav.)
+      //  - No trigger yet (everything fits) → the container's inner width.
+      const elRect = el.getBoundingClientRect()
+      const moreBtn = el.querySelector<HTMLButtonElement>('.topnav-more-btn')
+      const limit = moreBtn && moreBtn.offsetWidth > 0
+        ? moreBtn.getBoundingClientRect().left - elRect.left - gap
+        : el.clientWidth
+
+      // Walk the measure row: tab i fits if its right edge (cumulative
+      // width + gaps) is at or before the limit. 1px tolerance absorbs
+      // sub-pixel rounding at fractional zoom.
+      let count = 0
+      let right = 0
+      for (const tab of tabs) {
+        right += tab.offsetWidth
+        if (right > limit + 1) break
+        count++
+        right += gap
+      }
+
+      // Reserve one inline slot for the «Ещё» trigger when it is about to
+      // appear (first pass measures against the full container width).
+      if (count < tabs.length && !(moreBtn && moreBtn.offsetWidth > 0)) {
+        count = Math.max(count - 1, 0)
+      }
+
+      // "Pin current": if the active tab would overflow but at least one
+      // inactive tab is visible, reserve its inline slot — the active
+      // category must always be seen (render-time swap below fills it).
+      if (count < tabs.length && activeIndex >= count && count > 0) {
+        count = count - 1
+      }
+
+      if (count !== visibleCountRef.current) {
+        visibleCountRef.current = count
+        setVisibleCount(count)
+      }
+    }
+
+    measure()
+
+    // ResizeObserver on both the nav and the measure row: viewport resizes,
+    // zoom changes, scrollbar appearance, CSS mode switches (they change
+    // every tab width at once → the measure row itself resizes), and the
+    // trigger appearing/disappearing. window.resize + fonts.ready are
+    // belt-and-suspenders (font swap changes label widths without resizing
+    // either observed box). jsdom (unit tests) has no ResizeObserver —
+    // fall back to window.resize only, the DOM assertions there don't
+    // depend on RO.
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : undefined
+    ro?.observe(el)
+    ro?.observe(measureEl)
+    window.addEventListener('resize', measure)
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(measure).catch(() => {})
+    }
+
+    return () => {
+      ro?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [activeIndex, visibleCount])
+
+  // ── Split navItems into visible / overflowed ────────────────────────────
+  const inlineItems: (typeof navItems)[number][] = []
+  const overflowItems: (typeof navItems)[number][] = []
+  navItems.forEach((item, i) => {
+    ;(i < visibleCount ? inlineItems : overflowItems).push(item)
+  })
+  // If the active tab sank into the menu, lift it back by swapping with the
+  // LAST inline tab (render-time counterpart of the measure-time reserve;
+  // keeps DOM and state consistent even between measure passes).
+  const activeSankIntoMenu = overflowItems.some(item => item.path === navItems[activeIndex]?.path)
+  if (activeSankIntoMenu && inlineItems.length > 0) {
+    const moved = inlineItems.pop()!
+    const idx = overflowItems.findIndex(item => item.path === navItems[activeIndex]?.path)
+    if (idx !== -1) {
+      const active = overflowItems.splice(idx, 1)[0]
+      inlineItems.push(active)
+      overflowItems.unshift(moved)
+    }
+  }
+  const overflowCount = overflowItems.length
+  const hasOverflow = overflowCount > 0
+  // The trigger goes gold ONLY when the active route still lives inside
+  // the menu after the swap (i.e. the swap couldn't rescue it — zero
+  // inline slots). If the active tab was lifted back inline, the gold
+  // state belongs to it, not to «Ещё».
+  const activeInOverflow = overflowItems.some(item => item.path === navItems[activeIndex]?.path)
+
+  // ── Scroll-fade tracking (iter 173, unchanged) ──────────────────────────
   useEffect(() => {
     const el = tabsRef.current
     if (!el) return
@@ -91,11 +218,27 @@ export function TopNav() {
     }
   }, [])
 
+  // Outside-click / Escape handling for the dropdown lives inside
+  // <TopNavMore> — see that component.
+
   const wrapClass = [
     'topnav-tabs-wrap',
     canLeft && 'topnav-tabs-wrap--can-left',
     canRight && 'topnav-tabs-wrap--can-right',
   ].filter(Boolean).join(' ')
+
+  // Shared icon markup — identical in the inline row, the dropdown and the
+  // hidden measure row (widths must match exactly for measurement).
+  const tabIcon = (icon: string) => (
+    <img
+      src={`${import.meta.env.BASE_URL}icons/${icon}.png`}
+      alt=""
+      width={22}
+      height={22}
+      className="shrink-0 object-contain"
+      style={{ imageRendering: 'auto', maxHeight: '22px', maxWidth: '22px' }}
+    />
+  )
 
   return (
     <header
@@ -136,20 +279,30 @@ export function TopNav() {
           </span>
         </Link>
 
-        {/* iter 173 (KI#51): `.topnav-tabs-wrap` is a relative wrapper that
-            hosts `::before` / `::after` fade overlays. The actual scroll
-            container (`.topnav-tabs`) lives inside. The wrapper takes
-            `flex: 1` + `min-width: 0` so it shrinks correctly inside the
-            flex row, and `overflow: hidden` so the fade gradients clip the
-            tab edges cleanly. */}
+        {/* iter 194 (KI#59): `.topnav-tabs-wrap` hosts the same `::before` /
+            `::after` fade overlays as iter 173, plus the hidden measuring
+            row that powers the overflow split. */}
         <div className={wrapClass}>
+          {/* Hidden measuring row — all 12 tabs at real widths. Never
+              visible, never focusable (visibility:hidden removes it from
+              the a11y tree and tab order); exists purely so `measure()`
+              knows every tab's width at the current CSS mode. */}
+          <div ref={measureRef} className="topnav-measure" aria-hidden="true">
+            {navItems.map(item => (
+              <span key={item.path} className="topnav-tab flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[14px] whitespace-nowrap">
+                {tabIcon(item.icon)}
+                <span className="topnav-tab-label">{t(item.label)}</span>
+              </span>
+            ))}
+          </div>
+
           <nav
             ref={tabsRef}
             className="topnav-tabs"
             role="navigation"
             aria-label={t('nav.categories')}
           >
-            {navItems.map(item => (
+            {inlineItems.map(item => (
               <NavLink
                 key={item.path}
                 to={item.path}
@@ -162,18 +315,23 @@ export function TopNav() {
                 style={({ isActive }) => ({
                   color: isActive ? 'var(--poe-gold-bright)' : 'var(--poe-text)',
                 })}
+                aria-label={t(item.label)}
+                title={t(item.label)}
               >
-                <img
-                  src={`${import.meta.env.BASE_URL}icons/${item.icon}.png`}
-                  alt=""
-                  width={22}
-                  height={22}
-                  className="shrink-0 object-contain"
-                  style={{ imageRendering: 'auto', maxHeight: '22px', maxWidth: '22px' }}
-                />
-                <span>{t(item.label)}</span>
+                {tabIcon(item.icon)}
+                <span className="topnav-tab-label">{t(item.label)}</span>
               </NavLink>
             ))}
+
+            {hasOverflow && (
+              <TopNavMore
+                key={location.pathname}
+                items={overflowItems}
+                count={overflowCount}
+                activeInOverflow={activeInOverflow}
+                renderIcon={tabIcon}
+              />
+            )}
           </nav>
         </div>
 
@@ -201,5 +359,98 @@ export function TopNav() {
         </div>
       </div>
     </header>
+  )
+}
+
+/**
+ * TopNavMore — the «Ещё» overflow trigger + dropdown (iter 194, KI#59).
+ * Extracted from TopNav so its open state can be reset by remount: the
+ * parent renders it with `key={location.pathname}`, so any navigation
+ * (menu click, in-app link, browser Back) closes the menu with zero
+ * effects — the React-idiomatic "reset state with a key" pattern that
+ * also satisfies react-hooks/set-state-in-effect and react-hooks/refs
+ * (no setState-in-effect, no ref writes during render).
+ */
+function TopNavMore({
+  items,
+  count,
+  activeInOverflow,
+  renderIcon,
+}: {
+  items: readonly (typeof navItems)[number][]
+  count: number
+  activeInOverflow: boolean
+  renderIcon: (icon: string) => React.ReactNode
+}) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuBtnRef = useRef<HTMLButtonElement>(null)
+
+  // Close on outside click / Escape; focus returns to the trigger
+  // (basic menu a11y — mirrors the existing Tooltip component pattern).
+  useEffect(() => {
+    if (!menuOpen) return
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node
+      const menuEl = menuBtnRef.current?.closest('.topnav-more-wrap')
+      if (menuEl && !menuEl.contains(target)) setMenuOpen(false)
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        menuBtnRef.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [menuOpen])
+
+  return (
+    <div className="topnav-more-wrap shrink-0">
+      <button
+        ref={menuBtnRef}
+        type="button"
+        className={`topnav-more-btn topnav-tab flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[14px] transition-colors ${
+          activeInOverflow ? 'nav-mode-active' : 'hover:opacity-80'
+        }`}
+        aria-haspopup="menu"
+        aria-expanded={menuOpen}
+        aria-label={`${t('nav.more')}${count ? ` (${count})` : ''}`}
+        onClick={() => setMenuOpen(v => !v)}
+      >
+        <span className="topnav-tab-label">{t('nav.more')}</span>
+        <span className="topnav-more-count" aria-hidden="true">{count}</span>
+        <span
+          className={`topnav-more-chevron${menuOpen ? ' topnav-more-chevron--open' : ''}`}
+          aria-hidden="true"
+        >▾</span>
+      </button>
+
+      {menuOpen && (
+        <div className="topnav-more-menu" role="menu">
+          {items.map(item => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              role="menuitem"
+              className={({ isActive }) =>
+                `topnav-more-item ${isActive ? 'topnav-more-item--active' : ''}`
+              }
+              onClick={() => setMenuOpen(false)}
+              style={({ isActive }) => ({
+                color: isActive ? 'var(--poe-gold-bright)' : 'var(--poe-text)',
+              })}
+            >
+              {renderIcon(item.icon)}
+              <span>{t(item.label)}</span>
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

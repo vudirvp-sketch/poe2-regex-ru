@@ -39,6 +39,7 @@ const routes = [
   '/relic',
   '/jewel',
   '/timeless-jewel', // iter 180 — KI#54 fix: was missing (iter 178 regression).
+  '/time-lost-jewel', // iter 193 KI#58 fix: same regression class as KI#54 (4-place sync).
   '/vendor',
   '/belt',
   '/ring',

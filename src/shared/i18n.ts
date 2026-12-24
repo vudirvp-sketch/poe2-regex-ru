@@ -267,6 +267,9 @@ const translations: Record<Locale, Record<string, string>> = {
     // (TopNav.tsx) — kept out of the i18n string so it can be swapped
     // (e.g. to an SVG icon) without touching translations.
     'nav.github': 'GitHub',
+    // iter 194 (KI#59): «Ещё» overflow-menu trigger in TopNav — tabs that
+    // don't fit the viewport at the current CSS mode collapse into it.
+    'nav.more': 'Ещё',
 
     // Phase 2 (iter 133): collapsible affix groups + sticky search
     'group.expand_all': 'Развернуть все',

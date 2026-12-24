@@ -155,11 +155,10 @@ const JEWEL_MODCALC_URLS = [
   'https://poe2db.tw/ru/Time-Lost_Diamond#ModifiersCalc',
 ];
 
-/** Regular (non-Time-Lost) jewel ModCalc pages — jewelType membership pool. */
-const JEWEL_MODCALC_REGULAR_URLS = JEWEL_MODCALC_URLS.slice(0, 4);
-
-/** Time-Lost jewel ModCalc pages — jewel-time-lost category sources. */
-const JEWEL_MODCALC_TIME_LOST_URLS = JEWEL_MODCALC_URLS.slice(4);
+/** Regular (non-Time-Lost) jewel ModCalc pages — jewelType membership pool.
+ * iter 193 cleanup: JEWEL_MODCALC_REGULAR_URLS / JEWEL_MODCALC_TIME_LOST_URLS
+ * slice constants removed — buildJewelTypeMaps() slices JEWEL_MODCALC_PAGE_DEFS
+ * directly, the URL-list constants were dead code after the refactor. */
 
 const SOURCE_URLS: string[] = (() => {
   const urls = new Set<string>();
@@ -881,7 +880,8 @@ async function runEtl() {
   const allJewelMods: NormalizedMod[] = [];
   // Collect all jewellery mods (amulet/ring/belt) for building functionalCategoryMap
   const allJewelleryMods: NormalizedMod[] = [];
-  let jewelTypeMap: Record<string, JewelType> | undefined;
+  // iter 193 cleanup: `jewelTypeMap` holder removed — the destructured
+  // `regularTypeMap` / `timeLostTypeMap` are consumed directly below.
   let functionalCategoryMap: Record<string, string> | undefined;
 
   for (const cat of categories) {
@@ -1082,7 +1082,6 @@ async function runEtl() {
     // iter 193: buildJewelTypeMap → buildJewelTypeMaps (text-membership;
     // jewel-time-lost.json gets its own Time-Lost membership classification)
     const { regularTypeMap, timeLostTypeMap } = await buildJewelTypeMaps(allJewelMods);
-    jewelTypeMap = regularTypeMap;
     functionalCategoryMap = await buildFunctionalCategoryMap(allJewelMods, allJewelleryMods);
 
     // Patch jewel JSON files with jewelType + functionalCategory

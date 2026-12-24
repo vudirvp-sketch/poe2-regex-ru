@@ -1287,13 +1287,15 @@ main {
 }
 
 /* Tab row: horizontally scrollable on small screens, fits on md+.
-   iter 173 (KI#51): `.topnav-tabs` is now wrapped by `.topnav-tabs-wrap`
+   iter 173 (KI#51): `.topnav-tabs` is wrapped by `.topnav-tabs-wrap`
    (relative, `flex:1`, `overflow:hidden`) which hosts `::before` /
    `::after` fade overlays. The wrapper takes the `flex: 1` role that
    `.topnav-tabs` previously had; `.topnav-tabs` itself becomes
    `display: flex` + `width: 100%` + `overflow-x: auto` so it scrolls
    inside the wrapper. The scrollbar remains hidden — fades now provide
-   the discoverability cue that was missing. */
+   the discoverability cue that was missing.
+   iter 194 (KI#59): the row adapts through three CSS modes before any
+   JS overflow kicks in (see `.topnav-tab-label` + Mode C below). */
 .topnav-tabs-wrap {
   position: relative;
   flex: 1;
@@ -1355,6 +1357,71 @@ main {
   }
 }
 
+/* iter 194 (KI#59) Mode B — compact icon-only tabs (1080px–2439px CSS px).
+   Measured: the 12 full tabs need 1754px + brand/feedback/paddings ≈ 2420px
+   total, so full labels only fit on ≥2440 CSS px (2560 physical at 1x —
+   WHD at 100%, or 4K at 1.5x). Everywhere below that, icon-only chips keep
+   ALL 12 tabs visible inline with NO «Ещё» menu (dropping the ~130px text
+   labels shrinks the row from 1754px to ~590px). Icons carry the category
+   identity; `title` + `aria-label` (set on every NavLink in TopNav.tsx)
+   keep the full names accessible on hover and for screen readers. */
+@media (min-width: 2440px) {
+  .topnav-tabs {
+    --nav-compact: 0;
+  }
+}
+
+/* iter 194 (KI#59) Mode C — tight layout (<1080px CSS px).
+   Paddings/gaps shrink so the icon-only row fits as early as possible:
+   measured, the tight row (≈500px) fits from ~680px up; between 680 and
+   1079 ALL 12 tabs stay inline. Below 680 the «Ещё» overflow menu takes
+   the rest. The nav height stays 52px, so the bar reads identical to
+   before, just denser. (Why not <900 as the Mode B floor: with normal
+   paddings the row needs ~594px, which does NOT fit at 900–1079 — the
+   «Ещё» menu would appear at 1024 while hiding at 768, a non-monotone
+   transition. Tight paddings up to 1080 make visibility strictly
+   improve as the viewport widens.) */
+@media (max-width: 1079px) {
+  .topnav-tabs {
+    --nav-compact: 1;
+    gap: 2px;
+  }
+  .topnav-tab {
+    padding: 0.375rem 0.5rem;
+  }
+}
+
+/* Brand subtitle is dead weight below 480px — the logo + gold title
+   already identify the site; dropping it widens the tab row by ~70px
+   on the smallest phones. */
+@media (max-width: 480px) {
+  .topnav-brand-subtitle {
+    display: none;
+  }
+}
+
+.topnav-tab-label {
+  /* iter 194 (KI#59): hidden in compact modes B/C via the media queries
+     below. `display: inline` in Mode A keeps the label in the flow so the
+     ::after gold underline of .nav-mode-active spans the full chip width. */
+  display: inline;
+}
+/* Mode B (1080–2439px): icon-only tabs — ALL 12 stay visible, no «Ещё».
+   The gap-1.5 after the icon collapses because the label span is
+   display:none and flex gap only applies BETWEEN rendered items. */
+@media (min-width: 1080px) and (max-width: 2439px) {
+  .topnav-tab-label {
+    display: none;
+  }
+}
+/* Mode C (<1080px): same icon-only treatment (paddings tightened by the
+   Mode C block above); whatever doesn't fit goes into the «Ещё» menu. */
+@media (max-width: 1079px) {
+  .topnav-tab-label {
+    display: none;
+  }
+}
+
 .topnav-tab {
   flex-shrink: 0;
   position: relative;
@@ -1363,6 +1430,102 @@ main {
 }
 .topnav-tab:not(.nav-mode-active):hover {
   background: var(--chip-bg-hover);
+}
+
+/* ─── iter 194 (KI#59): «Ещё» overflow menu ───
+   Trigger button reuses .topnav-tab so it matches the row visually
+   (same chip bg/rounded/hover). The chevron rotates when open, the
+   count badge is a small gold pill. The dropdown is a poe-panel-styled
+   absolute panel anchored to the trigger's right edge; on narrow
+   screens it right-aligns to the viewport edge minus padding. */
+.topnav-more-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.topnav-more-btn {
+  /* inherits .topnav-tab chip look via the class in JSX */
+  color: var(--poe-text);
+  cursor: pointer;
+  font: inherit;
+}
+.topnav-more-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  color: var(--poe-gold-bright);
+  background: rgba(200, 154, 74, 0.18);
+  border: 1px solid rgba(200, 154, 74, 0.35);
+}
+.topnav-more-chevron {
+  font-size: 10px;
+  transition: transform 0.15s ease;
+}
+.topnav-more-chevron--open {
+  transform: rotate(180deg);
+}
+.topnav-more-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: var(--poe-bg-secondary);
+  border: 1px solid var(--poe-border);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.topnav-more-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topnav-more-item:hover {
+  background: var(--chip-bg-hover);
+}
+.topnav-more-item--active {
+  background:
+    linear-gradient(180deg, rgba(200, 154, 74, 0.20) 0%, rgba(200, 154, 74, 0.06) 100%),
+    var(--poe-bg-tertiary);
+  box-shadow: 0 0 0 1px rgba(200, 154, 74, 0.16);
+}
+
+/* Hidden measuring row (iter 194, KI#59 — antd Overflow technique).
+   All 12 tabs render here at their REAL widths for the current CSS
+   mode; JS reads offsetWidth from these to compute the inline/overflow
+   split. `visibility: hidden` (not display:none) so layout still
+   happens (widths are real) but the row is invisible, outside the a11y
+   tree and the tab order. Absolutely positioned inside the wrap so it
+   never participates in the visible flex layout. */
+.topnav-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.topnav-measure .topnav-tab {
+  /* Same flex/width behaviour as the real row — but no background so
+     nothing bleeds through if a browser ever paints it. */
+  background: transparent;
 }
 
 /* Navigation "mode" active-state (iter 64, UI Phase 10).

@@ -208,7 +208,10 @@ function JewelPageImpl({ config }: { config: JewelPageConfig }) {
       return;
     }
     useStore.getState().setExtraState(config.typeFilterStateKey, jewelTypeFilter);
-  }, [jewelTypeFilter, useStore]);
+    // `config` is a module-level constant (JEWEL_PAGE_CONFIG /
+    // TIME_LOST_JEWEL_PAGE_CONFIG), so `config.typeFilterStateKey` is stable
+    // per page instance — safe to omit from deps without stale-closure risk.
+  }, [jewelTypeFilter, useStore, config.typeFilterStateKey]);
 
   // Filter tokens by jewel type before passing to ModList
   const filteredTokens = useMemo(() => {

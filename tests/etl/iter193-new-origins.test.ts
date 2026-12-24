@@ -34,13 +34,6 @@ const baseMod = {
   hover: '',
 };
 
-const essenceMod = {
-  ...baseMod,
-  Name: 'Сущность изобилия',
-  ModFamilyList: ['ItemFoundRarityIncrease'],
-  str: '<span class="mod-value">(6—10)</span>% повышение редкости найденных предметов',
-};
-
 describe('parseTypeBPage — iter 193 new categories', () => {
   it('bloodmark mods map to origin "bloodmark"', () => {
     const html = buildModsViewHtml({
