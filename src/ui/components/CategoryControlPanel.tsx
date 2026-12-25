@@ -92,7 +92,7 @@ interface CategoryControlPanelProps {
   /** iter 161: Count of optional ("opt") family groups in MIXED mode.
    *  When > 0 and searchLogic==='mixed', renders an amber counter next to
    *  the active/excluded counters: «N опц.». Visual cue that the user has
-   *  marked some affixes as optional (shift+click). */
+   *  marked some affixes as optional (ctrl+click or the ⊕ button). */
   optionalCount?: number;
 
   // ─── Phase 3 (iter 135): show-selected-only toggle ─────────────────────────
@@ -189,7 +189,7 @@ export const CategoryControlPanel: React.FC<CategoryControlPanelProps> = ({
   // iter 159: added 'mixed' for combined AND+OR mode (MIXED_OR pattern).
   // Arrow keys cycle AND → OR → MIXED → AND (wraps). The 3rd button gets
   // a distinct amber-soft active style so the user can tell at a glance
-  // that MIXED mode is on (chip behavior changes: shift+click = opt).
+  // that MIXED mode is on (chip behavior changes: ctrl+click = opt).
   const logicOptions = [
     { value: 'and' as SearchLogic, action: () => setSearchLogic('and') },
     { value: 'or' as SearchLogic, action: () => setSearchLogic('or') },
@@ -255,7 +255,7 @@ export const CategoryControlPanel: React.FC<CategoryControlPanelProps> = ({
               {t('logic.mixed')}
             </button>
             {/* iter 162: ⓘ glyph — delayed Tooltip with the MIXED-mode gestures
-                (shift/ctrl+click = OPT, right-click = EXCLUDE). Sibling of the
+                (ctrl+click = OPT, right-click = EXCLUDE). Sibling of the
                 MIXED button — valid ARIA tree. */}
             <Tooltip
               content={t('logic.mixed_tooltip')}

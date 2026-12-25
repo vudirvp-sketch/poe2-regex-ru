@@ -48,15 +48,18 @@ const translations: Record<Locale, Record<string, string>> = {
     // Shift+клик because Shift+клик triggers browser text selection) and the
     // new ⊕ button (mobile-friendly, no keyboard needed). Right-click stays
     // for EXCLUDE (also works on mobile as long-press).
-    'logic.mixed_tooltip': 'Смешанный режим: обязательные аффиксы (И) + опциональные (ИЛИ). Клик по чипу — хочу, Ctrl+клик (или Shift+клик, или кнопка ⊕) — опционально, правый клик — исключить.',
+    // iter 197 (KI#60): Shift+клик removed entirely (user decision — the
+    // browser text-selection side-effect made it unreliable). Ctrl+клик is
+    // the only modifier gesture; the ⊕ button covers touch devices.
+    'logic.mixed_tooltip': 'Смешанный режим: обязательные аффиксы (И) + опциональные (ИЛИ). Клик по чипу — хочу, Ctrl+клик или кнопка ⊕ — опционально, правый клик — исключить.',
     // iter 162: aria-label for the ⓘ icon next to the MIXED chip.
     // The ⓘ glyph opens a delayed tooltip (350ms hover) with the same
     // explanation as `logic.mixed_tooltip` — gives beginners a visible
-    // cue that there's help available for the shift+click / right-click
+    // cue that there's help available for the ctrl+click / right-click
     // gestures. Before iter 162, the gestures were hidden (only the
     // native `title` attribute on the chip showed the hint, which most
     // users never discovered).
-    'logic.mixed_aria': 'Пояснение к смешанному режиму (Shift+клик и правый клик)',
+    'logic.mixed_aria': 'Пояснение к смешанному режиму (Ctrl+клик и правый клик)',
     // iter 163: removed `logic.mixed_hint` (was an inline "Shift+клик" hint
     // in CategoryControlPanel). The always-visible ⓘ glyph next to the MIXED
     // chip (added iter 162) makes the inline hint redundant.
@@ -130,7 +133,7 @@ const translations: Record<Locale, Record<string, string>> = {
     'chip.unexclude_aria': 'Убрать аффикс из исключения',
     // iter 181 (KI#56): OPT toggle button (⊕ / ⊖) on FilterChip.
     // Rendered ONLY in MIXED mode (mobile-friendly alternative to
-    // shift+click / ctrl+click). Title + aria-label for the ⊕ button.
+    // ctrl+click). Title + aria-label for the ⊕ button.
     'chip.opt_tooltip': 'Сделать аффикс опциональным (хотя бы 1 из группы)',
     'chip.unopt_tooltip': 'Убрать из опциональных',
     'chip.opt_aria': 'Сделать семейство опциональным',
@@ -412,10 +415,12 @@ const translations: Record<Locale, Record<string, string>> = {
     'legend.star': 'в избранное',
     'legend.exclude': 'исключить аффикс (не хочу)',
     'legend.info': 'наведите для подсказки',
-    // iter 161: shift+click hint for MIXED mode. Rendered only when
+    // iter 161: OPT gesture hint for MIXED mode. Rendered only when
     // searchLogic==='mixed' (IconLegend accepts optional `showMixedHint`).
-    // iter 181 (KI#56): updated to mention Ctrl+клик + ⊕ button alternatives.
-    'legend.opt_shift_click': 'Ctrl/Shift+клик по чипу (или кнопка ⊕) — опционально (хотя бы 1)',
+    // iter 197 (KI#60): key renamed from `legend.opt_shift_click` + Shift
+    // removed from the text (Shift+клик больше не назначает OPT — только
+    // Ctrl+клик или кнопка ⊕).
+    'legend.opt_ctrl_click': 'Ctrl+клик по чипу (или кнопка ⊕) — опционально (хотя бы 1)',
     // iter 140 (KI#25): tooltip text for show-selected-only radio toggle.
     // User asked: «кнопка режим отображения аффиксов и сама функция для чего
     // собственно?». Tooltip explains what the toggle does.

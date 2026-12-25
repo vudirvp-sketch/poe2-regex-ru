@@ -1140,3 +1140,107 @@ describe('ModList — KI#52 search auto-expand (iter 174)', () => {
     expect(screen.queryByRole('button', { name: /Свернуть все подкатегории/i })).not.toBeInTheDocument();
   });
 });
+
+// ─── iter 197 (KI#60): MIXED-mode OPT wiring in ALL layout branches ─────────
+//
+// Regression: the single-column branch (search or affix-filter narrows the
+// list to ONE affix type) previously DROPPED the `optionalIds` /
+// `onToggleOptional` / `mixedMode` props before passing them to AffixColumn.
+// Repro: relic/waystone/tablet pages (ModList consumers) in «Смешанный» mode
+// + a search that matches only prefix OR only suffix tokens → chips lost the
+// ⊕ OPT button, ctrl+click and the OPT-state highlight, while the same chips
+// in the two-column layout had them. These tests pin the fix.
+describe('ModList — iter 197 (KI#60): MIXED-mode OPT props reach the single-column branch', () => {
+  // Legacy caller (no collapse wiring): sub-groups render unconditionally,
+  // which keeps these tests focused on the OPT wiring itself.
+
+  it('single-column branch (search → one affix): chip renders the ⊕ OPT button', () => {
+    render(
+      <ModList
+        tokens={makeBeltTokens()}
+        selectedIds={new Set()}
+        // «жизн» matches only the suffix token s3 («+ к максимуму жизни») →
+        // prefixGroups is empty → single-column layout branch.
+        searchText="жизн"
+        affixFilter={null}
+        originFilter={null}
+        onToggleTokens={vi.fn()}
+        onSearchChange={vi.fn()}
+        onAffixFilterChange={vi.fn()}
+        onOriginFilterChange={vi.fn()}
+        onClearSelections={vi.fn()}
+        category="belt"
+        groupMode="affix-only"
+        optionalIds={new Set<string>()}
+        onToggleOptional={vi.fn()}
+        mixedMode
+      />,
+    );
+
+    // Before the fix this button did NOT render in the single-column branch.
+    expect(
+      screen.getByRole('button', { name: /сделать семейство опциональным/i })
+    ).toBeInTheDocument();
+  });
+
+  it('single-column branch: ctrl+click on the chip calls onToggleOptional', () => {
+    const onToggleOptional = vi.fn();
+    const onToggleTokens = vi.fn();
+    render(
+      <ModList
+        tokens={makeBeltTokens()}
+        selectedIds={new Set()}
+        searchText="жизн"
+        affixFilter={null}
+        originFilter={null}
+        onToggleTokens={onToggleTokens}
+        onSearchChange={vi.fn()}
+        onAffixFilterChange={vi.fn()}
+        onOriginFilterChange={vi.fn()}
+        onClearSelections={vi.fn()}
+        category="belt"
+        groupMode="affix-only"
+        optionalIds={new Set<string>()}
+        onToggleOptional={onToggleOptional}
+        mixedMode
+      />,
+    );
+
+    // «жизн» filters the «Жизнь» family down to its single matching member s3.
+    const switchEl = screen.getByRole('switch');
+    fireEvent.click(switchEl, { ctrlKey: true });
+
+    expect(onToggleOptional).toHaveBeenCalledWith(['s3']);
+    expect(onToggleTokens).not.toHaveBeenCalled();
+  });
+
+  it('single-column branch: optionalIds chip renders the OPT state (highlight parity)', () => {
+    render(
+      <ModList
+        tokens={makeBeltTokens()}
+        selectedIds={new Set()}
+        searchText="жизн"
+        affixFilter={null}
+        originFilter={null}
+        onToggleTokens={vi.fn()}
+        onSearchChange={vi.fn()}
+        onAffixFilterChange={vi.fn()}
+        onOriginFilterChange={vi.fn()}
+        onClearSelections={vi.fn()}
+        category="belt"
+        groupMode="affix-only"
+        // The single matching token s3 is marked OPT — before the fix the
+        // chip rendered as 'none' (mixedMode was dropped), losing the blue
+        // OPT highlight that two-column chips had.
+        optionalIds={new Set<string>(['s3'])}
+        onToggleOptional={vi.fn()}
+        mixedMode
+      />,
+    );
+
+    const switchEl = screen.getByRole('switch');
+    // 'full-optional' state → aria-label mentions «опционально».
+    expect(switchEl.getAttribute('aria-label')).toContain('опционально');
+    expect(switchEl).toHaveAttribute('aria-checked', 'true');
+  });
+});

@@ -8,7 +8,9 @@
 > **UI-инструкция:** на странице категории переключить logic mode на «Смешанный»
 > (третий radio button в CategoryControlPanel; рядом с чипом — ⓘ glyph,
 > hover 350ms открывает tooltip с пояснением жестов). Чипы получают 3-state
-> поведение: click = want (MUST), shift+click = opt (OPT, amber dashed border),
+> поведение: click = want (MUST), ctrl+click = opt (OPT, blue dashed border),
+> (iter 197 / KI#60: Shift+клик больше НЕ назначает OPT — только Ctrl+клик,
+> кнопка ⊕ или Ctrl+Enter; Shift+клик теперь обычный клик (выбор «хочу»).
 > right-click = exclude (EXCLUDE, red border).
 
 > **Статус (iter 163 — KI#48 ЗАКРЫТ):**
@@ -22,11 +24,11 @@
 > - T4 — PASS in-game (пользователь, iter 161).
 > - T5 — PASS in-game (пользователь, iter 161).
 > - T6 — unit-test PASS (`tests/ui/FilterChip.test.tsx`: `enters full-optional
->   state`, `enters partial-optional state`, `shift+click calls onToggleOptional`).
+>   state`, `enters partial-optional state`, `ctrl+click calls onToggleOptional when mixedMode is true`).
 >   UI-only тест, in-game не применим.
 > - T7 — unit-test PASS (`tests/ui/FilterChip.test.tsx`: `right-click calls
 >   onToggleExclude when mixedMode is true`, `right-click does NOT call
->   onToggleExclude when mixedMode is false`, `shift+Enter calls onToggleOptional`).
+>   onToggleExclude when mixedMode is false`, `shift+Enter falls through to onToggleTokens`).
 >   `preventDefault()` на `contextmenu` — стандартное браузерное поведение.
 > - T8 — unit-test PASS (`tests/store/filter-store.test.ts`: `serialize()
 >   includes 'opt' key`, `deserialize() restores optionalIds from 'opt' key`,
@@ -105,21 +107,21 @@
 **Логика:** MUST = `+XX к максимуму здоровья`, OPT = `+XX к силе`
 **Шаги UI:**
 1. Click на чипе «+XX к максимуму здоровья» (prefix) → MUST state.
-2. Shift+click на чипе «+XX к силе» (prefix) → OPT state (amber dashed border).
+2. Ctrl+click на чипе «+XX к силе» (prefix) → OPT state (blue dashed border, iter 189).
 
 **Ожидаемый regex (форма, до оптимизаций/yofication):**
 ```
 "максимуму здоровья" "силе"
 ```
 > Примечание: при единственном OPT токене MIXED_OR деградирует в обычный AND —
-> это корректное поведение. Тест проверяет, что shift+click не ломает builder.
+> это корректное поведение. Тест проверяет, что ctrl+click не ломает builder.
 
 | R1 | R2 | R3 |
 |----|----|----|
 | ✅ | ❌ | ❌ |
 
 **Ожидание:** только R1 (имеет +66 к здоровью = MUST). R2/R3 не имеют «максимуму здоровья».
-**Если FAIL:** shift+click не вызывает `onToggleOptional`, либо builder падает на
+**Если FAIL:** ctrl+click не вызывает `onToggleOptional`, либо builder падает на
 single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedAstFromSelections`.
 
 ---
@@ -136,8 +138,8 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 **Шаги UI:**
 1. Click на «XX% увеличение максимума энергетического щита» (suffix) → MUST.
 2. Click на «+XX к меткости» (suffix) → MUST.
-3. Shift+click на «+XX% к сопротивлению холоду» (suffix) → OPT.
-4. Shift+click на «+XX% к сопротивлению молнии» (suffix) → OPT.
+3. Ctrl+click на «+XX% к сопротивлению холоду» (suffix) → OPT.
+4. Ctrl+click на «+XX% к сопротивлению молнии» (suffix) → OPT.
 
 **Ожидаемый regex (форма):**
 ```
@@ -169,7 +171,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 1. Right-click на «+XX% к сопротивлению хаосу» (suffix) → EXCLUDE (red border).
    Браузерное контекстное меню НЕ должно появиться.
 2. Click на «+XX к меткости» (suffix) → MUST.
-3. Shift+click на «XX% повышение скорости регенерации маны» (suffix) → OPT.
+3. Ctrl+click на «XX% повышение скорости регенерации маны» (suffix) → OPT.
 
 **Ожидаемый regex (форма):**
 ```
@@ -222,7 +224,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 **Шаги UI:**
 1. Click на «Размер групп монстров: +XX%» → MUST.
 2. В min-инпуте этого чипа ввести `35`.
-3. Shift+click на «Шанс выпадения путевого камня: +XX%» → OPT.
+3. Ctrl+click на «Шанс выпадения путевого камня: +XX%» → OPT.
 4. В min-инпуте OPT-чипа ввести `85`.
 
 **Ожидаемый regex (форма, после Path D transform для reversed RANGE):**
@@ -258,7 +260,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
    - «XX% к бонусу критического урона монстров» (implicit)
    - «Монстры с XX% шансом могут наложить отравление при нанесении удара» (implicit)
    - «Монстры с XX% шансом могут наложить кровотечение при нанесении удара» (implicit)
-2. Shift+click на 4 чипа (OPT):
+2. Ctrl+click на 4 чипа (OPT):
    - «Шанс выпадения путевого камня: +XX%» (implicit)
    - «Эффективность монстров: +XX%» (implicit)
    - «Редкость предметов: +XX%» (implicit)
@@ -293,7 +295,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 
 ## 3. Раунд 2 — UI-specific сценарии (T6–T10)
 
-### T6 — Shift+click → OPT state visual (amber dashed border)
+### T6 — Ctrl+click → OPT state visual (blue dashed border)
 
 **Категория:** любая (рекомендуется Ring — короткие названия чипов).
 **Это UI-only тест, не требует проверки в игре.**
@@ -301,7 +303,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 **Шаги UI:**
 1. Открыть Ring page.
 2. Переключить logic mode на «Смешанный» (MIXED).
-3. Shift+click на чипе «+XX к силе».
+3. Ctrl+click на чипе «+XX к силе».
 4. Визуально: чип должен получить **amber-tinted background + amber-dim DASHED left border**.
 5. Открыть DevTools (F12) → выбрать чип → проверить:
    - CSS class `chip-opt` добавлен к элементу.
@@ -330,10 +332,10 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 6. ARIA: `aria-checked="false"` + `aria-label` содержит «исключён».
 
 **Доп. проверка (keyboard parity):**
-7. Tab к другому чипу → Shift+Enter → должен перейти в OPT state (T6 visual).
+7. Tab к другому чипу → Ctrl+Enter → должен перейти в OPT state (T6 visual).
 8. Tab к третьему чипу → Enter → MUST state.
 
-**Ожидание:** right-click = exclude, без браузерного меню. Shift+Enter = opt (keyboard parity).
+**Ожидание:** right-click = exclude, без браузерного меню. Ctrl+Enter = opt (keyboard parity).
 **Если FAIL:** `handleContextMenu` не вызывает `preventDefault()` или `mixedMode` prop не
 проброшен от page → ModList → FilterChip — смотреть wiring в 7 page components.
 
@@ -347,7 +349,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 **Шаги UI:**
 1. Открыть Amulet page, MIXED mode.
 2. Click на «XX% увеличение максимума энергетического щита» → MUST.
-3. Shift+click на «+XX% к сопротивлению холоду» → OPT.
+3. Ctrl+click на «+XX% к сопротивлению холоду» → OPT.
 4. Right-click на «+XX% к сопротивлению хаосу» → EXCLUDE.
 5. Скопировать URL из адресной строки браузера (должен содержать `#...&opt=...&...`).
 6. Открыть новую вкладку, вставить URL, нажать Enter.
@@ -356,7 +358,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 **Ожидание после reload:**
 - Logic mode = «Смешанный» (MIXED) — сохранён в URL/localStorage.
 - Чип «максимума энергетического щита» → MUST state (selected, solid border).
-- Чип «сопротивлению холоду» → OPT state (amber dashed border).
+- Чип «сопротивлению холоду» → OPT state (blue dashed border, iter 189).
 - Чип «сопротивлению хаосу» → EXCLUDE state (red border).
 - Regex в RegexOutput идентичен до reload.
 
@@ -377,7 +379,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
 **Шаги UI:**
 1. Открыть Ring page, MIXED mode.
 2. Click на «+XX к максимуму здоровья» → MUST.
-3. Shift+click на «+XX к силе» → OPT (amber dashed).
+3. Ctrl+click на «+XX к силе» → OPT (blue dashed).
 4. Запомнить: чип «сила» в OPT state.
 5. Переключить logic mode на «И» (AND).
 6. **Проверить:** чип «сила» вернулся в unselected state (no highlight) —
@@ -385,7 +387,7 @@ single-OPT MIXED_OR — смотреть `FilterChip.handleClick` + `buildMixedA
    `effectiveOptional = new Set<string>()`).
 7. Regex в RegexOutput: только MUST (`"максимуму здоровья"`), без OPT.
 8. Переключить logic mode обратно на «Смешанный» (MIXED).
-9. **Проверить:** чип «сила» СНОВА в OPT state (amber dashed) —
+9. **Проверить:** чип «сила» СНОВА в OPT state (blue dashed) —
    потому что `optionalIds` сохранён в store, не удалялся при переключении.
 10. Regex: снова `"максимуму здоровья" "силе"`.
 
@@ -405,11 +407,11 @@ FilterChip в AND mode всё ещё рендерит OPT state (должен и
 1. Открыть Jewel page, MIXED mode.
 2. Click на «XX% увеличение урона снарядов» (suffix) → MUST.
    (есть у J3=10%, J4=20%; нет у J1, J2)
-3. Shift+click на «XX% увеличение порога стихийных состояний» (suffix) → OPT.
+3. Ctrl+click на «XX% увеличение порога стихийных состояний» (suffix) → OPT.
    (есть у J3=10%, J4=12%; нет у J1, J2)
-4. Shift+click на «XX% повышение шанса критического удара атаками» (suffix) → OPT.
+4. Ctrl+click на «XX% повышение шанса критического удара атаками» (suffix) → OPT.
    (есть только у J2=7%)
-5. Shift+click на «XX% увеличение урона боевыми посохами» (suffix) → OPT.
+5. Ctrl+click на «XX% увеличение урона боевыми посохами» (suffix) → OPT.
    (есть только у J1=15%)
 
 **Ожидаемый regex (форма):**

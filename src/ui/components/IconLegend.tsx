@@ -33,7 +33,7 @@ interface IconLegendProps {
    *  rendering of custom items. When omitted, uses the default legend
    *  content per UI_REFACTOR_PLAN.md §4 Phase 4.5. */
   items?: IconLegendItem[];
-  /** iter 161: when true, appends a 4th row explaining shift+click = OPT
+  /** iter 161: when true, appends a 4th row explaining ctrl+click = OPT
    *  for MIXED-mode. Pages pass `searchLogic === 'mixed'` so the hint
    *  appears only when MIXED is active. Default false (backward compat). */
   showMixedHint?: boolean;
@@ -46,11 +46,14 @@ const DEFAULT_ITEMS: IconLegendItem[] = [
   { icon: 'ⓘ', textKey: 'legend.info' },
 ];
 
-/** iter 161: extra row appended when MIXED mode is active. */
+/** iter 161: extra row appended when MIXED mode is active.
+ *  iter 197 (KI#60): key renamed `legend.opt_shift_click` →
+ *  `legend.opt_ctrl_click` — Shift no longer assigns OPT (browser
+ *  text-selection side-effect); the gestures are Ctrl+клик and the ⊕ button. */
 const MIXED_HINT_ITEM: IconLegendItem = {
   // ⇄ (left-right arrow) — visual metaphor for "either this OR that".
   icon: '⇄',
-  textKey: 'legend.opt_shift_click',
+  textKey: 'legend.opt_ctrl_click',
 };
 
 /**

@@ -142,14 +142,17 @@ describe('IconLegend', () => {
     expect(screen.queryByText(/Ctrl\/Shift\+клик по чипу.*опционально/)).not.toBeInTheDocument();
   });
 
-  it('iter 161: showMixedHint=true → 4 rows, last row is the OPT shift+click hint', () => {
+  it('iter 161/197: showMixedHint=true → 4 rows, last row is the OPT ctrl+click hint', () => {
     const { container } = render(<IconLegend showMixedHint={true} />);
     const rows = container.querySelectorAll('.icon-legend__row');
     expect(rows).toHaveLength(4);
-    // The 4th row text matches the i18n key 'legend.opt_shift_click'.
-    // iter 181 (KI#56): updated regex to match the new label mentioning
-    // Ctrl+клик + ⊕ button alternatives (was "Shift+клик по чипу — опционально").
-    expect(screen.getByText(/Ctrl\/Shift\+клик по чипу.*опционально/)).toBeInTheDocument();
+    // The 4th row text matches the i18n key 'legend.opt_ctrl_click'.
+    // iter 197 (KI#60): Shift removed from the hint — ctrl+click + ⊕ button
+    // are the only OPT gestures. Regex matches the new label
+    // «Ctrl+клик по чипу (или кнопка ⊕) — опционально (хотя бы 1)».
+    expect(screen.getByText(/Ctrl\+клик по чипу.*опционально/)).toBeInTheDocument();
+    // And the old combined Ctrl/Shift wording must be gone.
+    expect(screen.queryByText(/Shift\+клик/)).not.toBeInTheDocument();
     // The 4th row icon is ⇄ (left-right arrow, metaphor for "either this OR that").
     expect(screen.getByText('⇄')).toBeInTheDocument();
   });

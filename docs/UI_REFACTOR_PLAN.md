@@ -1018,7 +1018,7 @@ MIXED mode — третий search-logic mode (помимо `'and'` и `'or'`), 
 | File | Role | Key changes |
 |------|------|-------------|
 | `src/store/filter-store.ts` | `optionalIds: Set<string>` field + `toggleOptional(ids)` action + 3-state mutual exclusion (token только в одном из selectedIds/excludedIds/optionalIds) + serialize (`opt` URL key) + deserialize (defensive strip duplicates) | +1 state field, +1 action |
-| `src/ui/components/FilterChip.tsx` | 3-state chip: click = want, shift+click = opt, right-click = exclude. Новые props: `optionalIds`, `onToggleOptional`, `mixedMode` (default false). `selectionState` extended: 'full-optional' / 'partial-optional'. CSS class `chip-opt` (amber dashed border) | +3 props, +2 selection states |
+| `src/ui/components/FilterChip.tsx` | 3-state chip: click = want, ctrl+click = opt (iter 197), right-click = exclude. Новые props: `optionalIds`, `onToggleOptional`, `mixedMode` (default false). `selectionState` extended: 'full-optional' / 'partial-optional'. CSS class `chip-opt` (amber dashed border) | +3 props, +2 selection states |
 | `src/ui/components/CategoryControlPanel.tsx` | Третий radio button «Смешанный» (logic.mixed) с `bg-accent-amber-soft` active style + tooltip (logic.mixed_tooltip) | +1 radio option |
 | `src/ui/hooks/useCategoryPage.ts` | `useRegexBuilder`: при `searchLogic === 'mixed'` вызывает `buildMixedAstFromSelections`. Auto-truncation при > 240 chars (KI#46 mitigation) | MIXED branch в builder |
 | `src/ui/components/{ModList,VirtualizedModList}.tsx` | Проброс `optionalIds` / `onToggleOptional` / `mixedMode` props | +3 props каждый |
@@ -1033,10 +1033,10 @@ MIXED mode — третий search-logic mode (помимо `'and'` и `'or'`), 
 | Жест | Результат | State | Visual |
 |------|-----------|-------|--------|
 | Click | want (MUST) | `selectedIds.add(...)` | solid border, `bg-chip-active` |
-| Shift+click | opt (OPT) | `optionalIds.add(...)` (mutual exclusion: remove from selected/excluded) | amber dashed border, `bg-amber-900/30`, `.chip-opt` |
+| Ctrl+click | opt (OPT) | `optionalIds.add(...)` (mutual exclusion: remove from selected/excluded) | blue dashed border, `bg-chip-optional`, `.chip-opt` (iter 197: Shift+клик больше не жест — обычный клик) |
 | Right-click | exclude (EXCLUDE) | `excludedIds.add(...)` (mutual exclusion: remove from selected/optional) | red solid border, `bg-indicator-red` |
 | Enter / Space | want (MUST) | `selectedIds.add(...)` | same as click |
-| Shift+Enter / Shift+Space | opt (OPT) | `optionalIds.add(...)` | same as shift+click (keyboard parity) |
+| Ctrl+Enter / Ctrl+Space | opt (OPT) | `optionalIds.add(...)` | same as ctrl+click (keyboard parity) |
 
 **Контекстное меню браузера suppressed** в MIXED mode (`preventDefault` в
 `handleContextMenu`). В AND/OR mode right-click работает как обычно (browser menu).
@@ -1087,7 +1087,7 @@ URL hash содержит ключи:
 |-------|-------|------|
 | Core (AST + compiler + builder) | 43 tests | `tests/core/compiler-mixed.test.ts` + `tests/ui/buildMixedAst.test.ts` |
 | Store (optionalIds + 3-state + serialize) | 18 tests | `tests/store/filter-store.test.ts` |
-| FilterChip (3-state click/shift+click/right-click + ARIA) | 10 tests | `tests/ui/FilterChip.test.tsx` |
+| FilterChip (3-state click/ctrl+click/right-click + ARIA) | 10 tests | `tests/ui/FilterChip.test.tsx` |
 | In-game UI verification | T1–T10 (этот план) | `docs/MIXED_MODE_UI_TESTS.md` |
 
 **Всего:** 71 unit-test + 10 in-game tests = 81 test на MIXED mode.
@@ -1109,9 +1109,9 @@ URL hash содержит ключи:
 1. **UX feedback (T1–T10):** достаточно ли визуально distinct OPT state (amber dashed)?
    Или нужен дополнительный icon (⭐ для OPT)? → решается после iter 160 test results.
 2. **Onboarding hint:** нужен ли first-time tooltip при переключении в MIXED mode,
-   объясняющий shift+click/right-click? → решается после iter 160 UX feedback.
+   объясняющий ctrl+click/right-click? → решается после iter 160 UX feedback.
 3. **Icon legend update:** добавить ⚡ OPT row в `IconLegend.tsx`? → зависит от
-   того, поймут ли users жест shift+click без legend.
+   того, поймут ли users жест ctrl+click без legend.
 4. **KI#47 fix (cross-suppression):** нужно ли сканировать MUST+OPT вместе для
    `computeSuppressedExcludes`? → low priority, редкий edge case.
 5. **Multi-OPT groups:** в текущей реализации все OPT токены собираются в ОДНУ
@@ -1191,15 +1191,15 @@ selectedCount={wantGroupCount}        // 1
 генерировался regex, идентичный AND режиму. Причина: без OPT-аффиксов
 `buildMixedAstFromSelections` деградирует в чистый AND (это правильно по
 логике — нет OPT → нет OR → AND). Но пользователь не понимал, КАК отметить
-аффикс как OPT (shift+click был скрытым жестом, описанным только в tooltip).
+аффикс как OPT (жест был скрытым, описанным только в tooltip).
 
 **Фикс (UX-only, без изменения логики генерации):**
 
 1. **Inline-подсказка в тулбаре** (`CategoryControlPanel.tsx`):
    Когда `searchLogic === 'mixed' && optionalCount === 0 && activeTokenCount > 0`
-   → рендерится italic-текст «Shift+клик по аффиксу — опционально (хотя бы 1
-   из группы)». Исчезает, как только пользователь shift+кликнет хотя бы один
-   аффикс (`optionalCount > 0`).
+   → рендерится italic-текст «Ctrl+клик по аффиксу — опционально (хотя бы 1
+   из группы)». Исчезает, как только пользователь ctrl+кликнет хотя бы один
+   аффикс (`optionalCount > 0`). (iter 197: жест — Ctrl+клик, не Shift.)
 
 2. **OPT counter в тулбаре** (`CategoryControlPanel.tsx`):
    Новый prop `optionalCount`. Когда `searchLogic === 'mixed' && optionalCount > 0`
@@ -1208,16 +1208,16 @@ selectedCount={wantGroupCount}        // 1
 
 3. **4-я строка в IconLegend** (`IconLegend.tsx`):
    Новый prop `showMixedHint`. Когда true → добавляется 4-я строка с иконкой ⇄
-   (метафора «либо это, либо то») и текстом «Shift+клик по чипу — опционально
+   (метафора «либо это, либо то») и текстом «Ctrl+клик по чипу — опционально
    (хотя бы 1)». Все 7 страниц передают `showMixedHint={searchLogic === 'mixed'}`.
    Backward compat: custom `items` prop override → `showMixedHint` игнорируется.
 
 4. **Улучшенный tooltip** (`logic.mixed_tooltip`): уже был с iter 159 —
    «Смешанный режим: обязательные аффиксы (И) + опциональные (ИЛИ). Клик по
-   чипу — хочу, Shift+клик — опционально, правый клик — исключить.»
+   чипу — хочу, Ctrl+клик — опционально, правый клик — исключить.»
 
 **Новые i18n ключи:** `summary.optional` («Опц.»), `logic.mixed_hint`,
-`legend.opt_shift_click`.
+`legend.opt_shift_click` (iter 197: ключ переименован в `legend.opt_ctrl_click`).
 
 ### 15.4 Test coverage (iter 161)
 
@@ -1255,14 +1255,14 @@ compat (optional props), IconLegend showMixedHint true/false/override.
    непонятным для новых users. Альтернатива: убрать breakdown, оставить только
    общий count.
 5. **IconLegend 4-я строка:** ⇄ может быть непонятен без контекста. Возможно
-   заменить на «Shift+клик» как icon.
+   заменить на «Ctrl+клик» как icon.
 
 ### 15.7 iter 162–163 updates
 
 - **iter 162:** Добавлен постоянный ⓘ glyph (sibling `<Tooltip>`, hover 350ms)
   рядом с чипом «Смешанный» в CategoryControlPanel. Tooltip содержит тот же
   текст, что и `logic.mixed_tooltip`. Glyph всегда виден — даёт явный cue
-  пользователям, что есть help для shift+click/right-click жестов.
+  пользователям, что есть help для ctrl+click/right-click жестов.
 - **iter 163:** Inline-подсказка из §15.4 (пункт 1) **удалена** — стала
   избыточной после iter 162 (ⓘ glyph всегда виден, тот же текст через hover).
   i18n ключ `logic.mixed_hint` удалён. IconLegend 4-я строка (пункт 3)

@@ -124,13 +124,15 @@ interface ModListProps {
   // ─── iter 159: MIXED-mode 3-state chip (want / opt / exclude) ────────────────
   // When `mixedMode` is true, FilterChip enables 3-state toggle:
   //   click          → want    (onToggleTokens)
-  //   shift+click    → opt     (onToggleOptional)
+  //   ctrl+click     → opt     (onToggleOptional)
   //   right-click    → exclude (onToggleExclude)
   // When false (default), chip behaves as before (2-state: click = want,
   // exclude via ✗ button). Backward compat for pre-iter-159 callers.
+  // iter 197: Shift+click is NO LONGER an OPT modifier (browser text-selection
+  // side-effect — see FilterChip KI#56/KI#60 history). Ctrl+click only.
   /** Optional ("opt") token IDs — only meaningful in MIXED mode. */
   optionalIds?: Set<string>;
-  /** Toggle a family group to optional state (MIXED mode shift+click). */
+  /** Toggle a family group to optional state (MIXED mode ctrl+click). */
   onToggleOptional?: (ids: string[]) => void;
   /** When true, enables 3-state chip behaviour (MIXED search-logic mode). */
   mixedMode?: boolean;
@@ -1192,6 +1194,16 @@ export const ModList: React.FC<ModListProps> = ({
                 onToggleChipExpand={onToggleChipExpand}
                 pinnedIds={pinnedIds}
                 onTogglePinned={onTogglePinned}
+                // iter 197 (KI#60): single-column branch previously DROPPED the
+                // MIXED-mode props. Repro: on relic/waystone/tablet (ModList
+                // pages) switch to «Смешанный» + type in search so only ONE
+                // affix type matches → layout falls through to this branch →
+                // chips lost the ⊕ OPT button, ctrl+click and the OPT-state
+                // highlight. Now the same three props are forwarded as in the
+                // two-column branch above.
+                optionalIds={optionalIds}
+                onToggleOptional={onToggleOptional}
+                mixedMode={mixedMode}
               />
             )}
             {suffixGroups.length > 0 && (
@@ -1218,6 +1230,10 @@ export const ModList: React.FC<ModListProps> = ({
                 onToggleChipExpand={onToggleChipExpand}
                 pinnedIds={pinnedIds}
                 onTogglePinned={onTogglePinned}
+                // iter 197 (KI#60): same fix as the prefix AffixColumn above.
+                optionalIds={optionalIds}
+                onToggleOptional={onToggleOptional}
+                mixedMode={mixedMode}
               />
             )}
           </div>

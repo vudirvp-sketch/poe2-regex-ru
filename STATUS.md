@@ -2,11 +2,25 @@
 
 > **Репозиторий:** https://github.com/vudirvp-sketch/poe2-regex-ru
 > **Онлайн:** https://vudirvp-sketch.github.io/poe2-regex-ru/
-> **Текущая итерация:** 196 (ровные вкладки + ёмкий changelog + чистка репо/доков; аудит iter 195-fix).
+> **Текущая итерация:** 197 (KI#60: OPT-аффиксы в поиске — фикс проводки mixed-пропсов в single-column ветке ModList + Shift убран, только Ctrl).
 
 ---
 
-## Текущее состояние (iter 196 — DONE)
+## Текущее состояние (iter 197 — DONE)
+
+**iter 197: юзер-репорт** (2026-12-25): «когда используешь поиск, то даже в режиме "смешанный" нет кнопок "сделать аффикс опциональным", и вообще Ctrl/Shift не позволяют выбрать опциональный аффикс» + «через Shift убрать — браузер начинает выделять текст, оставить Ctrl» + «выровняй логику базовую и в поиске, поправь пометки о Shift/Ctrl».
+
+1. **KI#60 — главный фикс (проводка MIXED-пропсов в single-column ветке ModList).** Root cause: `ModList.tsx` рендерит две ветки раскладки — двухколоночную (`md:grid-cols-2`, есть у всех категорий по умолчанию) и одноколоночную (когда после поиска/фильтра по типу остался ОДИН тип аффикса). В двухколоночной ветке `optionalIds` / `onToggleOptional` / `mixedMode` передавались в `AffixColumn` → `ModSubGroupSection` → `FilterChip`, а в одноколоночной — терялись. Repro: «Реликвии»/«Путевые камни»/«Плитки Предтеч» (это ModList-страницы) → «Смешанный» → поиск, совпадающий только с suffix (например «сопротивл») → одноколоночная ветка → у чипов нет кнопки ⊕, ctrl+клик = обычный клик, подсветка OPT-состояния (blue dashed `.chip-opt`, глиф ⊕) не рендерится. Виртуализированные страницы (belt/amulet/ring/jewel) не страдали — там все ветки прокидывали пропсы. Фикс: три пропса добавлены в оба `AffixColumn` одноколоночной ветки (симметрично двухколоночной). Проверено в браузере: relic 1/1, waystone 1/1, tablet 9/9, belt 4/4 чипов с ⊕ в поиске; ctrl+клик → OPT-состояние; бейдж «⇄ Смешанный: 0 обяз. + 1 опц.»; корзина показывает секцию «Опционально».
+2. **Shift убран как модификатор OPT (юзер-решение).** Причина: shift+click в браузере расширяет текстовое выделение → жест «ломался» (KI#56 iter 181 частично глушил это preventDefault на mousedown, но пользователь решил убрать Shift совсем). Теперь: ctrl+клик / ctrl+Enter — единственный клавиатурный жест OPT (+ кнопка ⊕ для тача). Shift+клик/Shift+Enter — обычный клик (WANT); при этом `handleMouseDown` по-прежнему preventDefault-ит shift+mousedown в ЛЮБОМ режиме, чтобы случайный shift+клик не рисовал выделение по странице (unconditional, не только mixedMode).
+3. **Тексты выровнены везде (нет разночтений Shift/Ctrl).** i18n: `logic.mixed_tooltip` («Ctrl+клик или кнопка ⊕ — опционально»), `logic.mixed_aria` («Ctrl+клик и правый клик»), ключ `legend.opt_shift_click` → `legend.opt_ctrl_click` («Ctrl+клик по чипу (или кнопка ⊕) — опционально»); IconLegend `MIXED_HINT_ITEM` на новый ключ; SeoBlock (FAQ «Чем отличаются режимы»); index.html JSON-LD FAQ (SEO); CategoryControlPanel комментарии. Доки: MIXED_MODE_UI_TESTS.md (жесты Shift→Ctrl + примечание iter 197 + актуализация цвета OPT amber→blue после iter 189), UI_REFACTOR_PLAN.md (таблица жестов §14 + исторические заметки помечены iter 197). RegexOutput Ctrl+Shift+X (копирование) и Ctrl+Shift+R (hard refresh в FAQ) — НЕ тронуты: это другие фичи.
+4. **Публичный changelog.** src/data/updates.ts: новая запись 2026-12-25 «Смешанный режим: опциональные аффиксы работают и в поиске» (≤300 символов — инвариант теста соблюдён).
+5. **Тесты.** NEW регресс-тесты ModList (3): одноколоночная ветка рендерит кнопку ⊕, ctrl+клик вызывает `onToggleOptional(['s3'])`, чип в optionalIds показывает OPT-состояние (highlight parity). FilterChip.test: shift-тесты переписаны под новую семантику (shift+клик → WANT, shift+Enter → WANT) + NEW shift+mousedown preventDefault-тест; ctrl-ветки сохранены. IconLegend.test — новый текст под `legend.opt_ctrl_click` + негативная проверка «Shift+клик». Счётчик: 2766 → 2770 passed | 5 skipped.
+6. **CI.** tsc -b 0, eslint 0, vitest 2770 passed | 5 skipped. Браузерная проверка: 4 страницы (relic/waystone/tablet/belt) — кнопки ⊕ в поиске есть; подсказки на странице без «Shift+клик»; JSON-LD обновлён.
+7. **Упущение iter 196 закрыто (чистка репо не вошла в коммит).** Аудит `git show 1546845 --stat` выявил: iter 196 задокументировал удаление мусора (README-ITER180.md, ITER181-PATCH-README.md, fixes_iter193.patch, MANIFEST.txt, package-lock.json, public/1.jpg, public/2.jpg, public/icons.svg, public/bg-forest.webp, public/bg-forest-mobile.webp, public/atmosphere/title-bg-4x.webp, public/atmosphere/early-access-button-underlay.webp), но в коммит изменения НЕ вошли — файлы оставались в репо (−~1.8 MB мёртвого веса). Ссылок в коде нет (проверено grep по src/scripts/index.html: только комментарии CSS «deleted in iter 70»/inspiration и исторические заметки README/AGENT_NAVIGATION; `early-access-banner.webp` используется — не тронут; README прямо требует «удалены в iter 196 — не возвращать»). Файлы удалены фактически (`git rm`), .gitignore уже содержит package-lock.json (файл был закоммичен раньше, поэтому gitignore его не убирал).
+
+---
+
+## iter 196 (предыдущая — DONE)
 
 **iter 196: юзер-репорт по итогам iter 195-fix** (2026-12-24): «нормально отображение вкладок сделал, почему они "пляшут" и разного размера в "высоту"?» + «во вкладке обновления нет нужды писать обо всем, емко и только то, что имеет смысл знать интересующимся» + «в других местах тоже проверь всё» + «почисти и актуализируй документацию параллельно».
 

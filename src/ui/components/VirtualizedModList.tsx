@@ -108,11 +108,11 @@ interface VirtualizedModListProps {
 
   // ─── iter 159: MIXED-mode 3-state chip (want / opt / exclude) ────────────────
   // Forwarded to FilterChip via VirtualRowContent / VirtualizedColumn.
-  // When `mixedMode` is true, FilterChip enables shift+click=opt,
+  // When `mixedMode` is true, FilterChip enables ctrl+click=opt,
   // right-click=exclude. When false (default), chip behaves as before.
   /** Optional ("opt") token IDs — only meaningful in MIXED mode. */
   optionalIds?: Set<string>;
-  /** Toggle a family group to optional state (MIXED mode shift+click). */
+  /** Toggle a family group to optional state (MIXED mode ctrl+click). */
   onToggleOptional?: (ids: string[]) => void;
   /** When true, enables 3-state chip behaviour (MIXED search-logic mode). */
   mixedMode?: boolean;

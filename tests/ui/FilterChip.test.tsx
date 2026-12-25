@@ -770,7 +770,11 @@ describe('FilterChip', () => {
       expect(switchEl).toHaveAttribute('aria-checked', 'mixed');
     });
 
-    it('shift+click calls onToggleOptional (not onToggleTokens)', () => {
+    // iter 197 (KI#60): Shift is NOT a modifier anymore. Shift+click behaves
+    // exactly like a plain click (WANT toggle) — the OPT gesture is ctrl+click
+    // or the visible ⊕ button. Root cause: shift+click triggers browser text
+    // selection, which made the gesture feel broken.
+    it('iter 197 (KI#60): shift+click falls through to onToggleTokens (Shift is not a modifier)', () => {
       const group = makeGroup();
       const onToggleTokens = vi.fn();
       const onToggleOptional = vi.fn();
@@ -787,8 +791,9 @@ describe('FilterChip', () => {
       const switchEl = screen.getByRole('switch');
       fireEvent.click(switchEl, { shiftKey: true });
 
-      expect(onToggleOptional).toHaveBeenCalledWith(['t1', 't2']);
-      expect(onToggleTokens).not.toHaveBeenCalled();
+      // Shift no longer toggles OPT — it's a plain WANT click.
+      expect(onToggleTokens).toHaveBeenCalledWith(['t1', 't2']);
+      expect(onToggleOptional).not.toHaveBeenCalled();
     });
 
     it('plain click still calls onToggleTokens when mixedMode is true', () => {
@@ -806,13 +811,13 @@ describe('FilterChip', () => {
       );
 
       const switchEl = screen.getByRole('switch');
-      fireEvent.click(switchEl); // no shiftKey
+      fireEvent.click(switchEl); // no ctrlKey
 
       expect(onToggleTokens).toHaveBeenCalledWith(['t1', 't2']);
       expect(onToggleOptional).not.toHaveBeenCalled();
     });
 
-    it('shift+click is a no-op when mixedMode is false (backward compat)', () => {
+    it('ctrl+click falls through to onToggleTokens when mixedMode is false (backward compat)', () => {
       const group = makeGroup();
       const onToggleTokens = vi.fn();
       const onToggleOptional = vi.fn();
@@ -827,11 +832,36 @@ describe('FilterChip', () => {
       );
 
       const switchEl = screen.getByRole('switch');
-      fireEvent.click(switchEl, { shiftKey: true });
+      fireEvent.click(switchEl, { ctrlKey: true });
 
-      // Without mixedMode, shift+click should fall through to plain click.
+      // Without mixedMode, ctrl+click should fall through to plain click.
       expect(onToggleTokens).toHaveBeenCalledWith(['t1', 't2']);
       expect(onToggleOptional).not.toHaveBeenCalled();
+    });
+
+    // iter 197 (KI#60): even though Shift is not a modifier, an accidental
+    // shift+mousedown must NOT paint a browser text-selection rectangle —
+    // handleMouseDown preventDefaults on shift regardless of mode.
+    it('iter 197 (KI#60): shift+mousedown is preventDefault-ed (no browser text selection)', () => {
+      const group = makeGroup();
+      render(
+        <FilterChip
+          group={group}
+          selectedIds={new Set()}
+          onToggleTokens={vi.fn()}
+        />,
+      );
+
+      const switchEl = screen.getByRole('switch');
+      let captured: MouseEvent | null = null;
+      const onDown = (e: Event) => { captured = e as MouseEvent; };
+      switchEl.addEventListener('mousedown', onDown);
+      fireEvent.mouseDown(switchEl, { shiftKey: true });
+      switchEl.removeEventListener('mousedown', onDown);
+
+      // The React handler (attached at the React root) runs during the same
+      // dispatch and calls preventDefault — verify on the captured event.
+      expect(captured?.defaultPrevented).toBe(true);
     });
 
     it('right-click calls onToggleExclude when mixedMode is true', () => {
@@ -873,7 +903,9 @@ describe('FilterChip', () => {
       expect(onToggleExclude).not.toHaveBeenCalled();
     });
 
-    it('shift+Enter calls onToggleOptional (keyboard parity with shift+click)', () => {
+    // iter 197 (KI#60): Shift is not a modifier — shift+Enter falls through
+    // to the plain WANT toggle, matching the shift+click behaviour above.
+    it('iter 197: shift+Enter falls through to onToggleTokens (keyboard parity with shift+click)', () => {
       const group = makeGroup();
       const onToggleTokens = vi.fn();
       const onToggleOptional = vi.fn();
@@ -890,15 +922,17 @@ describe('FilterChip', () => {
       const switchEl = screen.getByRole('switch');
       fireEvent.keyDown(switchEl, { key: 'Enter', shiftKey: true });
 
-      expect(onToggleOptional).toHaveBeenCalledWith(['t1', 't2']);
-      expect(onToggleTokens).not.toHaveBeenCalled();
+      expect(onToggleTokens).toHaveBeenCalledWith(['t1', 't2']);
+      expect(onToggleOptional).not.toHaveBeenCalled();
     });
 
     // ─── iter 181 (KI#56): Ctrl+click alternative + visible ⊕ OPT button ───
+    // iter 197 (KI#60): ctrl+click is now the ONLY modifier gesture for OPT
+    // (Shift removed — browser text-selection side-effect).
 
-    it('iter 181 (KI#56): ctrl+click calls onToggleOptional when mixedMode is true', () => {
-      // Ctrl+click is an alternative to shift+click that doesn't trigger
-      // browser text selection. Same semantic — toggles OPT state.
+    it('ctrl+click calls onToggleOptional when mixedMode is true', () => {
+      // Ctrl+click is the OPT gesture (iter 197: the only modifier — Shift
+      // was removed because it triggers browser text selection).
       const group = makeGroup();
       const onToggleTokens = vi.fn();
       const onToggleOptional = vi.fn();
@@ -941,7 +975,7 @@ describe('FilterChip', () => {
     });
 
     it('iter 181 (KI#56): renders visible ⊕ OPT button when mixedMode + onToggleOptional', () => {
-      // The ⊕ button is the mobile-friendly alternative to shift/ctrl+click.
+      // The ⊕ button is the mobile-friendly alternative to ctrl+click.
       // Should render ONLY when mixedMode=true AND onToggleOptional is wired.
       const group = makeGroup();
       render(

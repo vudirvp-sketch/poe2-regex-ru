@@ -360,7 +360,7 @@ describe('buildMixedAstFromSelections', () => {
   //
   // Reproduces: https://github.com/vudirvp-sketch/poe2-regex-ru/issues (T3)
   // Steps: open Amulet, MIXED mode, right-click «+XX% к сопротивлению хаосу»
-  // (EXCLUDE), click «+XX к меткости» (MUST), shift+click «XX% повышение
+  // (EXCLUDE), click «+XX к меткости» (MUST), ctrl+click «XX% повышение
   // скорости регенерации маны» (OPT). Expected: `"!хаосу" "меткости" "регенерации маны"`.
   // Actual (before fix): `"меткости" "регенерации маны"` (EXCLUDE missing).
   it('KI#49: pure-EXCLUDE token (not in must/opt) appears in !BAD block', () => {
