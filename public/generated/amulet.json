@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T21:38:27.772Z",
+  "version": "2026-12-28T15:44:28.487Z",
   "category": "amulet",
   "source": "poe2db.tw",
   "tokens": [
@@ -8491,7 +8491,7 @@
       "category": "amulet",
       "origin": "normal",
       "rawText": {
-        "ru": "(9—14)% увеличение урона от чар"
+        "ru": "(14—18)% увеличение урона от чар"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от чар"
@@ -8516,14 +8516,14 @@
       ],
       "ranges": [
         [
-          9,
-          14
+          14,
+          18
         ]
       ],
       "values": [],
       "hasYofication": true,
       "yoficationPositions": [
-        14
+        15
       ],
       "level": 1,
       "regexExclude": {
@@ -8538,7 +8538,7 @@
       "category": "amulet",
       "origin": "normal",
       "rawText": {
-        "ru": "(15—20)% увеличение урона от чар"
+        "ru": "(19—23)% увеличение урона от чар"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от чар"
@@ -8563,8 +8563,8 @@
       ],
       "ranges": [
         [
-          15,
-          20
+          19,
+          23
         ]
       ],
       "values": [],
@@ -8585,7 +8585,7 @@
       "category": "amulet",
       "origin": "normal",
       "rawText": {
-        "ru": "(21—26)% увеличение урона от чар"
+        "ru": "(24—28)% увеличение урона от чар"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от чар"
@@ -8610,8 +8610,8 @@
       ],
       "ranges": [
         [
-          21,
-          26
+          24,
+          28
         ]
       ],
       "values": [],
@@ -8632,7 +8632,7 @@
       "category": "amulet",
       "origin": "normal",
       "rawText": {
-        "ru": "(27—32)% увеличение урона от чар"
+        "ru": "(29—34)% увеличение урона от чар"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от чар"
@@ -8657,8 +8657,8 @@
       ],
       "ranges": [
         [
-          27,
-          32
+          29,
+          34
         ]
       ],
       "values": [],
@@ -8679,7 +8679,7 @@
       "category": "amulet",
       "origin": "normal",
       "rawText": {
-        "ru": "(33—38)% увеличение урона от чар"
+        "ru": "(35—41)% увеличение урона от чар"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от чар"
@@ -8704,8 +8704,8 @@
       ],
       "ranges": [
         [
-          33,
-          38
+          35,
+          41
         ]
       ],
       "values": [],
@@ -8726,7 +8726,7 @@
       "category": "amulet",
       "origin": "normal",
       "rawText": {
-        "ru": "(39—45)% увеличение урона от чар"
+        "ru": "(42—48)% увеличение урона от чар"
       },
       "rawTextTemplate": {
         "ru": "##% увеличение урона от чар"
@@ -8751,8 +8751,8 @@
       ],
       "ranges": [
         [
-          39,
-          45
+          42,
+          48
         ]
       ],
       "values": [],
@@ -9972,7 +9972,8 @@
       },
       "affix": "suffix",
       "tags": [
-        "amanamu_mod"
+        "amanamu_mod",
+        "aura"
       ],
       "ranges": [
         [
@@ -12768,7 +12769,7 @@
         "ru": "Дарует умение: Высвобождение"
       },
       "regex": {
-        "ru": "высвобождение"
+        "ru": "дение"
       },
       "familyKey": {
         "ru": "Дарует умение: Высвобождение"
@@ -12787,11 +12788,13 @@
       ],
       "ranges": [],
       "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        9,
+        24
+      ],
       "level": 65,
-      "functionalCategory": "other",
-      "manualOverride": true
+      "functionalCategory": "other"
     },
     {
       "id": "amulet.bloodmark_1_bloodmark",
@@ -12804,7 +12807,7 @@
         "ru": "Дарует умение: Спасение от хаоса"
       },
       "regex": {
-        "ru": "спасение от хаоса"
+        "ru": "сение"
       },
       "familyKey": {
         "ru": "Дарует умение: Спасение от хаоса"
@@ -12823,27 +12826,29 @@
       ],
       "ranges": [],
       "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        9,
+        19
+      ],
       "level": 65,
-      "functionalCategory": "other",
-      "manualOverride": true
+      "functionalCategory": "other"
     },
     {
       "id": "amulet.bloodmark_2_bloodmark",
       "category": "amulet",
       "origin": "bloodmark",
       "rawText": {
-        "ru": "Дарует умение: Чароплёт"
+        "ru": "Дарует умение: Чароплет"
       },
       "rawTextTemplate": {
-        "ru": "Дарует умение: Чароплёт"
+        "ru": "Дарует умение: Чароплет"
       },
       "regex": {
-        "ru": "чаропл"
+        "ru": "оплет"
       },
       "familyKey": {
-        "ru": "Дарует умение: Чароплёт"
+        "ru": "Дарует умение: Чароплет"
       },
       "regexPrefix": {
         "ru": ""
@@ -12858,11 +12863,13 @@
       ],
       "ranges": [],
       "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        9,
+        21
+      ],
       "level": 65,
-      "functionalCategory": "other",
-      "manualOverride": true
+      "functionalCategory": "other"
     },
     {
       "id": "amulet.bloodmark_3_bloodmark",
@@ -12875,7 +12882,7 @@
         "ru": "Дарует умение: Печать силы"
       },
       "regex": {
-        "ru": "печать силы"
+        "ru": "ечать"
       },
       "familyKey": {
         "ru": "Дарует умение: Печать силы"
@@ -12893,11 +12900,13 @@
       ],
       "ranges": [],
       "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        9,
+        16
+      ],
       "level": 65,
-      "functionalCategory": "other",
-      "manualOverride": true
+      "functionalCategory": "other"
     },
     {
       "id": "amulet.bloodmark_4_bloodmark.ypa8j0",
@@ -13059,7 +13068,7 @@
         "ru": "Дарует # тьмы при нанесении удара умениями хаоса"
       },
       "regex": {
-        "ru": "удара умениями хаоса"
+        "ru": "умениями хаоса"
       },
       "familyKey": {
         "ru": "Дарует # тьмы при нанесении удара умениями хаоса"
@@ -14868,6 +14877,20 @@
       "weight": 52,
       "count": 8
     },
+    "amulet.bloodmark_7_bloodmark:amulet.desecrated_9_desecrated:amulet.normal_128:amulet.normal_129:amulet.normal_130": {
+      "ids": [
+        "amulet.bloodmark_7_bloodmark",
+        "amulet.desecrated_9_desecrated",
+        "amulet.normal_128",
+        "amulet.normal_129",
+        "amulet.normal_130"
+      ],
+      "regex": {
+        "ru": "умени.*й.*ча.*р|умени.*й.*ау.*р|умени.*ями хаоса"
+      },
+      "weight": 48,
+      "count": 5
+    },
     "amulet.corrupted_7_corrupted:amulet.corruption_upgrade_2_corruption_upgrade:amulet.desecrated_24_desecrated:amulet.normal_10:amulet.normal_11:amulet.normal_12:amulet.normal_13:amulet.normal_14:amulet.normal_15:amulet.normal_159:amulet.normal_160:amulet.normal_161:amulet.normal_162:amulet.normal_163:amulet.normal_164:amulet.normal_165:amulet.normal_166:amulet.normal_8:amulet.normal_9": {
       "ids": [
         "amulet.corrupted_7_corrupted",
@@ -14935,19 +14958,6 @@
       },
       "weight": 23,
       "count": 11
-    },
-    "amulet.desecrated_9_desecrated:amulet.normal_128:amulet.normal_129:amulet.normal_130": {
-      "ids": [
-        "amulet.desecrated_9_desecrated",
-        "amulet.normal_128",
-        "amulet.normal_129",
-        "amulet.normal_130"
-      ],
-      "regex": {
-        "ru": "умений.*ча.*р|умений.*ау.*р"
-      },
-      "weight": 27,
-      "count": 4
     },
     "amulet.normal_128:amulet.normal_129:amulet.normal_130:amulet.normal_200:amulet.normal_201:amulet.normal_202:amulet.normal_203:amulet.normal_204:amulet.normal_205:amulet.normal_206:amulet.normal_207:amulet.normal_208:amulet.normal_209:amulet.normal_210:amulet.normal_211": {
       "ids": [
@@ -15044,6 +15054,17 @@
       "weight": 39,
       "count": 8
     },
+    "amulet.bloodmark_0_bloodmark:amulet.bloodmark_1_bloodmark": {
+      "ids": [
+        "amulet.bloodmark_0_bloodmark",
+        "amulet.bloodmark_1_bloodmark"
+      ],
+      "regex": {
+        "ru": "д.*ение|с.*ение"
+      },
+      "weight": 15,
+      "count": 2
+    },
     "amulet.desecrated_14_desecrated:amulet.normal_134:amulet.normal_135:amulet.normal_136": {
       "ids": [
         "amulet.desecrated_14_desecrated",
@@ -15069,75 +15090,7 @@
       },
       "weight": 25,
       "count": 4
-    },
-    "amulet.bloodmark_1_bloodmark:amulet.bloodmark_7_bloodmark": {
-      "ids": [
-        "amulet.bloodmark_1_bloodmark",
-        "amulet.bloodmark_7_bloodmark"
-      ],
-      "regex": {
-        "ru": "спасение от.*хаоса|удара умениями.*хаоса"
-      },
-      "weight": 40,
-      "count": 2
-    },
-    "amulet.bloodmark_3_bloodmark:amulet.breach_otherworldly_3_breachborn": {
-      "ids": [
-        "amulet.bloodmark_3_bloodmark",
-        "amulet.breach_otherworldly_3_breachborn"
-      ],
-      "regex": {
-        "ru": "печат.*ей|печат.*ь силы"
-      },
-      "weight": 23,
-      "count": 2
-    },
-    "amulet.bloodmark_7_bloodmark:amulet.normal_131:amulet.normal_132:amulet.normal_133": {
-      "ids": [
-        "amulet.bloodmark_7_bloodmark",
-        "amulet.normal_131",
-        "amulet.normal_132",
-        "amulet.normal_133"
-      ],
-      "regex": {
-        "ru": "при.*спешников|при.* нанесении удара умениями хаоса"
-      },
-      "weight": 51,
-      "count": 4
-    },
-    "amulet.bloodmark_2_bloodmark:amulet.breach_otherworldly_2_breachborn": {
-      "ids": [
-        "amulet.bloodmark_2_bloodmark",
-        "amulet.breach_otherworldly_2_breachborn"
-      ],
-      "regex": {
-        "ru": "чар.*ами огня|чар.*опл"
-      },
-      "weight": 22,
-      "count": 2
-    },
-    "amulet.bloodmark_7_bloodmark:amulet.desecrated_3_desecrated": {
-      "ids": [
-        "amulet.bloodmark_7_bloodmark",
-        "amulet.desecrated_3_desecrated"
-      ],
-      "regex": {
-        "ru": "нан.*осили удар|нан.*есении удара умениями хаоса"
-      },
-      "weight": 48,
-      "count": 2
-    },
-    "amulet.bloodmark_7_bloodmark:amulet.desecrated_30_desecrated": {
-      "ids": [
-        "amulet.bloodmark_7_bloodmark",
-        "amulet.desecrated_30_desecrated"
-      ],
-      "regex": {
-        "ru": "удар.*ов|удар.*а умениями хаоса"
-      },
-      "weight": 31,
-      "count": 2
     }
   },
-  "sourceHash": "36d9508d400177ed"
+  "sourceHash": "e2a779a411d35447"
 }

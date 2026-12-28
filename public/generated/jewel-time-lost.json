@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T21:38:24.439Z",
+  "version": "2026-12-28T15:44:23.139Z",
   "category": "jewel-time-lost",
   "source": "poe2db.tw",
   "tokens": [
@@ -5849,20 +5849,20 @@
       "functionalCategory": "offence-speed"
     },
     {
-      "id": "jewel-time-lost.mod_1w752w",
+      "id": "jewel-time-lost.mod_9d1jk9",
       "category": "jewel-time-lost",
       "origin": "normal",
       "rawText": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +(6—9)% Surpassing chance to Pierce a target"
+        "ru": "Значимые пассивные умения в радиусе также дают: +(6—9)% к превосходящему шансу пронзить врага"
       },
       "rawTextTemplate": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +##% Surpassing chance to Pierce a target"
+        "ru": "Значимые пассивные умения в радиусе также дают: +##% к превосходящему шансу пронзить врага"
       },
       "regex": {
-        "ru": "target"
+        "ru": "пронзить врага"
       },
       "familyKey": {
-        "ru": "Значимые пассивные умения в радиусе также дают: +#% Surpassing chance to Pierce a target"
+        "ru": "Значимые пассивные умения в радиусе также дают: +#% к превосходящему шансу пронзить врага"
       },
       "regexPrefix": {
         "ru": ""
@@ -5883,7 +5883,9 @@
       "hasYofication": true,
       "yoficationPositions": [
         21,
-        34
+        34,
+        60,
+        69
       ],
       "level": 1,
       "jewelType": "emerald",
@@ -7158,7 +7160,7 @@
         65
       ],
       "level": 1,
-      "jewelType": "shared",
+      "jewelType": "emerald",
       "functionalCategory": "damage-type"
     },
     {
@@ -10092,6 +10094,17 @@
       "weight": 20,
       "count": 2
     },
+    "jewel-time-lost.mod_9d1jk9:jewel-time-lost.mod_erkiwn": {
+      "ids": [
+        "jewel-time-lost.mod_9d1jk9",
+        "jewel-time-lost.mod_erkiwn"
+      ],
+      "regex": {
+        "ru": "от.*врага|пронзить.*врага"
+      },
+      "weight": 25,
+      "count": 2
+    },
     "jewel-time-lost.mod_tcl1gj:jewel-time-lost.mod_yks1o": {
       "ids": [
         "jewel-time-lost.mod_tcl1gj",
@@ -10237,6 +10250,17 @@
         "ru": "оны.*з|оны.*м"
       },
       "weight": 13,
+      "count": 2
+    },
+    "jewel-time-lost.mod_9d1jk9:jewel-time-lost.mod_xjytcx": {
+      "ids": [
+        "jewel-time-lost.mod_9d1jk9",
+        "jewel-time-lost.mod_xjytcx"
+      ],
+      "regex": {
+        "ru": "про.*нзить враг.*а|про.*кол.*а"
+      },
+      "weight": 30,
       "count": 2
     },
     "jewel-time-lost.mod_gfgbe1.6hjxlp:jewel-time-lost.mod_gfgbe1.p6i8v": {
@@ -10441,5 +10465,5 @@
       "count": 4
     }
   },
-  "sourceHash": "36d9508d400177ed"
+  "sourceHash": "e2a779a411d35447"
 }

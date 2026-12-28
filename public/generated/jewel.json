@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T21:38:21.677Z",
+  "version": "2026-12-28T15:44:20.784Z",
   "category": "jewel",
   "source": "poe2db.tw",
   "tokens": [
@@ -7484,20 +7484,20 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "jewel.mod_m3fh58",
+      "id": "jewel.mod_sapx6j",
       "category": "jewel",
       "origin": "normal",
       "rawText": {
-        "ru": "+(12—18)% превосходящий шанс пробить цель"
+        "ru": "+(12—18)% к превосходящему шансу пронзить врага"
       },
       "rawTextTemplate": {
-        "ru": "+##% превосходящий шанс пробить цель"
+        "ru": "+##% к превосходящему шансу пронзить врага"
       },
       "regex": {
-        "ru": "пробить цель"
+        "ru": "пронзить врага"
       },
       "familyKey": {
-        "ru": "+#% превосходящий шанс пробить цель"
+        "ru": "+#% к превосходящему шансу пронзить врага"
       },
       "regexPrefix": {
         "ru": ""
@@ -7515,12 +7515,14 @@
         ]
       ],
       "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        14,
+        23
+      ],
       "level": 1,
       "jewelType": "emerald",
-      "functionalCategory": "other",
-      "manualOverride": true
+      "functionalCategory": "other"
     },
     {
       "id": "jewel.mod_mpyyb1",
@@ -10913,6 +10915,18 @@
       "weight": 31,
       "count": 2
     },
+    "jewel.mod_kvckge:jewel.mod_s0untv:jewel.mod_sapx6j": {
+      "ids": [
+        "jewel.mod_kvckge",
+        "jewel.mod_s0untv",
+        "jewel.mod_sapx6j"
+      ],
+      "regex": {
+        "ru": "про.*кола|про.*клятия|про.*нзить врага"
+      },
+      "weight": 38,
+      "count": 3
+    },
     "jewel.mod_41dzfu:jewel.mod_hdajxa": {
       "ids": [
         "jewel.mod_41dzfu",
@@ -10944,6 +10958,17 @@
         "ru": "вам.*и шока|длительност.*и шока"
       },
       "weight": 31,
+      "count": 2
+    },
+    "jewel.mod_i5jucj:jewel.mod_sapx6j": {
+      "ids": [
+        "jewel.mod_i5jucj",
+        "jewel.mod_sapx6j"
+      ],
+      "regex": {
+        "ru": "пронзить.*врага|от.*врага"
+      },
+      "weight": 25,
       "count": 2
     },
     "jewel.mod_g1lz6b:jewel.mod_hiky8x:jewel.mod_ug6m83": {
@@ -11034,17 +11059,6 @@
         "ru": "удар.*ами|удар.* в ближнем бою"
       },
       "weight": 30,
-      "count": 2
-    },
-    "jewel.mod_kvckge:jewel.mod_s0untv": {
-      "ids": [
-        "jewel.mod_kvckge",
-        "jewel.mod_s0untv"
-      ],
-      "regex": {
-        "ru": "прок.*ола|прок.*лятия"
-      },
-      "weight": 21,
       "count": 2
     },
     "jewel.mod_3bu82z:jewel.mod_vn6z11": {
@@ -11140,19 +11154,7 @@
       },
       "weight": 213,
       "count": 8
-    },
-    "jewel.mod_kvckge:jewel.mod_m3fh58:jewel.mod_s0untv": {
-      "ids": [
-        "jewel.mod_kvckge",
-        "jewel.mod_m3fh58",
-        "jewel.mod_s0untv"
-      ],
-      "regex": {
-        "ru": "про.*кола|про.*клятия|про.*бить цель"
-      },
-      "weight": 36,
-      "count": 3
     }
   },
-  "sourceHash": "36d9508d400177ed"
+  "sourceHash": "e2a779a411d35447"
 }

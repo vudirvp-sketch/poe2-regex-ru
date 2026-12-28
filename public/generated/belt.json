@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23T21:38:25.985Z",
+  "version": "2026-12-28T15:44:25.431Z",
   "category": "belt",
   "source": "poe2db.tw",
   "tokens": [
@@ -8041,50 +8041,6 @@
       "functionalCategory": "minions"
     },
     {
-      "id": "belt.breach_minion_16_breachborn",
-      "category": "belt",
-      "origin": "breachborn",
-      "rawText": {
-        "ru": "Приспешники наносят увеличенный на (29—36)% урон умениями-приказами"
-      },
-      "rawTextTemplate": {
-        "ru": "Приспешники наносят увеличенный на ##% урон умениями-приказами"
-      },
-      "regex": {
-        "ru": "умениями-приказами"
-      },
-      "familyKey": {
-        "ru": "Приспешники наносят увеличенный на #% урон умениями-приказами"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "prefix",
-      "tags": [
-        "damage",
-        "minion"
-      ],
-      "ranges": [
-        [
-          29,
-          36
-        ]
-      ],
-      "values": [],
-      "hasYofication": true,
-      "yoficationPositions": [
-        5,
-        26,
-        51
-      ],
-      "level": 44,
-      "functionalCategory": "minions"
-    },
-    {
       "id": "belt.breach_minion_17_breachborn",
       "category": "belt",
       "origin": "breachborn",
@@ -12876,7 +12832,7 @@
         "ru": "Дарует умение: Спасение от огня"
       },
       "regex": {
-        "ru": "спасение от огня"
+        "ru": "е от о"
       },
       "familyKey": {
         "ru": "Дарует умение: Спасение от огня"
@@ -12894,11 +12850,13 @@
       ],
       "ranges": [],
       "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        9,
+        19
+      ],
       "level": 65,
-      "functionalCategory": "other",
-      "manualOverride": true
+      "functionalCategory": "other"
     },
     {
       "id": "belt.bloodmark_1_bloodmark",
@@ -12911,7 +12869,7 @@
         "ru": "Дарует умение: Спасение от холода"
       },
       "regex": {
-        "ru": "спасение от холода"
+        "ru": "е от х"
       },
       "familyKey": {
         "ru": "Дарует умение: Спасение от холода"
@@ -12929,27 +12887,29 @@
       ],
       "ranges": [],
       "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        9,
+        19
+      ],
       "level": 65,
-      "functionalCategory": "other",
-      "manualOverride": true
+      "functionalCategory": "other"
     },
     {
       "id": "belt.bloodmark_2_bloodmark",
       "category": "belt",
       "origin": "bloodmark",
       "rawText": {
-        "ru": "Дарует умение: Спасение от молний"
+        "ru": "Дарует умение: Спасени от молнии"
       },
       "rawTextTemplate": {
-        "ru": "Дарует умение: Спасение от молний"
+        "ru": "Дарует умение: Спасени от молнии"
       },
       "regex": {
-        "ru": "спасение от молни"
+        "ru": "ни от"
       },
       "familyKey": {
-        "ru": "Дарует умение: Спасение от молний"
+        "ru": "Дарует умение: Спасени от молнии"
       },
       "regexPrefix": {
         "ru": ""
@@ -12964,11 +12924,50 @@
       ],
       "ranges": [],
       "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        9,
+        19
+      ],
       "level": 65,
-      "functionalCategory": "other",
-      "manualOverride": true
+      "functionalCategory": "other"
+    },
+    {
+      "id": "belt.bloodmark_6_bloodmark",
+      "category": "belt",
+      "origin": "bloodmark",
+      "rawText": {
+        "ru": "Вызывает срабатывание Кольца крови, когда вы используете флакон здоровья"
+      },
+      "rawTextTemplate": {
+        "ru": "Вызывает срабатывание Кольца крови, когда вы используете флакон здоровья"
+      },
+      "regex": {
+        "ru": "ывает"
+      },
+      "familyKey": {
+        "ru": "Вызывает срабатывание Кольца крови, когда вы используете флакон здоровья"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [
+        "conquerors_vampire_mod"
+      ],
+      "ranges": [],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        53,
+        55
+      ],
+      "level": 65,
+      "functionalCategory": "flasks"
     },
     {
       "id": "belt.bloodmark_3_bloodmark",
@@ -13072,41 +13071,6 @@
       },
       "familyKey": {
         "ru": "Наследие волшебника"
-      },
-      "regexPrefix": {
-        "ru": ""
-      },
-      "hasMultiPlaceholder": false,
-      "genderForms": {
-        "ru": {}
-      },
-      "affix": "suffix",
-      "tags": [
-        "conquerors_vampire_mod"
-      ],
-      "ranges": [],
-      "values": [],
-      "hasYofication": false,
-      "yoficationPositions": [],
-      "level": 65,
-      "functionalCategory": "other",
-      "manualOverride": true
-    },
-    {
-      "id": "belt.bloodmark_6_bloodmark",
-      "category": "belt",
-      "origin": "bloodmark",
-      "rawText": {
-        "ru": "Наводит Кровавую новую при использовании фляги здоровья"
-      },
-      "rawTextTemplate": {
-        "ru": "Наводит Кровавую новую при использовании фляги здоровья"
-      },
-      "regex": {
-        "ru": "кровавую новую"
-      },
-      "familyKey": {
-        "ru": "Наводит Кровавую новую при использовании фляги здоровья"
       },
       "regexPrefix": {
         "ru": ""
@@ -14170,11 +14134,10 @@
       "weight": 3,
       "count": 4
     },
-    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn": {
+    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn": {
       "ids": [
         "belt.breach_minion_14_breachborn",
         "belt.breach_minion_15_breachborn",
-        "belt.breach_minion_16_breachborn",
         "belt.breach_minion_17_breachborn",
         "belt.breach_minion_18_breachborn",
         "belt.breach_minion_19_breachborn"
@@ -14183,7 +14146,7 @@
         "ru": "умениями-"
       },
       "weight": 9,
-      "count": 6
+      "count": 5
     },
     "belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn": {
       "ids": [
@@ -14736,11 +14699,10 @@
       "weight": 50,
       "count": 8
     },
-    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn:belt.breach_otherworldly_13_breachborn": {
+    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn:belt.breach_otherworldly_13_breachborn": {
       "ids": [
         "belt.breach_minion_14_breachborn",
         "belt.breach_minion_15_breachborn",
-        "belt.breach_minion_16_breachborn",
         "belt.breach_minion_17_breachborn",
         "belt.breach_minion_18_breachborn",
         "belt.breach_minion_19_breachborn",
@@ -14752,7 +14714,7 @@
         "ru": "умени.*ями.*-приказами|умени.*ями.* приспешников|умени.*й приспешников"
       },
       "weight": 70,
-      "count": 9
+      "count": 8
     },
     "belt.desecrated_12_desecrated:belt.desecrated_16_desecrated": {
       "ids": [
@@ -14910,11 +14872,10 @@
       "weight": 33,
       "count": 2
     },
-    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.desecrated_8_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
+    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.desecrated_8_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
       "ids": [
         "belt.breach_minion_14_breachborn",
         "belt.breach_minion_15_breachborn",
-        "belt.breach_minion_16_breachborn",
         "belt.breach_minion_17_breachborn",
         "belt.breach_minion_18_breachborn",
         "belt.breach_minion_19_breachborn",
@@ -14931,7 +14892,7 @@
         "ru": "у.*мениями-приказ.*ами|у.*рона шип.*ами|у.*дара шип.*ами"
       },
       "weight": 56,
-      "count": 14
+      "count": 13
     },
     "belt.corrupted_1_corrupted:belt.corruption_upgrade_6_corruption_upgrade:belt.desecrated_3_desecrated": {
       "ids": [
@@ -15028,6 +14989,17 @@
         "ru": "молни.*и и хаосу|молни.*ей"
       },
       "weight": 26,
+      "count": 2
+    },
+    "belt.bloodmark_0_bloodmark:belt.bloodmark_1_bloodmark": {
+      "ids": [
+        "belt.bloodmark_0_bloodmark",
+        "belt.bloodmark_1_bloodmark"
+      ],
+      "regex": {
+        "ru": "е от.*о|е от.*х"
+      },
+      "weight": 15,
       "count": 2
     },
     "belt.breach_caster_10_breachborn:belt.breach_caster_11_breachborn:belt.breach_caster_12_breachborn:belt.breach_caster_13_breachborn:belt.breach_caster_14_breachborn:belt.breach_caster_15_breachborn:belt.desecrated_13_desecrated:belt.essence_13_essence:belt.essence_1_essence:belt.essence_7_essence:belt.normal_49:belt.normal_50:belt.normal_51:belt.normal_52:belt.normal_53:belt.normal_54:belt.normal_55:belt.normal_56:belt.normal_57": {
@@ -15178,30 +15150,7 @@
       },
       "weight": 22,
       "count": 2
-    },
-    "belt.bloodmark_0_bloodmark:belt.bloodmark_1_bloodmark:belt.bloodmark_2_bloodmark": {
-      "ids": [
-        "belt.bloodmark_0_bloodmark",
-        "belt.bloodmark_1_bloodmark",
-        "belt.bloodmark_2_bloodmark"
-      ],
-      "regex": {
-        "ru": "спасение от.*огня|спасение от.*холода|спасение от.*молни"
-      },
-      "weight": 56,
-      "count": 3
-    },
-    "belt.bloodmark_6_bloodmark:belt.desecrated_12_desecrated": {
-      "ids": [
-        "belt.bloodmark_6_bloodmark",
-        "belt.desecrated_12_desecrated"
-      ],
-      "regex": {
-        "ru": "кров.*отечения на вас|кров.*авую новую"
-      },
-      "weight": 38,
-      "count": 2
     }
   },
-  "sourceHash": "36d9508d400177ed"
+  "sourceHash": "e2a779a411d35447"
 }
