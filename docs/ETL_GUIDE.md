@@ -171,7 +171,8 @@ interface CacheEntryInfo {
 | Waystones (normal) | `poe2db.tw/ru/Waystones#ПутевыекамниMods` | A |
 | Waystones (desecrated) | `poe2db.tw/ru/Waystones#DesecratedWaystoneMods` | A |
 | Tablets | `poe2db.tw/ru/Tablet#БашниПредтечMods` | A |
-| Urn/Seal Relic | `poe2db.tw/ru/Urn_Relic#RelicMods` / `Seal_Relic` | B |
+| Relics (ALL 7 bases) | `poe2db.tw/ru/{Urn,Amphora,Vase,Seal,Coffer,Tapestry,Incense}_Relic#RelicMods` | B (relic) |
+|     | iter 201: expanded from Urn+Seal only — the other five bases carry mods the two old sources miss entirely (SanctumBossReducedDamage, honor-resist tier group B +(15—40)%). NOTE poe2db slugs: Ларец = `Coffer_Relic`, Курительница = `Incense_Relic` (Casket/Censer are 404). | |
 | Jewels (normal/desecrated/corrupt) | `poe2db.tw/ru/Jewels#JewelMods` etc. | A |
 | Belts/Rings/Amulets | `poe2db.tw/ru/Belts#ModifiersCalc` etc. | B |
 
@@ -250,6 +251,30 @@ Each mod object: `{ Name, Level, ModGenerationTypeID, ModFamilyList, DropChance,
 **Prefix extraction** (`extractTemplatePrefix`, iter 200): Text between the PREVIOUS placeholder and the FIRST RANGED placeholder (`##` — ranges align with `##`, fixed values are single `#`), trimmed to last 2-3 words (min 5 chars). Empty if the ranged number is at the start. Values-only templates (`#` without `##`) keep the old first-placeholder indexing. For dual-number: min prefix = 2 chars ("до" pattern).
 
 **Suffix lengthening:** When suffix not unique within category, `extractExtendedSuffix()` adds inter-placeholder text.
+
+### iter 201 — values-only members of mixed families (KI#12)
+
+A values-only token (ranges=[], values≠[]) whose family also has ranged members
+(e.g. relic «Боссы наносят уменьшенный на 5% урон» inside (7—6)/(10—8) tiers)
+is hardened in three layers:
+
+1. **Masked substring retry** (`computeMinimalUniqueSubstring`): when the
+   fallback result embeds a value digit, the search re-runs on the raw text
+   with the value masked out (length-preserving spaces; candidates overlapping
+   the masked positions are skipped — a candidate spanning the gap can never
+   match the real rawText), and same-family texts are removed from the
+   exclusion set (family members legitimately share the digit-free text).
+2. **Sibling reuse** (`computeAllRegexes` post-pass): if the result still
+   embeds a digit, the token inherits a ranged sibling's digit-free regex
+   (validated against its own rawText).
+3. **Optimizer digit guard**: `tryReduceFP`/`tryFixFN` never introduce or
+   extend with digit-containing candidates — this was the path that
+   re-hardcoded «уменьшенный на 6» AFTER step 1 had already fixed it.
+
+Runtime side (category-ast-utils): a values-only member of a family whose
+ranged members carry an active numeric filter is DROPPED instead of
+literalized — its value-pinned literal is AND-ed as a MUST and can never
+match another tier's roll (hard FN on the whole family; F-25).
 
 ## 9. i18n Override System
 
@@ -338,7 +363,7 @@ PoE2 silently rejects single regex strings >~250 chars (in-game confirmed: 262-c
 |---|----------|-------------|
 | 1 | fn-repair | Fix false negatives by finding alternative unique substrings |
 | 2 | dialect | Apply `[её]`, `[юя]`, `ь?` dialect optimizations |
-| 3 | fp-reduce | Reduce FP >2 by extending regex with adjacent words from rawText |
+| 3 | fp-reduce | Reduce FP >2 by extending regex with adjacent words from rawText. **iter 201: candidates containing DIGITS are always skipped** — rawText digits are placeholder tier values, so extending over one («уменьшенный на» + «6») tier-hardcodes the regex (KI#12). Same guard in fn-repair (Strategy 2). |
 | 4 | suffix-shorten | Trim words from left while keeping regex unique (min 5/7/10 chars by category) |
 | 5 | short-regex-context | Add `regexPrefixContext` for regexes < MIN_REGEX_LEN (e.g., "огня" = 4 chars) |
 

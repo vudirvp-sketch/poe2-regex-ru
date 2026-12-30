@@ -27,6 +27,49 @@ import { applyYofication } from '@strategies/locale';
 
 // ─── Effective range computation ───
 
+// ─── Slot position mapping (iter 201) ───
+
+/**
+ * Map each entry of token.ranges to its SLOT index — the position of the
+ * placeholder among ALL placeholders of the template (both `#` values and
+ * `##` ranges), left to right.
+ *
+ * iter 201 FIX (mixed-token slot alignment): before, slot k was simply the
+ * k-th `##` (`ranges[k]` ↔ chip input k). For a mixed template like
+ * «Добавляет от # до ## урона …» the only `##` (the roll) sits at the SECOND
+ * placeholder, but was force-mapped to slot 0 («1е»). Consequences (found on a
+ * real stash pool, in-game 2026-12-30): a «1е» family filter AND-ed a
+ * semantically wrong «до ≥N» group (the mixed member's roll) onto the
+ * dual-## members, and «2е» filters never covered the mixed member at all.
+ * With position-based slots the mixed token's roll maps to «2е», dual-##
+ * tokens keep slots 0/1 unchanged, and values-only (# only) tokens keep the
+ * old all-placeholder indexing.
+ */
+export function rangeSlotIndices(token: GameToken, locale: Locale): number[] {
+  const template = token.rawTextTemplate[locale];
+  const n = token.ranges.length;
+  if (!template) return Array.from({ length: n }, (_, i) => i);
+  const result: number[] = [];
+  let pos = 0;
+  for (const m of template.matchAll(/#+/g)) {
+    if (m[0].length >= 2) result.push(pos); // this ## is a range slot at position pos
+    pos++;
+  }
+  // ETL anomaly (fewer ## than ranges): fall back to identity mapping
+  while (result.length < n) result.push(result.length);
+  return result.slice(0, n);
+}
+
+/**
+ * The ranges entry [lo, hi] of a token that lives at the given SLOT index
+ * (position-based, see rangeSlotIndices), or undefined when this token has no
+ * range at that slot (e.g. a mixed «от # до ##» token has no slot-0 range).
+ */
+export function rangeForSlot(token: GameToken, locale: Locale, slotIndex: number): number[] | undefined {
+  const k = rangeSlotIndices(token, locale).indexOf(slotIndex);
+  return k === -1 ? undefined : token.ranges[k];
+}
+
 /**
  * Get effective min/max for a token: per-token override > global fallback.
  * For multi-placeholder tokens (hasMultiPlaceholder), uses filterSlotIndex
@@ -58,12 +101,17 @@ export function getEffectiveRange(
  * Get effective range for each slot in a multi-placeholder token.
  * Returns an array of { slotIndex, min, max } for each slot that has a range override.
  * Falls back to single-slot mode when slotOverrides is not set.
+ *
+ * iter 201: slot indices are POSITION-based (see rangeSlotIndices) — a mixed
+ * «от # до ##» token's only range maps to slot 1 («2е»), and it reports NO
+ * slot-0 range, so a slot-0 (global or «1е» chip) filter does not constrain it.
  */
 export function getEffectiveRangePerSlot(
   token: GameToken,
   globalMin: number | null,
   globalMax: number | null,
-  perTokenRanges: Record<string, TokenRangeOverride>
+  perTokenRanges: Record<string, TokenRangeOverride>,
+  locale: Locale = 'ru'
 ): Array<{ slotIndex: number; min: number | null; max: number | null }> {
   const override = perTokenRanges[token.id];
 
@@ -71,19 +119,27 @@ export function getEffectiveRangePerSlot(
     // Fallback to single-slot mode
     const effective = getEffectiveRange(token, globalMin, globalMax, perTokenRanges);
     if (effective.min === null && effective.max === null) return [];
+    // iter 201: the fallback slot must be a slot THIS token actually has a
+    // range at — a mixed «от # до ##» token has no slot-0 range, so a global
+    // (slot-0) min/max must not constrain it (it becomes an unconstrained
+    // literal via the orphaned-ranged-token path instead). Values-only
+    // tokens (no ranges at all) keep the old forced-override behavior.
+    if (token.ranges.length > 0 && rangeForSlot(token, locale, effective.filterSlotIndex) === undefined) return [];
     return [{ slotIndex: effective.filterSlotIndex, min: effective.min, max: effective.max }];
   }
 
   // Dual-slot mode: return overrides for each slot
   const result: Array<{ slotIndex: number; min: number | null; max: number | null }> = [];
+  const slotPositions = rangeSlotIndices(token, locale);
   const slotCount = token.ranges.length;
 
   for (let i = 0; i < slotCount; i++) {
-    const slotOverride: SlotRangeOverride = override.slotOverrides[i] ?? {};
-    const slotMin = slotOverride.min ?? (i === (override.filterSlotIndex ?? 0) ? override.min : null) ?? globalMin;
-    const slotMax = slotOverride.max ?? (i === (override.filterSlotIndex ?? 0) ? override.max : null) ?? globalMax;
+    const slotIndex = slotPositions[i] ?? i;
+    const slotOverride: SlotRangeOverride = override.slotOverrides[slotIndex] ?? {};
+    const slotMin = slotOverride.min ?? (slotIndex === (override.filterSlotIndex ?? 0) ? override.min : null) ?? globalMin;
+    const slotMax = slotOverride.max ?? (slotIndex === (override.filterSlotIndex ?? 0) ? override.max : null) ?? globalMax;
     if (slotMin !== null || slotMax !== null) {
-      result.push({ slotIndex: i, min: slotMin, max: slotMax });
+      result.push({ slotIndex, min: slotMin, max: slotMax });
     }
   }
 
@@ -143,14 +199,21 @@ export function getPrefixForSlot(
   // filter at the FIXED 1 instead of the roll → numeric filters never
   // matched. Walk all placeholders and anchor on the k-th ##: the prefix
   // is the text between the PREVIOUS placeholder (of any kind) and it.
+  //
+  // iter 201 REFINEMENT (position-based slots, see rangeSlotIndices): slot k
+  // is the k-th placeholder of ANY kind when no ## follows, and the ## AT
+  // POSITION k otherwise — for dual-## templates this is identical to the
+  // iter-200 k-th-## indexing, but the mixed «от # до ##» template now
+  // resolves its roll to slot 1 («2е»), consistent with the effective-slot
+  // mapping. A values-only template (# only, numeric filter forced via a
+  // per-token override) keeps the old all-placeholder indexing.
   const placeholders = [...template.matchAll(/#+/g)];
-  // Slot candidates: the ## (ranged) placeholders when any exist — ranges[k]
-  // aligns with the k-th ##. A values-only template (# only, numeric filter
-  // forced via a per-token override) keeps the old all-placeholder indexing.
-  const ranged = placeholders.filter(m => m[0].length >= 2);
-  const pool = ranged.length > 0 ? ranged : placeholders;
-  const target = pool[filterSlotIndex];
+  const target = placeholders[filterSlotIndex];
   if (!target) return '';
+  // The slot points at a FIXED value placeholder of a mixed template — not a
+  // ranged slot, no number prefix (never requested after the iter 201
+  // effective-slot mapping; kept as a guard).
+  if (target[0].length < 2 && placeholders.some(m => m[0].length >= 2)) return '';
 
   const targetIndex = target.index ?? 0;
   const prev = [...placeholders].reverse().find(m => (m.index ?? 0) + m[0].length <= targetIndex);
@@ -206,19 +269,22 @@ export function getSignPrefix(
   const template = token.rawTextTemplate[locale];
   if (!template) return undefined;
 
-  // iter 200: the sign belongs to the SLOT's ranged placeholder (##), not to
-  // the first placeholder of any kind — «Добавляет от # до +##%…» has its only
-  // range at the second placeholder, and a signed FIXED value must not leak
-  // into the ranged slot's sign. Matches `[+-]` immediately before a #+ run;
-  // when the template has ## placeholders only those are slot candidates
-  // (values-only # templates keep the old all-placeholder indexing).
-  const signed = [...template.matchAll(/[+-]#+/g)];
-  const rangedSigns = signed.filter(m => m[0].length >= 3); // sign + ## (2+ hashes)
-  const pool = rangedSigns.length > 0 ? rangedSigns : signed;
-  const match = pool[filterSlotIndex];
-  if (!match) return undefined;
+  // iter 201: position-aware — the sign of the placeholder AT this slot
+  // (slot = position among all placeholders, see rangeSlotIndices). The sign
+  // of ANOTHER slot's placeholder can no longer leak into this one (iter 200
+  // indexed the k-th SIGNED ##, which mis-assigned signs in templates where
+  // an unsigned ## precedes a signed one).
+  let slot = -1;
+  for (const m of template.matchAll(/#+/g)) {
+    slot++;
+    if (slot !== filterSlotIndex) continue;
+    const idx = m.index ?? 0;
+    if (idx === 0) return undefined;
+    const prev = template[idx - 1];
+    return prev === '+' ? '+' : prev === '-' ? '-' : undefined;
+  }
 
-  return match[0].startsWith('+') ? '+' : '-';
+  return undefined;
 }
 
 // ─── Literal node construction ───
@@ -412,28 +478,14 @@ export function buildAstFromSelections(
   const orChildren: ASTNode[] = []; // For OR logic: all items go into one OR group
   const excludedRangeChildren: ASTNode[] = []; // For excluded ranged tokens: wrapped in EXCLUDE(OR) at the end
 
-  // Handle non-ranged tokens — split by exclude status
-  if (nonRangedTokens.length > 0) {
-    const wantTokens = nonRangedTokens.filter(t => !excludedIds.has(t.id));
-    const exclTokens = nonRangedTokens.filter(t => excludedIds.has(t.id));
-
-    if (wantTokens.length > 0) {
-      const literals = wantTokens.map(t => buildLiteralNode(t, locale, false, suppressedExcludes));
-      pushLiteralsWithFamilyLogic(wantTokens, literals, locale, searchLogic, false, andChildren, orChildren);
-    }
-    if (exclTokens.length > 0) {
-      const literals = exclTokens.map(t => buildLiteralNode(t, locale, true));
-      pushLiteralsWithFamilyLogic(exclTokens, literals, locale, searchLogic, true, andChildren, orChildren);
-    }
-  }
-
-  // Handle ranged tokens with per-token or global numeric ranges
-  if (rangedTokens.length > 0) {
-    // Propagate perTokenRanges across family groups:
-    // FilterChip stores range overrides only on the first ranged member of a family
-    // group. Other members with the same familyKey need the same override to avoid
-    // becoming orphaned LITERAL nodes (which produce duplicate quoted groups).
-    const propagatedRanges: Record<string, TokenRangeOverride> = { ...perTokenRanges };
+  // ─── iter 201 FIX (mixed values-only + ranged families) ───
+  // Propagate perTokenRanges across family groups BEFORE the literal path:
+  // FilterChip stores range overrides only on the first ranged member of a
+  // family group; other members with the same familyKey need the same
+  // override (hoisted here from the ranged block below so the literal path
+  // can see which families carry an ACTIVE numeric filter).
+  const propagatedRanges: Record<string, TokenRangeOverride> = { ...perTokenRanges };
+  {
     const familyGroups = new Map<string, GameToken[]>();
     for (const token of rangedTokens) {
       const family = token.familyKey[locale];
@@ -451,11 +503,57 @@ export function buildAstFromSelections(
         }
       }
     }
+  }
 
+  // Families whose ranged members carry an active numeric filter. Their
+  // values-only members (fixed-value tiers, e.g. relic «Боссы наносят
+  // уменьшенный на 5% урон» inside a family whose other tiers are ranged
+  // (7—6)/(10—8)) must NOT contribute their value-pinned literal: the
+  // literal is AND-ed as a MUST, contains the fixed number («…на 5») and
+  // can never match another tier's roll — a hard FN on the whole family
+  // (found on a real Tapestry relic pool 2026-12-30; the pattern also
+  // exists pre-iter-201 in two tablet families). The numeric filter can
+  // not express «fixed 5 satisfies ≥4», so the fixed tier is dropped
+  // whenever the family filter is active — documented, slight undermatch
+  // for min ≤ fixed-value cases. Excluded members keep their literals.
+  const filteredFamilyKeys = new Set<string>();
+  if (minValue !== null || maxValue !== null || Object.keys(perTokenRanges).length > 0) {
+    for (const token of rangedTokens) {
+      const key = `${token.familyKey[locale]}::${token.affix}`;
+      if (filteredFamilyKeys.has(key)) continue;
+      const slots = getEffectiveRangePerSlot(token, minValue, maxValue, propagatedRanges, locale);
+      if (slots.some(s => (s.min !== null && s.min > 0) || (s.max !== null && s.max > 0))) {
+        filteredFamilyKeys.add(key);
+      }
+    }
+  }
+
+  // Handle non-ranged tokens — split by exclude status
+  if (nonRangedTokens.length > 0) {
+    const isDroppedValuesOnly = (t: GameToken) =>
+      t.ranges.length === 0
+      && filteredFamilyKeys.has(`${t.familyKey[locale]}::${t.affix}`);
+    const wantTokens = nonRangedTokens.filter(t => !excludedIds.has(t.id) && !isDroppedValuesOnly(t));
+    const exclTokens = nonRangedTokens.filter(t => excludedIds.has(t.id));
+
+    if (wantTokens.length > 0) {
+      const literals = wantTokens.map(t => buildLiteralNode(t, locale, false, suppressedExcludes));
+      pushLiteralsWithFamilyLogic(wantTokens, literals, locale, searchLogic, false, andChildren, orChildren);
+    }
+    if (exclTokens.length > 0) {
+      const literals = exclTokens.map(t => buildLiteralNode(t, locale, true));
+      pushLiteralsWithFamilyLogic(exclTokens, literals, locale, searchLogic, true, andChildren, orChildren);
+    }
+  }
+
+  // Handle ranged tokens with per-token or global numeric ranges
+  if (rangedTokens.length > 0) {
+    // iter 201: propagatedRanges is hoisted above the literal path (see the
+    // mixed values-only + ranged families fix) — reuse it here.
     // Determine if ANY token has an effective min/max (including slot overrides)
     const tokensWithSlots = rangedTokens.map(token => ({
       token,
-      slots: getEffectiveRangePerSlot(token, minValue, maxValue, propagatedRanges),
+      slots: getEffectiveRangePerSlot(token, minValue, maxValue, propagatedRanges, locale),
     }));
 
     const anyHasRange = tokensWithSlots.some(
@@ -514,7 +612,7 @@ export function buildAstFromSelections(
       // This allows merging tokens with the same combined pattern
       const multiRangeGroups = new Map<string, {
         suffix: string;
-        slots: Array<{ min?: number; max?: number; prefix: string }>;
+        slots: Array<{ min?: number; max?: number; prefix: string; slotIndex: number; anchorEnd?: string }>;
         exact: boolean;
         isExcluded: boolean;
         tokens: GameToken[];
@@ -540,7 +638,7 @@ export function buildAstFromSelections(
         }
 
         // Build slot data for MULTI_RANGE
-        const multiSlots: Array<{ min?: number; max?: number; prefix: string }> = [];
+        const multiSlots: Array<{ min?: number; max?: number; prefix: string; slotIndex: number; anchorEnd?: string }> = [];
         for (const slot of slots) {
           const hasMin = slot.min !== null && slot.min > 0;
           const hasMax = slot.max !== null && slot.max > 0;
@@ -551,6 +649,7 @@ export function buildAstFromSelections(
             min: hasMin ? slot.min! : undefined,
             max: hasMax ? slot.max! : undefined,
             prefix,
+            slotIndex: slot.slotIndex,
           });
         }
 
@@ -563,7 +662,7 @@ export function buildAstFromSelections(
         // In practice the suffix is already part of the key, so this only
         // matters for the exotic case of identical suffixes across families.
         const mrFamilyScope = searchLogic !== 'or' && !isExcluded ? token.familyKey[locale] : '';
-        const slotKey = multiSlots.map(s => `${s.prefix}::${s.min ?? ''}::${s.max ?? ''}`).join('||');
+        const slotKey = multiSlots.map(s => `s${s.slotIndex}::${s.prefix}::${s.min ?? ''}::${s.max ?? ''}`).join('||');
         const groupKey = `${suffix}::${slotKey}::${isPerToken}::${isExcluded ? 'excl' : 'want'}::fam${mrFamilyScope}`;
 
         const existing = multiRangeGroups.get(groupKey);
@@ -584,6 +683,39 @@ export function buildAstFromSelections(
 
       // Create MULTI_RANGE nodes
       for (const [, group] of multiRangeGroups) {
+        // iter 201 FIX (max-side hardening, MULTI_RANGE branch): apply the
+        // same enumMin clamp as the RANGE path below to every max-only slot —
+        // enumerate from the family's minimum roll instead of 0, so the
+        // alternation has no bare single-digit alternative that FP-matches a
+        // longer roll's leading digit (in-game verified FP class, RU client
+        // tests №10/№11 2026-12-30; chip path confirmed in-game 30.12.2026).
+        // Every slot with a max (clamped max-only OR user min+max) whose
+        // family roll is integral also gets the per-slot «[(%]» end anchor —
+        // the rolled affix always renders «value(min-max)», so a shorter
+        // alternative can no longer FP-match a longer roll's leading digits
+        // inside the dual-number chain.
+        for (const ms of group.slots) {
+          if (ms.max === undefined) continue;
+          let familyMin: number | null = null;
+          for (const t of group.tokens) {
+            const r = rangeForSlot(t, locale, ms.slotIndex);
+            if (!r || r.length !== 2 || !Number.isInteger(r[0]) || !Number.isInteger(r[1])) {
+              familyMin = null;
+              break;
+            }
+            const lo = Math.min(r[0], r[1]);
+            familyMin = familyMin === null ? lo : Math.min(familyMin, lo);
+          }
+          if (familyMin === null) continue;
+          ms.anchorEnd = '[(%]';
+          if (ms.min === undefined) {
+            const enumMin = Math.min(familyMin, ms.max);
+            if (ms.max - enumMin + 1 <= MAX_ENUMERATE_RANGE) {
+              ms.min = enumMin;
+            }
+          }
+        }
+
         const mrNode = multiRange(group.slots, group.suffix, group.exact || undefined, thresholdEnabled || undefined);
 
         // Wrap with prefix context and exclude nodes (same as RANGE)
@@ -751,7 +883,9 @@ export function buildAstFromSelections(
           const template = t.rawTextTemplate[locale];
           return template && /[+-]?##%\s*$/.test(template);
         });
-        const anchorEndValue = suffixLivesInPreNumber
+        // iter 201: `let` — the max-only clamp below may upgrade the anchor
+        // to '[(%]' (see the iter 201 note there).
+        let anchorEndValue = suffixLivesInPreNumber
           ? '[(%]'
           : (!numberAtStart && (numberFollowedByPercent || (isReversed && numberEndsWithPercent))) ? '%' : undefined;
 
@@ -808,12 +942,20 @@ export function buildAstFromSelections(
         // in «35(30-40)%» precedes a `%` except the roll). Implicit groups keep
         // their own form. Fractional rolls and enumerations wider than
         // MAX_ENUMERATE_RANGE fall back to the compact `generateMaxNumberRegex`.
+        //
+        // iter 201 FIX (chip path): the clamp previously required
+        // `!group.exact` — a value typed into the per-mod chip input sets a
+        // per-token override (exact=true), so the clamp silently skipped it
+        // and «до N» via a chip kept the bare-`[0-9]` FP (confirmed in-game
+        // 2026-12-30: «до 22» highlighted a 23 roll). exact only disables
+        // round10 rounding and is no reason to skip the clamp; the chip path
+        // now compiles byte-identically to the global min/max path.
         if (group.max !== undefined && group.min === undefined
-            && !group.exact && !group.isExcluded && !isImplicit
+            && !group.isExcluded && !isImplicit
             && anchorEndValue !== '%') {
           let familyMin: number | null = null;
           for (const t of group.tokens) {
-            const slot = t.ranges?.[group.slotIndex];
+            const slot = rangeForSlot(t, locale, group.slotIndex);
             if (!slot || slot.length !== 2
                 || !Number.isInteger(slot[0]) || !Number.isInteger(slot[1])) {
               familyMin = null;
@@ -827,6 +969,15 @@ export function buildAstFromSelections(
             if (group.max - enumMin + 1 <= MAX_ENUMERATE_RANGE) {
               group.min = enumMin;
             }
+            // iter 201: the rolled affix always renders as «value(min-max)» —
+            // anchor the max-only number to `[(%]` so a shorter alternative
+            // (single-digit in a merged family like ring «до N», or a 2-digit
+            // alternative against a 3-digit roll) can no longer FP-match the
+            // roll's leading digits. `[(%]` is the in-game verified form
+            // (RU client tests №14/№15 2026-12-30). Set whenever familyMin is
+            // integral (even when the enumeration is too wide to clamp), so
+            // the compact ≤N fallback is hardened too.
+            anchorEndValue = '[(%]';
           }
         }
 
@@ -879,9 +1030,16 @@ export function buildAstFromSelections(
 
       // Handle orphaned ranged tokens (have ranges but no effective min/max).
       // These tokens are not covered by any range group — treat as LITERAL suffix.
+      // iter 201: values-only members (ranges=[], values≠[]) of a family whose
+      // ranged members carry an active filter are DROPPED, not literalized —
+      // their ETL regex pins the fixed value («…уменьшенный на 5») and a MUST
+      // literal like that can never match another tier's roll (hard FN).
       const orphanedTokens = rangedTokens.filter(t => !handledTokenIds.has(t.id));
       if (orphanedTokens.length > 0) {
-        const wantOrphans = orphanedTokens.filter(t => !excludedIds.has(t.id));
+        const wantOrphans = orphanedTokens.filter(t =>
+          !excludedIds.has(t.id)
+          && !(t.ranges.length === 0 && filteredFamilyKeys.has(`${t.familyKey[locale]}::${t.affix}`))
+        );
         const exclOrphans = orphanedTokens.filter(t => excludedIds.has(t.id));
 
         if (wantOrphans.length > 0) {

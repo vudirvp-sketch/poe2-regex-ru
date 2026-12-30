@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30T14:32:15.777Z",
+  "version": "2026-12-30T16:15:09.135Z",
   "category": "waystone",
   "source": "poe2db.tw",
   "tokens": [
@@ -2832,7 +2832,7 @@
         "ru": "Монстры выпускают дополнительных снарядов: #"
       },
       "regex": {
-        "ru": "ядов: 2"
+        "ru": "пускают"
       },
       "familyKey": {
         "ru": "Монстры выпускают дополнительных снарядов: #"
@@ -2867,7 +2867,7 @@
         "ru": "Монстры выпускают дополнительных снарядов: #"
       },
       "regex": {
-        "ru": "ядов: 3"
+        "ru": "пускают"
       },
       "familyKey": {
         "ru": "Монстры выпускают дополнительных снарядов: #"
@@ -4496,9 +4496,9 @@
         "waystone.mod_uh9m9i.9sn35z"
       ],
       "regex": {
-        "ru": "ядов: 2"
+        "ru": "пус"
       },
-      "weight": 7,
+      "weight": 3,
       "count": 2
     },
     "waystone.mod_6j3xkx.tr2esi:waystone.mod_arwr8m.nszmll:waystone.mod_q2uvfp.90zite:waystone.mod_zhrsdh.2xc6v6": {
@@ -4914,5 +4914,5 @@
       "count": 2
     }
   },
-  "sourceHash": "6c73e3f1937e4aea"
+  "sourceHash": "78e4bdbbedda0976"
 }

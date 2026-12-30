@@ -197,21 +197,52 @@ export function generateTruncatedSuffixes(suffix: string, minLen: number): strin
  * Finds the shortest unique substring of the rawText
  * among all other tokens in the category.
  */
+export interface SubstringFallbackOptions {
+  /**
+   * iter 201 (KI#12 on values-only members of mixed families): search this
+   * text instead of rawText — used for the digit-masked retry (the raw text
+   * of a fixed-value tier embeds the value, e.g. «…уменьшенный на 5% урон»).
+   */
+  textOverride?: string;
+  /**
+   * iter 201: when set, tokens of the SAME family (familyKey + affix) are
+   * removed from the exclusion set — family members legitimately share the
+   * digit-free text, so a digit-free candidate must not be rejected just
+   * because a sibling tier contains it.
+   */
+  sameFamilyKey?: string;
+  /**
+   * iter 201: character ranges the candidate must NOT overlap — the masked
+   * value positions in textOverride. A candidate spanning a masked digit
+   * («на  %») never matches the real rawText, but its short length would
+   * win the scoring and poison the whole retry.
+   */
+  forbiddenRanges?: Array<[number, number]>;
+}
+
 export function substringSearchFallback(
   targetToken: NormalizedMod,
   allTokensInCategory: NormalizedMod[],
   locale: Locale,
-  minLen: number = MIN_REGEX_LEN_DEFAULT
+  minLen: number = MIN_REGEX_LEN_DEFAULT,
+  options: SubstringFallbackOptions = {}
 ): Omit<RegexResult, 'familyKey'> {
   const targetTexts = getAllTexts(targetToken, locale).map(t => t.toLowerCase());
   if (targetTexts.length === 0 || targetTexts.every(t => t === '')) {
     return { regex: '', hasYofication: false, yoficationPositions: [], regexPrefix: '', hasMultiPlaceholder: false, regexExclude: [], regexPrefixContext: '' };
   }
 
-  // Build exclusion texts: all other tokens' texts
+  // Build exclusion texts: all other tokens' texts.
+  // iter 201: same-family tokens (when sameFamilyKey is set) are skipped —
+  // they share the family text by design.
   const exclusionTexts: string[] = [];
   for (const token of allTokensInCategory) {
     if (token.id === targetToken.id) continue;
+    if (options.sameFamilyKey
+        && token.affix === targetToken.affix
+        && normalizeTemplate(token.rawTextTemplate[locale]) === options.sameFamilyKey) {
+      continue;
+    }
     const texts = getAllTexts(token, locale).map(t => t.toLowerCase());
     exclusionTexts.push(...texts);
   }
@@ -219,7 +250,7 @@ export function substringSearchFallback(
   // Build exclusion substring set for O(1) lookup
   const exclusionSubstrings = buildSubstringSet(exclusionTexts, 30);
 
-  const primaryText = targetToken.rawText[locale].toLowerCase();
+  const primaryText = (options.textOverride ?? targetToken.rawText[locale]).toLowerCase();
 
   let bestCandidate = '';
   let bestScore = Infinity;
@@ -235,6 +266,9 @@ export function substringSearchFallback(
 
       // Skip candidates containing `(` or `)` — PoE2 treats as grouping
       if (containsPoE2Grouping(candidate)) continue;
+
+      // iter 201: skip candidates overlapping a masked value position
+      if (options.forbiddenRanges?.some(([a, b]) => start < b && start + length > a)) continue;
 
       if (candidate.trim().length < minLen) continue;
       if (/^\d+$/.test(candidate.trim())) continue;

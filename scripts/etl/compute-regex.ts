@@ -335,6 +335,44 @@ export function computeMinimalUniqueSubstring(
     targetToken, allTokensInCategory, locale, effectiveMinLen
   );
 
+  // iter 201 FIX (KI#12 on values-only members of mixed families): the
+  // fallback searches the RAW text, so for a fixed-value tier (values-only
+  // token, e.g. relic «Боссы наносят уменьшенный на 5% урон» inside a family
+  // whose other tiers are ranged (7—6)/(10—8)) the unique substring it finds
+  // can embed the fixed value («сы наносят уменьшенный на 5») — a
+  // tier-hardcoded regex that can never match another tier's roll and is
+  // rejected by the KI#12 audit. Retry with the value masked out of the
+  // search text and same-family texts removed from the exclusion set
+  // (family members legitimately share the digit-free text).
+  const isValuesOnly = targetToken.ranges.length === 0 && targetToken.values.length > 0;
+  if (isValuesOnly && fallbackResult.regex) {
+    const valueDigits = targetToken.values.map(v => String(v));
+    if (valueDigits.some(d => fallbackResult.regex.includes(d))) {
+      // Mask each value occurrence with spaces (length-preserving) and record
+      // the masked character positions — candidates overlapping them can never
+      // match the real rawText, so the search must skip them.
+      const forbidden: Array<[number, number]> = [];
+      let masked = rawText;
+      for (const d of valueDigits) {
+        let idx = 0;
+        while ((idx = masked.indexOf(d, idx)) !== -1) {
+          for (let k = 0; k < d.length; k++) forbidden.push([idx + k, idx + k + 1]);
+          masked = masked.substring(0, idx) + ' '.repeat(d.length) + masked.substring(idx + d.length);
+          idx += d.length;
+        }
+      }
+      const familyAware = substringSearchFallback(
+        targetToken, allTokensInCategory, locale, effectiveMinLen,
+        { textOverride: masked, sameFamilyKey: familyKey, forbiddenRanges: forbidden }
+      );
+      if (familyAware.regex
+          && !valueDigits.some(d => familyAware.regex.includes(d))
+          && regexMatchesRawText(familyAware.regex, rawText)) {
+        fallbackResult = familyAware;
+      }
+    }
+  }
+
   // Final validation: verify the regex matches rawText via PoE2 engine.
   // Since substringSearchFallback now filters `()` at generation time,
   // this mainly catches other metacharacter issues or multi-placeholder joins.
@@ -369,6 +407,39 @@ export function computeAllRegexes(
   for (const token of tokens) {
     const result = computeMinimalUniqueSubstring(token, tokens, locale);
     results.set(token.id, result);
+  }
+
+  // iter 201 post-pass (KI#12 on values-only members of mixed families):
+  // the substring fallback may return a TIER-HARDCODED regex for a
+  // fixed-value tier (value digits embedded, e.g. «сы наносят уменьшенный
+  // на 5») — it can never match another tier's roll. When such a token is
+  // a values-only member of a family that also has ranged members, reuse a
+  // ranged sibling's digit-free regex: family members legitimately share
+  // the family text, the UI OR-joins them within the family, and the
+  // optimizer has already accepted that regex's FP profile for the
+  // siblings. The masked substring retry inside
+  // computeMinimalUniqueSubstring remains the fallback for values-only
+  // families WITHOUT ranged siblings.
+  for (const token of tokens) {
+    const isValuesOnly = token.ranges.length === 0 && token.values.length > 0;
+    if (!isValuesOnly) continue;
+    const result = results.get(token.id);
+    if (!result || !result.regex) continue;
+    const valueDigits = token.values.map(v => String(v));
+    if (!valueDigits.some(d => result.regex.includes(d))) continue;
+
+    const familyKey = normalizeTemplate(token.rawTextTemplate[locale]);
+    const sibling = tokens.find(t => {
+      if (t.id === token.id || t.affix !== token.affix || t.ranges.length === 0) return false;
+      if (normalizeTemplate(t.rawTextTemplate[locale]) !== familyKey) return false;
+      const siblingResult = results.get(t.id);
+      if (!siblingResult || !siblingResult.regex) return false;
+      if (valueDigits.some(d => siblingResult.regex.includes(d))) return false;
+      return regexMatchesRawText(siblingResult.regex, token.rawText[locale]);
+    });
+    if (sibling) {
+      results.set(token.id, { ...result, regex: results.get(sibling.id)!.regex });
+    }
   }
 
   return results;

@@ -58,7 +58,7 @@ export function range(min?: number, max?: number, suffix?: string, prefix?: stri
  * @param threshold - When true with both min+max, drop max (≥min only)
  */
 export function multiRange(
-  slots: Array<{ min?: number; max?: number; prefix: string }>,
+  slots: Array<{ min?: number; max?: number; prefix: string; anchorEnd?: string }>,
   suffix: string,
   exact?: boolean,
   threshold?: boolean

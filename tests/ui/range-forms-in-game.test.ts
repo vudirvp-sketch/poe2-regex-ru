@@ -39,14 +39,17 @@ describe('iter 199: max-only enumeration starts at the affix\'s own minimum (tes
   const waystones = find('tablet.json', /находимых на карте путевых камней$/);
 
   it('max=35 → exact 30–35 enumeration, no bare single-digit alternative', () => {
-    expect(unq(compileSelection(waystones, null, 35))).toBe('^3[0-5].*карте путевых камней');
+    // iter 201: + [(%] end anchor (roll always renders as «value(min-max)»)
+    expect(unq(compileSelection(waystones, null, 35))).toBe('^3[0-5][(%].*карте путевых камней');
   });
   it('max=40 → exact 30–40 enumeration', () => {
-    expect(unq(compileSelection(waystones, null, 40))).toBe('^(3[0-9]|40).*карте путевых камней');
+    // iter 201: anchored alternation groups are distributed into top-level
+    // alternatives (the in-game engine does not backtrack inside (A|B|C))
+    expect(unq(compileSelection(waystones, null, 40))).toBe('^3[0-9][(%].*карте путевых камней|^40[(%].*карте путевых камней');
   });
   it('max below the family minimum → single-value enumeration (matches nothing, no FP)', () => {
     const rx = compileSelection(waystones, null, 25);
-    expect(unq(rx)).toBe('^25.*карте путевых камней');
+    expect(unq(rx)).toBe('^25[(%].*карте путевых камней');
     expect(gameLine(rx, '39(30-40)% увеличение количества находимых на карте путевых камней')).toBe(false);
   });
   it('min-only and min–max forms are unchanged', () => {
@@ -57,7 +60,7 @@ describe('iter 199: max-only enumeration starts at the affix\'s own minimum (tes
     const spell = loadTokens('amulet.json').filter(t =>
       t.origin === 'normal' && /увеличение урона от чар$/.test(t.rawText.ru));
     const rx = compile(buildAstFromSelections(spell, new Set(), null, 20, false, 'ru', {}, 'and')!);
-    expect(unq(rx)).toContain('^(1[4-9]|20).*');
+    expect(unq(rx)).toContain('^1[4-9][(%].*увеличение урона от чар|^20[(%].*увеличение урона от чар');
     expect(gameLine(rx, '14(14-18)% увеличение урона от чар')).toBe(true);
     expect(gameLine(rx, '42(42-48)% увеличение урона от чар')).toBe(false);
   });

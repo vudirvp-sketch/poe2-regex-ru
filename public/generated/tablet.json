@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30T14:32:17.293Z",
+  "version": "2026-12-30T16:15:10.733Z",
   "category": "tablet",
   "source": "poe2db.tw",
   "tokens": [
@@ -3945,9 +3945,9 @@
         "tablet.mod_anfk4w"
       ],
       "regex": {
-        "ru": "в азмири: 1"
+        "ru": " можно встретить дополнительных"
       },
-      "weight": 11,
+      "weight": 31,
       "count": 2
     },
     "tablet.mod_1xyz3h:tablet.mod_xhncu6": {
@@ -3956,9 +3956,9 @@
         "tablet.mod_xhncu6"
       ],
       "regex": {
-        "ru": "ущности: 1"
+        "ru": "встретить дополнительные"
       },
-      "weight": 10,
+      "weight": 24,
       "count": 2
     },
     "tablet.mod_kcgzmd:tablet.mod_m895q4": {
@@ -4034,18 +4034,20 @@
       "weight": 129,
       "count": 4
     },
-    "tablet.mod_1xyz3h:tablet.mod_aiin1b:tablet.mod_axi6zh:tablet.mod_kcgzmd": {
+    "tablet.mod_1xyz3h:tablet.mod_aiin1b:tablet.mod_anfk4w:tablet.mod_axi6zh:tablet.mod_kcgzmd:tablet.mod_xhncu6": {
       "ids": [
         "tablet.mod_1xyz3h",
         "tablet.mod_aiin1b",
+        "tablet.mod_anfk4w",
         "tablet.mod_axi6zh",
-        "tablet.mod_kcgzmd"
+        "tablet.mod_kcgzmd",
+        "tablet.mod_xhncu6"
       ],
       "regex": {
         "ru": " можно встретить дополнительны.*х| можно встретить дополнительны.*е"
       },
       "weight": 67,
-      "count": 4
+      "count": 6
     },
     "tablet.mod_2jjyh7:tablet.mod_f87zsk:tablet.mod_guq13l:tablet.mod_yvoqjl": {
       "ids": [
@@ -4200,19 +4202,6 @@
       "weight": 32,
       "count": 2
     },
-    "tablet.mod_anfk4w:tablet.mod_jbltgu:tablet.mod_m895q4:tablet.mod_xhncu6": {
-      "ids": [
-        "tablet.mod_anfk4w",
-        "tablet.mod_jbltgu",
-        "tablet.mod_m895q4",
-        "tablet.mod_xhncu6"
-      ],
-      "regex": {
-        "ru": "х ларцов.*: 1|в азмири.*: 1|ущности.*: 1|алтарей.*: 1"
-      },
-      "weight": 53,
-      "count": 4
-    },
     "tablet.mod_93pla5:tablet.mod_gztigx": {
       "ids": [
         "tablet.mod_93pla5",
@@ -4279,17 +4268,18 @@
       "weight": 25,
       "count": 2
     },
-    "tablet.mod_1xyz3h:tablet.mod_8rpt3p:tablet.mod_kbdifj": {
+    "tablet.mod_1xyz3h:tablet.mod_8rpt3p:tablet.mod_kbdifj:tablet.mod_xhncu6": {
       "ids": [
         "tablet.mod_1xyz3h",
         "tablet.mod_8rpt3p",
-        "tablet.mod_kbdifj"
+        "tablet.mod_kbdifj",
+        "tablet.mod_xhncu6"
       ],
       "regex": {
         "ru": "отложен.*ные| можно встретить дополнитель.*ные|уникаль.*ные"
       },
       "weight": 59,
-      "count": 3
+      "count": 4
     },
     "tablet.mod_3sd3mr:tablet.mod_7jrajl:tablet.mod_9098el": {
       "ids": [
@@ -4303,9 +4293,10 @@
       "weight": 38,
       "count": 3
     },
-    "tablet.mod_aiin1b:tablet.mod_axi6zh:tablet.mod_fhuzf8:tablet.mod_kcgzmd": {
+    "tablet.mod_aiin1b:tablet.mod_anfk4w:tablet.mod_axi6zh:tablet.mod_fhuzf8:tablet.mod_kcgzmd": {
       "ids": [
         "tablet.mod_aiin1b",
+        "tablet.mod_anfk4w",
         "tablet.mod_axi6zh",
         "tablet.mod_fhuzf8",
         "tablet.mod_kcgzmd"
@@ -4314,18 +4305,19 @@
         "ru": "ритуа.*льных| можно встретить дополните.*льных"
       },
       "weight": 46,
-      "count": 4
+      "count": 5
     },
-    "tablet.mod_1xyz3h:tablet.mod_8rpt3p": {
+    "tablet.mod_1xyz3h:tablet.mod_8rpt3p:tablet.mod_xhncu6": {
       "ids": [
         "tablet.mod_1xyz3h",
-        "tablet.mod_8rpt3p"
+        "tablet.mod_8rpt3p",
+        "tablet.mod_xhncu6"
       ],
       "regex": {
         "ru": " можно встретить дополните.*льные|уника.*льные"
       },
       "weight": 46,
-      "count": 2
+      "count": 3
     },
     "tablet.mod_f87zsk:tablet.mod_ldczbk": {
       "ids": [
@@ -4358,17 +4350,6 @@
         "ru": "яет.*алтари|яет.*бездны"
       },
       "weight": 23,
-      "count": 2
-    },
-    "tablet.mod_anfk4w:tablet.mod_xhncu6": {
-      "ids": [
-        "tablet.mod_anfk4w",
-        "tablet.mod_xhncu6"
-      ],
-      "regex": {
-        "ru": "в азмир.*и: 1|ущност.*и: 1"
-      },
-      "weight": 26,
       "count": 2
     },
     "tablet.mod_3sd3mr:tablet.mod_9098el": {
@@ -4432,19 +4413,7 @@
       },
       "weight": 38,
       "count": 3
-    },
-    "tablet.mod_1xyz3h:tablet.mod_8rpt3p:tablet.mod_xhncu6": {
-      "ids": [
-        "tablet.mod_1xyz3h",
-        "tablet.mod_8rpt3p",
-        "tablet.mod_xhncu6"
-      ],
-      "regex": {
-        "ru": " можно встретить дополните.*льные|уника.*льные"
-      },
-      "weight": 46,
-      "count": 3
     }
   },
-  "sourceHash": "6c73e3f1937e4aea"
+  "sourceHash": "78e4bdbbedda0976"
 }

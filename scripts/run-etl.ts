@@ -106,8 +106,23 @@ const categories: CategoryConfig[] = [
     origin: 'normal',
   },
   {
+    // iter 201: ALL 7 relic base pages, not just Urn+Seal. The two old
+    // sources miss the mods of the other five bases entirely — found on a
+    // real stash pool (2026-12-30): a Tapestry relic carried
+    // «Боссы наносят уменьшенный на (7—6)% урон» (SanctumBossReducedDamage,
+    // absent from relic.json) and the second honor-resist tier group
+    // +(31—35)% (SanctumHonourResistance group B — the data only had group
+    // A up to (20—22)). poe2db slugs: Ларец = Coffer, Курительница = Incense.
     name: 'relic',
-    urls: ['https://poe2db.tw/ru/Urn_Relic', 'https://poe2db.tw/ru/Seal_Relic'],
+    urls: [
+      'https://poe2db.tw/ru/Urn_Relic',
+      'https://poe2db.tw/ru/Amphora_Relic',
+      'https://poe2db.tw/ru/Vase_Relic',
+      'https://poe2db.tw/ru/Seal_Relic',
+      'https://poe2db.tw/ru/Coffer_Relic',
+      'https://poe2db.tw/ru/Tapestry_Relic',
+      'https://poe2db.tw/ru/Incense_Relic',
+    ],
     type: 'relic',
     tabIds: ['RelicMods'],
     origin: 'normal',

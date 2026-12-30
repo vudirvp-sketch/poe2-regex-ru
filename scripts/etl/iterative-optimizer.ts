@@ -247,6 +247,17 @@ function trySuffixShortening(
  * Strategy: find the shortest substring of rawText that matches via PoE2 engine
  * and is unique within the category (or at least matches rawText).
  */
+/**
+ * iter 201 (KI#12 companion): a candidate containing a digit is almost always
+ * capturing the token's own tier VALUE from rawText (poe2db instantiates the
+ * template with the tier's numbers — rawText digits are placeholder values).
+ * Extending/choosing such a candidate tier-hardcodes the regex: it stops
+ * matching sibling tiers' rolls. The optimizer must never introduce digits.
+ */
+function containsDigit(s: string): boolean {
+  return /\d/.test(s);
+}
+
 function tryFixFN(
   currentRegex: string,
   rawText: string,
@@ -272,6 +283,8 @@ function tryFixFN(
       if (candidate.includes('(') || candidate.includes(')')) continue;
       // Skip pure digit substrings
       if (/^\d+$/.test(candidate.trim())) continue;
+      // iter 201: never introduce tier-value digits (KI#12)
+      if (containsDigit(candidate)) continue;
 
       if (matchQuotedGroup(candidate, rawText.toLowerCase())) {
         // Check uniqueness — prefer candidates that are unique
@@ -318,6 +331,8 @@ function tryReduceFP(
   for (let extend = 1; extend <= 20 && idx - extend >= 0; extend++) {
     const candidate = lowerRaw.substring(idx - extend, idx + lowerRegex.length);
     if (candidate.length > 50) break;
+    // iter 201: never extend over a tier-value digit (KI#12)
+    if (containsDigit(candidate)) continue;
     // CRITICAL: Skip candidates containing PoE2 grouping chars ( )
     // PoE2 interprets () as regex grouping, not literal parens.
     // Extending from rawText often captures ')' from number ranges
@@ -335,6 +350,8 @@ function tryReduceFP(
   for (let extend = 1; extend <= 20 && idx + lowerRegex.length + extend <= lowerRaw.length; extend++) {
     const candidate = lowerRaw.substring(idx, idx + lowerRegex.length + extend);
     if (candidate.length > 50) break;
+    // iter 201: never extend over a tier-value digit (KI#12)
+    if (containsDigit(candidate)) continue;
     // CRITICAL: Skip candidates containing PoE2 grouping chars ( )
     if (containsPoE2Grouping(candidate)) continue;
     if (!matchQuotedGroup(candidate, rawText.toLowerCase())) continue;

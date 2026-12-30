@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30T14:32:21.306Z",
+  "version": "2026-12-30T16:15:14.544Z",
   "category": "jewel-time-lost",
   "source": "poe2db.tw",
   "tokens": [
@@ -3451,7 +3451,7 @@
         "ru": "Значимые пассивные умения в радиусе также дают: #% увеличение максимума здоровья"
       },
       "regex": {
-        "ru": "1% увеличение максимума здоровья"
+        "ru": "увеличение максимума здоровья"
       },
       "familyKey": {
         "ru": "Значимые пассивные умения в радиусе также дают: #% увеличение максимума здоровья"
@@ -10351,29 +10351,6 @@
       "weight": 23,
       "count": 2
     },
-    "jewel-time-lost.mod_3zquno:jewel-time-lost.mod_9pelpd:jewel-time-lost.mod_ajoaqg:jewel-time-lost.mod_d91bfk:jewel-time-lost.mod_dmdcx2:jewel-time-lost.mod_dq7dk6:jewel-time-lost.mod_i6ltl9:jewel-time-lost.mod_ntur18:jewel-time-lost.mod_sxmmcu:jewel-time-lost.mod_xdwwmy:jewel-time-lost.mod_xlfkpc:jewel-time-lost.mod_xvz1b9:jewel-time-lost.mod_y83ru7:jewel-time-lost.mod_za1d6r": {
-      "ids": [
-        "jewel-time-lost.mod_3zquno",
-        "jewel-time-lost.mod_9pelpd",
-        "jewel-time-lost.mod_ajoaqg",
-        "jewel-time-lost.mod_d91bfk",
-        "jewel-time-lost.mod_dmdcx2",
-        "jewel-time-lost.mod_dq7dk6",
-        "jewel-time-lost.mod_i6ltl9",
-        "jewel-time-lost.mod_ntur18",
-        "jewel-time-lost.mod_sxmmcu",
-        "jewel-time-lost.mod_xdwwmy",
-        "jewel-time-lost.mod_xlfkpc",
-        "jewel-time-lost.mod_xvz1b9",
-        "jewel-time-lost.mod_y83ru7",
-        "jewel-time-lost.mod_za1d6r"
-      ],
-      "regex": {
-        "ru": "увеличение.*области действия|увеличение.*бонуса к критическому урону|увеличение.*урона.* от.*огня|увеличение.*урона.* от.*холода|увеличение.*урона.* в ближнем бою|увеличение.*урона|увеличение.*длительности эффекта умения|увеличение.*максимума.*здоровья|увеличение.*максимума.*энергетического щита|увеличение.*порога оглушения|увеличение.*уклонения|увеличение.*количества получаемых зарядов флакона"
-      },
-      "weight": 397,
-      "count": 14
-    },
     "jewel-time-lost.mod_38y3za:jewel-time-lost.mod_7m2fjh:jewel-time-lost.mod_9yfwgf:jewel-time-lost.mod_co0n78:jewel-time-lost.mod_d5gez1:jewel-time-lost.mod_f8aw3n:jewel-time-lost.mod_fpudu6:jewel-time-lost.mod_jbad6e:jewel-time-lost.mod_m7831k:jewel-time-lost.mod_t2oywe:jewel-time-lost.mod_t7tltx:jewel-time-lost.mod_vyv7gj": {
       "ids": [
         "jewel-time-lost.mod_38y3za",
@@ -10465,5 +10442,5 @@
       "count": 4
     }
   },
-  "sourceHash": "6c73e3f1937e4aea"
+  "sourceHash": "78e4bdbbedda0976"
 }

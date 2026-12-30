@@ -384,6 +384,51 @@ function stripRedundantParens(numRegex: string): string {
   return inner;
 }
 
+/**
+ * iter 201: split a "(a|b|c)" regex into its top-level alternatives; null
+ * when the string is not a group or has no top-level `|`.
+ */
+function splitTopLevelAlternatives(s: string): string[] | null {
+  if (!s.startsWith('(') || !s.endsWith(')')) return null;
+  const inner = s.slice(1, -1);
+  let depth = 0;
+  const cuts: number[] = [];
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner[i];
+    if (c === '\\') { i++; continue; }
+    if (c === '(') depth++;
+    else if (c === ')') depth--;
+    else if (c === '|' && depth === 0) cuts.push(i);
+  }
+  if (cuts.length === 0) return null;
+  const alts: string[] = [];
+  let prev = 0;
+  for (const cut of cuts) {
+    alts.push(inner.substring(prev, cut));
+    prev = cut + 1;
+  }
+  alts.push(inner.substring(prev));
+  return alts.length > 1 && alts.every(a => a.length > 0) ? alts : null;
+}
+
+/**
+ * iter 201: an end-anchored alternation group must be DISTRIBUTED into
+ * top-level alternatives. The in-game engine does not backtrack inside
+ * `(A|B|C)`: a shorter alternative that partially matches a longer roll
+ * (e.g. `[0-9]` matching the leading «1» of a 100 roll) makes the whole
+ * group fail once the `[(%]` anchor rejects the partial match — an FN on
+ * legit rolls. Top-level `|` alternatives are independent (the Path-D
+ * shape verified in-game, up to 9 alternatives), so each alternative
+ * carries its own anchor and tail and the trap disappears. Applied only to
+ * the new iter-201 `[(%]` anchor; existing `%`-anchored shapes stay as-is.
+ */
+function anchoredAlternation(head: string, numRegex: string, endAnchor: string, tail: string): string {
+  if (endAnchor !== '[(%]') return `${head}${numRegex}${endAnchor}${tail}`;
+  const alts = splitTopLevelAlternatives(numRegex);
+  if (!alts) return `${head}${numRegex}${endAnchor}${tail}`;
+  return alts.map(a => `${head}${a}${endAnchor}${tail}`).join('|');
+}
+
 function distributeAlternation(prefix: string, numRegex: string, endAnchor: string): string {
   // iter 200: a wrapper without a top-level `|` scopes nothing — strip it
   // before anything else, so `([0-9])` never reaches the in-game regex.
@@ -553,11 +598,11 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
             const prefixStr = `${compiledSuffix}.*${colonPrefix}${sign}`;
             return distributeAlternation(prefixStr, numRegex, endAnchor);
           }
-          if (ast.prefix) return `${ast.prefix} ${sign}${numRegex}${endAnchor}.*${compiledSuffix}`;
-          return `${anchor}${sign}${numRegex}${endAnchor}.*${compiledSuffix}`;
+          if (ast.prefix) return anchoredAlternation(`${ast.prefix} ${sign}`, numRegex, endAnchor, `.*${compiledSuffix}`);
+          return anchoredAlternation(`${anchor}${sign}`, numRegex, endAnchor, `.*${compiledSuffix}`);
         }
-        if (ast.prefix) return `${ast.prefix} ${sign}${numRegex}${endAnchor}`;
-        return `${anchor}${sign}${numRegex}${endAnchor}`;
+        if (ast.prefix) return anchoredAlternation(`${ast.prefix} ${sign}`, numRegex, endAnchor, '');
+        return anchoredAlternation(`${anchor}${sign}`, numRegex, endAnchor, '');
       }
 
       // ≥ min: generate regex matching numbers ≥ min
@@ -573,11 +618,11 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
             const prefixStr = `${compiledSuffix}.*${colonPrefix}${sign}`;
             return distributeAlternation(prefixStr, numRegex, endAnchor);
           }
-          if (ast.prefix) return `${ast.prefix} ${sign}${numRegex}${endAnchor}.*${compiledSuffix}`;
-          return `${anchor}${sign}${numRegex}${endAnchor}.*${compiledSuffix}`;
+          if (ast.prefix) return anchoredAlternation(`${ast.prefix} ${sign}`, numRegex, endAnchor, `.*${compiledSuffix}`);
+          return anchoredAlternation(`${anchor}${sign}`, numRegex, endAnchor, `.*${compiledSuffix}`);
         }
-        if (ast.prefix) return `${ast.prefix} ${sign}${numRegex}${endAnchor}`;
-        return `${anchor}${sign}${numRegex}${endAnchor}`;
+        if (ast.prefix) return anchoredAlternation(`${ast.prefix} ${sign}`, numRegex, endAnchor, '');
+        return anchoredAlternation(`${anchor}${sign}`, numRegex, endAnchor, '');
       }
 
       // ≤ max: generate regex matching numbers ≤ max
@@ -593,11 +638,11 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
             const prefixStr = `${compiledSuffix}.*${colonPrefix}${sign}`;
             return distributeAlternation(prefixStr, numRegex, endAnchor);
           }
-          if (ast.prefix) return `${ast.prefix} ${sign}${numRegex}${endAnchor}.*${compiledSuffix}`;
-          return `${anchor}${sign}${numRegex}${endAnchor}.*${compiledSuffix}`;
+          if (ast.prefix) return anchoredAlternation(`${ast.prefix} ${sign}`, numRegex, endAnchor, `.*${compiledSuffix}`);
+          return anchoredAlternation(`${anchor}${sign}`, numRegex, endAnchor, `.*${compiledSuffix}`);
         }
-        if (ast.prefix) return `${ast.prefix} ${sign}${numRegex}${endAnchor}`;
-        return `${anchor}${sign}${numRegex}${endAnchor}`;
+        if (ast.prefix) return anchoredAlternation(`${ast.prefix} ${sign}`, numRegex, endAnchor, '');
+        return anchoredAlternation(`${anchor}${sign}`, numRegex, endAnchor, '');
       }
 
       return '';
@@ -638,6 +683,20 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
           const result = generateMaxNumberRegex(slot.max!.toString(), useRound10);
           if (!result) continue;
           numRegex = stripRedundantParens(result);
+        }
+
+        // iter 201: per-slot end anchor («[(%]» — the rolled affix always
+        // renders as «value(min-max)»). The anchor goes INSIDE each
+        // alternative of an alternation group: the in-game engine does not
+        // backtrack inside (A|B|C), so an anchor placed AFTER the group
+        // would fail the whole group whenever a shorter alternative
+        // partially matches a longer roll. With the anchor inside, each
+        // alternative is atomic and the alternation itself resolves.
+        if (slot.anchorEnd) {
+          const alts = splitTopLevelAlternatives(numRegex);
+          numRegex = alts
+            ? `(${alts.map(a => `${a}${slot.anchorEnd}`).join('|')})`
+            : `${numRegex}${slot.anchorEnd}`;
         }
 
         // Add prefix + number pattern
