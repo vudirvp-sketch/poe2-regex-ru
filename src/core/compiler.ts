@@ -352,7 +352,42 @@ function normalizeAst(node: ASTNode): ASTNode {
  * @param endAnchor - Text after the alternation (e.g., '%' or '')
  * @returns Distributed regex with top-level | (or unchanged if no alternation)
  */
+/**
+ * iter 200 FIX: strip a group wrapper that scopes NOTHING — `([0-9])`, `(0)`,
+ * `([0-5])`. A group without a top-level `|` adds no semantics, but in the
+ * PoE2 engine `(` and `)` are literal characters wherever they do not scope
+ * an alternation, so `suffix.*([0-9])` demands literal parentheses around the
+ * number that the in-game line «…: 0.52(0.5-0.55)» never has in that position.
+ * Multi-alternative wrappers `(a|b)` are kept — the scoping is real there.
+ */
+function stripRedundantParens(numRegex: string): string {
+  if (!numRegex.startsWith('(') || !numRegex.endsWith(')')) return numRegex;
+  // The outer parens must wrap the ENTIRE expression (not a sub-group).
+  let depth = 0;
+  for (let i = 0; i < numRegex.length; i++) {
+    const c = numRegex[i];
+    if (c === '(') depth++;
+    else if (c === ')') {
+      depth--;
+      if (depth === 0 && i !== numRegex.length - 1) return numRegex;
+    }
+  }
+  const inner = numRegex.slice(1, -1);
+  // A top-level `|` inside means the wrapper scopes a real alternation.
+  let d = 0;
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner[i];
+    if (c === '(') d++;
+    else if (c === ')') d--;
+    else if (c === '|' && d === 0) return numRegex;
+  }
+  return inner;
+}
+
 function distributeAlternation(prefix: string, numRegex: string, endAnchor: string): string {
+  // iter 200: a wrapper without a top-level `|` scopes nothing — strip it
+  // before anything else, so `([0-9])` never reaches the in-game regex.
+  numRegex = stripRedundantParens(numRegex);
   // Only distribute if numRegex is wrapped in OUTER parens with top-level |
   if (!numRegex.startsWith('(') || !numRegex.endsWith(')')) {
     return `${prefix}${numRegex}${endAnchor}`;
@@ -508,7 +543,7 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
 
       // Both min and max → enumerated range (single quoted group)
       if (isEnumerated) {
-        const numRegex = generateEnumeratedRangeRegex(ast.min!, ast.max!);
+        const numRegex = stripRedundantParens(generateEnumeratedRangeRegex(ast.min!, ast.max!) ?? '');
         if (!numRegex) return ''; // Should not happen after normalizeAst check
         if (compiledSuffix) {
           if (ast.reversed) {
@@ -528,7 +563,7 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
       // ≥ min: generate regex matching numbers ≥ min
       if (ast.min !== undefined) {
         const minStr = ast.min.toString();
-        const numRegex = generateNumberRegex(minStr, useRound10, ast.valueCap);
+        const numRegex = stripRedundantParens(generateNumberRegex(minStr, useRound10, ast.valueCap));
         if (!numRegex) return '';
         if (compiledSuffix) {
           if (ast.reversed) {
@@ -548,7 +583,7 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
       // ≤ max: generate regex matching numbers ≤ max
       if (ast.max !== undefined) {
         const maxStr = ast.max.toString();
-        const numRegex = generateMaxNumberRegex(maxStr, useRound10);
+        const numRegex = stripRedundantParens(generateMaxNumberRegex(maxStr, useRound10));
         if (!numRegex) return '';
         if (compiledSuffix) {
           if (ast.reversed) {
@@ -593,16 +628,16 @@ function compileInner(ast: ASTNode, options: CompileOptions): string {
         if (isEnumerated) {
           const enumResult = generateEnumeratedRangeRegex(slot.min!, slot.max!);
           if (!enumResult) continue;
-          numRegex = enumResult;
+          numRegex = stripRedundantParens(enumResult);
         } else if (slot.min !== undefined) {
           const result = generateNumberRegex(slot.min.toString(), useRound10);
           if (!result) continue;
-          numRegex = result;
+          numRegex = stripRedundantParens(result);
         } else {
           // slot.max !== undefined
           const result = generateMaxNumberRegex(slot.max!.toString(), useRound10);
           if (!result) continue;
-          numRegex = result;
+          numRegex = stripRedundantParens(result);
         }
 
         // Add prefix + number pattern

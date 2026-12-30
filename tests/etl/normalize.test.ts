@@ -280,4 +280,27 @@ describe('WAYSTONE_IMPLICIT_SET_FAMILY_KEYS / TABLET_IMPLICIT_SET_FAMILY_KEYS (B
     const present = TABLET_IMPLICIT_SET_FAMILY_KEYS.filter(k => familyKeys.has(normalizeKey(k)));
     expect(present, 'tablet.json still contains implicit-set bonus tokens — filter did not run').toEqual([]);
   });
+
+  // iter 198 (2026-12-30): the tablet key used to be
+  // «#% увеличение количества находимых на карте путевых камней». poe2db lists that text as a
+  // standalone Suffix row — a real affix (user-confirmed in-game roll «up to 40 %») — and the
+  // filter was deleting it (tablet.json had 89 of 90 poe2db rows). The list must stay empty
+  // and the affix must be present in the generated data.
+  it('iter 198: TABLET_IMPLICIT_SET_FAMILY_KEYS is empty (no tablet affix is filtered)', () => {
+    expect(TABLET_IMPLICIT_SET_FAMILY_KEYS).toEqual([]);
+  });
+
+  it('iter 198: tablet.json contains the (30—40)% Waystones-found-in-Map affix as a searchable suffix', () => {
+    const raw = readFileSync(join(generatedDir, 'tablet.json'), 'utf-8');
+    const data = JSON.parse(raw);
+    const hits = data.tokens.filter(
+      (t: { rawText?: { ru?: string }; ranges?: number[][]; affix?: string }) =>
+        t.rawText?.ru === '(30—40)% увеличение количества находимых на карте путевых камней',
+    );
+    expect(hits, 'the (30—40)% tablet suffix was filtered out again').toHaveLength(1);
+    expect(hits[0].ranges).toEqual([[30, 40]]);
+    expect(hits[0].affix).toBe('suffix');
+    expect(typeof hits[0].regex?.ru).toBe('string');
+    expect(hits[0].regex.ru.length).toBeGreaterThan(0);
+  });
 });

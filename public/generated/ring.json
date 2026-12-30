@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28T15:44:26.768Z",
+  "version": "2026-12-30T14:32:23.590Z",
   "category": "ring",
   "source": "poe2db.tw",
   "tokens": [
@@ -4778,7 +4778,7 @@
         "ru": "Добавляет от # до # урона от холода к атакам"
       },
       "regexPrefix": {
-        "ru": "Добавляет от"
+        "ru": "до"
       },
       "hasMultiPlaceholder": true,
       "genderForms": {
@@ -5190,7 +5190,7 @@
         "ru": "Добавляет от # до # урона от молнии к атакам"
       },
       "regexPrefix": {
-        "ru": "Добавляет от"
+        "ru": "до"
       },
       "hasMultiPlaceholder": true,
       "genderForms": {
@@ -5234,7 +5234,7 @@
         "ru": "Добавляет от # до # урона от молнии к атакам"
       },
       "regexPrefix": {
-        "ru": "Добавляет от"
+        "ru": "до"
       },
       "hasMultiPlaceholder": true,
       "genderForms": {
@@ -5278,7 +5278,7 @@
         "ru": "Добавляет от # до # урона от молнии к атакам"
       },
       "regexPrefix": {
-        "ru": "Добавляет от"
+        "ru": "до"
       },
       "hasMultiPlaceholder": true,
       "genderForms": {
@@ -5322,7 +5322,7 @@
         "ru": "Добавляет от # до # урона от молнии к атакам"
       },
       "regexPrefix": {
-        "ru": "Добавляет от"
+        "ru": "до"
       },
       "hasMultiPlaceholder": true,
       "genderForms": {
@@ -5366,7 +5366,7 @@
         "ru": "Добавляет от # до # урона от молнии к атакам"
       },
       "regexPrefix": {
-        "ru": "Добавляет от"
+        "ru": "до"
       },
       "hasMultiPlaceholder": true,
       "genderForms": {
@@ -19221,5 +19221,5 @@
       "count": 7
     }
   },
-  "sourceHash": "e2a779a411d35447"
+  "sourceHash": "6c73e3f1937e4aea"
 }

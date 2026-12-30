@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28T15:44:23.139Z",
+  "version": "2026-12-30T14:32:21.306Z",
   "category": "jewel-time-lost",
   "source": "poe2db.tw",
   "tokens": [
@@ -7160,7 +7160,7 @@
         65
       ],
       "level": 1,
-      "jewelType": "emerald",
+      "jewelType": "shared",
       "functionalCategory": "damage-type"
     },
     {
@@ -10465,5 +10465,5 @@
       "count": 4
     }
   },
-  "sourceHash": "e2a779a411d35447"
+  "sourceHash": "6c73e3f1937e4aea"
 }

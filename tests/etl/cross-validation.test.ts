@@ -220,6 +220,36 @@ describe('ETL vs регис cross-validation', () => {
       expect(suspicious, `suspicious ctx values:\n  ${suspicious.join('\n  ')}`).toEqual([]);
     });
 
+    // iter 198 regression: the same rule for the regex itself. A RANGE token whose
+    // regex is only found in rawText through the poe2db "(a—b)" notation («0.3—0»,
+    // «50—59») matches nothing in-game — the RU client renders a rolled mod as
+    // «value(min-max)» with a plain hyphen («39(30-40)% …», «…: 0.52(0.5-0.55)»).
+    // Six such tokens shipped in belt.json / relic.json before the repair step was added.
+    it('no RANGE token regex depends on the roll digits (iter 198)', () => {
+      const files = [
+        'waystone.json', 'waystone-desecrated.json', 'tablet.json',
+        'relic.json', 'jewel.json', 'jewel-desecrated.json', 'jewel-corrupted.json',
+        'jewel-time-lost.json',
+        'belt.json', 'ring.json', 'amulet.json',
+      ];
+      const rangeSpan = /\(?\s*[+-]?\d+(?:\.\d+)?\s*[—–-]\s*[+-]?\d+(?:\.\d+)?\s*\)?/g;
+      const suspicious: string[] = [];
+      for (const file of files) {
+        const data = loadCategoryData(file);
+        for (const t of data.tokens) {
+          if (!t.ranges || t.ranges.length === 0) continue; // fixed values are displayed in-game
+          const rx = t.regex?.ru ?? '';
+          if (!rx) continue;
+          const raw = t.rawText?.ru ?? '';
+          const rollless = raw.replace(rangeSpan, ' ').toLowerCase();
+          if (raw.toLowerCase().includes(rx.toLowerCase()) && !rollless.includes(rx.toLowerCase())) {
+            suspicious.push(`${file}:${t.id} regex="${rx}" raw="${raw}"`);
+          }
+        }
+      }
+      expect(suspicious, `regexes taken from the range notation:\n  ${suspicious.join('\n  ')}`).toEqual([]);
+    });
+
     // iter 112 regression: verify the Истощения Бездны token specifically.
     // Before iter 112, it had regexPrefixContext "(10—20)%" which would
     // compile to "(10—20)%.*Бездны" — a regex that NEVER matches in-game

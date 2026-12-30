@@ -1,6 +1,37 @@
 # PoE2 Regex Architect — ETL Guide
 
-> **Version:** 19.0 | **Date:** 2026-12-24
+> **Version:** 21.0 | **Date:** 2026-12-30
+>
+> v21 — iter 200 (numeric-filter sweep, all categories clean):
+> - **`extractTemplatePrefix` anchors the k-th RANGED placeholder (##)** —
+>   a fixed value is a single `#` and is not a range slot. «Добавляет от # до
+>   ## урона…» (ranged number second) → prefix «до», not «Добавляет от» (the
+>   old prefix pointed the numeric filter at the FIXED 1 → FN). Values-only
+>   templates (`#` without `##`) keep the old first-placeholder indexing
+>   («От # до # урона…» → «От»). The runtime `getPrefixForSlot`/
+>   `getSignPrefix` in `src/ui/hooks/category-ast-utils.ts` follow the same
+>   slot alignment (and keep a trailing `:` of the pre-number text —
+>   «…в радиусе также дают: ##%…»).
+> - **i18n override `jewel-desecrated.mod_3yl2ru`**: dropped poe2db
+>   range-notation parens from the template («(##)%…» → «##%…») — the RU
+>   client renders a rolled mod as «15(10-20)%…» with the number at line
+>   start; the parens broke numberAtStart detection.
+>
+> v20 — iter 198 (affix audit, poe2db state 2026-12-30):
+> - **Tablet BTS key removed** — poe2db lists «(30—40)% увеличение
+>   количества находимых на карте путевых камней» as a standalone Suffix row
+>   (a real affix, user-confirmed in-game); the iter-187 key was deleting it
+>   (tablet.json had 89 of 90 rows). `TABLET_IMPLICIT_SET_FAMILY_KEYS` is now
+>   empty; waystone keys re-verified (all non-first `<br>` segments).
+> - **Step 3a roll-safe repair** (`scripts/etl/repair-range-artifacts.ts`) — a
+>   ranged token whose regex was taken from the poe2db "(a—b)" notation
+>   («0.3—0», «50—59») matches nothing in-game — the RU client renders a rolled
+>   mod as «value(min-max)» with a plain hyphen («39(30-40)% …», Ctrl+C,
+>   user-verified 2026-12-30) — so it is replaced by the literal text before the
+>   placeholder. Guard tests in `tests/etl/cross-validation.test.ts` and
+>   `tests/etl/repair-range-artifacts.test.ts`.
+> - `--check-stale` skips non-category files (timeless-jewel.json has its own
+>   sourceHash and made the command exit 1 on every run).
 >
 > v19 — iter 193 (1.0 «Conquerors of Wraeclast» affix actualization):
 > - **New poe2db ModView categories parsed** — `bloodmark` (Кровавые метки),
@@ -59,6 +90,7 @@ poe2db.tw/ru/*
     → Step 2: Normalize (normalize.ts) — clean text, extract ranges/values, generate internal_id, gender forms, yofication
     → Step 2b: Implicit-set bonus filter (normalize.ts) — remove non-searchable implicit-set bonuses, add implicit tokens with reversed regex
     → Step 3: Compute Regex (compute-regex.ts) — minimal unique substrings per token
+    → Step 3a: Roll-safe repair (repair-range-artifacts.ts) — regexes taken from the "(a—b)" range notation → literal text before the placeholder
     → Step 4: Compute Optimizations (compute-optimizations.ts) — shared regex groups for multi-token combos
         Phases: A (family grouping) → A1 (word truncation) → B (DP factorization) → C (dialect) → D (Path D transform) → D1 (char-limit diagnostic)
     → Step 5: Generate JSON (generate-dictionary.ts) — assemble CategoryData with sourceHash → public/generated/*.json
@@ -156,7 +188,7 @@ Column layouts vary by page:
 
 Tags from `<span class="badge" data-tag="...">`. Mod codes from `<i class="fas fa-info-circle" data-hover="...">`.
 
-**Known issue:** Type A parser doesn't extract modCode for jewels → `jewelType` always "shared".
+*(Historical note, resolved in iter 193: the Type A parser does not extract a usable modCode for jewels — poe2db's hover links are encrypted — so `jewelType` is classified by text membership in the Ruby/Emerald/Sapphire ModCalc pools, see `buildJewelTypeMaps()` in run-etl.ts.)*
 
 ## 5. Type B Parser (Belts, Rings, Amulets, Relics)
 
@@ -186,7 +218,7 @@ Each mod object: `{ Name, Level, ModGenerationTypeID, ModFamilyList, DropChance,
 
 **FamilyKey patterns removed:**
 - Waystone: `На #% больше находимых в области путевых камней`, `На #% больше редкости находимых в этой области предметов`, `На #% больше размера групп монстров`
-- Tablet: `#% увеличение количества находимых на карте путевых камней` (iter 187: `#`-prefixed — the pre-1.0 key without `#` never matched the normalized `##`→`#` template and the BTS token leaked; fixed)
+- Tablet: **none** (iter 198). The iter-187 key `#% увеличение количества находимых на карте путевых камней` was removed — poe2db lists that text as a standalone Suffix row (a real affix), and the key was deleting it. Do not re-add a tablet key unless poe2db shows the wording as a non-first `<br>` segment of another row.
 
 **Implicit tokens added (reversed regex format):**
 - Waystone: Шанс выпадения путевого камня, Редкость предметов, Размер групп монстров, Эффективность монстров, Доступно возрождений
@@ -215,7 +247,7 @@ Each mod object: `{ Name, Level, ModGenerationTypeID, ModFamilyList, DropChance,
 5. Check [её] variant at yoficationPositions
 6. Fallback: full text
 
-**Prefix extraction** (`extractTemplatePrefix`): Text before first `##/#`, trimmed to last 2-3 words (min 5 chars). Empty if number at start. For dual-number: min prefix = 2 chars ("до" pattern).
+**Prefix extraction** (`extractTemplatePrefix`, iter 200): Text between the PREVIOUS placeholder and the FIRST RANGED placeholder (`##` — ranges align with `##`, fixed values are single `#`), trimmed to last 2-3 words (min 5 chars). Empty if the ranged number is at the start. Values-only templates (`#` without `##`) keep the old first-placeholder indexing. For dual-number: min prefix = 2 chars ("до" pattern).
 
 **Suffix lengthening:** When suffix not unique within category, `extractExtendedSuffix()` adds inter-placeholder text.
 
@@ -223,7 +255,7 @@ Each mod object: `{ Name, Level, ModGenerationTypeID, ModFamilyList, DropChance,
 
 Some tokens have English-only rawText on poe2db.tw. Override system patches with manually verified Russian translations.
 
-**File:** `scripts/etl/i18n-overrides.json` — ~56 overrides covering:
+**File:** `scripts/etl/i18n-overrides.json` — 28 overrides (2026-12-30) covering:
 - 17 amulet breachborn, 23 belt breachborn, 1 ring breachborn
 - 8 tablet tokens (typo fixes + content corrections + 2 explicit regex overrides)
 - 7 original overrides (typo fixes, missing translations)

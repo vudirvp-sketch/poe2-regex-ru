@@ -144,6 +144,8 @@ export function extractExtendedSuffix(template: string): string {
  * Examples:
  *   "От ## до ## физического урона" → "От" (dual-number: anchors to first number)
  *   "Добавляет от ## до ## физического урона к атакам" → "Добавляет от"
+ *   "Добавляет от # до ## урона от холода к атакам" → "до" (iter 200: the
+ *     only RANGED number is the second placeholder — a fixed 1 comes first)
  *   "Боссы карт даруют на ##% больше опыта" → "" (single-number: no prefix needed)
  *   "##% повышение редкости..." → "" (number at start, no prefix needed)
  */
@@ -155,23 +157,31 @@ export function extractTemplatePrefix(template: string): string {
   // Single-number mods don't need prefix — .* can't cross block boundaries
   if (!isDualNumber) return '';
 
-  // Find the first ## or #
-  let firstHashIdx = -1;
-  for (let i = 0; i < template.length; i++) {
-    if (template[i] === '#') {
-      firstHashIdx = i;
-      break;
-    }
-  }
+  // iter 200 FIX (mixed fixed+ranged tokens): the prefix anchors the FIRST
+  // RANGED placeholder (##) — a fixed value is a single `#` and is not a
+  // range slot. «Добавляет от # до ## урона…» has its only range at the
+  // SECOND placeholder; the old code anchored the text before the FIRST
+  // placeholder («Добавляет от»), pointing the number filter at the FIXED
+  // value instead of the roll → numeric filters never matched. The prefix
+  // is the text between the PREVIOUS placeholder (of any kind) and the
+  // first ## («до» for the example above).
+  const placeholders = [...template.matchAll(/#+/g)];
+  // Slot candidates: the ## (ranged) placeholders when any exist — ranges[k]
+  // aligns with the k-th ##. A values-only template (# only) keeps the old
+  // all-placeholder indexing («От # до # урона…» → «От»).
+  const ranged = placeholders.filter(m => m[0].length >= 2);
+  const pool = ranged.length > 0 ? ranged : placeholders;
+  const target = pool[0];
+  if (!target) return '';
 
-  // No placeholder → no prefix
-  if (firstHashIdx === -1) return '';
+  const targetIndex = target.index ?? 0;
+  const prev = [...placeholders].reverse().find(m => (m.index ?? 0) + m[0].length <= targetIndex);
+  const prevEnd = prev ? (prev.index ?? 0) + prev[0].length : 0;
 
-  // If placeholder is at the start → no prefix needed
-  if (firstHashIdx === 0) return '';
+  // If the ranged placeholder is at the start → no prefix needed
+  if (targetIndex === 0) return '';
 
-  // Extract text before the first placeholder
-  let prefix = template.substring(0, firstHashIdx).trim();
+  let prefix = template.substring(prevEnd, targetIndex).trim();
 
   // Remove trailing non-letter characters (like '+', '(', etc.)
   prefix = prefix.replace(/[^a-zA-Zа-яА-ЯёЁ]+$/, '');

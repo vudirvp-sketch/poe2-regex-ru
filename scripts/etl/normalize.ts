@@ -400,18 +400,10 @@ function inferAffix(text: string): AffixType {
  * - "#% увеличение количества …" (e.g., `#% увеличение количества путевых камней, находимых в области`)
  * Both must be filtered.
  *
- * NOTE on tablet typo: poe2db source HTML has `% увеличение количества находимых
- * на карте путевых камней` (no `#` before `%`). We match the source verbatim —
- * this is NOT a typo we should "fix" in the key, because the key must equal the
- * (normalized) `familyKey.ru` of generated tokens.
  *
- * iter 187 (2026-12-12, poe2db 1.0): poe2db switched the tablet wording to
- * `##% увеличение количества находимых на карте путевых камней` (##-range
- * template) — normalized `#% увеличение…`, so the key now carries the leading
- * `#`. Two waystone wordings disappeared from the 1.0 source pages and were
- * removed from the list below: `#% увеличение эффективности монстров` (only
- * `На #% больше эффективности монстров` remains) and `#% увеличение количества
- * волшебных монстров` (dropped entirely; `…редких монстров` remains).
+ * iter 198 (2026-12-30): every waystone key below was re-verified against the
+ * live poe2db source with the project's own parser — all of them are non-first
+ * `<br>` segments (behind-the-scenes stats), none is a first-segment affix row.
  */
 export const WAYSTONE_IMPLICIT_SET_FAMILY_KEYS: string[] = [
   // ── Шанс выпадения путевого камня (waystone_drop_chance) ──
@@ -436,11 +428,15 @@ export const WAYSTONE_IMPLICIT_SET_FAMILY_KEYS: string[] = [
 ];
 
 export const TABLET_IMPLICIT_SET_FAMILY_KEYS: string[] = [
-  // iter 187: poe2db 1.0 lists this BTS with a ##-range template
-  // (`##% увеличение количества…`) — normalized to `#%`. The pre-1.0 key had
-  // no leading `#` and therefore NEVER matched (the BTS token leaked into
-  // tablet.json as a searchable "affix"); fixed together with the 1.0 refresh.
-  '#% увеличение количества находимых на карте путевых камней',
+  // iter 198 (2026-12-30): the only key («#% увеличение количества находимых
+  // на карте путевых камней») was REMOVED. poe2db now lists
+  // «(30—40)% увеличение количества находимых на карте путевых камней» as a
+  // standalone Suffix row — a real, searchable affix (user-confirmed in-game
+  // roll "up to 40 %") — and the behind-the-scenes line the key was meant to
+  // catch (iter 187) is gone from the source page. With the key in place the
+  // ETL silently deleted the affix (tablet.json had 89 of 90 poe2db rows).
+  // Intentionally empty. Do not re-add a tablet key unless poe2db shows the
+  // wording as a NON-first <br> segment of another row.
 ];
 
 /** All implicit-set bonus family keys by category */

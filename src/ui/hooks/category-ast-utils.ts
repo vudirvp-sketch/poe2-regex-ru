@@ -22,6 +22,7 @@
 import type { GameToken, ASTNode, Locale, SearchLogic, MixedOrOptions } from '@shared/types';
 import type { TokenRangeOverride, SlotRangeOverride } from '@store/filter-store';
 import { and, or, mixedOr, exclude, literal, range, multiRange } from '@core/ast';
+import { MAX_ENUMERATE_RANGE } from '@core/number-regex';
 import { applyYofication } from '@strategies/locale';
 
 // ─── Effective range computation ───
@@ -121,59 +122,52 @@ export function getPrefixForSlot(
   if (filterSlotIndex === 0) {
     const precomputed = token.regexPrefix[locale] ?? '';
     if (precomputed) return precomputed;
-
-    // Middle-number pattern (types 3 and 9): if regexPrefix is empty but the
-    // template has text BEFORE the first ##, extract it as a runtime prefix.
-    // This provides additional anchoring for range notation FP prevention:
-    // "prefix N.*suffix" is more specific than "N.*suffix".
-    // E.g. "Монстры с ##% шансом..." → prefix="Монстры с"
-    const template = token.rawTextTemplate[locale];
-    if (!template) return '';
-
-    // If template starts with ## or [+-]##, number is at position 0 → no prefix
-    if (/^[+-]?#+/.test(template)) return '';
-
-    // Find the first ## or # placeholder
-    const firstHashIdx = template.indexOf('#');
-    if (firstHashIdx <= 0) return '';
-
-    // Extract text before the first placeholder
-    let prefix = template.substring(0, firstHashIdx).trim();
-
-    // Remove trailing non-letter characters (like '+', '(', etc.)
-    prefix = prefix.replace(/[^a-zA-Zа-яА-ЯёЁ]+$/, '');
-
-    // If the prefix is too short (< 2 chars), it's not useful for anchoring
-    if (prefix.length < 2) return '';
-
-    // Take the last 2-3 words for a short prefix
-    const words = prefix.split(/\s+/);
-    if (words.length > 3) {
-      prefix = words.slice(-3).join(' ');
-      if (prefix.length > 25) {
-        const twoWords = words.slice(-2).join(' ');
-        if (twoWords.length >= 2) prefix = twoWords;
-      }
-    }
-
-    return prefix;
   }
 
-  // For non-zero slots, extract from the template at runtime
-  if (!token.hasMultiPlaceholder) return token.regexPrefix[locale] ?? '';
-
+  // Middle-number pattern (types 3 and 9): if regexPrefix is empty but the
+  // template has text BEFORE the first ##, extract it as a runtime prefix.
+  // This provides additional anchoring for range notation FP prevention:
+  // "prefix N.*suffix" is more specific than "N.*suffix".
+  // E.g. "Монстры с ##% шансом..." → prefix="Монстры с"
   const template = token.rawTextTemplate[locale];
   if (!template) return '';
 
-  // Split template by ## or # sequences to get text segments between placeholders
-  const parts = template.split(/#+/);
-  // parts[0] = before first #, parts[1] = between 1st and 2nd #, etc.
-  // We need parts[filterSlotIndex] = text before the (filterSlotIndex+1)th placeholder
-  if (filterSlotIndex >= parts.length) return '';
+  // If template starts with ## or [+-]##, number is at position 0 → no prefix
+  if (/^[+-]?#+/.test(template)) return '';
 
-  let prefix = parts[filterSlotIndex].trim();
+  // iter 200 FIX (mixed fixed+ranged tokens): `ranges[k]` aligns with the
+  // k-th RANGED placeholder (##) — a fixed value is a single `#` and is NOT
+  // a range slot. «Добавляет от # до ## урона от холода к атакам» has its
+  // only range at the SECOND placeholder; the old code anchored the text
+  // before the FIRST placeholder («Добавляет от»), pointing the number
+  // filter at the FIXED 1 instead of the roll → numeric filters never
+  // matched. Walk all placeholders and anchor on the k-th ##: the prefix
+  // is the text between the PREVIOUS placeholder (of any kind) and it.
+  const placeholders = [...template.matchAll(/#+/g)];
+  // Slot candidates: the ## (ranged) placeholders when any exist — ranges[k]
+  // aligns with the k-th ##. A values-only template (# only, numeric filter
+  // forced via a per-token override) keeps the old all-placeholder indexing.
+  const ranged = placeholders.filter(m => m[0].length >= 2);
+  const pool = ranged.length > 0 ? ranged : placeholders;
+  const target = pool[filterSlotIndex];
+  if (!target) return '';
 
-  // Remove trailing non-letter characters (commas, spaces, etc.)
+  const targetIndex = target.index ?? 0;
+  const prev = [...placeholders].reverse().find(m => (m.index ?? 0) + m[0].length <= targetIndex);
+  const prevEnd = prev ? (prev.index ?? 0) + prev[0].length : 0;
+
+  let prefix = template.substring(prevEnd, targetIndex).trim();
+
+  // iter 200 FIX (middle-number colon FN): keep a trailing colon of the
+  // pre-number text — «Значимые пассивные умения в радиусе также дают: ##%…»
+  // or with a sign «…дают: +##% к сопротивлению огню». The compiled form is
+  // `PREFIX [sign]NUM…` and the in-game line has «дают: 2(2-3)%» /
+  // «дают: +6(5-7)%». Dropping the colon (the generic trailing-punctuation
+  // strip below) would demand «дают 2» — never matches → numeric filters
+  // highlighted nothing.
+  const hasColonTail = /:\s*[+-]?$/.test(prefix);
+
+  // Remove trailing non-letter characters (like '+', '(', etc.)
   prefix = prefix.replace(/[^a-zA-Zа-яА-ЯёЁ]+$/, '');
 
   // If the prefix is too short (< 2 chars), it's not useful for anchoring
@@ -189,7 +183,7 @@ export function getPrefixForSlot(
     }
   }
 
-  return prefix;
+  return hasColonTail ? `${prefix}:` : prefix;
 }
 
 /**
@@ -204,15 +198,27 @@ export function getPrefixForSlot(
  * The sign is detected from the character immediately before the first ##.
  * This handles all positions: start (+##%), middle ("текст: +##%"), end ("текст +##").
  */
-export function getSignPrefix(token: GameToken, locale: Locale): '+' | '-' | undefined {
+export function getSignPrefix(
+  token: GameToken,
+  locale: Locale,
+  filterSlotIndex = 0
+): '+' | '-' | undefined {
   const template = token.rawTextTemplate[locale];
   if (!template) return undefined;
 
-  // Find the first ## placeholder and check the character before it
-  const match = template.match(/([+-])#+/);
+  // iter 200: the sign belongs to the SLOT's ranged placeholder (##), not to
+  // the first placeholder of any kind — «Добавляет от # до +##%…» has its only
+  // range at the second placeholder, and a signed FIXED value must not leak
+  // into the ranged slot's sign. Matches `[+-]` immediately before a #+ run;
+  // when the template has ## placeholders only those are slot candidates
+  // (values-only # templates keep the old all-placeholder indexing).
+  const signed = [...template.matchAll(/[+-]#+/g)];
+  const rangedSigns = signed.filter(m => m[0].length >= 3); // sign + ## (2+ hashes)
+  const pool = rangedSigns.length > 0 ? rangedSigns : signed;
+  const match = pool[filterSlotIndex];
   if (!match) return undefined;
 
-  return match[1] === '+' ? '+' : '-';
+  return match[0].startsWith('+') ? '+' : '-';
 }
 
 // ─── Literal node construction ───
@@ -646,8 +652,9 @@ export function buildAstFromSelections(
           tokenHasEffectiveSlot = true;
           const prefix = getPrefixForSlot(token, locale, slot.slotIndex);
 
-          // Detect sign prefix from rawTextTemplate: +## or -## before the number
-          const signPrefix = getSignPrefix(token, locale);
+          // Detect sign prefix from rawTextTemplate: +## or -## before the
+          // slot's own ranged placeholder (iter 200: slot-aware)
+          const signPrefix = getSignPrefix(token, locale, slot.slotIndex);
 
           // Group by (prefix, min, max, exact, slotIndex, isExcluded, signPrefix)
           // — NOT by suffix. In AND mode, "want" groups additionally split by
@@ -702,7 +709,32 @@ export function buildAstFromSelections(
           const template = t.rawTextTemplate[locale];
           return template && /##\s*$/.test(template);
         });
-        const isReversed = isImplicit || numberAtEnd;
+
+        // iter 199 FIX (in-game verified 2026-12-30, audit §12): middle-number
+        // tokens whose ETL regex lives in the PRE-number text — the template's
+        // post-number text does NOT contain it (e.g. «Меткость монстров
+        // повышена на ##%», regex «меткость монстров повышена на»). The normal
+        // form `PREFIX NUM.*SUFFIX` requires the phrase TWICE → never matches
+        // (FN on any min/max). Compile such groups as reversed — `SUFFIX.*NUM` —
+        // with the end anchor `[(%]`: the RU client renders a rolled mod as
+        // «value(min-max)» («47(40-50)%»), so the rolled value is followed by
+        // `(`; the anchor also blocks FP from the range digits. `[(%]` verified
+        // in-game 2026-12-30 (tests №14/№15).
+        const suffixLivesInPreNumber = !numberAtStart && !numberAtEnd && !isImplicit
+          && group.suffixes.every(suffix => {
+            const suffixLower = suffix.toLowerCase();
+            return group.tokens.some(t => {
+              const template = t.rawTextTemplate[locale];
+              if (!template) return false;
+              const firstHash = template.indexOf('#');
+              if (firstHash <= 0) return false;
+              const lastHash = template.lastIndexOf('#');
+              const pre = template.substring(0, firstHash).toLowerCase();
+              const post = template.substring(lastHash + 1).toLowerCase();
+              return !post.includes(suffixLower) && pre.includes(suffixLower);
+            });
+          });
+        const isReversed = isImplicit || numberAtEnd || suffixLivesInPreNumber;
 
         // iter 125 FIX: extend anchorEnd detection to reversed implicits
         // ending in `##%` (e.g., "Редкость предметов: +##%"). Previously only
@@ -719,14 +751,86 @@ export function buildAstFromSelections(
           const template = t.rawTextTemplate[locale];
           return template && /[+-]?##%\s*$/.test(template);
         });
-        const anchorEndValue = (!numberAtStart && (numberFollowedByPercent || (isReversed && numberEndsWithPercent))) ? '%' : undefined;
+        const anchorEndValue = suffixLivesInPreNumber
+          ? '[(%]'
+          : (!numberAtStart && (numberFollowedByPercent || (isReversed && numberEndsWithPercent))) ? '%' : undefined;
 
         const colonAnchor = !isImplicit && isReversed && !anchorEndValue && group.tokens.some(t => {
           const template = t.rawTextTemplate[locale];
           return template && /:\s*##\s*$/.test(template);
         });
 
-        const rangeNode = range(group.min, group.max, suffixStr, group.prefix || undefined, group.exact || undefined, isReversed ? false : (numberAtStart || undefined), anchorEndValue, isReversed || undefined, colonAnchor || undefined, thresholdEnabled || undefined, group.signPrefix);
+        // iter 199 (F-12 companion fix): for these reversed groups the ETL regex
+        // is the pre-number text and may END with the sign itself («Приспешники
+        // имеют +»). Keep it out of the suffix — the compiler emits the sign
+        // before the number pattern, so `SUFFIX.*\+NUM` must not demand a second
+        // «+» that the item line doesn't have.
+        let effectiveSuffix = suffixStr;
+        if (suffixLivesInPreNumber) {
+          effectiveSuffix = suffixStr
+            .split('|')
+            .map(part => part.replace(/[+\s]+$/, '').trim())
+            .filter(part => part.length > 0)
+            .join('|');
+        }
+
+        // iter 200 FIX (colon-reversed FN): the colonAnchor path makes the
+        // compiler emit `: ` between `.*` and the number pattern. When the ETL
+        // suffix itself ends with a colon («святой воды в начале испытания:»),
+        // the compiled form would demand TWO colons —
+        // `…испытания:.*: 30` — which the in-game line
+        // «Дарует святой воды в начале испытания: 35(30-39)» never has →
+        // numeric filters matched nothing. Strip the trailing colon from every
+        // suffix alternative (the `: ` anchor re-supplies it exactly once).
+        if (colonAnchor) {
+          effectiveSuffix = effectiveSuffix
+            .split('|')
+            .map(part => part.replace(/[:\s]+$/, '').trim())
+            .filter(part => part.length > 0)
+            .join('|');
+        }
+
+        // iter 199 FIX (in-game verified 2026-12-30 — tests «№12»/«№13» on a real
+        // tablet), extended in iter 200: a max-only pattern like
+        // `^([0-9]|[1-2][0-9]|30).*suffix` wrongly highlights 2-digit rolls
+        // («39(30-40)% …») because the single-digit alternative `[0-9]` matches
+        // the leading digit of the roll. The same FP exists in every other
+        // anchor shape — middle-number («Монстры наносят ([0-9]|10).*от огня»),
+        // F-12-reversed («…ворения.*[0-9][(%]») and colon-reversed
+        // («…испытания.*: [0-9]»). When only max is set and every token's own
+        // affix range in this slot is integral, the enumeration starts at the
+        // family's minimum roll instead of 0 — the exact enumeration has no
+        // bare single-digit alternative. A max below the family minimum
+        // enumerates just `max` itself (matches nothing — semantically right:
+        // no item of this family can satisfy «≤ max»).
+        // iter 200: `anchorEndValue === '%'`-anchored groups are excluded —
+        // the `%` after the number already blocks every FP source (nothing else
+        // in «35(30-40)%» precedes a `%` except the roll). Implicit groups keep
+        // their own form. Fractional rolls and enumerations wider than
+        // MAX_ENUMERATE_RANGE fall back to the compact `generateMaxNumberRegex`.
+        if (group.max !== undefined && group.min === undefined
+            && !group.exact && !group.isExcluded && !isImplicit
+            && anchorEndValue !== '%') {
+          let familyMin: number | null = null;
+          for (const t of group.tokens) {
+            const slot = t.ranges?.[group.slotIndex];
+            if (!slot || slot.length !== 2
+                || !Number.isInteger(slot[0]) || !Number.isInteger(slot[1])) {
+              familyMin = null;
+              break;
+            }
+            const lo = Math.min(slot[0], slot[1]);
+            familyMin = familyMin === null ? lo : Math.min(familyMin, lo);
+          }
+          if (familyMin !== null) {
+            const enumMin = Math.min(familyMin, group.max);
+            if (group.max - enumMin + 1 <= MAX_ENUMERATE_RANGE) {
+              group.min = enumMin;
+            }
+          }
+        }
+
+        const rangeNode = range(group.min, group.max, effectiveSuffix, group.prefix || undefined, group.exact || undefined, isReversed ? false : (numberAtStart || undefined), anchorEndValue, isReversed || undefined, colonAnchor || undefined, thresholdEnabled || undefined, group.signPrefix);
 
         // Wrap RANGE with prefix context and exclude nodes
         let nodeWithExcludes: ASTNode = rangeNode;

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28T15:44:23.618Z",
+  "version": "2026-12-30T14:32:21.449Z",
   "category": "relic",
   "source": "poe2db.tw",
   "tokens": [
@@ -1102,7 +1102,7 @@
         "ru": "Дарует святой воды в начале испытания: ##"
       },
       "regex": {
-        "ru": "50—59"
+        "ru": "дарует святой воды в начале испытания"
       },
       "familyKey": {
         "ru": "Дарует святой воды в начале испытания: #"
@@ -2631,7 +2631,34 @@
       },
       "weight": 59,
       "count": 16
+    },
+    "relic.mod_2nj9zp:relic.mod_76fxxu:relic.mod_m47c64:relic.mod_tebgpy:relic.mod_xl5u0f": {
+      "ids": [
+        "relic.mod_2nj9zp",
+        "relic.mod_76fxxu",
+        "relic.mod_m47c64",
+        "relic.mod_tebgpy",
+        "relic.mod_xl5u0f"
+      ],
+      "regex": {
+        "ru": "дар.*овать двойное количество святой воды|дар.*ует святой воды в начале испытания"
+      },
+      "weight": 81,
+      "count": 5
+    },
+    "relic.mod_b1syec:relic.mod_cwx8r9:relic.mod_gvhlyn:relic.mod_tebgpy": {
+      "ids": [
+        "relic.mod_b1syec",
+        "relic.mod_cwx8r9",
+        "relic.mod_gvhlyn",
+        "relic.mod_tebgpy"
+      ],
+      "regex": {
+        "ru": "дарует святой воды в начале испыта.*ния|передвиже.*ния"
+      },
+      "weight": 54,
+      "count": 4
     }
   },
-  "sourceHash": "e2a779a411d35447"
+  "sourceHash": "6c73e3f1937e4aea"
 }

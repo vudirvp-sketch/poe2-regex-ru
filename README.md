@@ -101,7 +101,7 @@ tests/           # Vitest — core/, shared/, etl/, ui/, integration/
 ```bash
 pnpm install
 pnpm dev          # Vite dev server
-pnpm test         # Vitest (2766 passing + 5 KI#53-skipped)
+pnpm test         # Vitest (2817 passing + 5 KI#53-skipped)
 pnpm build        # tsc -b + vite build + shell prerender (12 routes)
 pnpm build:full   # + Playwright full prerender (React content in #root)
 pnpm etl          # Full ETL with optimizer (poe2db.tw → generated JSON)
@@ -125,7 +125,7 @@ npx tsx scripts/etl/parse-timeless-jewel.ts
 | `worklog.md` | История итераций (последняя — подробно, старые — одной строкой) |
 | `docs/ARCHITECTURE.md` | Архитектура core/regex-движка |
 | `docs/ATLAS_JEWEL_PLAN.md` | iter 175–178 — план + реализация категории `/timeless-jewel` |
-| `docs/ETL_GUIDE.md` | ETL-пайплайн: poe2db.tw → `public/generated/*.json` |
+| `docs/ETL_GUIDE.md` | ETL-пайплайн: poe2db.tw → `public/generated/*.json` (v20: Step 3a roll-safe repair, tablet BTS key removed) |
 | `docs/DATA_CONTRACTS.md` | Контракты типов данных |
 | `docs/IN_GAME_TESTS.md` | In-game верификация regex-семантики |
 | `docs/SEO_PLAN.md` | SEO-план: индексация, sitemap, meta-теги (технические шаги) |

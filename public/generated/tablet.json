@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28T15:44:17.008Z",
+  "version": "2026-12-30T14:32:17.293Z",
   "category": "tablet",
   "source": "poe2db.tw",
   "tokens": [
@@ -524,7 +524,7 @@
         "ru": "##% увеличение количества выпадающих из боссов карты путевых камней"
       },
       "regex": {
-        "ru": "путевых камней"
+        "ru": "карты путевых камней"
       },
       "familyKey": {
         "ru": "#% увеличение количества выпадающих из боссов карты путевых камней"
@@ -2802,6 +2802,48 @@
       "level": 1
     },
     {
+      "id": "tablet.mod_ld06px",
+      "category": "tablet",
+      "origin": "normal",
+      "rawText": {
+        "ru": "(30—40)% увеличение количества находимых на карте путевых камней"
+      },
+      "rawTextTemplate": {
+        "ru": "##% увеличение количества находимых на карте путевых камней"
+      },
+      "regex": {
+        "ru": "карте путевых камней"
+      },
+      "familyKey": {
+        "ru": "#% увеличение количества находимых на карте путевых камней"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "suffix",
+      "tags": [],
+      "ranges": [
+        [
+          30,
+          40
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        15,
+        25,
+        48,
+        53,
+        62
+      ],
+      "level": 1
+    },
+    {
       "id": "tablet.mod_u5s3g8",
       "category": "tablet",
       "origin": "normal",
@@ -4031,6 +4073,17 @@
       "weight": 116,
       "count": 4
     },
+    "tablet.mod_ld06px:tablet.mod_mug63h": {
+      "ids": [
+        "tablet.mod_ld06px",
+        "tablet.mod_mug63h"
+      ],
+      "regex": {
+        "ru": "карт[ые] путевых камней"
+      },
+      "weight": 23,
+      "count": 2
+    },
     "tablet.mod_9gof6l:tablet.mod_vlnmg4:tablet.mod_xoz8qr": {
       "ids": [
         "tablet.mod_9gof6l",
@@ -4065,6 +4118,19 @@
         "ru": "яет б.*ездны|свойствами Б.*ездны|дополнительные Б.*ездны|Глубинам Б.*ездны"
       },
       "weight": 74,
+      "count": 4
+    },
+    "tablet.mod_5xy54:tablet.mod_ld06px:tablet.mod_mug63h:tablet.mod_xfrnuy": {
+      "ids": [
+        "tablet.mod_5xy54",
+        "tablet.mod_ld06px",
+        "tablet.mod_mug63h",
+        "tablet.mod_xfrnuy"
+      ],
+      "regex": {
+        "ru": "карт.*е.*предметов|карт.*е.*золота|карт.*е.*путевых камней|карт.*ы путевых камней"
+      },
+      "weight": 81,
       "count": 4
     },
     "tablet.mod_5em1z1:tablet.mod_yr6d7c": {
@@ -4200,17 +4266,6 @@
         "ru": "встретить.*алтари|яет.*алтари"
       },
       "weight": 29,
-      "count": 2
-    },
-    "tablet.mod_5xy54:tablet.mod_xfrnuy": {
-      "ids": [
-        "tablet.mod_5xy54",
-        "tablet.mod_xfrnuy"
-      ],
-      "regex": {
-        "ru": "карте.*предметов|карте.*золота"
-      },
-      "weight": 30,
       "count": 2
     },
     "tablet.mod_9098el:tablet.mod_ypihik": {
@@ -4391,5 +4446,5 @@
       "count": 3
     }
   },
-  "sourceHash": "e2a779a411d35447"
+  "sourceHash": "6c73e3f1937e4aea"
 }

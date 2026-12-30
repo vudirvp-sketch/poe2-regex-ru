@@ -590,7 +590,7 @@ describe('compile MULTI_RANGE', () => {
       ),
       { round10: false }
     );
-    expect(result).toBe('"Добавляет от ([0-6]).*до ([0-9]|1[0-2]).*урона к атакам"');
+    expect(result).toBe('"Добавляет от [0-6].*до ([0-9]|1[0-2]).*урона к атакам"');
   });
 
   it('compiles dual-slot MULTI_RANGE with ≥min on slot 0 only (single-slot)', () => {

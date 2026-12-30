@@ -10,8 +10,8 @@
     },
     "jewel-desecrated.mod_3yl2ru": {
       "rawText": "(10—20)% увеличение силы накладываемого вами Истощения Бездны",
-      "rawTextTemplate": "(##)% увеличение силы накладываемого вами Истощения Бездны",
-      "source": "poe2db.tw typo fix: вамиИстощения → вами Истощения"
+      "rawTextTemplate": "##% увеличение силы накладываемого вами Истощения Бездны",
+      "source": "poe2db.tw typo fix: вамиИстощения → вами Истощения. iter 2026-12-30: dropped the poe2db range-notation parens from the template — the RU client renders a rolled mod as «15(10-20)%…» (number at line start), and «(##)%…» broke the numberAtStart detection (prefix «(» stripped → unanchored middle-number form with range-digit FP)."
     },
     "tablet.mod_ldczbk": {
       "rawText": "Обновленные награды в алтарях Ритуала на карте с (3—6)% шансом могут не стоить дани",

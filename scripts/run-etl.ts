@@ -17,6 +17,7 @@ import { parseTypeAPage } from './etl/parse-tables.js';
 import { parseTypeBPage, deduplicateGroups, type RawModGroupData } from './etl/parse-modifiers-calc.js';
 import { normalizeTypeA, normalizeTypeB, extractTextAndRanges, filterImplicitSetBonuses, getImplicitTokensForCategory } from './etl/normalize.js';
 import { computeAllRegexes } from './etl/compute-regex.js';
+import { repairRangeArtifactRegexes } from './etl/repair-range-artifacts.js';
 import { computeOptimizations } from './etl/compute-optimizations.js';
 import { applyDialectOptimizations } from '../src/core/dp-factorizer.js';
 import { assembleCategoryData, writeCategoryJson } from './etl/generate-dictionary.js';
@@ -833,6 +834,13 @@ function checkStale(): boolean {
       const ageMs = Date.now() - stat.mtimeMs;
       const ageHours = (ageMs / (60 * 60 * 1000)).toFixed(1);
       const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      // iter 198: timeless-jewel.json is produced by parse-timeless-jewel.ts
+      // with its own sourceHash — it is not covered by the global ETL hash and
+      // used to make --check-stale exit 1 on every run. Skip non-category files.
+      if (!Array.isArray(data.tokens)) {
+        console.log(`    [skip]    ${jsonFile}: non-category schema (own pipeline)`);
+        continue;
+      }
       const status = classifySourceHash(data.sourceHash, currentHash);
       if (status === 'changed') changedCount++;
       else if (status === 'untracked') untrackedCount++;
@@ -1034,6 +1042,15 @@ async function runEtl() {
       // Step 3: Compute regex
       console.log('  Step 3: Computing regex substrings...');
       const regexResults = computeAllRegexes(normalized, 'ru');
+
+      // Step 3a (iter 198): roll-safe repair. A ranged token whose regex was
+      // taken from the poe2db "(a—b)" notation («0.3—0», «50—59») matches
+      // nothing in-game (items show a single roll). Replace it with the
+      // literal text before the placeholder. See repair-range-artifacts.ts.
+      const rangeArtifacts = repairRangeArtifactRegexes(normalized, regexResults, 'ru', msg => console.log(msg));
+      if (rangeArtifacts.length > 0) {
+        console.log(`  Step 3a: repaired ${rangeArtifacts.length} range-artifact regexes`);
+      }
 
       // Step 3b: Apply dialect optimizations to individual regexes
       // This saves 2-5 chars per regex for mods with е/ё and endings

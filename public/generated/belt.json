@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28T15:44:25.431Z",
+  "version": "2026-12-30T14:32:22.804Z",
   "category": "belt",
   "source": "poe2db.tw",
   "tokens": [
@@ -4704,7 +4704,7 @@
         "ru": "Флаконы получают зарядов в секунду: ##"
       },
       "regex": {
-        "ru": "0.3—0"
+        "ru": "флаконы получают зарядов в секунду"
       },
       "familyKey": {
         "ru": "Флаконы получают зарядов в секунду: #"
@@ -4743,7 +4743,7 @@
         "ru": "Флаконы получают зарядов в секунду: ##"
       },
       "regex": {
-        "ru": "0.37—"
+        "ru": "флаконы получают зарядов в секунду"
       },
       "familyKey": {
         "ru": "Флаконы получают зарядов в секунду: #"
@@ -4782,7 +4782,7 @@
         "ru": "Флаконы получают зарядов в секунду: ##"
       },
       "regex": {
-        "ru": "0.43—"
+        "ru": "флаконы получают зарядов в секунду"
       },
       "familyKey": {
         "ru": "Флаконы получают зарядов в секунду: #"
@@ -4821,7 +4821,7 @@
         "ru": "Флаконы получают зарядов в секунду: ##"
       },
       "regex": {
-        "ru": "0.5—0"
+        "ru": "флаконы получают зарядов в секунду"
       },
       "familyKey": {
         "ru": "Флаконы получают зарядов в секунду: #"
@@ -4860,7 +4860,7 @@
         "ru": "Флаконы получают зарядов в секунду: ##"
       },
       "regex": {
-        "ru": "0.57—"
+        "ru": "флаконы получают зарядов в секунду"
       },
       "familyKey": {
         "ru": "Флаконы получают зарядов в секунду: #"
@@ -8038,6 +8038,50 @@
         51
       ],
       "level": 35,
+      "functionalCategory": "minions"
+    },
+    {
+      "id": "belt.breach_minion_16_breachborn",
+      "category": "belt",
+      "origin": "breachborn",
+      "rawText": {
+        "ru": "Приспешники наносят увеличенный на (29—36)% урон умениями-приказами"
+      },
+      "rawTextTemplate": {
+        "ru": "Приспешники наносят увеличенный на ##% урон умениями-приказами"
+      },
+      "regex": {
+        "ru": "умениями-приказами"
+      },
+      "familyKey": {
+        "ru": "Приспешники наносят увеличенный на #% урон умениями-приказами"
+      },
+      "regexPrefix": {
+        "ru": ""
+      },
+      "hasMultiPlaceholder": false,
+      "genderForms": {
+        "ru": {}
+      },
+      "affix": "prefix",
+      "tags": [
+        "damage",
+        "minion"
+      ],
+      "ranges": [
+        [
+          29,
+          36
+        ]
+      ],
+      "values": [],
+      "hasYofication": true,
+      "yoficationPositions": [
+        5,
+        26,
+        51
+      ],
+      "level": 44,
       "functionalCategory": "minions"
     },
     {
@@ -13919,9 +13963,9 @@
         "belt.normal_115"
       ],
       "regex": {
-        "ru": "0.3—0"
+        "ru": "флаконы получают зарядов в сек"
       },
-      "weight": 5,
+      "weight": 30,
       "count": 5
     },
     "belt.normal_116:belt.normal_117:belt.normal_118:belt.normal_119:belt.normal_120:belt.normal_121": {
@@ -14134,10 +14178,11 @@
       "weight": 3,
       "count": 4
     },
-    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn": {
+    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn": {
       "ids": [
         "belt.breach_minion_14_breachborn",
         "belt.breach_minion_15_breachborn",
+        "belt.breach_minion_16_breachborn",
         "belt.breach_minion_17_breachborn",
         "belt.breach_minion_18_breachborn",
         "belt.breach_minion_19_breachborn"
@@ -14146,7 +14191,7 @@
         "ru": "умениями-"
       },
       "weight": 9,
-      "count": 5
+      "count": 6
     },
     "belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn": {
       "ids": [
@@ -14699,10 +14744,11 @@
       "weight": 50,
       "count": 8
     },
-    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn:belt.breach_otherworldly_13_breachborn": {
+    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.breach_minion_20_breachborn:belt.breach_minion_21_breachborn:belt.breach_otherworldly_13_breachborn": {
       "ids": [
         "belt.breach_minion_14_breachborn",
         "belt.breach_minion_15_breachborn",
+        "belt.breach_minion_16_breachborn",
         "belt.breach_minion_17_breachborn",
         "belt.breach_minion_18_breachborn",
         "belt.breach_minion_19_breachborn",
@@ -14714,7 +14760,7 @@
         "ru": "умени.*ями.*-приказами|умени.*ями.* приспешников|умени.*й приспешников"
       },
       "weight": 70,
-      "count": 8
+      "count": 9
     },
     "belt.desecrated_12_desecrated:belt.desecrated_16_desecrated": {
       "ids": [
@@ -14737,6 +14783,29 @@
       },
       "weight": 45,
       "count": 2
+    },
+    "belt.normal_111:belt.normal_112:belt.normal_113:belt.normal_114:belt.normal_115:belt.normal_85:belt.normal_86:belt.normal_87:belt.normal_88:belt.normal_89:belt.normal_90:belt.normal_91:belt.normal_92:belt.normal_93": {
+      "ids": [
+        "belt.normal_111",
+        "belt.normal_112",
+        "belt.normal_113",
+        "belt.normal_114",
+        "belt.normal_115",
+        "belt.normal_85",
+        "belt.normal_86",
+        "belt.normal_87",
+        "belt.normal_88",
+        "belt.normal_89",
+        "belt.normal_90",
+        "belt.normal_91",
+        "belt.normal_92",
+        "belt.normal_93"
+      ],
+      "regex": {
+        "ru": "здоровья.*в секунду|флаконы получают зарядов.*в секунду"
+      },
+      "weight": 55,
+      "count": 14
     },
     "belt.normal_85:belt.normal_86:belt.normal_87:belt.normal_88:belt.normal_89:belt.normal_90:belt.normal_91:belt.normal_92:belt.normal_93:belt.normal_94:belt.normal_95:belt.normal_96:belt.normal_97:belt.normal_98:belt.normal_99": {
       "ids": [
@@ -14872,10 +14941,11 @@
       "weight": 33,
       "count": 2
     },
-    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.desecrated_8_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
+    "belt.breach_minion_14_breachborn:belt.breach_minion_15_breachborn:belt.breach_minion_16_breachborn:belt.breach_minion_17_breachborn:belt.breach_minion_18_breachborn:belt.breach_minion_19_breachborn:belt.desecrated_8_desecrated:belt.normal_78:belt.normal_79:belt.normal_80:belt.normal_81:belt.normal_82:belt.normal_83:belt.normal_84": {
       "ids": [
         "belt.breach_minion_14_breachborn",
         "belt.breach_minion_15_breachborn",
+        "belt.breach_minion_16_breachborn",
         "belt.breach_minion_17_breachborn",
         "belt.breach_minion_18_breachborn",
         "belt.breach_minion_19_breachborn",
@@ -14892,7 +14962,7 @@
         "ru": "у.*мениями-приказ.*ами|у.*рона шип.*ами|у.*дара шип.*ами"
       },
       "weight": 56,
-      "count": 13
+      "count": 14
     },
     "belt.corrupted_1_corrupted:belt.corruption_upgrade_6_corruption_upgrade:belt.desecrated_3_desecrated": {
       "ids": [
@@ -14916,6 +14986,21 @@
       },
       "weight": 20,
       "count": 2
+    },
+    "belt.desecrated_18_desecrated:belt.normal_111:belt.normal_112:belt.normal_113:belt.normal_114:belt.normal_115": {
+      "ids": [
+        "belt.desecrated_18_desecrated",
+        "belt.normal_111",
+        "belt.normal_112",
+        "belt.normal_113",
+        "belt.normal_114",
+        "belt.normal_115"
+      ],
+      "regex": {
+        "ru": "флакон.*ы получают зарядов в секунду|флакон.*а здоровья"
+      },
+      "weight": 55,
+      "count": 6
     },
     "belt.corrupted_6_corrupted:belt.corruption_upgrade_8_corruption_upgrade:belt.desecrated_19_desecrated:belt.desecrated_5_desecrated:belt.essence_24_essence:belt.essence_25_essence:belt.essence_26_essence:belt.normal_25:belt.normal_26:belt.normal_27:belt.normal_28:belt.normal_29:belt.normal_30:belt.normal_31:belt.normal_32:belt.perfect_essence_1_essence": {
       "ids": [
@@ -15118,28 +15203,6 @@
       "weight": 31,
       "count": 24
     },
-    "belt.normal_111:belt.normal_112": {
-      "ids": [
-        "belt.normal_111",
-        "belt.normal_112"
-      ],
-      "regex": {
-        "ru": "0.3.*—0|0.3.*7—"
-      },
-      "weight": 15,
-      "count": 2
-    },
-    "belt.normal_114:belt.normal_115": {
-      "ids": [
-        "belt.normal_114",
-        "belt.normal_115"
-      ],
-      "regex": {
-        "ru": "0.5.*—0|0.5.*7—"
-      },
-      "weight": 15,
-      "count": 2
-    },
     "belt.breach_otherworldly_2_breachborn:belt.desecrated_6_desecrated": {
       "ids": [
         "belt.breach_otherworldly_2_breachborn",
@@ -15152,5 +15215,5 @@
       "count": 2
     }
   },
-  "sourceHash": "e2a779a411d35447"
+  "sourceHash": "6c73e3f1937e4aea"
 }
